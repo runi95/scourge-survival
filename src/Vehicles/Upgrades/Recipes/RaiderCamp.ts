@@ -15,7 +15,7 @@ export class RaiderCamp extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05G")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("orai");
+  private readonly unitTypeId: number = FourCC("o009");
 
   public onAcquire(
     vehicle: Vehicle,

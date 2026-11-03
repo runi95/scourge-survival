@@ -15,7 +15,7 @@ export class TaurenTotem extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I002")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("otau");
+  private readonly unitTypeId: number = FourCC("o00B");
 
   public onAcquire(
     vehicle: Vehicle,

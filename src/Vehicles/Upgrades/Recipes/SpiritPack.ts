@@ -15,7 +15,7 @@ export class SpiritPack extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I05I"), FourCC("I05I")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("osw3");
+  private readonly unitTypeId: number = FourCC("o00A");
 
   public onAcquire(
     vehicle: Vehicle,

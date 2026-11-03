@@ -1819,7 +1819,7 @@ Danger Close
 }
 
 STRING 795
-// Units: n00Q (Lava Spawn Forge), EditorSuffix (Name - Editor Suffix)
+// Units: n00Q (Crucible), EditorSuffix (Name - Editor Suffix)
 {
 (Pocket Factory)
 }
@@ -1831,7 +1831,7 @@ Danger Close
 }
 
 STRING 803
-// Abilities: A01D (factory), Name (Name)
+// Abilities: A01D (Pocket Factory (Danger Close)), Name (Name)
 {
 Pocket Factory (Danger Close)
 }
@@ -1969,7 +1969,7 @@ Boulder Barrage
 }
 
 STRING 822
-// Units: u00Q (rocket), Name (Name)
+// Units: u00Q (Incinerate), Name (Name)
 {
 Incinerate
 }
@@ -2333,7 +2333,7 @@ Frozen
 }
 
 STRING 869
-// Abilities: A02C (Permafrost), Name (Name)
+// Items: I06I (Permafrost), Name (Name)
 {
 Permafrost
 }
@@ -2345,7 +2345,7 @@ This unit is slowed; its movement speed is reduced.
 }
 
 STRING 871
-// Buffs/Effects: B006 (), Bufftip (Tooltip)
+// Items: I06J (Permafrost), Name (Name)
 {
 Permafrost
 }
@@ -3313,7 +3313,7 @@ Overclocks the Siege Engine's weapons, doubling the damage they deal for 8 secon
 }
 
 STRING 1131
-// Abilities: A00G (Stampede), Name (Name)
+// Items: I07Y (Stampede), Name (Name)
 {
 Stampede
 }
@@ -3937,7 +3937,7 @@ Machine Gunner
 }
 
 STRING 1252
-// Items: I02P (Airfield), Name (Name)
+// Units: n01V (Airfield), Name (Name)
 {
 Airfield
 }
@@ -3967,7 +3967,7 @@ Goblins lay out an airfield next to your hero. Flying Machines take off from it 
 }
 
 STRING 1257
-// Items: I02Q (Airfield), Name (Name)
+// Items: I02P (Airfield), Name (Name)
 {
 Airfield
 }
@@ -4343,7 +4343,7 @@ Goblins tip out a crucible of molten iron that floods towards the largest enemy 
 }
 
 STRING 1316
-// Units: n00Q (crucible), Name (Name)
+// Units: n00Q (Crucible), Name (Name)
 {
 Crucible
 }
@@ -7898,12 +7898,6 @@ STRING 1931
 Blast Furnace Immolation
 }
 
-STRING 1932
-// Abilities: A03V (Burning Clockwerk Goblin Immolation), Name (Name)
-{
-Burning Clockwerk Goblin Immolation
-}
-
 STRING 1933
 // Units: n011 (Burning Clockwerk Goblin), Name (Name)
 {
@@ -8939,7 +8933,7 @@ Goblins hook a Water Elemental up to a bubble machine. It blows bubbles that dri
 }
 
 STRING 2087
-// Items: I064 (Bubble Machine), Name (Name)
+// Units: n01X (Bubble Machine), Name (Name)
 {
 Bubble Machine
 }
@@ -8981,7 +8975,7 @@ Duration: |cffffcc0014s|r (machine and Water Elemental)
 }
 
 STRING 2091
-// Items: I065 (Bubble Machine), Name (Name)
+// Items: I064 (Bubble Machine), Name (Name)
 {
 Bubble Machine
 }
@@ -9005,7 +8999,7 @@ Goblins set up a weather machine that calls a blizzard down on the largest enemy
 }
 
 STRING 2095
-// Items: I066 (Weather Machine), Name (Name)
+// Units: n01Y (Weather Machine), Name (Name)
 {
 Weather Machine
 }
@@ -9045,7 +9039,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2099
-// Items: I067 (Weather Machine), Name (Name)
+// Items: I066 (Weather Machine), Name (Name)
 {
 Weather Machine
 }
@@ -9401,7 +9395,7 @@ Calls Blizzards down on the largest enemy groups, and every Blizzard leaves the 
 }
 
 STRING 2149
-// Items: I06I (Permafrost), Name (Name)
+// Abilities: A02C (Permafrost), Name (Name)
 {
 Permafrost
 }
@@ -9443,7 +9437,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2153
-// Items: I06J (Permafrost), Name (Name)
+// Buffs/Effects: B006 (), Bufftip (Tooltip)
 {
 Permafrost
 }
@@ -10421,7 +10415,7 @@ Flash Freeze
 }
 
 STRING 2277
-// Units: n016 (charge), Name (Name)
+// Units: n016 (Frost Charge), Name (Name)
 {
 Frost Charge
 }
@@ -10445,7 +10439,7 @@ Leaves goblin kettledrums underneath your hero. The enemies beat them as they wa
 }
 
 STRING 2281
-// Units: n017 (drum), Name (Name)
+// Units: n017 (Kettledrum), Name (Name)
 {
 Kettledrum
 }
@@ -10515,7 +10509,7 @@ Sets spring-loaded traps underneath your hero instead of mines. The enemy that s
 }
 
 STRING 2290
-// Units: n018 (trap), Name (Name)
+// Units: n018 (Spring Trap), Name (Name)
 {
 Spring Trap
 }
@@ -10647,7 +10641,7 @@ Every 30 seconds goblins put up an outpost between your hero and the enemies. An
 }
 
 STRING 2307
-// Items: I07K (Forward Outpost), Name (Name)
+// Units: n01R (Forward Outpost), Name (Name)
 {
 Forward Outpost
 }
@@ -10687,7 +10681,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 2311
-// Items: I07L (Forward Outpost), Name (Name)
+// Items: I07K (Forward Outpost), Name (Name)
 {
 Forward Outpost
 }
@@ -10711,7 +10705,7 @@ Every 20 seconds goblins drive a steam piledriver into the ground next to your h
 }
 
 STRING 2315
-// Items: I07M (Piledriver), Name (Name)
+// Units: n01S (Piledriver), Name (Name)
 {
 Piledriver
 }
@@ -10751,7 +10745,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2319
-// Items: I07N (Piledriver), Name (Name)
+// Items: I07M (Piledriver), Name (Name)
 {
 Piledriver
 }
@@ -10775,7 +10769,7 @@ Goblins bolt a feral spirit into a clockwork wolf that fights by your side. Ever
 }
 
 STRING 2323
-// Items: I07O (Iron Wolf), Name (Name)
+// Units: o005 (Iron Wolf), Name (Name)
 {
 Iron Wolf
 }
@@ -10815,7 +10809,7 @@ Damage type: |cffffcc00normal|r (bite), |cffffcc00spell|r (explosion)
 }
 
 STRING 2327
-// Items: I07P (Iron Wolf), Name (Name)
+// Items: I07O (Iron Wolf), Name (Name)
 {
 Iron Wolf
 }
@@ -11087,7 +11081,7 @@ Every 6 seconds a stampede of spirit beasts charges out from your hero towards t
 }
 
 STRING 2363
-// Items: I07Y (Stampede), Name (Name)
+// Items: I07Z (Stampede), Name (Name)
 {
 Stampede
 }
@@ -11125,7 +11119,7 @@ Damage type: |cffffcc00universal|r
 }
 
 STRING 2367
-// Items: I07Z (Stampede), Name (Name)
+// Abilities: A00G (Stampede), Name (Name)
 {
 Stampede
 }
@@ -11537,7 +11531,7 @@ Lobs a crackling ball of lightning at the farthest enemy unit within range. It b
 }
 
 STRING 2420
-// Items: I08C (Ball Lightning), Name (Name)
+// Units: u02N (Ball Lightning), Name (Name)
 {
 Ball Lightning
 }
@@ -11577,7 +11571,7 @@ Damage type: |cffffcc00siege|r (landings), |cffffcc00spell|r (arcs)
 }
 
 STRING 2424
-// Items: I08D (Ball Lightning), Name (Name)
+// Items: I08C (Ball Lightning), Name (Name)
 {
 Ball Lightning
 }
@@ -13229,7 +13223,7 @@ Hurls spears at 3 random enemy units within range.
 }
 
 STRING 2632
-// Items: I09S (Spear Volley), Name (Name)
+// Units: u027 (Spear Volley), Name (Name)
 {
 Spear Volley
 }
@@ -13265,7 +13259,7 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 2636
-// Items: I09T (Spear Volley), Name (Name)
+// Items: I09S (Spear Volley), Name (Name)
 {
 Spear Volley
 }
@@ -13353,7 +13347,7 @@ Raises a Dreadlord that fights by your side and flies through enemy groups as a 
 }
 
 STRING 2648
-// Items: I09W (Dreadlord), Name (Name)
+// Units: u02H (Dreadlord), Name (Name)
 {
 Dreadlord
 }
@@ -13391,7 +13385,7 @@ Damage type: |cffffcc00normal|r (attack), |cffffcc00spell|r (swarm)
 }
 
 STRING 2652
-// Items: I09X (Dreadlord), Name (Name)
+// Items: I09W (Dreadlord), Name (Name)
 {
 Dreadlord
 }
@@ -13403,13 +13397,13 @@ Purchase Belfry
 }
 
 STRING 2654
-// Items: I09Y (item), Description (Description)
+// Items: I09Y (Belfry), Description (Description)
 {
 Bat roosts settle around your hero. When an enemy steps under one, every roost sends its bats at that enemy.
 }
 
 STRING 2655
-// Items: I09Y (item), Ubertip (Tooltip - Extended)
+// Items: I09Y (Belfry), Ubertip (Tooltip - Extended)
 {
 Bat roosts settle around your hero. When an enemy steps under one, every roost sends its bats at that enemy.
 }
@@ -13427,7 +13421,7 @@ Purchase Belfry
 }
 
 STRING 2658
-// Items: I09Z (merchant), Ubertip (Tooltip - Extended)
+// Items: I09Z (Belfry), Ubertip (Tooltip - Extended)
 {
 A bat roost settles near your hero every 2 seconds, on the side the enemies come from, up to 5 at a time. Once the bats have settled in, an enemy ground unit that steps under a roost stirs them all: every roost sends its horde of bats at that enemy at once, damaging every enemy unit in their path, and the roosts are left empty.
 
@@ -13443,7 +13437,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2659
-// Items: I09Z (merchant), Description (Description)
+// Items: I09Z (Belfry), Description (Description)
 {
 A bat roost settles near your hero every 2 seconds, on the side the enemies come from, up to 5 at a time. Once the bats have settled in, an enemy ground unit that steps under a roost stirs them all: every roost sends its horde of bats at that enemy at once, damaging every enemy unit in their path, and the roosts are left empty.
 
@@ -15937,13 +15931,13 @@ Purchase Haunting
 }
 
 STRING 2976
-// Items: I0C4 (item), Description (Description)
+// Items: I0C4 (Haunting), Description (Description)
 {
 A haunted flock of bats flies out to the largest enemy group and hovers over it, dropping spirits onto the enemies below.
 }
 
 STRING 2977
-// Items: I0C4 (item), Ubertip (Tooltip - Extended)
+// Items: I0C4 (Haunting), Ubertip (Tooltip - Extended)
 {
 A haunted flock of bats flies out to the largest enemy group and hovers over it, dropping spirits onto the enemies below.
 }
@@ -15961,7 +15955,7 @@ Purchase Haunting
 }
 
 STRING 2980
-// Items: I0C5 (merchant), Ubertip (Tooltip - Extended)
+// Items: I0C5 (Haunting), Ubertip (Tooltip - Extended)
 {
 Every 5 seconds a haunted flock of bats flies out to the largest enemy group within range and hovers over it for 4 seconds, following it around. Spirits drop out of the flock onto a random enemy unit below it 5 times a second.
 
@@ -15975,7 +15969,7 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 2981
-// Items: I0C5 (merchant), Description (Description)
+// Items: I0C5 (Haunting), Description (Description)
 {
 Every 5 seconds a haunted flock of bats flies out to the largest enemy group within range and hovers over it for 4 seconds, following it around. Spirits drop out of the flock onto a random enemy unit below it 5 times a second.
 
@@ -16077,7 +16071,7 @@ Awakens a Mountain Giant by your hero that taunts nearby enemies away from it ev
 }
 
 STRING 2995
-// Items: I0C8 (Mountain Giant), Name (Name)
+// Units: e004 (Mountain Giant), Name (Name)
 {
 Mountain Giant
 }
@@ -16119,7 +16113,7 @@ Damage type: |cffffcc00normal|r
 }
 
 STRING 2999
-// Items: I0C9 (Mountain Giant), Name (Name)
+// Items: I0C8 (Mountain Giant), Name (Name)
 {
 Mountain Giant
 }
@@ -16511,7 +16505,7 @@ Grasping Flames
 }
 
 STRING 3050
-// Abilities: A04M (grip), Name (Name)
+// Abilities: A04M (Grasping Flames), Name (Name)
 {
 Grasping Flames
 }
@@ -19243,7 +19237,7 @@ A Warden fights by your side. She blinks into the largest enemy group and whirls
 }
 
 STRING 3400
-// Items: I0EY (Warden), Name (Name)
+// Units: e005 (Warden), Name (Name)
 {
 Warden
 }
@@ -19285,7 +19279,7 @@ Damage type: |cffffcc00spell|r (knives), |cffffcc00normal|r (attack)
 }
 
 STRING 3404
-// Items: I0EZ (Warden), Name (Name)
+// Items: I0EY (Warden), Name (Name)
 {
 Warden
 }
@@ -19361,7 +19355,7 @@ Wildfire
 }
 
 STRING 3413
-// Abilities: A01D (Workshop), EditorSuffix (Editor Suffix)
+// Abilities: A01D (Pocket Factory (Danger Close)), EditorSuffix (Editor Suffix)
 {
 (Pocket Factory)
 }
@@ -19959,7 +19953,7 @@ Meat Wagon
 }
 
 STRING 3562
-// Units: u02H (Dreadlord), Name (Name)
+// Items: I09X (Dreadlord), Name (Name)
 {
 Dreadlord
 }
@@ -20007,7 +20001,7 @@ Mountain Giant Taunt
 }
 
 STRING 3570
-// Units: e004 (Mountain Giant), Name (Name)
+// Items: I0C9 (Mountain Giant), Name (Name)
 {
 Mountain Giant
 }
@@ -20031,7 +20025,7 @@ Warden's Poison
 }
 
 STRING 3574
-// Units: e005 (Warden), Name (Name)
+// Items: I0EZ (Warden), Name (Name)
 {
 Warden
 }
@@ -20043,19 +20037,19 @@ Acid Bomb (weapon)
 }
 
 STRING 3576
-// Buffs: B00D (vines), Name (Name)
+// Buffs/Effects: B00D (Earthbind), EditorName (Name (Editor Only))
 {
 Earthbind
 }
 
 STRING 3577
-// Buffs: B00D (vines), Tip (Tooltip)
+// Buffs/Effects: B00D (Earthbind), Bufftip (Tooltip)
 {
 Earthbind
 }
 
 STRING 3578
-// Buffs: B00D (vines), Ubertip (Tooltip - Extended)
+// Buffs/Effects: B00D (Earthbind), Buffubertip (Tooltip - Extended)
 {
 This unit has been dragged to the ground by vines; it cannot move or fly.
 }
@@ -20109,13 +20103,13 @@ Garrote Vines
 }
 
 STRING 3587
-// Units: n01R (Forward Outpost), Name (Name)
+// Items: I07L (Forward Outpost), Name (Name)
 {
 Forward Outpost
 }
 
 STRING 3588
-// Units: n01S (Piledriver), Name (Name)
+// Items: I07N (Piledriver), Name (Name)
 {
 Piledriver
 }
@@ -20127,7 +20121,7 @@ Piledriver
 }
 
 STRING 3590
-// Units: o005 (Iron Wolf), Name (Name)
+// Items: I07P (Iron Wolf), Name (Name)
 {
 Iron Wolf
 }
@@ -20157,7 +20151,7 @@ Beatdown Javelin
 }
 
 STRING 3595
-// Units: u02N (Ball Lightning), Name (Name)
+// Items: I08D (Ball Lightning), Name (Name)
 {
 Ball Lightning
 }
@@ -20199,7 +20193,7 @@ Spotter Goblin
 }
 
 STRING 3602
-// Units: n01V (Airfield), Name (Name)
+// Items: I02Q (Airfield), Name (Name)
 {
 Airfield
 }
@@ -20235,13 +20229,13 @@ Relay Flying Machine
 }
 
 STRING 3608
-// Units: n01X (Bubble Machine), Name (Name)
+// Items: I065 (Bubble Machine), Name (Name)
 {
 Bubble Machine
 }
 
 STRING 3609
-// Units: n01Y (Weather Machine), Name (Name)
+// Items: I067 (Weather Machine), Name (Name)
 {
 Weather Machine
 }
@@ -20262,5 +20256,71 @@ STRING 3612
 // Abilities: A05N (Avatar Slam), Name (Name)
 {
 Avatar Slam
+}
+
+STRING 3613
+// Abilities: A03V (Burning Treants), Name (Name)
+{
+Burning Treants
+}
+
+STRING 3614
+// Abilities: A05K (Palisade), EditorSuffix (Editor Suffix)
+{
+(Slow)
+}
+
+STRING 3615
+// Abilities: A05L (Riptide Slow), EditorSuffix (Editor Suffix)
+{
+(Slow)
+}
+
+STRING 3616
+// Abilities: A05M (Permafrost Slow), EditorSuffix (Editor Suffix)
+{
+(Slow)
+}
+
+STRING 3617
+// Units: o009 (Raider), EditorSuffix (Name - Editor Suffix)
+{
+(Raider Camp)
+}
+
+STRING 3618
+// Units: e006 (Dryad), EditorSuffix (Name - Editor Suffix)
+{
+(Dryad Grove)
+}
+
+STRING 3620
+// Units: h00B (Knight), EditorSuffix (Name - Editor Suffix)
+{
+(Knight Stables)
+}
+
+STRING 3621
+// Items: I09T (Spear Volley), Name (Name)
+{
+Spear Volley
+}
+
+STRING 3622
+// Units: h00G (Gryphon Rider), EditorSuffix (Name - Editor Suffix)
+{
+(Gryphon Roost)
+}
+
+STRING 3623
+// Units: o00B (Tauren), EditorSuffix (Name - Editor Suffix)
+{
+(Tauren Totem)
+}
+
+STRING 3624
+// Units: e008 (Archer), EditorSuffix (Name - Editor Suffix)
+{
+(Archer Barracks)
 }
 

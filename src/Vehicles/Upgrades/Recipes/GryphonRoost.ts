@@ -15,7 +15,7 @@ export class GryphonRoost extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05D")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("hgry");
+  private readonly unitTypeId: number = FourCC("h00G");
 
   public onAcquire(
     vehicle: Vehicle,

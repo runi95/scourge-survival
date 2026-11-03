@@ -15,7 +15,7 @@ export class ArcherBarracks extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I04P")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("earc");
+  private readonly unitTypeId: number = FourCC("e008");
 
   public onAcquire(
     vehicle: Vehicle,

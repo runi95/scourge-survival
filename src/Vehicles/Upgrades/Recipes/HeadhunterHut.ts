@@ -15,7 +15,7 @@ export class HeadhunterHut extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I02L")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("ohun");
+  private readonly unitTypeId: number = FourCC("o008");
 
   public onAcquire(
     vehicle: Vehicle,

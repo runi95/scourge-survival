@@ -15,7 +15,7 @@ export class DryadGrove extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05O")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("edry");
+  private readonly unitTypeId: number = FourCC("e006");
 
   public onAcquire(
     vehicle: Vehicle,

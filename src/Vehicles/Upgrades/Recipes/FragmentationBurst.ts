@@ -101,7 +101,7 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
 
       dummy.damageTarget(
         u.handle,
-        45,
+        135,
         false,
         false,
         ATTACK_TYPE_NORMAL,

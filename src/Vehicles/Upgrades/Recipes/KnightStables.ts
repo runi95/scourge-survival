@@ -15,7 +15,7 @@ export class KnightStables extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05C")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("hkni");
+  private readonly unitTypeId: number = FourCC("h00B");
 
   public onAcquire(
     vehicle: Vehicle,

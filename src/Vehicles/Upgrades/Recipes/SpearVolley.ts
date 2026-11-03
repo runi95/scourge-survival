@@ -14,7 +14,7 @@ export class SpearVolley extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I02L"), FourCC("I02L")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("u00W");
+  private readonly unitTypeId: number = FourCC("u027");
 
   public onAcquire(
     vehicle: Vehicle,

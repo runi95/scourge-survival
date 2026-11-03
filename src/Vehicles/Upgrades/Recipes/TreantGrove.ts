@@ -15,7 +15,7 @@ export class TreantGrove extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I05N"), FourCC("I05N")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("efon");
+  private readonly unitTypeId: number = FourCC("e007");
 
   public onAcquire(
     vehicle: Vehicle,
