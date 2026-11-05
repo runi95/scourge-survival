@@ -97,7 +97,7 @@ export * from "./IceRockets";
 export * from "./FrozenEcho";
 export * from "./IceHammer";
 export * from "./Firewater";
-export * from "./MoltenHammer";
+export * from "./Reprisal";
 export * from "./ThunderRifle";
 export * from "./StunningShot";
 export * from "./ThunderRockets";

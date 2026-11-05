@@ -9781,67 +9781,67 @@ Firewater
 }
 
 STRING 2204
-// Items: I06W (Molten Hammer), Tip (Tooltip - Basic)
+// Items: I06W (Reprisal), Tip (Tooltip - Basic)
 {
-Purchase Molten Hammer
+Purchase Reprisal
 }
 
 STRING 2205
-// Items: I06W (Molten Hammer), Description (Description)
+// Items: I06W (Reprisal), Description (Description)
 {
-Throws a red-hot hammer at a random enemy unit within range. It stuns the target and explodes in flames.
+A red-hot hammer for the enemy that last struck your hero. Every blow your hero takes makes the next one hotter.
 }
 
 STRING 2206
-// Items: I06W (Molten Hammer), Ubertip (Tooltip - Extended)
+// Items: I06W (Reprisal), Ubertip (Tooltip - Extended)
 {
-Throws a red-hot hammer at a random enemy unit within range. It stuns the target and explodes in flames.
+A red-hot hammer for the enemy that last struck your hero. Every blow your hero takes makes the next one hotter.
 }
 
 STRING 2207
-// Items: I06W (Molten Hammer), Name (Name)
+// Items: I06W (Reprisal), Name (Name)
 {
-Molten Hammer
+Reprisal
 }
 
 STRING 2208
-// Items: I06X (Molten Hammer), Tip (Tooltip - Basic)
+// Items: I06X (Reprisal), Tip (Tooltip - Basic)
 {
-Purchase Molten Hammer
+Purchase Reprisal
 }
 
 STRING 2209
-// Items: I06X (Molten Hammer), Ubertip (Tooltip - Extended)
+// Items: I06X (Reprisal), Ubertip (Tooltip - Extended)
 {
-Throws a red-hot hammer at a random enemy unit within range. It stuns the target and explodes in flames.
+Every 1.5 seconds your hero throws a red-hot hammer at the enemy unit that last struck it, or at the nearest enemy unit if none did. It stuns that enemy and explodes. Every blow your hero takes heats the next hammer, and its explosion hits harder and wider.
 
-Damage: |cffffcc0080 (hammer) + 60 (explosion)|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00600|r
+Damage: |cffffcc0080|r (hammer) + |cffffcc0080|r (explosion), |cffffcc00+10|r per blow taken, up to |cffffcc008|r blows
+Area of effect: |cffffcc00150|r, |cffffcc00+10|r per blow taken
 Stun duration: |cffffcc001s|r
-Area of effect: |cffffcc00150|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2210
-// Items: I06X (Molten Hammer), Description (Description)
+// Items: I06X (Reprisal), Description (Description)
 {
-Throws a red-hot hammer at a random enemy unit within range. It stuns the target and explodes in flames.
+Every 1.5 seconds your hero throws a red-hot hammer at the enemy unit that last struck it, or at the nearest enemy unit if none did. It stuns that enemy and explodes. Every blow your hero takes heats the next hammer, and its explosion hits harder and wider.
 
-Damage: |cffffcc0080 (hammer) + 60 (explosion)|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00600|r
+Damage: |cffffcc0080|r (hammer) + |cffffcc0080|r (explosion), |cffffcc00+10|r per blow taken, up to |cffffcc008|r blows
+Area of effect: |cffffcc00150|r, |cffffcc00+10|r per blow taken
 Stun duration: |cffffcc001s|r
-Area of effect: |cffffcc00150|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2211
-// Items: I06X (Molten Hammer), Name (Name)
+// Items: I06X (Reprisal), Name (Name)
 {
-Molten Hammer
+Reprisal
 }
 
 STRING 2212
