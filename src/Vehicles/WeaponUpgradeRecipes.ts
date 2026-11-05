@@ -233,7 +233,7 @@ export const weaponRecipes = [
   new Recipes.PhoenixArrow(),
   new Recipes.FunnelCloud(),
   new Recipes.SmokeBomb(),
-  new Recipes.SneakAttack(),
+  new Recipes.Bushwhack(),
   new Recipes.Garrote(),
   new Recipes.StranglingWinds(),
   new Recipes.Tripvine(),

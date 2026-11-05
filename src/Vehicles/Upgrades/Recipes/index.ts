@@ -228,7 +228,7 @@ export * from "./Fever";
 export * from "./PhoenixArrow";
 export * from "./FunnelCloud";
 export * from "./SmokeBomb";
-export * from "./SneakAttack";
+export * from "./Bushwhack";
 export * from "./Garrote";
 export * from "./StranglingWinds";
 export * from "./Tripvine";
