@@ -17091,13 +17091,13 @@ Purchase Caltrops
 STRING 3134
 // Items: I0D6 (Caltrops), Description (Description)
 {
-Flings fans of knives that stay strewn on the ground as caltrops, cutting and slowing every enemy that walks through them.
+Flings fans of knives whose knives stay on the ground, cutting and slowing every enemy that walks through them.
 }
 
 STRING 3135
 // Items: I0D6 (Caltrops), Ubertip (Tooltip - Extended)
 {
-Flings fans of knives that stay strewn on the ground as caltrops, cutting and slowing every enemy that walks through them.
+Flings fans of knives whose knives stay on the ground, cutting and slowing every enemy that walks through them.
 }
 
 STRING 3137
@@ -17111,7 +17111,7 @@ STRING 3138
 {
 Flings a fan of knives at every enemy unit around your hero. The knives don't vanish: they land and lie strewn over the ground around where your hero stood for 9 seconds. Every enemy ground unit that walks through them is cut the farther it walks and slowed; enemies that stand still are left alone.
 
-Damage: |cffffcc00105|r (fan), |cffffcc00150|r per 100 walked (caltrops)
+Damage: |cffffcc00105|r (fan), |cffffcc0040|r per 100 walked (caltrops)
 Slow: |cffffcc00-40% movement speed for 1.5s|r
 Cooldown: |cffffcc003s|r
 Area of effect: |cffffcc00400|r
@@ -17125,7 +17125,7 @@ STRING 3139
 {
 Flings a fan of knives at every enemy unit around your hero. The knives don't vanish: they land and lie strewn over the ground around where your hero stood for 9 seconds. Every enemy ground unit that walks through them is cut the farther it walks and slowed; enemies that stand still are left alone.
 
-Damage: |cffffcc00105|r (fan), |cffffcc00150|r per 100 walked (caltrops)
+Damage: |cffffcc00105|r (fan), |cffffcc0040|r per 100 walked (caltrops)
 Slow: |cffffcc00-40% movement speed for 1.5s|r
 Cooldown: |cffffcc003s|r
 Area of effect: |cffffcc00400|r

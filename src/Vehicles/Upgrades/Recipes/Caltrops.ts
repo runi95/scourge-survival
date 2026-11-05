@@ -55,7 +55,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
       for (let i = fields.length - 1; i >= 0; i--) {
         fields[i].left -= 0.25;
         if (fields[i].left > 0) continue;
-        for (const knife of fields[i].knives) knife.destroy();
+        for (const knife of fields[i].knives) this.remove(knife);
         fields.splice(i, 1);
       }
 
@@ -83,9 +83,16 @@ export class Caltrops extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
 
     for (const field of this.fields.get(itemId) ?? []) {
-      for (const knife of field.knives) knife.destroy();
+      for (const knife of field.knives) this.remove(knife);
     }
     this.fields.delete(itemId);
+  }
+
+  // Without the sound of a missile hitting
+  private remove(knife: Effect) {
+    knife.setAlpha(0);
+    knife.setTimeScale(0);
+    knife.destroy();
   }
 
   // Flings the fan when an enemy is within 400 and strews its knives
@@ -108,24 +115,42 @@ export class Caltrops extends WeaponUpgradeRecipe {
     dummy.addAbility(this.fanOfKnivesAbilityId);
     dummy.issueImmediateOrder("fanofknives");
 
+    // They fly out with the fan, land and lie still
     const knives: Effect[] = [];
+    const landings: { x: number; y: number }[] = [];
     for (let i = 0; i < 12; i++) {
       const angle = GetRandomReal(0, 2 * Math.PI);
       const distance = 400 * Math.sqrt(GetRandomReal(0.05, 1));
       const knife = Effect.create(
         "Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesMissile.mdl",
-        x + distance * Math.cos(angle),
-        y + distance * Math.sin(angle),
+        x,
+        y,
       );
-      knife.setYaw(GetRandomReal(0, 2 * Math.PI));
+      knife.setYaw(angle);
       knife.scale = 0.8;
       knives.push(knife);
+      landings.push({
+        x: x + distance * Math.cos(angle),
+        y: y + distance * Math.sin(angle),
+      });
     }
+    let step = 0;
+    const flight = TimerUtils.newTimer();
+    flight.start(0.05, true, () => {
+      step++;
+      const f = step / 6;
+      knives.forEach((knife, i) => {
+        knife.x = x + (landings[i].x - x) * f;
+        knife.y = y + (landings[i].y - y) * f;
+        if (step === 6) knife.setTimeScale(0);
+      });
+      if (step === 6) TimerUtils.releaseTimer(flight);
+    });
     fields.push({ x, y, left: 9, knives });
     return true;
   }
 
-  // Every enemy ground unit inside a field is cut 150 for every 100 it walked
+  // Every enemy ground unit inside a field is cut 40 for every 100 it walked
   // since the last check and slowed, at most once a second
   private cut(
     hero: Unit,
@@ -175,7 +200,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
 
       hero.damageTarget(
         u.handle,
-        walked * 1.5,
+        walked * 0.4,
         false,
         false,
         ATTACK_TYPE_NORMAL,
