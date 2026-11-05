@@ -18051,67 +18051,65 @@ Fever
 }
 
 STRING 3258
-// Items: I0E0 (Smoulder), Tip (Tooltip - Basic)
+// Items: I0E0 (Phoenix Arrow), Tip (Tooltip - Basic)
 {
-Purchase Smoulder
+Purchase Phoenix Arrow
 }
 
 STRING 3259
-// Items: I0E0 (Smoulder), Description (Description)
+// Items: I0E0 (Phoenix Arrow), Description (Description)
 {
-Your hero hunts the enemy with the most life with arrows. With mana each arrow leaves an ember in it that smoulders for the rest of its life, so the fire grows with every searing arrow.
+A burning arrow at the weakest enemy. If it kills, it is reborn from the ashes and flies on, hotter than before.
 }
 
 STRING 3260
-// Items: I0E0 (Smoulder), Ubertip (Tooltip - Extended)
+// Items: I0E0 (Phoenix Arrow), Ubertip (Tooltip - Extended)
 {
-Your hero hunts the enemy with the most life with arrows. With mana each arrow leaves an ember in it that smoulders for the rest of its life, so the fire grows with every searing arrow.
+A burning arrow at the weakest enemy. If it kills, it is reborn from the ashes and flies on, hotter than before.
 }
 
 STRING 3261
-// Items: I0E0 (Smoulder), Name (Name)
+// Items: I0E0 (Phoenix Arrow), Name (Name)
 {
-Smoulder
+Phoenix Arrow
 }
 
 STRING 3262
-// Items: I0E1 (Smoulder), Tip (Tooltip - Basic)
+// Items: I0E1 (Phoenix Arrow), Tip (Tooltip - Basic)
 {
-Purchase Smoulder
+Purchase Phoenix Arrow
 }
 
 STRING 3263
-// Items: I0E1 (Smoulder), Ubertip (Tooltip - Extended)
+// Items: I0E1 (Phoenix Arrow), Ubertip (Tooltip - Extended)
 {
-Your hero picks a quarry, the enemy unit with the most life within range, and shoots it every second until it dies or gets away. A plain arrow only stings. For 6 mana the arrow sears and leaves an ember in the quarry that smoulders for the rest of its life, so every searing arrow makes it burn hotter.
+Every 2 seconds your hero looses a phoenix arrow at the enemy unit with the least life within range. If it kills, the phoenix is reborn from the ashes and flies on to the enemy unit with the least life near where it fell, hitting harder, for as long as it keeps killing.
 
-Damage: |cffffcc0010|r (plain), |cffffcc0020|r (searing)
-Ember: |cffffcc005|r per second each, up to |cffffcc0010|r embers (|cffffcc0050|r per second)
-Cooldown: |cffffcc001s|r
-Range: |cffffcc00800|r
-Additional cost: |cffffcc006 mana|r (searing arrow)
+Damage: |cffffcc00120|r, |cffffcc00+40|r per rebirth
+Rebirths: up to |cffffcc0010|r
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00800|r, |cffffcc00600|r (rebirth)
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (embers)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3264
-// Items: I0E1 (Smoulder), Description (Description)
+// Items: I0E1 (Phoenix Arrow), Description (Description)
 {
-Your hero picks a quarry, the enemy unit with the most life within range, and shoots it every second until it dies or gets away. A plain arrow only stings. For 6 mana the arrow sears and leaves an ember in the quarry that smoulders for the rest of its life, so every searing arrow makes it burn hotter.
+Every 2 seconds your hero looses a phoenix arrow at the enemy unit with the least life within range. If it kills, the phoenix is reborn from the ashes and flies on to the enemy unit with the least life near where it fell, hitting harder, for as long as it keeps killing.
 
-Damage: |cffffcc0010|r (plain), |cffffcc0020|r (searing)
-Ember: |cffffcc005|r per second each, up to |cffffcc0010|r embers (|cffffcc0050|r per second)
-Cooldown: |cffffcc001s|r
-Range: |cffffcc00800|r
-Additional cost: |cffffcc006 mana|r (searing arrow)
+Damage: |cffffcc00120|r, |cffffcc00+40|r per rebirth
+Rebirths: up to |cffffcc0010|r
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00800|r, |cffffcc00600|r (rebirth)
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (embers)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3265
-// Items: I0E1 (Smoulder), Name (Name)
+// Items: I0E1 (Phoenix Arrow), Name (Name)
 {
-Smoulder
+Phoenix Arrow
 }
 
 STRING 3266

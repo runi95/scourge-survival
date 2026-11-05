@@ -225,7 +225,7 @@ export * from "./Wildseed";
 export * from "./PowderKeg";
 export * from "./MarshGas";
 export * from "./Fever";
-export * from "./Smoulder";
+export * from "./PhoenixArrow";
 export * from "./FunnelCloud";
 export * from "./SmokeBomb";
 export * from "./SneakAttack";
