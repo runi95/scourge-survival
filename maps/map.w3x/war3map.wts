@@ -9391,67 +9391,67 @@ Permafrost
 }
 
 STRING 2154
-// Items: I06K (Frostfire), Tip (Tooltip - Basic)
+// Items: I06K (Thermal Shock), Tip (Tooltip - Basic)
 {
-Purchase Frostfire
+Purchase Thermal Shock
 }
 
 STRING 2155
-// Items: I06K (Frostfire), Description (Description)
+// Items: I06K (Thermal Shock), Description (Description)
 {
-Hurls a ball of fire at a random enemy unit within range, then blasts it with a Frost Nova.
+Ice shards chill the largest group. A fireball then cracks every chilled enemy it reaches, and the shock runs on to every chilled enemy next to it.
 }
 
 STRING 2156
-// Items: I06K (Frostfire), Ubertip (Tooltip - Extended)
+// Items: I06K (Thermal Shock), Ubertip (Tooltip - Extended)
 {
-Hurls a ball of fire at a random enemy unit within range, then blasts it with a Frost Nova.
+Ice shards chill the largest group. A fireball then cracks every chilled enemy it reaches, and the shock runs on to every chilled enemy next to it.
 }
 
 STRING 2157
-// Items: I06K (Frostfire), Name (Name)
+// Items: I06K (Thermal Shock), Name (Name)
 {
-Frostfire
+Thermal Shock
 }
 
 STRING 2158
-// Items: I06L (Frostfire), Tip (Tooltip - Basic)
+// Items: I06L (Thermal Shock), Tip (Tooltip - Basic)
 {
-Purchase Frostfire
+Purchase Thermal Shock
 }
 
 STRING 2159
-// Items: I06L (Frostfire), Ubertip (Tooltip - Extended)
+// Items: I06L (Thermal Shock), Ubertip (Tooltip - Extended)
 {
-Hurls a ball of fire at a random enemy unit within range, then blasts it with a Frost Nova.
+Every 2 seconds a wave of ice shards falls on the largest group of enemy units within range, hurting and chilling them. A second later a fireball flies at a chilled enemy. The sudden heat cracks every chilled enemy it hits, and the shock runs on to every chilled enemy next to it, all the way through the group. A cracked enemy is no longer chilled.
 
-Damage: |cffffcc00100 (fireball) + 60 (target) + 40 (nova)|r
-Slow: |cffffcc00-50% movement speed for 3s|r
+Damage: |cffffcc0040|r (ice) + |cffffcc00100|r (fireball) + |cffffcc00180|r (shock)
+Slow: |cffffcc00-40%|r movement speed for |cffffcc006s|r (chilled)
 Cooldown: |cffffcc002s|r
-Range: |cffffcc00500|r
-Area of effect: |cffffcc00125 (fireball) + 200 (nova)|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00magic + spell|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00250|r (ice), |cffffcc00125|r (fireball), |cffffcc00200|r (spread of the shock)
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
 }
 
 STRING 2160
-// Items: I06L (Frostfire), Description (Description)
+// Items: I06L (Thermal Shock), Description (Description)
 {
-Hurls a ball of fire at a random enemy unit within range, then blasts it with a Frost Nova.
+Every 2 seconds a wave of ice shards falls on the largest group of enemy units within range, hurting and chilling them. A second later a fireball flies at a chilled enemy. The sudden heat cracks every chilled enemy it hits, and the shock runs on to every chilled enemy next to it, all the way through the group. A cracked enemy is no longer chilled.
 
-Damage: |cffffcc00100 (fireball) + 60 (target) + 40 (nova)|r
-Slow: |cffffcc00-50% movement speed for 3s|r
+Damage: |cffffcc0040|r (ice) + |cffffcc00100|r (fireball) + |cffffcc00180|r (shock)
+Slow: |cffffcc00-40%|r movement speed for |cffffcc006s|r (chilled)
 Cooldown: |cffffcc002s|r
-Range: |cffffcc00500|r
-Area of effect: |cffffcc00125 (fireball) + 200 (nova)|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00magic + spell|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00250|r (ice), |cffffcc00125|r (fireball), |cffffcc00200|r (spread of the shock)
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
 }
 
 STRING 2161
-// Items: I06L (Frostfire), Name (Name)
+// Items: I06L (Thermal Shock), Name (Name)
 {
-Frostfire
+Thermal Shock
 }
 
 STRING 2162
@@ -20270,5 +20270,23 @@ STRING 3626
 // Units: n020 (Whirligig), Name (Name)
 {
 Whirligig
+}
+
+STRING 3627
+// Buffs: B00E (chill), Tip (Tooltip)
+{
+Chilled
+}
+
+STRING 3628
+// Buffs: B00E (chill), Ubertip (Tooltip - Extended)
+{
+This unit is slowed; its movement speed is reduced.
+}
+
+STRING 3629
+// Abilities: A05O (Thermal Shock Chill), Name (Name)
+{
+Thermal Shock Chill
 }
 
