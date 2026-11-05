@@ -49,7 +49,7 @@ export * from "./EnvenomedSpears";
 export * from "./BerserkerRage";
 export * from "./JavelinVolley";
 export * from "./PurgingSpear";
-export * from "./BatriderRaid";
+export * from "./Whirligig";
 export * from "./NetTrap";
 export * from "./StasisWard";
 export * from "./SerpentWard";

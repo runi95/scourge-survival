@@ -54,7 +54,7 @@ export const weaponRecipes = [
   new Recipes.BerserkerRage(),
   new Recipes.JavelinVolley(),
   new Recipes.PurgingSpear(),
-  new Recipes.BatriderRaid(),
+  new Recipes.Whirligig(),
   new Recipes.NetTrap(),
   new Recipes.StasisWard(),
   new Recipes.SerpentWard(),
