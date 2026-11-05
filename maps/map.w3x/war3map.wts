@@ -11265,69 +11265,63 @@ Momentum
 }
 
 STRING 2392
-// Items: I086 (Spirit Javelins), Tip (Tooltip - Basic)
+// Items: I086 (Fetch), Tip (Tooltip - Basic)
 {
-Purchase Spirit Javelins
+Purchase Fetch
 }
 
 STRING 2393
-// Items: I086 (Spirit Javelins), Description (Description)
+// Items: I086 (Fetch), Description (Description)
 {
-Throws ghostly javelins at 2 random enemy units within range.
+Your hero throws a javelin and a Spirit Wolf runs off to fetch it, biting every enemy on its way there and back.
 }
 
 STRING 2394
-// Items: I086 (Spirit Javelins), Ubertip (Tooltip - Extended)
+// Items: I086 (Fetch), Ubertip (Tooltip - Extended)
 {
-Throws ghostly javelins at 2 random enemy units within range.
+Your hero throws a javelin and a Spirit Wolf runs off to fetch it, biting every enemy on its way there and back.
 }
 
 STRING 2395
-// Items: I086 (Spirit Javelins), Name (Name)
+// Items: I086 (Fetch), Name (Name)
 {
-Spirit Javelins
+Fetch
 }
 
 STRING 2396
-// Items: I087 (Spirit Javelins), Tip (Tooltip - Basic)
+// Items: I087 (Fetch), Tip (Tooltip - Basic)
 {
-Purchase Spirit Javelins
+Purchase Fetch
 }
 
 STRING 2397
-// Items: I087 (Spirit Javelins), Ubertip (Tooltip - Extended)
+// Items: I087 (Fetch), Ubertip (Tooltip - Extended)
 {
-Throws ghostly javelins at 2 random enemy units within range.
+2 Spirit Wolves stay at your hero's side. Your hero throws a javelin at the nearest enemy unit, and a wolf bounds off to fetch it, biting every enemy ground unit it runs past, there and back. Your hero can throw that javelin again a second after the wolf has brought it back, so the closer the enemies are, the faster it goes.
 
-Damage: |cffffcc002 x 30 - 36|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00600|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00chaos|r
+Damage: |cffffcc0030|r (javelin), |cffffcc0025|r (bite)
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00110|r around the wolf
+Targets: |cffffcc00air & ground|r (javelin), |cffffcc00ground only!|r (bite)
+Damage type: |cffffcc00piercing|r (javelin), |cffffcc00normal|r (bite)
 }
 
 STRING 2398
-// Items: I087 (Spirit Javelins), Description (Description)
+// Items: I087 (Fetch), Description (Description)
 {
-Throws ghostly javelins at 2 random enemy units within range.
+2 Spirit Wolves stay at your hero's side. Your hero throws a javelin at the nearest enemy unit, and a wolf bounds off to fetch it, biting every enemy ground unit it runs past, there and back. Your hero can throw that javelin again a second after the wolf has brought it back, so the closer the enemies are, the faster it goes.
 
-Damage: |cffffcc002 x 30 - 36|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00600|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00chaos|r
+Damage: |cffffcc0030|r (javelin), |cffffcc0025|r (bite)
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00110|r around the wolf
+Targets: |cffffcc00air & ground|r (javelin), |cffffcc00ground only!|r (bite)
+Damage type: |cffffcc00piercing|r (javelin), |cffffcc00normal|r (bite)
 }
 
 STRING 2399
-// Items: I087 (Spirit Javelins), Name (Name)
+// Items: I087 (Fetch), Name (Name)
 {
-Spirit Javelins
-}
-
-STRING 2400
-// Units: u01U (Spirit Javelin), Name (Name)
-{
-Spirit Javelin
+Fetch
 }
 
 STRING 2401
@@ -20274,5 +20268,11 @@ STRING 3630
 // Abilities: A05P (Pack Howl Shockwave), Name (Name)
 {
 Pack Howl Shockwave
+}
+
+STRING 3631
+// Units: n021 (Fetching Wolf), Name (Name)
+{
+Fetching Wolf
 }
 

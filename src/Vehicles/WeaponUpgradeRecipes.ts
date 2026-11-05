@@ -125,7 +125,7 @@ export const weaponRecipes = [
   new Recipes.Snagline(),
   new Recipes.Skewer(),
   new Recipes.Momentum(),
-  new Recipes.SpiritJavelins(),
+  new Recipes.Fetch(),
   new Recipes.PressGang(),
   new Recipes.TwinCatapults(),
   new Recipes.BallLightning(),

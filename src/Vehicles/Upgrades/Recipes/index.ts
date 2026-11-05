@@ -120,7 +120,7 @@ export * from "./PackHowl";
 export * from "./Snagline";
 export * from "./Skewer";
 export * from "./Momentum";
-export * from "./SpiritJavelins";
+export * from "./Fetch";
 export * from "./PressGang";
 export * from "./TwinCatapults";
 export * from "./BallLightning";
