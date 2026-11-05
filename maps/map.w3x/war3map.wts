@@ -18943,67 +18943,65 @@ Twin Strike
 }
 
 STRING 3372
-// Items: I0ES (Vertigo), Tip (Tooltip - Basic)
+// Items: I0ES (Miasma), Tip (Tooltip - Basic)
 {
-Purchase Vertigo
+Purchase Miasma
 }
 
 STRING 3373
-// Items: I0ES (Vertigo), Description (Description)
+// Items: I0ES (Miasma), Description (Description)
 {
-A sickening whirlwind drifts into the largest enemy group. Enemies it spins reel out of it dizzy and lash out at each other, their blows carrying the Dryad's slow poison.
+A poisoned whirlwind drifts after the largest group of enemies near your hero, spinning and poisoning everything around it.
 }
 
 STRING 3374
-// Items: I0ES (Vertigo), Ubertip (Tooltip - Extended)
+// Items: I0ES (Miasma), Ubertip (Tooltip - Extended)
 {
-A sickening whirlwind drifts into the largest enemy group. Enemies it spins reel out of it dizzy and lash out at each other, their blows carrying the Dryad's slow poison.
+A poisoned whirlwind drifts after the largest group of enemies near your hero, spinning and poisoning everything around it.
 }
 
 STRING 3376
-// Items: I0ET (Vertigo), Tip (Tooltip - Basic)
+// Items: I0ET (Miasma), Tip (Tooltip - Basic)
 {
-Purchase Vertigo
+Purchase Miasma
 }
 
 STRING 3377
-// Items: I0ET (Vertigo), Ubertip (Tooltip - Extended)
+// Items: I0ET (Miasma), Ubertip (Tooltip - Extended)
 {
-A sickening whirlwind drifts after the largest enemy group near your hero, spinning every enemy unit around it. The spun reel out of it dizzy for 4 seconds: instead of your hero, each one lashes out at the nearest enemy next to it, and every blow it lands on its own kind is poisoned, hurting and slowing the one it strikes.
+A poisoned whirlwind drifts after the largest group of enemy units near your hero, spinning every enemy unit around it. Everything it spins is poisoned as well, hurting and slowing it.
 
-Damage: |cffffcc0040|r every 0.5s (spin) + |cffffcc0040|r + |cffffcc0015|r per poisoned blow
-Poison: |cffffcc0010|r per second for |cffffcc002s|r, |cffffcc00-25%|r movement speed
-Dizzy: |cffffcc004s|r
-Range: |cffffcc00900|r (whirlwind), |cffffcc00400|r (blows)
+Damage: |cffffcc0040|r every 0.5s (spin), |cffffcc0015|r + |cffffcc0010|r per second for |cffffcc002s|r every 1.5s (poison)
+Slow: |cffffcc00-25% movement speed for 2s|r
+Range: |cffffcc00900|r
 Area of effect: |cffffcc00250|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r (spin, blow), |cffffcc00piercing|r (poisoned spear)
+Damage type: |cffffcc00spell|r (spin), |cffffcc00piercing|r (poison)
 }
 
 STRING 3378
-// Items: I0ET (Vertigo), Description (Description)
+// Items: I0ET (Miasma), Description (Description)
 {
-A sickening whirlwind drifts after the largest enemy group near your hero, spinning every enemy unit around it. The spun reel out of it dizzy for 4 seconds: instead of your hero, each one lashes out at the nearest enemy next to it, and every blow it lands on its own kind is poisoned, hurting and slowing the one it strikes.
+A poisoned whirlwind drifts after the largest group of enemy units near your hero, spinning every enemy unit around it. Everything it spins is poisoned as well, hurting and slowing it.
 
-Damage: |cffffcc0040|r every 0.5s (spin) + |cffffcc0040|r + |cffffcc0015|r per poisoned blow
-Poison: |cffffcc0010|r per second for |cffffcc002s|r, |cffffcc00-25%|r movement speed
-Dizzy: |cffffcc004s|r
-Range: |cffffcc00900|r (whirlwind), |cffffcc00400|r (blows)
+Damage: |cffffcc0040|r every 0.5s (spin), |cffffcc0015|r + |cffffcc0010|r per second for |cffffcc002s|r every 1.5s (poison)
+Slow: |cffffcc00-25% movement speed for 2s|r
+Range: |cffffcc00900|r
 Area of effect: |cffffcc00250|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r (spin, blow), |cffffcc00piercing|r (poisoned spear)
+Damage type: |cffffcc00spell|r (spin), |cffffcc00piercing|r (poison)
 }
 
 STRING 3379
-// Items: I0ES (Vertigo), Name (Name)
+// Items: I0ES (Miasma), Name (Name)
 {
-Vertigo
+Miasma
 }
 
 STRING 3380
-// Items: I0ET (Vertigo), Name (Name)
+// Items: I0ET (Miasma), Name (Name)
 {
-Vertigo
+Miasma
 }
 
 STRING 3381

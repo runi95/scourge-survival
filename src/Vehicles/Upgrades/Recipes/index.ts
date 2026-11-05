@@ -239,7 +239,7 @@ export * from "./Deadwood";
 export * from "./Timber";
 export * from "./TreantGrove";
 export * from "./TwinStrike";
-export * from "./Vertigo";
+export * from "./Miasma";
 export * from "./Joyride";
 export * from "./CoupDeGrace";
 export * from "./Warden";

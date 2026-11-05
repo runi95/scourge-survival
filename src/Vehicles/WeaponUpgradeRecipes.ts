@@ -244,7 +244,7 @@ export const weaponRecipes = [
   new Recipes.Timber(),
   new Recipes.TreantGrove(),
   new Recipes.TwinStrike(),
-  new Recipes.Vertigo(),
+  new Recipes.Miasma(),
   new Recipes.Joyride(),
   new Recipes.CoupDeGrace(),
   new Recipes.Warden(),
