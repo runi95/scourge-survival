@@ -1,31 +1,30 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-interface Brand {
+interface Wisp {
   unit: Unit;
-  left: number;
-  effect: Effect;
+  flames: Effect;
+  prey: Unit | undefined;
+  timers: Timer[];
 }
 
-// The hero burns every enemy close to it. Every 1.5 seconds it throws a
-// poisoned spear at an enemy beyond the flames that isn't branded yet,
-// branding it with fire for 8 seconds; the flames burn every branded enemy
-// within 700 as if it stood in them
-export class Firebrand extends WeaponUpgradeRecipe {
+// A wisp (n023): 45 a second to every enemy within 250 of it. Every 1.5 seconds
+// a spear (u01S: 15, poison A045) at the enemy within 800 of the hero nearest
+// the wisp, other than the one it clings to. The wisp flies to the speared
+// enemy at 500 a second, or back to the hero with no enemy in range
+export class WillOTheWisp extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I0D0");
   public readonly merchantItemTypeId = FourCC("I0D1");
   public readonly recipe: number[] = [FourCC("I05O"), FourCC("I005")];
 
-  private readonly timers = new Map<number, Timer>();
-  private readonly flames = new Map<number, Effect>();
-  private readonly brands = new Map<number, Map<number, Brand>>();
+  private readonly wisps = new Map<number, Wisp>();
+  private readonly wispUnitId: number = FourCC("n023");
   private readonly spearUnitId: number = FourCC("u01S");
 
   public onAcquire(
@@ -35,42 +34,86 @@ export class Firebrand extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    this.flames.set(
-      itemId,
-      Effect.createAttachment(
+    const hero = vehicle.unit;
+    const unit = Unit.create(owner, this.wispUnitId, hero.x, hero.y);
+    const wisp: Wisp = {
+      unit,
+      flames: Effect.createAttachment(
         "Abilities/Spells/NightElf/Immolation/ImmolationTarget.mdl",
-        vehicle.unit,
+        unit,
         "origin",
       ),
-    );
-    const brands = new Map<number, Brand>();
-    this.brands.set(itemId, brands);
+      prey: undefined,
+      timers: [],
+    };
+    this.wisps.set(itemId, wisp);
 
-    // Every 0.5s: brands burn down, every 1s the flames burn, every 1.5s a
-    // spear is thrown
-    let ticks = 0;
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.5, true, () => {
-      ticks++;
-      const faded: number[] = [];
-      for (const [id, brand] of brands) {
-        brand.left -= 0.5;
-        if (brand.left > 0 && brand.unit.isAlive()) continue;
-        brand.effect.destroy();
-        faded.push(id);
+    const flit = TimerUtils.newTimer();
+    flit.start(0.05, true, () => {
+      const to =
+        wisp.prey != null && wisp.prey.isAlive() ? wisp.prey : vehicle.unit;
+      const dx = to.x - unit.x;
+      const dy = to.y - unit.y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d <= 25) {
+        unit.x = to.x;
+        unit.y = to.y;
+        return;
       }
-      for (const id of faded) brands.delete(id);
-
-      if (ticks % 2 === 0) this.burn(vehicle.unit, owner, brands);
-      if (ticks % 3 === 0) {
-        vehicle.unit.startAbilityCooldown(
-          weaponDummyAbilityIds[weaponIndex],
-          this.cooldown,
-        );
-        this.throwSpear(vehicle.unit, owner, itemId, brands);
-      }
+      unit.x += (25 * dx) / d;
+      unit.y += (25 * dy) / d;
     });
+
+    const burn = TimerUtils.newTimer();
+    burn.start(1, true, () => {
+      const at = Point.create(unit.x, unit.y);
+      const grp = Group.fromRange(250, at);
+      grp.for((u) => {
+        if (!u.isAlive()) return;
+        if (!u.isEnemy(owner)) return;
+        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+
+        Effect.createAttachment(
+          "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",
+          u,
+          "head",
+        ).destroy();
+        vehicle.unit.damageTarget(
+          u.handle,
+          45,
+          false,
+          false,
+          ATTACK_TYPE_NORMAL,
+          DAMAGE_TYPE_NORMAL,
+          WEAPON_TYPE_WHOKNOWS,
+        );
+      });
+      grp.destroy();
+      at.destroy();
+    });
+
+    const spears = TimerUtils.newTimer();
+    spears.start(this.cooldown, true, () => {
+      const target = this.nearestToWisp(vehicle.unit, owner, wisp);
+      if (target == null) {
+        if (wisp.prey != null && !wisp.prey.isAlive()) wisp.prey = undefined;
+        return;
+      }
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
+      );
+      const spear = Unit.create(
+        owner,
+        this.spearUnitId,
+        vehicle.unit.x,
+        vehicle.unit.y,
+      );
+      spear.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
+      spear.issueTargetOrder("attack", target);
+      wisp.prey = target;
+    });
+    wisp.timers.push(flit, burn, spears);
   }
 
   public onDrop(
@@ -80,105 +123,39 @@ export class Firebrand extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-
-    this.flames.get(itemId)?.destroy();
-    this.flames.delete(itemId);
-
-    for (const [, brand] of this.brands.get(itemId)) brand.effect.destroy();
-    this.brands.delete(itemId);
+    const wisp = this.wisps.get(itemId);
+    this.wisps.delete(itemId);
+    if (wisp == null) return;
+    for (const t of wisp.timers) TimerUtils.releaseTimer(t);
+    wisp.flames.destroy();
+    wisp.unit.destroy();
   }
 
-  // 20 to every enemy within 220 and every branded enemy within 700
-  private burn(hero: Unit, owner: MapPlayer, brands: Map<number, Brand>) {
-    const grp = Group.fromRange(700, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      const dx = u.x - hero.x;
-      const dy = u.y - hero.y;
-      if (dx * dx + dy * dy > 220 * 220 && !brands.has(u.id)) return;
-
-      Effect.createAttachment(
-        "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",
-        u,
-        "head",
-      ).destroy();
-      hero.damageTarget(
-        u.handle,
-        20,
-        false,
-        false,
-        ATTACK_TYPE_NORMAL,
-        DAMAGE_TYPE_NORMAL,
-        WEAPON_TYPE_WHOKNOWS,
-      );
-    });
-    grp.destroy();
-  }
-
-  // A spear at a random enemy within 600 that isn't branded yet, beyond the
-  // flames when there is one (any enemy when all are branded); the brand
-  // takes when the spear lands
-  private throwSpear(
+  private nearestToWisp(
     hero: Unit,
     owner: MapPlayer,
-    itemId: number,
-    brands: Map<number, Brand>,
-  ): void {
-    const enemies: Unit[] = [];
-    const unbranded: Unit[] = [];
-    const beyond: Unit[] = [];
-    const grp = Group.fromRange(600, hero.point);
+    wisp: Wisp,
+  ): Unit | undefined {
+    let target: Unit | undefined;
+    let nearest = 0;
+    let only: Unit | undefined;
+    const grp = Group.fromRange(800, hero.point);
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      only = u;
+      if (u === wisp.prey) return;
 
-      enemies.push(u);
-      if (brands.has(u.id)) return;
-      unbranded.push(u);
-      const dx = u.x - hero.x;
-      const dy = u.y - hero.y;
-      if (dx * dx + dy * dy > 220 * 220) beyond.push(u);
+      const d = (u.x - wisp.unit.x) ** 2 + (u.y - wisp.unit.y) ** 2;
+      if (target == null || d < nearest) {
+        target = u;
+        nearest = d;
+      }
     });
     grp.destroy();
-
-    let pool = beyond.length > 0 ? beyond : unbranded;
-    if (pool.length === 0) pool = enemies;
-    if (pool.length === 0) return;
-
-    const target = pool[RandomNumberGenerator.random(0, pool.length - 1)];
-    const spear = Unit.create(owner, this.spearUnitId, hero.x, hero.y);
-    spear.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    spear.issueTargetOrder("attack", target);
-
-    const dx = target.x - hero.x;
-    const dy = target.y - hero.y;
-    const later: Timer = TimerUtils.newTimer();
-    later.start(Math.sqrt(dx * dx + dy * dy) / 1200 + 0.1, false, () => {
-      TimerUtils.releaseTimer(later);
-      if (this.brands.get(itemId) !== brands) return;
-      if (!target.isAlive()) return;
-
-      const brand = brands.get(target.id);
-      if (brand) {
-        brand.left = 8;
-        return;
-      }
-      brands.set(target.id, {
-        unit: target,
-        left: 8,
-        effect: Effect.createAttachment(
-          "Abilities/Spells/Other/Incinerate/IncinerateBuff.mdl",
-          target,
-          "chest",
-        ),
-      });
-    });
+    // A lone enemy keeps it
+    return target ?? only;
   }
 }
