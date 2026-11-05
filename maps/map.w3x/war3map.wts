@@ -17541,13 +17541,13 @@ Purchase Lone Prey
 STRING 3192
 // Items: I0DK (Lone Prey), Description (Description)
 {
-Your hero picks off stragglers: every arrow flies at the most isolated enemy and poisons it so it falls behind its pack. An enemy with nobody near it is lone prey and takes a shot to the heart.
+Shoots poisoned arrows at random enemies. An enemy with no other enemy near it takes 50% more damage.
 }
 
 STRING 3193
 // Items: I0DK (Lone Prey), Ubertip (Tooltip - Extended)
 {
-Your hero picks off stragglers: every arrow flies at the most isolated enemy and poisons it so it falls behind its pack. An enemy with nobody near it is lone prey and takes a shot to the heart.
+Shoots poisoned arrows at random enemies. An enemy with no other enemy near it takes 50% more damage.
 }
 
 STRING 3194
@@ -17565,10 +17565,11 @@ Purchase Lone Prey
 STRING 3196
 // Items: I0DL (Lone Prey), Ubertip (Tooltip - Extended)
 {
-Every second your hero shoots a poisoned arrow at the most isolated enemy unit within range, the one with the fewest other enemies around it. The poison hurts and slows it, so it falls behind its pack. An enemy with no other enemy within 300 is lone prey: the arrow finds its heart.
+Every second your hero shoots a poisoned arrow at a random enemy unit within range. The poison keeps hurting and slowing it. An enemy unit with no other enemy unit near it takes 50% more damage from both.
 
-Damage: |cffffcc0050|r, |cffffcc00200|r (lone prey)
-Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc00-50%|r movement speed (fading)
+Damage: |cffffcc0080|r, |cffffcc00120|r (no enemy near)
+Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc0045|r (no enemy near), |cffffcc00-50%|r movement speed (fading)
+Near: within |cffffcc00300|r
 Cooldown: |cffffcc001s|r
 Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
@@ -17578,10 +17579,11 @@ Damage type: |cffffcc00spell|r
 STRING 3197
 // Items: I0DL (Lone Prey), Description (Description)
 {
-Every second your hero shoots a poisoned arrow at the most isolated enemy unit within range, the one with the fewest other enemies around it. The poison hurts and slows it, so it falls behind its pack. An enemy with no other enemy within 300 is lone prey: the arrow finds its heart.
+Every second your hero shoots a poisoned arrow at a random enemy unit within range. The poison keeps hurting and slowing it. An enemy unit with no other enemy unit near it takes 50% more damage from both.
 
-Damage: |cffffcc0050|r, |cffffcc00200|r (lone prey)
-Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc00-50%|r movement speed (fading)
+Damage: |cffffcc0080|r, |cffffcc00120|r (no enemy near)
+Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc0045|r (no enemy near), |cffffcc00-50%|r movement speed (fading)
+Near: within |cffffcc00300|r
 Cooldown: |cffffcc001s|r
 Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r

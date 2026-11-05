@@ -4,12 +4,12 @@ import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every second the hero shoots a poisoned arrow at the most isolated enemy
-// within 800, the one with the fewest other enemies within 300 of it. The
-// poison (50 + 30 every 3s for 9s, -50% move fading) makes it fall behind its
-// pack. An enemy with no other enemy within 300 is lone prey: 200 instead.
+// Every second the hero shoots a poisoned arrow (A05B: 80 + 30 every 3s for 9s,
+// -50% move fading) at a random enemy within 800. An enemy with no other enemy
+// within 300 takes 50% more (A05C: 120 + 45 every 3s)
 export class LonePrey extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0DK");
@@ -19,7 +19,7 @@ export class LonePrey extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly arrowAbilityId: number = FourCC("A05B");
-  private readonly heartAbilityId: number = FourCC("A05C");
+  private readonly loneAbilityId: number = FourCC("A05C");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -45,37 +45,18 @@ export class LonePrey extends WeaponUpgradeRecipe {
       grp.destroy();
       if (enemies.length === 0) return;
 
-      // Fewest other enemies within 300 (counted over everything near it,
-      // not only those within the hero's range); ties go to the nearest
-      let target: Unit | undefined;
-      let fewest = 0;
-      let nearest = 0;
-      for (const u of enemies) {
-        let friends = 0;
-        const near = Group.fromRange(300, u.point);
-        near.for((o) => {
-          if (o !== u && this.isVictim(o, owner)) friends++;
-        });
-        near.destroy();
-        const dx = u.x - hero.x;
-        const dy = u.y - hero.y;
-        const d = dx * dx + dy * dy;
-        if (
-          target == null ||
-          friends < fewest ||
-          (friends === fewest && d < nearest)
-        ) {
-          target = u;
-          fewest = friends;
-          nearest = d;
-        }
-      }
+      const target =
+        enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
+      let alone = true;
+      const near = Group.fromRange(300, target.point);
+      near.for((o) => {
+        if (o !== target && this.isVictim(o, owner)) alone = false;
+      });
+      near.destroy();
 
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 11);
-      dummy.addAbility(
-        fewest === 0 ? this.heartAbilityId : this.arrowAbilityId,
-      );
+      dummy.addAbility(alone ? this.loneAbilityId : this.arrowAbilityId);
       dummy.issueTargetOrder("shadowstrike", target);
     });
   }
