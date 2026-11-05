@@ -18687,73 +18687,69 @@ Bloodroot
 }
 
 STRING 3339
-// Items: I0EK (Thorned Treants), Tip (Tooltip - Basic)
+// Items: I0EK (Deadwood), Tip (Tooltip - Basic)
 {
-Purchase Thorned Treants
+Purchase Deadwood
 }
 
 STRING 3340
-// Items: I0EK (Thorned Treants), Description (Description)
+// Items: I0EK (Deadwood), Description (Description)
 {
-Summons 2 Thorned Treants every 15 seconds. Their poisoned branches slow every enemy they hit.
+Treants that break off poisoned branches and hurl them at the enemy, shrinking until only a stump remains.
 }
 
 STRING 3341
-// Items: I0EK (Thorned Treants), Ubertip (Tooltip - Extended)
+// Items: I0EK (Deadwood), Ubertip (Tooltip - Extended)
 {
-Summons 2 Thorned Treants every 15 seconds. Their poisoned branches slow every enemy they hit.
+Treants that break off poisoned branches and hurl them at the enemy, shrinking until only a stump remains.
 }
 
 STRING 3342
-// Items: I0EK (Thorned Treants), Name (Name)
+// Items: I0EK (Deadwood), Name (Name)
 {
-Thorned Treants
+Deadwood
 }
 
 STRING 3343
-// Items: I0EL (Thorned Treants), Tip (Tooltip - Basic)
+// Items: I0EL (Deadwood), Tip (Tooltip - Basic)
 {
-Purchase Thorned Treants
+Purchase Deadwood
 }
 
 STRING 3344
-// Items: I0EL (Thorned Treants), Ubertip (Tooltip - Extended)
+// Items: I0EL (Deadwood), Ubertip (Tooltip - Extended)
 {
-Summons 2 Thorned Treants every 15 seconds. Their poisoned branches slow every enemy they hit.
+Summons 2 Treants every 10 seconds that fight by your side. Every 1.25 seconds each one breaks off a poisoned branch and hurls it at the nearest enemy unit within range, slowing it, and shrinks a little. After 6 branches only a stump remains, and it falls apart.
 
-Damage: |cffffcc002 x 15 - 17|r
+Damage: |cffffcc0040|r + poison (branch), |cffffcc0041 - 43|r (Treant)
+Poison: |cffffcc0010|r per second for |cffffcc002s|r
 Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc0015s|r
+Cooldown: |cffffcc0010s|r (Treants), |cffffcc001.25s|r (branch)
+Range: |cffffcc00600|r
 Health: |cffffcc00300|r
-Duration: |cffffcc0015s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r
+Targets: |cffffcc00air & ground|r (branch), |cffffcc00ground only!|r (Treant)
+Damage type: |cffffcc00piercing|r (branch), |cffffcc00normal|r (Treant)
 }
 
 STRING 3345
-// Items: I0EL (Thorned Treants), Description (Description)
+// Items: I0EL (Deadwood), Description (Description)
 {
-Summons 2 Thorned Treants every 15 seconds. Their poisoned branches slow every enemy they hit.
+Summons 2 Treants every 10 seconds that fight by your side. Every 1.25 seconds each one breaks off a poisoned branch and hurls it at the nearest enemy unit within range, slowing it, and shrinks a little. After 6 branches only a stump remains, and it falls apart.
 
-Damage: |cffffcc002 x 15 - 17|r
+Damage: |cffffcc0040|r + poison (branch), |cffffcc0041 - 43|r (Treant)
+Poison: |cffffcc0010|r per second for |cffffcc002s|r
 Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc0015s|r
+Cooldown: |cffffcc0010s|r (Treants), |cffffcc001.25s|r (branch)
+Range: |cffffcc00600|r
 Health: |cffffcc00300|r
-Duration: |cffffcc0015s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r
+Targets: |cffffcc00air & ground|r (branch), |cffffcc00ground only!|r (Treant)
+Damage type: |cffffcc00piercing|r (branch), |cffffcc00normal|r (Treant)
 }
 
 STRING 3346
-// Items: I0EL (Thorned Treants), Name (Name)
+// Items: I0EL (Deadwood), Name (Name)
 {
-Thorned Treants
-}
-
-STRING 3347
-// Units: n01Q (Thorned Treant), Name (Name)
-{
-Thorned Treant
+Deadwood
 }
 
 STRING 3348
@@ -20262,5 +20258,11 @@ STRING 3634
 // Abilities: A05Q (Wicker Man Roots), Name (Name)
 {
 Wicker Man Roots
+}
+
+STRING 3635
+// Units: u02R (Deadwood Branch), Name (Name)
+{
+Deadwood Branch
 }
 

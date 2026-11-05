@@ -235,7 +235,7 @@ export * from "./WickerMan";
 export * from "./ThornsAura";
 export * from "./BrambleBurst";
 export * from "./Bloodroot";
-export * from "./ThornedTreants";
+export * from "./Deadwood";
 export * from "./Timber";
 export * from "./TreantGrove";
 export * from "./TwinStrike";

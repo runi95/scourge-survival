@@ -240,7 +240,7 @@ export const weaponRecipes = [
   new Recipes.ThornsAura(),
   new Recipes.BrambleBurst(),
   new Recipes.Bloodroot(),
-  new Recipes.ThornedTreants(),
+  new Recipes.Deadwood(),
   new Recipes.Timber(),
   new Recipes.TreantGrove(),
   new Recipes.TwinStrike(),
