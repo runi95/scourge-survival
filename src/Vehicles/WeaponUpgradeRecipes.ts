@@ -121,7 +121,7 @@ export const weaponRecipes = [
   new Recipes.RaiderCamp(),
   new Recipes.SeismicBoulder(),
   new Recipes.Earthsplitter(),
-  new Recipes.Stampede(),
+  new Recipes.PackHowl(),
   new Recipes.Dragnet(),
   new Recipes.Skewer(),
   new Recipes.Beatdown(),

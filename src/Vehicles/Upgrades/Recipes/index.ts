@@ -116,7 +116,7 @@ export * from "./HeadhunterHut";
 export * from "./RaiderCamp";
 export * from "./SeismicBoulder";
 export * from "./Earthsplitter";
-export * from "./Stampede";
+export * from "./PackHowl";
 export * from "./Dragnet";
 export * from "./Skewer";
 export * from "./Beatdown";
