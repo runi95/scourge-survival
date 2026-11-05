@@ -38,7 +38,6 @@ import { LandslideDamageEvent } from "./DamageEvents/LandslideDamageEvent";
 import { BloodScentDamageEvent } from "./DamageEvents/BloodScentDamageEvent";
 import { DischargeDamageEvent } from "./DamageEvents/DischargeDamageEvent";
 import { ThunderFangsDamageEvent } from "./DamageEvents/ThunderFangsDamageEvent";
-import { BeatersDamageEvent } from "./DamageEvents/BeatersDamageEvent";
 import { SittingDucksDamageEvent } from "./DamageEvents/SittingDucksDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
@@ -230,10 +229,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new ThunderFangsDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
-      new BeatersDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
   }

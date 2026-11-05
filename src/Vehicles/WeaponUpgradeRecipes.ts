@@ -146,7 +146,7 @@ export const weaponRecipes = [
   new Recipes.TremorLines(),
   new Recipes.SpiritPack(),
   new Recipes.Unleashed(),
-  new Recipes.Beaters(),
+  new Recipes.WolfPit(),
   new Recipes.Den(),
   new Recipes.Encircle(),
   new Recipes.Tunneler(),

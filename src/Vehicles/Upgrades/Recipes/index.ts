@@ -141,7 +141,7 @@ export * from "./Palisade";
 export * from "./TremorLines";
 export * from "./SpiritPack";
 export * from "./Unleashed";
-export * from "./Beaters";
+export * from "./WolfPit";
 export * from "./Den";
 export * from "./Encircle";
 export * from "./Tunneler";

@@ -12631,67 +12631,67 @@ Unleashed
 }
 
 STRING 2563
-// Items: I09C (Beaters), Tip (Tooltip - Basic)
+// Items: I09C (Wolf Pit), Tip (Tooltip - Basic)
 {
-Purchase Beaters
+Purchase Wolf Pit
 }
 
 STRING 2564
-// Items: I09C (Beaters), Description (Description)
+// Items: I09C (Wolf Pit), Description (Description)
 {
-Places Goblin Land Mines underneath your hero, and summons 3 Spirit Wolves every 30 seconds that drive the enemies onto them: every bite shoves the enemy towards the nearest mine.
+An enemy that walks over one of your covered pits falls in, out of the fight, with a Spirit Wolf. If it dies there, the wolf climbs out and joins you.
 }
 
 STRING 2565
-// Items: I09C (Beaters), Ubertip (Tooltip - Extended)
+// Items: I09C (Wolf Pit), Ubertip (Tooltip - Extended)
 {
-Places Goblin Land Mines underneath your hero, and summons 3 Spirit Wolves every 30 seconds that drive the enemies onto them: every bite shoves the enemy towards the nearest mine.
+An enemy that walks over one of your covered pits falls in, out of the fight, with a Spirit Wolf. If it dies there, the wolf climbs out and joins you.
 }
 
 STRING 2566
-// Items: I09C (Beaters), Name (Name)
+// Items: I09C (Wolf Pit), Name (Name)
 {
-Beaters
+Wolf Pit
 }
 
 STRING 2567
-// Items: I09D (Beaters), Tip (Tooltip - Basic)
+// Items: I09D (Wolf Pit), Tip (Tooltip - Basic)
 {
-Purchase Beaters
+Purchase Wolf Pit
 }
 
 STRING 2568
-// Items: I09D (Beaters), Ubertip (Tooltip - Extended)
+// Items: I09D (Wolf Pit), Ubertip (Tooltip - Extended)
 {
-Places a Goblin Land Mine underneath your hero every 3 seconds. Every 30 seconds 3 Spirit Wolves come to fight by your side, driving the enemies onto your mines like beaters: every bite shoves the enemy it bites up to 150 towards the nearest armed mine within 400.
+Digs a covered pit underneath your hero every 3 seconds, up to 5. The first enemy ground unit to come near an armed pit falls in, with a Spirit Wolf waiting at the bottom. For 3 seconds it is out of the fight and mauled, then it climbs back out, and can't fall into another pit for 6 seconds. If it dies down there, the wolf climbs out instead and fights by your side.
 
-Damage: |cffffcc00150|r (mine), |cffffcc0046 - 47|r (bite)
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Cooldown: |cffffcc003s|r (mines), |cffffcc0030s|r (wolves)
-Mine activation delay: |cffffcc004s|r
-Wolves: |cffffcc00300|r health, |cffffcc0025s|r
+Damage: |cffffcc00150|r per second (maul), |cffffcc0046 - 47|r (bite)
+Critical strike: |cffffcc0015% chance for x2 damage|r (bite)
+Cooldown: |cffffcc003s|r
+Pit activation delay: |cffffcc002s|r
+Wolves: |cffffcc00300|r health, |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (mine), |cffffcc00normal|r (bite)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2569
-// Items: I09D (Beaters), Description (Description)
+// Items: I09D (Wolf Pit), Description (Description)
 {
-Places a Goblin Land Mine underneath your hero every 3 seconds. Every 30 seconds 3 Spirit Wolves come to fight by your side, driving the enemies onto your mines like beaters: every bite shoves the enemy it bites up to 150 towards the nearest armed mine within 400.
+Digs a covered pit underneath your hero every 3 seconds, up to 5. The first enemy ground unit to come near an armed pit falls in, with a Spirit Wolf waiting at the bottom. For 3 seconds it is out of the fight and mauled, then it climbs back out, and can't fall into another pit for 6 seconds. If it dies down there, the wolf climbs out instead and fights by your side.
 
-Damage: |cffffcc00150|r (mine), |cffffcc0046 - 47|r (bite)
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Cooldown: |cffffcc003s|r (mines), |cffffcc0030s|r (wolves)
-Mine activation delay: |cffffcc004s|r
-Wolves: |cffffcc00300|r health, |cffffcc0025s|r
+Damage: |cffffcc00150|r per second (maul), |cffffcc0046 - 47|r (bite)
+Critical strike: |cffffcc0015% chance for x2 damage|r (bite)
+Cooldown: |cffffcc003s|r
+Pit activation delay: |cffffcc002s|r
+Wolves: |cffffcc00300|r health, |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (mine), |cffffcc00normal|r (bite)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2570
-// Items: I09D (Beaters), Name (Name)
+// Items: I09D (Wolf Pit), Name (Name)
 {
-Beaters
+Wolf Pit
 }
 
 STRING 2572
@@ -20274,5 +20274,11 @@ STRING 3631
 // Units: n021 (Fetching Wolf), Name (Name)
 {
 Fetching Wolf
+}
+
+STRING 3632
+// Units: n022 (Wolf Pit), Name (Name)
+{
+Wolf Pit
 }
 
