@@ -17925,67 +17925,67 @@ Powder Keg
 }
 
 STRING 3242
-// Items: I0DW (Burning Pitch), Tip (Tooltip - Basic)
+// Items: I0DW (Marsh Gas), Tip (Tooltip - Basic)
 {
-Purchase Burning Pitch
+Purchase Marsh Gas
 }
 
 STRING 3243
-// Items: I0DW (Burning Pitch), Description (Description)
+// Items: I0DW (Marsh Gas), Description (Description)
 {
-Throws a spear coated in burning pitch at the nearest enemy. The pitch sticks to it, slowing it, and drips off it as it walks, leaving a trail of burning puddles for its pack to walk through.
+Spears coat enemies in flammable gas. When two coated enemies touch, the gas flashes and explodes.
 }
 
 STRING 3244
-// Items: I0DW (Burning Pitch), Ubertip (Tooltip - Extended)
+// Items: I0DW (Marsh Gas), Ubertip (Tooltip - Extended)
 {
-Throws a spear coated in burning pitch at the nearest enemy. The pitch sticks to it, slowing it, and drips off it as it walks, leaving a trail of burning puddles for its pack to walk through.
+Spears coat enemies in flammable gas. When two coated enemies touch, the gas flashes and explodes.
 }
 
 STRING 3245
-// Items: I0DW (Burning Pitch), Name (Name)
+// Items: I0DW (Marsh Gas), Name (Name)
 {
-Burning Pitch
+Marsh Gas
 }
 
 STRING 3246
-// Items: I0DX (Burning Pitch), Tip (Tooltip - Basic)
+// Items: I0DX (Marsh Gas), Tip (Tooltip - Basic)
 {
-Purchase Burning Pitch
+Purchase Marsh Gas
 }
 
 STRING 3247
-// Items: I0DX (Burning Pitch), Ubertip (Tooltip - Extended)
+// Items: I0DX (Marsh Gas), Ubertip (Tooltip - Extended)
 {
-Throws a spear coated in burning pitch at the nearest enemy unit. The pitch sticks to it for 5 seconds: it is slowed and burns, and the pitch drips off it wherever it walks, leaving burning puddles along its path. The enemies following in its footsteps walk right through them.
+Every 1.25 seconds your hero throws a poisoned spear at a random enemy unit within range that isn't coated yet, slowing it and coating it in marsh gas for 6 seconds. When two coated enemies come near each other the gas flashes, hurting them and every enemy unit around them. A coating that burns out alone still hurts the one wearing it.
 
-Damage: |cffffcc0030|r (spear), |cffffcc0016|r per second (burning pitch)
-Slow: |cffffcc00-30%|r movement speed for 5s
-Puddles: |cffffcc00120|r area, last |cffffcc004s|r
-Cooldown: |cffffcc001.5s|r
-Range: |cffffcc00700|r
-Targets: |cffffcc00air & ground|r (puddles: |cffffcc00ground only!|r)
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (fire)
+Damage: |cffffcc0015|r (spear), |cffffcc0070|r (flash), |cffffcc0060|r (burning out)
+Slow: |cffffcc00-25% movement speed for 2s|r
+Cooldown: |cffffcc001.25s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (gas)
 }
 
 STRING 3248
-// Items: I0DX (Burning Pitch), Description (Description)
+// Items: I0DX (Marsh Gas), Description (Description)
 {
-Throws a spear coated in burning pitch at the nearest enemy unit. The pitch sticks to it for 5 seconds: it is slowed and burns, and the pitch drips off it wherever it walks, leaving burning puddles along its path. The enemies following in its footsteps walk right through them.
+Every 1.25 seconds your hero throws a poisoned spear at a random enemy unit within range that isn't coated yet, slowing it and coating it in marsh gas for 6 seconds. When two coated enemies come near each other the gas flashes, hurting them and every enemy unit around them. A coating that burns out alone still hurts the one wearing it.
 
-Damage: |cffffcc0030|r (spear), |cffffcc0016|r per second (burning pitch)
-Slow: |cffffcc00-30%|r movement speed for 5s
-Puddles: |cffffcc00120|r area, last |cffffcc004s|r
-Cooldown: |cffffcc001.5s|r
-Range: |cffffcc00700|r
-Targets: |cffffcc00air & ground|r (puddles: |cffffcc00ground only!|r)
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (fire)
+Damage: |cffffcc0015|r (spear), |cffffcc0070|r (flash), |cffffcc0060|r (burning out)
+Slow: |cffffcc00-25% movement speed for 2s|r
+Cooldown: |cffffcc001.25s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (gas)
 }
 
 STRING 3249
-// Items: I0DX (Burning Pitch), Name (Name)
+// Items: I0DX (Marsh Gas), Name (Name)
 {
-Burning Pitch
+Marsh Gas
 }
 
 STRING 3250
@@ -19998,12 +19998,6 @@ STRING 3583
 // Abilities: A05C (Lone Prey Heart Shot), Name (Name)
 {
 Lone Prey Heart Shot
-}
-
-STRING 3584
-// Abilities: A05D (Burning Pitch Slow), Name (Name)
-{
-Burning Pitch Slow
 }
 
 STRING 3585
