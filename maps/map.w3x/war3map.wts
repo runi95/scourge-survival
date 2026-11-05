@@ -1813,9 +1813,9 @@ STRING 793
 }
 
 STRING 794
-// Items: I01G (Danger Close), Name (Name)
+// Items: I01G (Ammo Dump), Name (Name)
 {
-Danger Close
+Ammo Dump
 }
 
 STRING 795
@@ -1825,67 +1825,61 @@ STRING 795
 }
 
 STRING 799
-// Items: I01H (Danger Close), Name (Name)
+// Items: I01H (Ammo Dump), Name (Name)
 {
-Danger Close
-}
-
-STRING 803
-// Abilities: A01D (Pocket Factory (Danger Close)), Name (Name)
-{
-Pocket Factory (Danger Close)
+Ammo Dump
 }
 
 STRING 805
-// Items: I01G (Danger Close), Ubertip (Tooltip - Extended)
+// Items: I01G (Ammo Dump), Ubertip (Tooltip - Extended)
 {
-Every 40 seconds goblins set up a Pocket Factory near your hero that sends out a Spotter Goblin every 2.5 seconds. Spotters run into the enemies and fight them. Every 1.25 seconds your hero's cannon shells the spotter with the most enemies around it: the shell hits everything around the spotter, and blows the spotter up too.
+Every 30 seconds goblins drop an Ammo Dump next to your hero. While your hero stands within 400 of a dump its cannon fires twice a second at the nearest enemy unit, using up the dump's 40 shells; away from a dump it fires once every 2 seconds. A dump that is destroyed, or that still has shells when the next one arrives, blows up, harder the more shells it has left.
 
-Damage: |cffffcc00100|r (shell) + |cffffcc0060|r (spotter explosion)
-Area of effect: |cffffcc00250|r (shell)
-Cooldown: |cffffcc0040s|r (factory), |cffffcc002.5s|r (spotter), |cffffcc001.25s|r (shell)
-Targets: |cffffcc00air & ground|r (shell), |cffffcc00ground only!|r (spotter)
-Damage type: |cffffcc00siege|r (shell), |cffffcc00spell|r (explosion)
-Health: |cffffcc00500|r (factory), |cffffcc00125|r (spotter)
-Duration: |cffffcc0040s|r (factory), |cffffcc0012s|r (spotter)
+Damage: |cffffcc0045|r (shell), |cffffcc0010|r per shell left (explosion)
+Area of effect: |cffffcc00150|r (shell), |cffffcc00400|r (explosion)
+Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells near a dump), |cffffcc002s|r (otherwise)
+Range: |cffffcc00700|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00siege|r
+Health: |cffffcc00500|r (dump)
 }
 
 STRING 806
-// Items: I01G (Danger Close), Tip (Tooltip - Basic)
+// Items: I01G (Ammo Dump), Tip (Tooltip - Basic)
 {
-Purchase Danger Close
+Purchase Ammo Dump
 }
 
 STRING 807
-// Items: I01G (Danger Close), Description (Description)
+// Items: I01G (Ammo Dump), Description (Description)
 {
-Every 40 seconds goblins set up a Pocket Factory near your hero that sends out a Spotter Goblin every 2.5 seconds. Spotters run into the enemies and fight them. Every 1.25 seconds your hero's cannon shells the spotter with the most enemies around it: the shell hits everything around the spotter, and blows the spotter up too.
+Every 30 seconds goblins drop an Ammo Dump next to your hero. While your hero stands within 400 of a dump its cannon fires twice a second at the nearest enemy unit, using up the dump's 40 shells; away from a dump it fires once every 2 seconds. A dump that is destroyed, or that still has shells when the next one arrives, blows up, harder the more shells it has left.
 
-Damage: |cffffcc00100|r (shell) + |cffffcc0060|r (spotter explosion)
-Area of effect: |cffffcc00250|r (shell)
-Cooldown: |cffffcc0040s|r (factory), |cffffcc002.5s|r (spotter), |cffffcc001.25s|r (shell)
-Targets: |cffffcc00air & ground|r (shell), |cffffcc00ground only!|r (spotter)
-Damage type: |cffffcc00siege|r (shell), |cffffcc00spell|r (explosion)
-Health: |cffffcc00500|r (factory), |cffffcc00125|r (spotter)
-Duration: |cffffcc0040s|r (factory), |cffffcc0012s|r (spotter)
+Damage: |cffffcc0045|r (shell), |cffffcc0010|r per shell left (explosion)
+Area of effect: |cffffcc00150|r (shell), |cffffcc00400|r (explosion)
+Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells near a dump), |cffffcc002s|r (otherwise)
+Range: |cffffcc00700|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00siege|r
+Health: |cffffcc00500|r (dump)
 }
 
 STRING 808
-// Items: I01H (Danger Close), Tip (Tooltip - Basic)
+// Items: I01H (Ammo Dump), Tip (Tooltip - Basic)
 {
-Purchase Danger Close
+Purchase Ammo Dump
 }
 
 STRING 809
-// Items: I01H (Danger Close), Description (Description)
+// Items: I01H (Ammo Dump), Description (Description)
 {
-Goblins set up a Pocket Factory that sends Spotter Goblins with signal flares running into the enemies. Your hero's cannon shells each spotter right where it stands, blowing it up along with everything around it.
+Goblins drop Ammo Dumps next to your hero. Stay near one and its cannon fires much faster; a dump that is destroyed with shells left blows up.
 }
 
 STRING 810
-// Items: I01H (Danger Close), Ubertip (Tooltip - Extended)
+// Items: I01H (Ammo Dump), Ubertip (Tooltip - Extended)
 {
-Goblins set up a Pocket Factory that sends Spotter Goblins with signal flares running into the enemies. Your hero's cannon shells each spotter right where it stands, blowing it up along with everything around it.
+Goblins drop Ammo Dumps next to your hero. Stay near one and its cannon fires much faster; a dump that is destroyed with shells left blows up.
 }
 
 STRING 811
@@ -19354,12 +19348,6 @@ STRING 3412
 Wildfire
 }
 
-STRING 3413
-// Abilities: A01D (Pocket Factory (Danger Close)), EditorSuffix (Editor Suffix)
-{
-(Pocket Factory)
-}
-
 STRING 3414
 // Abilities: A02M (Anti-magic Shell), Hotkey (Hotkey - Normal)
 {
@@ -20186,12 +20174,6 @@ STRING 3600
 Sitting Ducks Spear
 }
 
-STRING 3601
-// Units: n01U (Spotter Goblin), Name (Name)
-{
-Spotter Goblin
-}
-
 STRING 3602
 // Items: I02Q (Airfield), Name (Name)
 {
@@ -20322,5 +20304,11 @@ STRING 3624
 // Units: e008 (Archer), EditorSuffix (Name - Editor Suffix)
 {
 (Archer Barracks)
+}
+
+STRING 3625
+// Units: n01Z (Ammo Dump), Name (Name)
+{
+Ammo Dump
 }
 

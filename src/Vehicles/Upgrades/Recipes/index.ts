@@ -10,7 +10,7 @@ export * from "./ShockwaveStorm";
 export * from "./LiquidFire";
 export * from "./FlyingBehemoth";
 export * from "./Phoenix";
-export * from "./DangerClose";
+export * from "./AmmoDump";
 export * from "./BoulderBarrage";
 export * from "./Incinerate";
 export * from "./MortarTeam";

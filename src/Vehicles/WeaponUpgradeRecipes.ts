@@ -15,7 +15,7 @@ export const weaponRecipes = [
   new Recipes.LiquidFire(),
   new Recipes.FlyingBehemoth(),
   new Recipes.Phoenix(),
-  new Recipes.DangerClose(),
+  new Recipes.AmmoDump(),
   new Recipes.BoulderBarrage(),
   new Recipes.Incinerate(),
   new Recipes.MortarTeam(),
