@@ -18187,13 +18187,13 @@ Purchase Smoke Bomb
 STRING 3275
 // Items: I0E4 (Smoke Bomb), Description (Description)
 {
-Drops a smoke bomb under your hero. Enemies in the smoke lose your hero and grope their way out, and a poisoned dagger finds each one as it comes out.
+A goblin smoke bomb. Enemies inside hit at half strength, and poisoned daggers find them from inside the cloud.
 }
 
 STRING 3276
 // Items: I0E4 (Smoke Bomb), Ubertip (Tooltip - Extended)
 {
-Drops a smoke bomb under your hero. Enemies in the smoke lose your hero and grope their way out, and a poisoned dagger finds each one as it comes out.
+A goblin smoke bomb. Enemies inside hit at half strength, and poisoned daggers find them from inside the cloud.
 }
 
 STRING 3278
@@ -18205,13 +18205,14 @@ Purchase Smoke Bomb
 STRING 3279
 // Items: I0E5 (Smoke Bomb), Ubertip (Tooltip - Extended)
 {
-Drops a goblin smoke bomb underneath your hero every 5 seconds. The smoke hangs there for 4 seconds. An enemy unit inside it loses your hero and stumbles blindly out of the cloud, unable to fight on the way, and as it comes out a poisoned dagger finds it from inside the smoke. The poison keeps hurting and slowing it.
+Every 15 seconds your hero drops a goblin smoke bomb. The smoke hangs for 8 seconds. Enemy units inside it can't see what they are hitting: their attacks deal half damage. Twice a second a poisoned dagger finds one of them from inside the cloud, and the poison keeps hurting and slowing it. The same enemy can be struck again after 4 seconds.
 
-Damage: |cffffcc00200 + 30 every 3s for 9s|r (once per enemy and cloud)
+Damage: |cffffcc00200 + 30 every 3s for 9s|r
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc005s|r
-Smoke duration: |cffffcc004s|r
-Area of effect: |cffffcc00300|r
+Attacks from inside the smoke: |cffffcc00-50%|r damage
+Cooldown: |cffffcc0015s|r (bomb), |cffffcc000.5s|r (dagger)
+Duration: |cffffcc008s|r
+Area of effect: |cffffcc00350|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -18219,13 +18220,14 @@ Damage type: |cffffcc00spell|r
 STRING 3280
 // Items: I0E5 (Smoke Bomb), Description (Description)
 {
-Drops a goblin smoke bomb underneath your hero every 5 seconds. The smoke hangs there for 4 seconds. An enemy unit inside it loses your hero and stumbles blindly out of the cloud, unable to fight on the way, and as it comes out a poisoned dagger finds it from inside the smoke. The poison keeps hurting and slowing it.
+Every 15 seconds your hero drops a goblin smoke bomb. The smoke hangs for 8 seconds. Enemy units inside it can't see what they are hitting: their attacks deal half damage. Twice a second a poisoned dagger finds one of them from inside the cloud, and the poison keeps hurting and slowing it. The same enemy can be struck again after 4 seconds.
 
-Damage: |cffffcc00200 + 30 every 3s for 9s|r (once per enemy and cloud)
+Damage: |cffffcc00200 + 30 every 3s for 9s|r
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc005s|r
-Smoke duration: |cffffcc004s|r
-Area of effect: |cffffcc00300|r
+Attacks from inside the smoke: |cffffcc00-50%|r damage
+Cooldown: |cffffcc0015s|r (bomb), |cffffcc000.5s|r (dagger)
+Duration: |cffffcc008s|r
+Area of effect: |cffffcc00350|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }

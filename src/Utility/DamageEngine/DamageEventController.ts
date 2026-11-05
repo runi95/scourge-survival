@@ -33,6 +33,7 @@ import { BloodrootDamageEvent } from "./DamageEvents/BloodrootDamageEvent";
 import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
 import { ForwardOutpostDamageEvent } from "./DamageEvents/ForwardOutpostDamageEvent";
 import { ReprisalDamageEvent } from "./DamageEvents/ReprisalDamageEvent";
+import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
 import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEvent";
 import { LandslideDamageEvent } from "./DamageEvents/LandslideDamageEvent";
 import { BloodScentDamageEvent } from "./DamageEvents/BloodScentDamageEvent";
@@ -131,6 +132,10 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new BansheeShellDamageEvent(),
+      DamageEventType.OnDamageEvent,
+    );
+    DamageEngine.register(
+      new SmokeBombDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(
