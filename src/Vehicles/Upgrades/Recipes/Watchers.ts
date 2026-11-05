@@ -1,19 +1,14 @@
 import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
+import { GameMap } from "../../../Game/GameMap";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Two of Maiev's Watchers shadow the hero unseen and guard its back. An enemy
-// that comes within 600 of the hero from behind or the side (more than 60
-// degrees from where it faces) is struck from the shadows: a Watcher appears
-// behind it, stabs it in the back with a poisoned dagger and fades. With
-// nobody there, they slip round the crowd and stab the one at its back. Each
-// Watcher strikes every 3 seconds at most
 export class Watchers extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0D4");
   public readonly merchantItemTypeId = FourCC("I0D5");
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05Q")];
@@ -67,9 +62,9 @@ export class Watchers extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The nearest enemy within 600 behind or beside the hero; with nobody there,
-  // the one at the back of the crowd (the farthest within 600). Enemies that
-  // aren't poisoned yet come first
+  // Of the enemies the player can see in their area, the nearest behind or
+  // beside the hero; with nobody there, the one at the back of the crowd (the
+  // farthest). Enemies that aren't poisoned yet come first
   private pickTarget(
     hero: Unit,
     owner: MapPlayer,
@@ -82,11 +77,13 @@ export class Watchers extends WeaponUpgradeRecipe {
     let best: Unit | undefined;
     let bestRank = 4;
     let bestDistance = 0;
-    const grp = Group.fromRange(600, hero.point);
+    const grp = Group.fromRectOfPlayer(
+      GameMap.PLAYER_AREAS[owner.id],
+      MapPlayer.fromIndex(owner.id + 9),
+    );
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
 
       const dx = u.x - hero.x;
@@ -154,8 +151,8 @@ export class Watchers extends WeaponUpgradeRecipe {
         watcher.x,
         watcher.y,
       ).destroy();
-      // Hidden first, so it doesn't play its death
       watcher.setAlpha(0);
+      watcher.setTimeScale(0);
       watcher.destroy();
     });
   }

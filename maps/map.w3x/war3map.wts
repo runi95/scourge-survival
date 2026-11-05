@@ -17127,12 +17127,12 @@ Purchase Watchers
 STRING 3130
 // Items: I0D5 (Watchers), Ubertip (Tooltip - Extended)
 {
-Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit that comes within range from behind or the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
+Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
 
 Damage: |cffffcc00100|r (stab) + |cffffcc00100 + 30 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc003s|r per Watcher (2 Watchers)
-Range: |cffffcc00600|r, more than |cffffcc0060|r degrees from where your hero faces
+Cooldown: |cffffcc004s|r (2 Watchers)
+Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -17140,12 +17140,12 @@ Damage type: |cffffcc00spell|r
 STRING 3131
 // Items: I0D5 (Watchers), Description (Description)
 {
-Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit that comes within range from behind or the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
+Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
 
 Damage: |cffffcc00100|r (stab) + |cffffcc00100 + 30 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc003s|r per Watcher (2 Watchers)
-Range: |cffffcc00600|r, more than |cffffcc0060|r degrees from where your hero faces
+Cooldown: |cffffcc004s|r (2 Watchers)
+Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }

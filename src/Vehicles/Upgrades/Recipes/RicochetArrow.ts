@@ -8,10 +8,6 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// An arrow at the nearest enemy that pierces everything on its way. When it
-// reaches it, it ricochets on to the nearest enemy ahead of it that it has not
-// hit, up to 8 legs. Every leg costs the hero 2 mana and sears; a leg the hero
-// can't pay for is a plain arrow that stops where it lands
 export class RicochetArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I0CU");
@@ -103,7 +99,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
         hit.add(u.id);
         dummy.damageTarget(
           u.handle,
-          searing ? 120 : 60,
+          searing ? 55 : 30,
           false,
           false,
           ATTACK_TYPE_PIERCE,
@@ -119,7 +115,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
       TimerUtils.releaseTimer(t);
       at.destroy();
       arrow.destroy();
-      if (!searing || leg >= 8) return;
+      if (!searing || leg >= 5) return;
 
       const next = this.nearest(owner, x, y, 500, hit, angle);
       if (next == null) return;
