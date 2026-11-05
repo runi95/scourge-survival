@@ -53,7 +53,7 @@ export * from "./Whirligig";
 export * from "./NetTrap";
 export * from "./StasisWard";
 export * from "./SerpentWard";
-export * from "./OrbOfLightning";
+export * from "./ForkedLightning";
 export * from "./ThunderSpears";
 export * from "./Crypt";
 export * from "./CarrionBeetleNest";

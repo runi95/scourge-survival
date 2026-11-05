@@ -58,7 +58,7 @@ export const weaponRecipes = [
   new Recipes.NetTrap(),
   new Recipes.StasisWard(),
   new Recipes.SerpentWard(),
-  new Recipes.OrbOfLightning(),
+  new Recipes.ForkedLightning(),
   new Recipes.ThunderSpears(),
   new Recipes.Crypt(),
   new Recipes.CarrionBeetleNest(),
