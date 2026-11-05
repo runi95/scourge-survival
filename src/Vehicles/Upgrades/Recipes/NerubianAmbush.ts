@@ -1,24 +1,31 @@
 import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
-import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
+import { GameMap } from "../../../Game/GameMap";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Cripples the farthest enemy and sends spikes burrowing after it. They
-// curve to follow it, impaling every enemy on their way, and erupt under it
-// once they catch up
+interface Hunt {
+  busy: boolean;
+  // Seconds until new spikes can set out
+  wait: number;
+  timer: Timer;
+}
+
+// Sends spikes burrowing after the enemy ground unit farthest from the hero
+// anywhere in the player's area. They curve to follow it, impaling every enemy
+// on their way, and erupt under it once they catch up. New spikes set out 2
+// seconds after the last ones erupted
 export class NerubianAmbush extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I04Y");
   public readonly merchantItemTypeId = FourCC("I04Z");
   public readonly recipe: number[] = [FourCC("I04O"), FourCC("I001")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly hunts = new Map<number, Hunt>();
   private readonly dummyUnitId: number = FourCC("u000");
-  private readonly crippleAbilityId: number = FourCC("A03P");
   private readonly impaleAbilityId: number = FourCC("A00A");
 
   public onAcquire(
@@ -28,22 +35,23 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        this.cooldown,
-      );
+    const hunt: Hunt = { busy: false, wait: 0, timer: TimerUtils.newTimer() };
+    this.hunts.set(itemId, hunt);
+    const playerId = owner.id;
+    const area = GameMap.PLAYER_AREAS[playerId];
+    const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
+
+    hunt.timer.start(0.25, true, () => {
+      if (hunt.busy) return;
+      hunt.wait -= 0.25;
+      if (hunt.wait > 0) return;
 
       const { x, y } = vehicle.unit;
       let prey: Unit | undefined;
       let preyDistance = 0;
-      const grp = Group.fromRange(700, vehicle.unit.point);
+      const grp = Group.fromRectOfPlayer(area, scourgePlayer);
       grp.for((u) => {
         if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
         if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
         if (u.isUnitType(UNIT_TYPE_FLYING)) return;
 
@@ -55,11 +63,15 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
       grp.destroy();
       if (prey == null) return;
 
-      const dummy = Unit.create(owner, this.dummyUnitId, x, y);
-      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-      dummy.addAbility(this.crippleAbilityId);
-      dummy.issueTargetOrder(OrderId.Cripple, prey);
-      this.burrow(owner, x, y, prey);
+      hunt.busy = true;
+      this.burrow(vehicle.unit, owner, prey, () => {
+        hunt.busy = false;
+        hunt.wait = this.cooldown;
+        vehicle.unit.startAbilityCooldown(
+          weaponDummyAbilityIds[weaponIndex],
+          this.cooldown,
+        );
+      });
     });
   }
 
@@ -70,33 +82,35 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    const hunt = this.hunts.get(itemId);
+    this.hunts.delete(itemId);
+    TimerUtils.releaseTimer(hunt.timer);
   }
 
-  // The spikes' head moves 60 every 0.1 seconds towards where the prey is
-  // now, for at most 2 seconds
-  private burrow(owner: MapPlayer, x: number, y: number, prey: Unit): void {
-    const dummy = Unit.create(owner, this.dummyUnitId, x, y);
-    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
+  // The spikes' head moves 90 every 0.1 seconds towards where the prey is
+  // now
+  private burrow(
+    hero: Unit,
+    owner: MapPlayer,
+    prey: Unit,
+    done: (this: void) => void,
+  ): void {
+    let { x, y } = hero;
     const at = Point.create(x, y);
     const impaled = new Set<number>([prey.id]);
     let tx = prey.x;
     let ty = prey.y;
-    let elapsed = 0;
     const t = TimerUtils.newTimer();
     t.start(0.1, true, () => {
-      elapsed += 0.1;
       if (prey.isAlive()) {
         tx = prey.x;
         ty = prey.y;
       }
       const angle = Math.atan2(ty - y, tx - x);
       const left = Math.sqrt((tx - x) * (tx - x) + (ty - y) * (ty - y));
-      if (left > 60 && elapsed < 2) {
-        x += 60 * Math.cos(angle);
-        y += 60 * Math.sin(angle);
+      if (left > 90) {
+        x += 90 * Math.cos(angle);
+        y += 90 * Math.sin(angle);
         Effect.create(
           "Abilities/Spells/Undead/Impale/ImpaleMissTarget.mdl",
           x,
@@ -112,9 +126,9 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
           if (impaled.has(u.id)) return;
 
           impaled.add(u.id);
-          dummy.damageTarget(
+          hero.damageTarget(
             u.handle,
-            80,
+            100,
             false,
             false,
             ATTACK_TYPE_NORMAL,
@@ -128,8 +142,15 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
 
       TimerUtils.releaseTimer(t);
       at.destroy();
+      done();
       // They erupt under the prey, tossing it and what stands behind it
-      dummy.setPosition(x - 100 * Math.cos(angle), y - 100 * Math.sin(angle));
+      const dummy = Unit.create(
+        owner,
+        this.dummyUnitId,
+        x - 100 * Math.cos(angle),
+        y - 100 * Math.sin(angle),
+      );
+      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
       dummy.addAbility(this.impaleAbilityId);
       dummy.issueOrderAt(
         "impale",
@@ -137,9 +158,9 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
         y + 100 * Math.sin(angle),
       );
       if (prey.isAlive() && left <= 150) {
-        dummy.damageTarget(
+        hero.damageTarget(
           prey.handle,
-          200,
+          250,
           false,
           false,
           ATTACK_TYPE_NORMAL,

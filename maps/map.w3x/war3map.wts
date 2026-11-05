@@ -7513,13 +7513,13 @@ Purchase Nerubian Ambush
 STRING 1883
 // Items: I04Y (Nerubian Ambush), Description (Description)
 {
-Cripples the farthest enemy unit and sends spikes burrowing after it, impaling everything on their way.
+Spikes burrow after the enemy farthest from your hero, anywhere in your area, and erupt under it.
 }
 
 STRING 1884
 // Items: I04Y (Nerubian Ambush), Ubertip (Tooltip - Extended)
 {
-Cripples the farthest enemy unit and sends spikes burrowing after it, impaling everything on their way.
+Spikes burrow after the enemy farthest from your hero, anywhere in your area, and erupt under it.
 }
 
 STRING 1885
@@ -7537,13 +7537,11 @@ Purchase Nerubian Ambush
 STRING 1887
 // Items: I04Z (Nerubian Ambush), Ubertip (Tooltip - Extended)
 {
-Cripples the enemy ground unit farthest from your hero and sends spikes burrowing after it. They curve to follow it, impaling every enemy ground unit on their way, and erupt under it once they catch up, tossing it and the enemies behind it into the air.
+Sends spikes burrowing after the enemy ground unit farthest from your hero, anywhere in your area. They curve to follow it, impaling every enemy ground unit on their way, and erupt under it once they catch up, tossing it and the enemies behind it into the air. New spikes set out 2 seconds after the last ones have erupted.
 
-Damage: |cffffcc0080|r (on the way) + |cffffcc00150|r (eruption) + |cffffcc00200|r (prey)
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00700|r
+Damage: |cffffcc00100|r (on the way) + |cffffcc00150|r (eruption) + |cffffcc00250|r (prey)
+Cooldown: |cffffcc002s|r (after the eruption)
 Stun duration: |cffffcc001s|r (eruption)
-Cripple duration: |cffffcc003s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
@@ -7551,13 +7549,11 @@ Damage type: |cffffcc00spell|r
 STRING 1888
 // Items: I04Z (Nerubian Ambush), Description (Description)
 {
-Cripples the enemy ground unit farthest from your hero and sends spikes burrowing after it. They curve to follow it, impaling every enemy ground unit on their way, and erupt under it once they catch up, tossing it and the enemies behind it into the air.
+Sends spikes burrowing after the enemy ground unit farthest from your hero, anywhere in your area. They curve to follow it, impaling every enemy ground unit on their way, and erupt under it once they catch up, tossing it and the enemies behind it into the air. New spikes set out 2 seconds after the last ones have erupted.
 
-Damage: |cffffcc0080|r (on the way) + |cffffcc00150|r (eruption) + |cffffcc00200|r (prey)
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00700|r
+Damage: |cffffcc00100|r (on the way) + |cffffcc00150|r (eruption) + |cffffcc00250|r (prey)
+Cooldown: |cffffcc002s|r (after the eruption)
 Stun duration: |cffffcc001s|r (eruption)
-Cripple duration: |cffffcc003s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
