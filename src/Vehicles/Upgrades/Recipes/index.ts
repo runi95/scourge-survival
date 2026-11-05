@@ -119,7 +119,7 @@ export * from "./Earthsplitter";
 export * from "./PackHowl";
 export * from "./Snagline";
 export * from "./Skewer";
-export * from "./Beatdown";
+export * from "./Momentum";
 export * from "./SpiritJavelins";
 export * from "./PressGang";
 export * from "./TwinCatapults";

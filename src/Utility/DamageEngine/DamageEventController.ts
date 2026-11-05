@@ -33,7 +33,6 @@ import { BloodrootDamageEvent } from "./DamageEvents/BloodrootDamageEvent";
 import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
 import { ForwardOutpostDamageEvent } from "./DamageEvents/ForwardOutpostDamageEvent";
 import { ReprisalDamageEvent } from "./DamageEvents/ReprisalDamageEvent";
-import { BeatdownDamageEvent } from "./DamageEvents/BeatdownDamageEvent";
 import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEvent";
 import { LandslideDamageEvent } from "./DamageEvents/LandslideDamageEvent";
 import { BloodScentDamageEvent } from "./DamageEvents/BloodScentDamageEvent";
@@ -81,10 +80,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new ScattergunDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
-      new BeatdownDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(
