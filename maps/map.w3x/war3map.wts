@@ -17997,13 +17997,13 @@ Purchase Fever
 STRING 3251
 // Items: I0DY (Fever), Description (Description)
 {
-Throws poisoned daggers while your hero burns. A poisoned enemy in the flames runs a fever that keeps hurting it for as long as it keeps burning.
+Flames that give every enemy a fever: the longer it burns, the hotter it burns.
 }
 
 STRING 3252
 // Items: I0DY (Fever), Ubertip (Tooltip - Extended)
 {
-Throws poisoned daggers while your hero burns. A poisoned enemy in the flames runs a fever that keeps hurting it for as long as it keeps burning.
+Flames that give every enemy a fever: the longer it burns, the hotter it burns.
 }
 
 STRING 3253
@@ -18021,12 +18021,11 @@ Purchase Fever
 STRING 3255
 // Items: I0DZ (Fever), Ubertip (Tooltip - Extended)
 {
-Engulfs your hero in flames that burn every enemy unit close to it, and every 3 seconds throws a poisoned dagger at the nearest enemy unit within range that isn't poisoned yet. A poisoned enemy in the flames runs a fever: it takes more damage every second for as long as it keeps burning, even after the poison has worn off.
+Engulfs your hero in flames that give every enemy unit close to it a fever. A fevered enemy burns every second, hotter the longer it has been burning, for as long as it stays in the flames and 4 seconds after. Every 3 seconds your hero throws a dagger at the nearest enemy unit beyond the flames that has no fever yet, giving it one.
 
-Damage: |cffffcc00100 + 30 every 3s for 9s|r (dagger) + |cffffcc0020 per second|r (flames) + |cffffcc0040 per second|r (fever)
-Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00700|r
+Damage: |cffffcc0020|r per second, |cffffcc00+10|r every second up to |cffffcc0060|r (fever), |cffffcc00100|r (dagger)
+Cooldown: |cffffcc003s|r (dagger)
+Range: |cffffcc00700|r (dagger)
 Area of effect: |cffffcc00220|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -18035,12 +18034,11 @@ Damage type: |cffffcc00spell|r
 STRING 3256
 // Items: I0DZ (Fever), Description (Description)
 {
-Engulfs your hero in flames that burn every enemy unit close to it, and every 3 seconds throws a poisoned dagger at the nearest enemy unit within range that isn't poisoned yet. A poisoned enemy in the flames runs a fever: it takes more damage every second for as long as it keeps burning, even after the poison has worn off.
+Engulfs your hero in flames that give every enemy unit close to it a fever. A fevered enemy burns every second, hotter the longer it has been burning, for as long as it stays in the flames and 4 seconds after. Every 3 seconds your hero throws a dagger at the nearest enemy unit beyond the flames that has no fever yet, giving it one.
 
-Damage: |cffffcc00100 + 30 every 3s for 9s|r (dagger) + |cffffcc0020 per second|r (flames) + |cffffcc0040 per second|r (fever)
-Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00700|r
+Damage: |cffffcc0020|r per second, |cffffcc00+10|r every second up to |cffffcc0060|r (fever), |cffffcc00100|r (dagger)
+Cooldown: |cffffcc003s|r (dagger)
+Range: |cffffcc00700|r (dagger)
 Area of effect: |cffffcc00220|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r

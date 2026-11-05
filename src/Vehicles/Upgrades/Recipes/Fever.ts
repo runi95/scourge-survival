@@ -1,15 +1,21 @@
 import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// The hero burns every enemy close to it and every 3 seconds throws a poisoned
-// dagger at the nearest enemy that isn't poisoned yet. A poisoned enemy in the flames
-// runs a fever: it takes 40 more every second for as long as it keeps
-// burning, even after the poison has worn off
+interface Fevered {
+  unit: Unit;
+  // Damage of its next burn, and seconds until it wears off
+  burn: number;
+  left: number;
+}
+
+// Every enemy within 220 of the hero has a fever, and keeps it for 4 s after
+// it leaves. A fever burns every second for 20, 10 more each time, up to 60.
+// Every 3 seconds a dagger (100) at the nearest enemy within 700 with no
+// fever gives it one
 export class Fever extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0DY");
@@ -18,8 +24,6 @@ export class Fever extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly flames = new Map<number, Effect>();
-  private readonly dummyUnitId: number = FourCC("u000");
-  private readonly shadowStrikeAbilityId: number = FourCC("A047");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -37,61 +41,52 @@ export class Fever extends WeaponUpgradeRecipe {
       ),
     );
 
-    // Seconds of poison (or fever) left on each poisoned enemy; burning keeps
-    // it at 9
-    const poisoned = new Map<number, { unit: Unit; left: number }>();
+    const fevers = new Map<number, Fevered>();
     let ticks = 0;
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(1, true, () => {
       const hero = vehicle.unit;
-      const cured: number[] = [];
-      for (const [id, poison] of poisoned) {
-        poison.left -= 1;
-        if (poison.left <= 0 || !poison.unit.isAlive()) cured.push(id);
-      }
-      for (const id of cured) poisoned.delete(id);
 
+      // Everyone in the flames keeps a fever
       const grp = Group.fromRange(220, hero.point);
       grp.for((u) => {
         if (!u.isAlive()) return;
         if (!u.isEnemy(owner)) return;
         if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
 
+        const fevered = fevers.get(u.id);
+        if (fevered != null) fevered.left = 4;
+        else fevers.set(u.id, { unit: u, burn: 20, left: 4 });
+      });
+      grp.destroy();
+
+      const cured: number[] = [];
+      for (const [id, fevered] of fevers) {
+        if (!fevered.unit.isAlive() || fevered.left <= 0) {
+          cured.push(id);
+          continue;
+        }
+        fevered.left -= 1;
         Effect.createAttachment(
-          "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",
-          u,
+          fevered.burn >= 40
+            ? "Abilities/Spells/Other/ImmolationRed/ImmolationRedDamage.mdl"
+            : "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",
+          fevered.unit,
           "head",
         ).destroy();
         hero.damageTarget(
-          u.handle,
-          20,
-          false,
-          false,
-          ATTACK_TYPE_NORMAL,
-          DAMAGE_TYPE_NORMAL,
-          WEAPON_TYPE_WHOKNOWS,
-        );
-
-        const poison = poisoned.get(u.id);
-        if (!poison || !u.isAlive()) return;
-        poison.left = 9;
-        Effect.createAttachment(
-          "Abilities/Spells/Other/ImmolationRed/ImmolationRedDamage.mdl",
-          u,
-          "chest",
-        ).destroy();
-        hero.damageTarget(
-          u.handle,
-          40,
+          fevered.unit.handle,
+          fevered.burn,
           false,
           false,
           ATTACK_TYPE_NORMAL,
           DAMAGE_TYPE_MAGIC,
           WEAPON_TYPE_WHOKNOWS,
         );
-      });
-      grp.destroy();
+        fevered.burn = Math.min(60, fevered.burn + 10);
+      }
+      for (const id of cured) fevers.delete(id);
 
       ticks++;
       if (ticks % this.cooldown !== 0) return;
@@ -99,14 +94,8 @@ export class Fever extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      const target = this.pickTarget(hero, owner, poisoned);
-      if (!target) return;
-
-      const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
-      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 11);
-      dummy.addAbility(this.shadowStrikeAbilityId);
-      dummy.issueTargetOrder("shadowstrike", target);
-      poisoned.set(target.id, { unit: target, left: 9 });
+      const target = this.pickTarget(hero, owner, fevers);
+      if (target != null) this.dagger(hero, target, fevers);
     });
   }
 
@@ -125,39 +114,66 @@ export class Fever extends WeaponUpgradeRecipe {
     this.flames.delete(itemId);
   }
 
-  // The nearest enemy within 700 that isn't poisoned yet (the nearest enemy
-  // when all are)
+  // The nearest enemy within 700 with no fever yet
   private pickTarget(
     hero: Unit,
     owner: MapPlayer,
-    poisoned: Map<number, { unit: Unit; left: number }>,
+    fevers: Map<number, Fevered>,
   ): Unit | undefined {
-    let nearest: Unit | undefined;
-    let nearestHealthy: Unit | undefined;
-    let best = 0;
-    let bestHealthy = 0;
+    let target: Unit | undefined;
+    let nearest = 0;
     const grp = Group.fromRange(700, hero.point);
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (fevers.has(u.id)) return;
 
-      const dx = u.x - hero.x;
-      const dy = u.y - hero.y;
-      const d = dx * dx + dy * dy;
-      if (!nearest || d < best) {
-        nearest = u;
-        best = d;
-      }
-      if (poisoned.has(u.id)) return;
-      if (!nearestHealthy || d < bestHealthy) {
-        nearestHealthy = u;
-        bestHealthy = d;
+      const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
+      if (target == null || d < nearest) {
+        target = u;
+        nearest = d;
       }
     });
     grp.destroy();
+    return target;
+  }
 
-    return nearestHealthy ?? nearest;
+  private dagger(hero: Unit, target: Unit, fevers: Map<number, Fevered>) {
+    const missile = Effect.create(
+      "Abilities/Spells/NightElf/shadowstrike/ShadowStrikeMissile.mdl",
+      hero.x,
+      hero.y,
+    );
+    missile.z = 90;
+    const t = TimerUtils.newTimer();
+    t.start(0.03, true, () => {
+      // 1200 a second, following its target
+      const dx = target.x - missile.x;
+      const dy = target.y - missile.y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d > 36) {
+        missile.x += (36 * dx) / d;
+        missile.y += (36 * dy) / d;
+        missile.setYaw(Atan2(dy, dx));
+        return;
+      }
+      TimerUtils.releaseTimer(t);
+      missile.destroy();
+      if (!target.isAlive()) return;
+      hero.damageTarget(
+        target.handle,
+        100,
+        false,
+        false,
+        ATTACK_TYPE_NORMAL,
+        DAMAGE_TYPE_MAGIC,
+        WEAPON_TYPE_WHOKNOWS,
+      );
+      if (target.isAlive() && !fevers.has(target.id)) {
+        fevers.set(target.id, { unit: target, burn: 20, left: 4 });
+      }
+    });
   }
 }
