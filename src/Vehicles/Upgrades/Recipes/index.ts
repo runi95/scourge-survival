@@ -117,7 +117,7 @@ export * from "./RaiderCamp";
 export * from "./SeismicBoulder";
 export * from "./Earthsplitter";
 export * from "./PackHowl";
-export * from "./Dragnet";
+export * from "./Snagline";
 export * from "./Skewer";
 export * from "./Beatdown";
 export * from "./SpiritJavelins";

@@ -33,7 +33,6 @@ import { BloodrootDamageEvent } from "./DamageEvents/BloodrootDamageEvent";
 import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
 import { ForwardOutpostDamageEvent } from "./DamageEvents/ForwardOutpostDamageEvent";
 import { ReprisalDamageEvent } from "./DamageEvents/ReprisalDamageEvent";
-import { DragnetDamageEvent } from "./DamageEvents/DragnetDamageEvent";
 import { BeatdownDamageEvent } from "./DamageEvents/BeatdownDamageEvent";
 import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEvent";
 import { LandslideDamageEvent } from "./DamageEvents/LandslideDamageEvent";
@@ -220,10 +219,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new ReprisalDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
-      new DragnetDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(

@@ -11073,69 +11073,65 @@ Stampede
 }
 
 STRING 2368
-// Items: I080 (Dragnet), Tip (Tooltip - Basic)
+// Items: I080 (Snagline), Tip (Tooltip - Basic)
 {
-Purchase Dragnet
+Purchase Snagline
 }
 
 STRING 2369
-// Items: I080 (Dragnet), Description (Description)
+// Items: I080 (Snagline), Description (Description)
 {
-Sends a shockwave that drags a net along with it. Every enemy it hits is held in place and tied into the same net, and for 5 seconds every enemy in the net shares the hurt of the others.
+Nets hold enemies in place. A shockwave that reaches a net snags on it and splits in two.
 }
 
 STRING 2370
-// Items: I080 (Dragnet), Ubertip (Tooltip - Extended)
+// Items: I080 (Snagline), Ubertip (Tooltip - Extended)
 {
-Sends a shockwave that drags a net along with it. Every enemy it hits is held in place and tied into the same net, and for 5 seconds every enemy in the net shares the hurt of the others.
+Nets hold enemies in place. A shockwave that reaches a net snags on it and splits in two.
 }
 
 STRING 2371
-// Items: I080 (Dragnet), Name (Name)
+// Items: I080 (Snagline), Name (Name)
 {
-Dragnet
+Snagline
 }
 
 STRING 2372
-// Items: I081 (Dragnet), Tip (Tooltip - Basic)
+// Items: I081 (Snagline), Tip (Tooltip - Basic)
 {
-Purchase Dragnet
+Purchase Snagline
 }
 
 STRING 2373
-// Items: I081 (Dragnet), Ubertip (Tooltip - Extended)
+// Items: I081 (Snagline), Ubertip (Tooltip - Extended)
 {
-Every 2.5 seconds sends a shockwave towards the nearest enemy unit within range, dragging a net along with it. Every enemy unit the shockwave hits is held in place, and flying units are pulled to the ground. They are all tied into the same net: for 5 seconds, whenever one of them takes damage from anything, every other enemy in the net within 800 of it takes 40% of that damage too.
+Every second throws a net at a random enemy unit within range, holding it in place; flying units are pulled to the ground. Every 3 seconds a shockwave runs at the nearest netted enemy. A shockwave that reaches a netted enemy snags on the net and splits in two, tearing off to both sides, and those split again at every other net they reach.
 
-Damage: |cffffcc0080|r (shockwave)
-Shared damage: |cffffcc0040%|r to every other enemy in the net
+Damage: |cffffcc0050|r
 Hold duration: |cffffcc003s|r
-Net duration: |cffffcc005s|r
-Cooldown: |cffffcc002.5s|r
-Range: |cffffcc00700|r
+Cooldown: |cffffcc001s|r (net), |cffffcc003s|r (shockwave)
+Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2374
-// Items: I081 (Dragnet), Description (Description)
+// Items: I081 (Snagline), Description (Description)
 {
-Every 2.5 seconds sends a shockwave towards the nearest enemy unit within range, dragging a net along with it. Every enemy unit the shockwave hits is held in place, and flying units are pulled to the ground. They are all tied into the same net: for 5 seconds, whenever one of them takes damage from anything, every other enemy in the net within 800 of it takes 40% of that damage too.
+Every second throws a net at a random enemy unit within range, holding it in place; flying units are pulled to the ground. Every 3 seconds a shockwave runs at the nearest netted enemy. A shockwave that reaches a netted enemy snags on the net and splits in two, tearing off to both sides, and those split again at every other net they reach.
 
-Damage: |cffffcc0080|r (shockwave)
-Shared damage: |cffffcc0040%|r to every other enemy in the net
+Damage: |cffffcc0050|r
 Hold duration: |cffffcc003s|r
-Net duration: |cffffcc005s|r
-Cooldown: |cffffcc002.5s|r
-Range: |cffffcc00700|r
+Cooldown: |cffffcc001s|r (net), |cffffcc003s|r (shockwave)
+Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2375
-// Items: I081 (Dragnet), Name (Name)
+// Items: I081 (Snagline), Name (Name)
 {
-Dragnet
+Snagline
 }
 
 STRING 2376
@@ -20066,12 +20062,6 @@ STRING 3590
 // Items: I07P (Iron Wolf), Name (Name)
 {
 Iron Wolf
-}
-
-STRING 3592
-// Abilities: A05I (Dragnet), Name (Name)
-{
-Dragnet
 }
 
 STRING 3593
