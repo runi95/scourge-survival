@@ -693,6 +693,8 @@ export class DamageEngine {
     TriggerAddCondition(
       this.t1,
       Filter(() => {
+        // Damage over time that outlived its dummy caster has no source left
+        if (GetEventDamageSource() == null) return;
         const eventDamage = GetEventDamage();
         // FIXME: A bug in wc3 causes a 0.0 damage event when attacking enemy units with initial damage + DOT (ex: Slow Poison, Envenomed Spears, Phoenix Fire)
         // This breaks the damage engine later down the line so this is a hotfix for this bug
@@ -783,6 +785,8 @@ export class DamageEngine {
     TriggerAddCondition(
       this.t2,
       Filter(() => {
+        // Damage over time that outlived its dummy caster has no source left
+        if (GetEventDamageSource() == null) return;
         const r = GetEventDamage();
         if (r === 0.0 && this.skippedZeroEvents.length > 0) {
           const source = GetEventDamageSource();
