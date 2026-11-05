@@ -25,7 +25,6 @@ import { BlackIceDamageEvent } from "./DamageEvents/BlackIceDamageEvent";
 import { RavenousWyrmDamageEvent } from "./DamageEvents/RavenousWyrmDamageEvent";
 import { ClingingSwarmDamageEvent } from "./DamageEvents/ClingingSwarmDamageEvent";
 import { ThornsAuraDamageEvent } from "./DamageEvents/ThornsAuraDamageEvent";
-import { WildfireDamageEvent } from "./DamageEvents/WildfireDamageEvent";
 import { GarroteDamageEvent } from "./DamageEvents/GarroteDamageEvent";
 import { BloodrootDamageEvent } from "./DamageEvents/BloodrootDamageEvent";
 import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
@@ -184,10 +183,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new ThornsAuraDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
-      new WildfireDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(
