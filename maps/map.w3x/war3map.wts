@@ -15495,67 +15495,65 @@ Death Ray
 }
 
 STRING 2927
-// Items: I0BS (Death Knell), Tip (Tooltip - Basic)
+// Items: I0BS (Gibbet), Tip (Tooltip - Basic)
 {
-Purchase Death Knell
+Purchase Gibbet
 }
 
 STRING 2928
-// Items: I0BS (Death Knell), Description (Description)
+// Items: I0BS (Gibbet), Description (Description)
 {
-Fires shadow bolts at the weakest enemy unit. When a bolt kills, spikes burst out of the corpse and run on behind it.
+Spikes string enemies up in the air, and shadow bolts keep them hanging there.
 }
 
 STRING 2929
-// Items: I0BS (Death Knell), Ubertip (Tooltip - Extended)
+// Items: I0BS (Gibbet), Ubertip (Tooltip - Extended)
 {
-Fires shadow bolts at the weakest enemy unit. When a bolt kills, spikes burst out of the corpse and run on behind it.
+Spikes string enemies up in the air, and shadow bolts keep them hanging there.
 }
 
 STRING 2930
-// Items: I0BS (Death Knell), Name (Name)
+// Items: I0BS (Gibbet), Name (Name)
 {
-Death Knell
+Gibbet
 }
 
 STRING 2931
-// Items: I0BT (Death Knell), Tip (Tooltip - Basic)
+// Items: I0BT (Gibbet), Tip (Tooltip - Basic)
 {
-Purchase Death Knell
+Purchase Gibbet
 }
 
 STRING 2932
-// Items: I0BT (Death Knell), Ubertip (Tooltip - Extended)
+// Items: I0BT (Gibbet), Ubertip (Tooltip - Extended)
 {
-Fires a bolt of shadow at the enemy unit with the least life within range twice a second, cursing it like your Shadow Bolts do. When a bolt kills, spikes burst out of the corpse and run on the way the bolt was flying, hurting and stunning every enemy ground unit in the line. An enemy the spikes kill bursts the same way.
+Every 3 seconds spikes run through the ground towards the nearest enemy ground unit. Every enemy ground unit they reach is hurt and strung up in the air, helpless. While an enemy hangs there your hero fires shadow bolts at it twice a second, cursing it like your Shadow Bolts do, and every bolt keeps it up longer. With nobody hanging, a bolt goes to the nearest enemy unit every 1.5 seconds.
 
-Damage: |cffffcc0046 - 50|r (bolt) + |cffffcc00150|r (spikes)
-Cooldown: |cffffcc000.5s|r
-Range: |cffffcc00600|r
-Distance: |cffffcc00400|r (spikes)
-Stun duration: |cffffcc001s|r
-Targets: |cffffcc00air & ground|r (bolt), |cffffcc00ground only!|r (spikes)
-Damage type: |cffffcc00magic|r (bolt) + |cffffcc00spell|r (spikes)
+Damage: |cffffcc00120|r (spikes), |cffffcc0038 - 42|r (bolt)
+Hanging: |cffffcc001.5s|r, |cffffcc00+0.5s|r per bolt, up to |cffffcc005s|r, then not again for |cffffcc005s|r
+Cooldown: |cffffcc003s|r (spikes), |cffffcc000.5s|r (bolts)
+Range: |cffffcc00800|r (spikes), |cffffcc00600|r (bolts)
+Targets: |cffffcc00ground only!|r (spikes), |cffffcc00air & ground|r (bolts)
+Damage type: |cffffcc00spell|r (spikes), |cffffcc00magic|r (bolts)
 }
 
 STRING 2933
-// Items: I0BT (Death Knell), Description (Description)
+// Items: I0BT (Gibbet), Description (Description)
 {
-Fires a bolt of shadow at the enemy unit with the least life within range twice a second, cursing it like your Shadow Bolts do. When a bolt kills, spikes burst out of the corpse and run on the way the bolt was flying, hurting and stunning every enemy ground unit in the line. An enemy the spikes kill bursts the same way.
+Every 3 seconds spikes run through the ground towards the nearest enemy ground unit. Every enemy ground unit they reach is hurt and strung up in the air, helpless. While an enemy hangs there your hero fires shadow bolts at it twice a second, cursing it like your Shadow Bolts do, and every bolt keeps it up longer. With nobody hanging, a bolt goes to the nearest enemy unit every 1.5 seconds.
 
-Damage: |cffffcc0046 - 50|r (bolt) + |cffffcc00150|r (spikes)
-Cooldown: |cffffcc000.5s|r
-Range: |cffffcc00600|r
-Distance: |cffffcc00400|r (spikes)
-Stun duration: |cffffcc001s|r
-Targets: |cffffcc00air & ground|r (bolt), |cffffcc00ground only!|r (spikes)
-Damage type: |cffffcc00magic|r (bolt) + |cffffcc00spell|r (spikes)
+Damage: |cffffcc00120|r (spikes), |cffffcc0038 - 42|r (bolt)
+Hanging: |cffffcc001.5s|r, |cffffcc00+0.5s|r per bolt, up to |cffffcc005s|r, then not again for |cffffcc005s|r
+Cooldown: |cffffcc003s|r (spikes), |cffffcc000.5s|r (bolts)
+Range: |cffffcc00800|r (spikes), |cffffcc00600|r (bolts)
+Targets: |cffffcc00ground only!|r (spikes), |cffffcc00air & ground|r (bolts)
+Damage type: |cffffcc00spell|r (spikes), |cffffcc00magic|r (bolts)
 }
 
 STRING 2934
-// Items: I0BT (Death Knell), Name (Name)
+// Items: I0BT (Gibbet), Name (Name)
 {
-Death Knell
+Gibbet
 }
 
 STRING 2935
@@ -19908,12 +19906,6 @@ STRING 3565
 // Units: u02I (Death Knell Bolt), Name (Name)
 {
 Death Knell Bolt
-}
-
-STRING 3566
-// Units: u02J (Death Knell Spikes), Name (Name)
-{
-Death Knell Spikes
 }
 
 STRING 3567

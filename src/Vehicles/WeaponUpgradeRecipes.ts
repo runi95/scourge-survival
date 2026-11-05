@@ -190,7 +190,7 @@ export const weaponRecipes = [
   new Recipes.ClingingSwarm(),
   new Recipes.CreepingShadow(),
   new Recipes.DeathRay(),
-  new Recipes.DeathKnell(),
+  new Recipes.Gibbet(),
   new Recipes.ShadowSpire(),
   new Recipes.ShadowVolley(),
   new Recipes.MeatWagon(),
