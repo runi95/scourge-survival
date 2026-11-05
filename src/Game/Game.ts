@@ -132,13 +132,13 @@ export class Game {
       Rectangle.create(4096.0, 6144.0, 12032.0, 14080.0),
     ); // Teal
     GameMap.PLAYER_AREAS.push(
-      Rectangle.create(-14336.0, -3072.0, -6400.0, 6144.0),
+      Rectangle.create(-14336.0, -3072.0, -6400.0, 4864.0),
     ); // Purple
     GameMap.PLAYER_AREAS.push(
-      Rectangle.create(-5120.0, -3072.0, 2816.0, 6144.0),
+      Rectangle.create(-5120.0, -3072.0, 2816.0, 4864.0),
     ); // Yellow
     GameMap.PLAYER_AREAS.push(
-      Rectangle.create(4096.0, -3072.0, 12032.0, 6144.0),
+      Rectangle.create(4096.0, -3072.0, 12032.0, 4864.0),
     ); // Orange
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-14336.0, -12416.0, -6400.0, -4480.0),

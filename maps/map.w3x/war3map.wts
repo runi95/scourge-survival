@@ -1813,7 +1813,7 @@ STRING 793
 }
 
 STRING 794
-// Items: I01G (Ammo Dump), Name (Name)
+// Units: n01Z (Ammo Dump), Name (Name)
 {
 Ammo Dump
 }
@@ -1825,7 +1825,7 @@ STRING 795
 }
 
 STRING 799
-// Items: I01H (Ammo Dump), Name (Name)
+// Items: I01G (Ammo Dump), Name (Name)
 {
 Ammo Dump
 }
@@ -5165,7 +5165,7 @@ Goblins set up a machine that spins like a lawn sprinkler, spraying javelins thr
 }
 
 STRING 1432
-// Items: I03P (Whirligig), Name (Name)
+// Units: n020 (Whirligig), Name (Name)
 {
 Whirligig
 }
@@ -5207,7 +5207,7 @@ Duration: |cffffcc0020s|r
 }
 
 STRING 1436
-// Items: I03Q (Whirligig), Name (Name)
+// Items: I03P (Whirligig), Name (Name)
 {
 Whirligig
 }
@@ -12649,7 +12649,7 @@ An enemy that walks over one of your covered pits falls in, out of the fight, wi
 }
 
 STRING 2566
-// Items: I09C (Wolf Pit), Name (Name)
+// Units: n022 (Wolf Pit), Name (Name)
 {
 Wolf Pit
 }
@@ -12689,7 +12689,7 @@ Damage type: |cffffcc00normal|r
 }
 
 STRING 2570
-// Items: I09D (Wolf Pit), Name (Name)
+// Items: I09C (Wolf Pit), Name (Name)
 {
 Wolf Pit
 }
@@ -16913,7 +16913,7 @@ A flame burns everything around it and flits to whichever enemy your hero's pois
 }
 
 STRING 3112
-// Items: I0D0 (Will-o'-the-Wisp), Name (Name)
+// Units: n023 (Will-o'-the-Wisp), Name (Name)
 {
 Will-o'-the-Wisp
 }
@@ -16953,7 +16953,7 @@ Damage type: |cffffcc00spell|r (flames), |cffffcc00piercing|r (spear)
 }
 
 STRING 3116
-// Items: I0D1 (Will-o'-the-Wisp), Name (Name)
+// Items: I0D0 (Will-o'-the-Wisp), Name (Name)
 {
 Will-o'-the-Wisp
 }
@@ -20191,25 +20191,25 @@ STRING 3624
 }
 
 STRING 3625
-// Units: n01Z (Ammo Dump), Name (Name)
+// Items: I01H (Ammo Dump), Name (Name)
 {
 Ammo Dump
 }
 
 STRING 3626
-// Units: n020 (Whirligig), Name (Name)
+// Items: I03Q (Whirligig), Name (Name)
 {
 Whirligig
 }
 
 STRING 3627
-// Buffs: B00E (chill), Tip (Tooltip)
+// Buffs/Effects: B00E (), Bufftip (Tooltip)
 {
 Chilled
 }
 
 STRING 3628
-// Buffs: B00E (chill), Ubertip (Tooltip - Extended)
+// Buffs/Effects: B00E (), Buffubertip (Tooltip - Extended)
 {
 This unit is slowed; its movement speed is reduced.
 }
@@ -20233,13 +20233,13 @@ Fetching Wolf
 }
 
 STRING 3632
-// Units: n022 (Wolf Pit), Name (Name)
+// Items: I09D (Wolf Pit), Name (Name)
 {
 Wolf Pit
 }
 
 STRING 3633
-// Units: n023 (Will-o'-the-Wisp), Name (Name)
+// Items: I0D1 (Will-o'-the-Wisp), Name (Name)
 {
 Will-o'-the-Wisp
 }
@@ -20254,5 +20254,17 @@ STRING 3635
 // Units: u02R (Deadwood Branch), Name (Name)
 {
 Deadwood Branch
+}
+
+STRING 3636
+// Doodads: D002 (Mist), Name (Name)
+{
+Mist
+}
+
+STRING 3637
+// Abilities: A05O (Thermal Shock Chill), EditorSuffix (Editor Suffix)
+{
+(Slow)
 }
 
