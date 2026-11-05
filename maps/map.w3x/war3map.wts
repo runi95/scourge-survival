@@ -6371,13 +6371,13 @@ Purchase Metamorphosis
 STRING 1598
 // Items: I04M (Metamorphosis), Description (Description)
 {
-Summons a Demon Hunter that transforms into a demon and attacks nearby enemy units.
+Flames that feed your hero's fury. At full fury it becomes a demon for a while.
 }
 
 STRING 1599
 // Items: I04M (Metamorphosis), Ubertip (Tooltip - Extended)
 {
-Summons a Demon Hunter that transforms into a demon and attacks nearby enemy units.
+Flames that feed your hero's fury. At full fury it becomes a demon for a while.
 }
 
 STRING 1600
@@ -6395,27 +6395,29 @@ Purchase Metamorphosis
 STRING 1602
 // Items: I04N (Metamorphosis), Ubertip (Tooltip - Extended)
 {
-Summons a morphed Demon Hunter that attacks nearby enemy units.
+Engulfs your hero in flames that burn every enemy unit close to it. Every enemy burned feeds its fury. At full fury your hero metamorphoses into a demon for 12 seconds: it has 500 more life, its flames burn hotter and farther out, and it hurls a chaos bolt at the nearest enemy unit every second.
 
-Damage: |cffffcc0060|r
-Cooldown: |cffffcc0060s|r
-Duration: |cffffcc0015s|r
-Range: |cffffcc00600|r
+Damage: |cffffcc0030|r per second, as a demon |cffffcc0060|r per second + |cffffcc00140|r (chaos bolt)
+Full fury: |cffffcc0080|r (|cffffcc001|r per second per enemy burned)
+Area of effect: |cffffcc00220|r, as a demon |cffffcc00300|r
+Range: |cffffcc00600|r (chaos bolt)
+Duration: |cffffcc0012s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00chaos|r
+Damage type: |cffffcc00spell|r (flames), |cffffcc00chaos|r (chaos bolt)
 }
 
 STRING 1603
 // Items: I04N (Metamorphosis), Description (Description)
 {
-Summons a morphed Demon Hunter that attacks nearby enemy units.
+Engulfs your hero in flames that burn every enemy unit close to it. Every enemy burned feeds its fury. At full fury your hero metamorphoses into a demon for 12 seconds: it has 500 more life, its flames burn hotter and farther out, and it hurls a chaos bolt at the nearest enemy unit every second.
 
-Damage: |cffffcc0060|r
-Cooldown: |cffffcc0060s|r
-Duration: |cffffcc0015s|r
-Range: |cffffcc00600|r
+Damage: |cffffcc0030|r per second, as a demon |cffffcc0060|r per second + |cffffcc00140|r (chaos bolt)
+Full fury: |cffffcc0080|r (|cffffcc001|r per second per enemy burned)
+Area of effect: |cffffcc00220|r, as a demon |cffffcc00300|r
+Range: |cffffcc00600|r (chaos bolt)
+Duration: |cffffcc0012s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00chaos|r
+Damage type: |cffffcc00spell|r (flames), |cffffcc00chaos|r (chaos bolt)
 }
 
 STRING 1604
@@ -6428,18 +6430,6 @@ STRING 1605
 // Units: e001 (Demon Hunter (Demon Form)), Name (Name)
 {
 Demon Hunter (Demon Form)
-}
-
-STRING 1606
-// Units: e002 (Demon Hunter), Name (Name)
-{
-Demon Hunter
-}
-
-STRING 1607
-// Abilities: A03L (Metamorphosis), Name (Name)
-{
-Metamorphosis
 }
 
 STRING 1608
