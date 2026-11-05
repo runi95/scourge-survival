@@ -18433,67 +18433,67 @@ Strangling Winds
 }
 
 STRING 3307
-// Items: I0EC (Tripvine), Tip (Tooltip - Basic)
+// Items: I0EC (Wicker Man), Tip (Tooltip - Basic)
 {
-Purchase Tripvine
+Purchase Wicker Man
 }
 
 STRING 3308
-// Items: I0EC (Tripvine), Description (Description)
+// Items: I0EC (Wicker Man), Description (Description)
 {
-Shoots a vine arrow at the legs of the enemy charging your hero fastest. It trips and is held in roots, and the enemies right behind it stumble over it and are caught too, all the way down the column.
+Vines weave a burning wicker cage around the toughest enemy. It burns everything around it, and if the one inside dies, the vines leap to the next.
 }
 
 STRING 3309
-// Items: I0EC (Tripvine), Ubertip (Tooltip - Extended)
+// Items: I0EC (Wicker Man), Ubertip (Tooltip - Extended)
 {
-Shoots a vine arrow at the legs of the enemy charging your hero fastest. It trips and is held in roots, and the enemies right behind it stumble over it and are caught too, all the way down the column.
+Vines weave a burning wicker cage around the toughest enemy. It burns everything around it, and if the one inside dies, the vines leap to the next.
 }
 
 STRING 3310
-// Items: I0EC (Tripvine), Name (Name)
+// Items: I0EC (Wicker Man), Name (Name)
 {
-Tripvine
+Wicker Man
 }
 
 STRING 3311
-// Items: I0ED (Tripvine), Tip (Tooltip - Basic)
+// Items: I0ED (Wicker Man), Tip (Tooltip - Basic)
 {
-Purchase Tripvine
+Purchase Wicker Man
 }
 
 STRING 3312
-// Items: I0ED (Tripvine), Ubertip (Tooltip - Extended)
+// Items: I0ED (Wicker Man), Ubertip (Tooltip - Extended)
 {
-Shoots a vine-trailing arrow at the legs of the enemy ground unit closing in on your hero fastest. It trips and is held in roots that keep hurting it and stop it from attacking. Every enemy right behind it stumbles over it and is caught as well, and every enemy behind those, all the way down the column.
+Every 3.5 seconds your hero shoots a vine arrow at the enemy ground unit with the most life within range. Vines weave a wicker man around it, holding it in place and stopping it from attacking, and the arrow sets it alight. The wicker man hurts the enemy inside and burns every enemy unit around it. If the enemy inside dies, the burning vines leap to the nearest enemy ground unit and start over.
 
-Damage: |cffffcc0020|r (arrow) + |cffffcc0050|r per second (roots)
-Duration: |cffffcc002.5s|r
-Pile-up: enemies within |cffffcc00150|r behind a tripped one, up to |cffffcc006|r
+Damage: |cffffcc0020|r (arrow), |cffffcc0040|r per second (roots), |cffffcc0030|r per second (burn)
+Duration: |cffffcc004s|r
 Cooldown: |cffffcc003.5s|r
 Range: |cffffcc00700|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (roots)
+Area of effect: |cffffcc00250|r (burn), |cffffcc00400|r (leap)
+Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (roots, burn)
 }
 
 STRING 3313
-// Items: I0ED (Tripvine), Description (Description)
+// Items: I0ED (Wicker Man), Description (Description)
 {
-Shoots a vine-trailing arrow at the legs of the enemy ground unit closing in on your hero fastest. It trips and is held in roots that keep hurting it and stop it from attacking. Every enemy right behind it stumbles over it and is caught as well, and every enemy behind those, all the way down the column.
+Every 3.5 seconds your hero shoots a vine arrow at the enemy ground unit with the most life within range. Vines weave a wicker man around it, holding it in place and stopping it from attacking, and the arrow sets it alight. The wicker man hurts the enemy inside and burns every enemy unit around it. If the enemy inside dies, the burning vines leap to the nearest enemy ground unit and start over.
 
-Damage: |cffffcc0020|r (arrow) + |cffffcc0050|r per second (roots)
-Duration: |cffffcc002.5s|r
-Pile-up: enemies within |cffffcc00150|r behind a tripped one, up to |cffffcc006|r
+Damage: |cffffcc0020|r (arrow), |cffffcc0040|r per second (roots), |cffffcc0030|r per second (burn)
+Duration: |cffffcc004s|r
 Cooldown: |cffffcc003.5s|r
 Range: |cffffcc00700|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (roots)
+Area of effect: |cffffcc00250|r (burn), |cffffcc00400|r (leap)
+Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (roots, burn)
 }
 
 STRING 3314
-// Items: I0ED (Tripvine), Name (Name)
+// Items: I0ED (Wicker Man), Name (Name)
 {
-Tripvine
+Wicker Man
 }
 
 STRING 3315
@@ -20256,5 +20256,11 @@ STRING 3633
 // Units: n023 (Will-o'-the-Wisp), Name (Name)
 {
 Will-o'-the-Wisp
+}
+
+STRING 3634
+// Abilities: A05Q (Wicker Man Roots), Name (Name)
+{
+Wicker Man Roots
 }
 
