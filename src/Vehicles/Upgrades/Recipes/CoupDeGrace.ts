@@ -18,7 +18,7 @@ interface Hunt {
 // Every 2 seconds a poisoned dagger (A047: 100 + 30 every 3s for 9s, -50%
 // movement) at the spear-poisoned enemy within 600 with the lowest share of
 // its life (else the nearest enemy); a spear-poisoned enemy the dagger leaves
-// below 40% of its life dies outright
+// below 40% of its life takes 200 more
 export class CoupDeGrace extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0EW");
@@ -115,25 +115,25 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
   }
 
   // Once the dagger's hit has landed: a spear-poisoned enemy left below 40%
-  // of its life dies
+  // of its life takes 200 more
   private cull(hero: Unit, hunt: Hunt, struck: Unit) {
     const t = TimerUtils.newTimer();
     t.start(0, false, () => {
       TimerUtils.releaseTimer(t);
       if (!struck.isAlive() || !hunt.poisoned.has(struck)) return;
       if (struck.life > 0.4 * struck.maxLife) return;
-      Effect.create(
-        "Objects/Spawnmodels/Human/HumanLargeDeathExplode/HumanLargeDeathExplode.mdl",
-        struck.x,
-        struck.y,
+      Effect.createAttachment(
+        "Objects/Spawnmodels/Critters/Little_Blood/LittleBloodExplosion.mdl",
+        struck,
+        "chest",
       ).destroy();
       hero.damageTarget(
         struck.handle,
-        struck.life * 10 + 100,
+        200,
         false,
         false,
-        ATTACK_TYPE_CHAOS,
-        DAMAGE_TYPE_UNIVERSAL,
+        ATTACK_TYPE_NORMAL,
+        DAMAGE_TYPE_MAGIC,
         WEAPON_TYPE_WHOKNOWS,
       );
     });

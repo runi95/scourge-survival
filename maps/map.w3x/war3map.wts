@@ -19079,13 +19079,13 @@ Purchase Coup de Grace
 STRING 3390
 // Items: I0EW (Coup de Grace), Description (Description)
 {
-Quick poisoned spears wear the enemies down, and a dagger from the shadows finishes them: a spear-poisoned enemy the dagger leaves below 40% of its life dies outright.
+Poisoned spears mark the enemies, and a dagger finishes the weakest of them, far harder once it is badly hurt.
 }
 
 STRING 3391
 // Items: I0EW (Coup de Grace), Ubertip (Tooltip - Extended)
 {
-Quick poisoned spears wear the enemies down, and a dagger from the shadows finishes them: a spear-poisoned enemy the dagger leaves below 40% of its life dies outright.
+Poisoned spears mark the enemies, and a dagger finishes the weakest of them, far harder once it is badly hurt.
 }
 
 STRING 3392
@@ -19103,11 +19103,10 @@ Purchase Coup de Grace
 STRING 3394
 // Items: I0EX (Coup de Grace), Ubertip (Tooltip - Extended)
 {
-Throws quick poisoned spears, each at the nearest enemy unit that isn't poisoned yet, slowing it. Every 2 seconds a dagger from the shadows goes to the poisoned enemy with the least of its life left and poisons it too. A spear-poisoned enemy the dagger leaves below 40% of its life dies outright.
+Throws quick poisoned spears at enemy units that aren't poisoned yet, slowing them. Every 2 seconds a poisoned dagger strikes the spear-poisoned enemy with the least of its life left. It hits for triple damage if that leaves the enemy below 40% of its life.
 
-Spear damage: |cffffcc0015|r, |cffffcc00-25%|r movement speed for 2s
-Dagger damage: |cffffcc00100 + 30 every 3s for 9s|r, |cffffcc00-50%|r movement speed
-Executes: spear-poisoned enemies left below |cffffcc0040%|r life by the dagger
+Damage: |cffffcc0015|r (spear), |cffffcc00100 + 30 every 3s for 9s|r (dagger), |cffffcc00+200|r (below 40%)
+Slow: |cffffcc00-25%|r movement speed for 2s (spear), |cffffcc00-50%|r for 9s (dagger)
 Cooldown: |cffffcc000.75s|r (spears), |cffffcc002s|r (dagger)
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
@@ -19117,11 +19116,10 @@ Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (dagger)
 STRING 3395
 // Items: I0EX (Coup de Grace), Description (Description)
 {
-Throws quick poisoned spears, each at the nearest enemy unit that isn't poisoned yet, slowing it. Every 2 seconds a dagger from the shadows goes to the poisoned enemy with the least of its life left and poisons it too. A spear-poisoned enemy the dagger leaves below 40% of its life dies outright.
+Throws quick poisoned spears at enemy units that aren't poisoned yet, slowing them. Every 2 seconds a poisoned dagger strikes the spear-poisoned enemy with the least of its life left. It hits for triple damage if that leaves the enemy below 40% of its life.
 
-Spear damage: |cffffcc0015|r, |cffffcc00-25%|r movement speed for 2s
-Dagger damage: |cffffcc00100 + 30 every 3s for 9s|r, |cffffcc00-50%|r movement speed
-Executes: spear-poisoned enemies left below |cffffcc0040%|r life by the dagger
+Damage: |cffffcc0015|r (spear), |cffffcc00100 + 30 every 3s for 9s|r (dagger), |cffffcc00+200|r (below 40%)
+Slow: |cffffcc00-25%|r movement speed for 2s (spear), |cffffcc00-50%|r for 9s (dagger)
 Cooldown: |cffffcc000.75s|r (spears), |cffffcc002s|r (dagger)
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
