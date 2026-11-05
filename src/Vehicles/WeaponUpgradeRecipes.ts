@@ -200,7 +200,7 @@ export const weaponRecipes = [
   new Recipes.IceCrystal(),
   new Recipes.MountainGiant(),
   new Recipes.ArcherBarracks(),
-  new Recipes.BladeCyclone(),
+  new Recipes.Bladestorm(),
   new Recipes.BarbedHook(),
   new Recipes.BlazingArrows(),
   new Recipes.StokedBlades(),

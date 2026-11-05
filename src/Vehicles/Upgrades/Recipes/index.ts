@@ -195,7 +195,7 @@ export * from "./Haunting";
 export * from "./IceCrystal";
 export * from "./MountainGiant";
 export * from "./ArcherBarracks";
-export * from "./BladeCyclone";
+export * from "./Bladestorm";
 export * from "./BarbedHook";
 export * from "./BlazingArrows";
 export * from "./StokedBlades";

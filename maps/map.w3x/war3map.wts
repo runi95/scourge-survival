@@ -16119,77 +16119,67 @@ Archer Barracks
 }
 
 STRING 3008
-// Items: I0CC (Blade Cyclone), Tip (Tooltip - Basic)
+// Items: I0CC (Bladestorm), Tip (Tooltip - Basic)
 {
-Purchase Blade Cyclone
+Purchase Bladestorm
 }
 
 STRING 3009
-// Items: I0CC (Blade Cyclone), Description (Description)
+// Items: I0CC (Bladestorm), Description (Description)
 {
-Summons a tornado full of knives every 10 seconds that wanders around, tossing enemies into the air and cutting everything around it.
+Your hero whirls into a storm of knives for a few seconds, cutting everything around it and running faster.
 }
 
 STRING 3010
-// Items: I0CC (Blade Cyclone), Ubertip (Tooltip - Extended)
+// Items: I0CC (Bladestorm), Ubertip (Tooltip - Extended)
 {
-Summons a tornado full of knives every 10 seconds that wanders around, tossing enemies into the air and cutting everything around it.
-}
-
-STRING 3011
-// Units: n01H (Blade Cyclone), Name (Name)
-{
-Blade Cyclone
+Your hero whirls into a storm of knives for a few seconds, cutting everything around it and running faster.
 }
 
 STRING 3012
-// Items: I0CD (Blade Cyclone), Tip (Tooltip - Basic)
+// Items: I0CD (Bladestorm), Tip (Tooltip - Basic)
 {
-Purchase Blade Cyclone
+Purchase Bladestorm
 }
 
 STRING 3013
-// Items: I0CD (Blade Cyclone), Ubertip (Tooltip - Extended)
+// Items: I0CD (Bladestorm), Ubertip (Tooltip - Extended)
 {
-Summons a tornado full of knives every 10 seconds that wanders around, tossing enemies into the air and cutting everything around it.
+Every 10 seconds your hero whirls into a bladestorm for 6 seconds. It runs faster, and every 0.75 seconds a fan of knives cuts every enemy unit around it, so it pays to run right through them.
 
-Damage: |cffffcc0040 - 180|r
-Cooldown: |cffffcc0010s|r
-Area of effect: |cffffcc00650|r
-Duration: |cffffcc0010s|r
+Damage: |cffffcc00105|r (fan of knives)
+Movement speed: |cffffcc00+100|r
+Cooldown: |cffffcc0010s|r, |cffffcc000.75s|r (fan of knives)
+Duration: |cffffcc006s|r
+Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3014
-// Items: I0CD (Blade Cyclone), Description (Description)
+// Items: I0CD (Bladestorm), Description (Description)
 {
-Summons a tornado full of knives every 10 seconds that wanders around, tossing enemies into the air and cutting everything around it.
+Every 10 seconds your hero whirls into a bladestorm for 6 seconds. It runs faster, and every 0.75 seconds a fan of knives cuts every enemy unit around it, so it pays to run right through them.
 
-Damage: |cffffcc0040 - 180|r
-Cooldown: |cffffcc0010s|r
-Area of effect: |cffffcc00650|r
-Duration: |cffffcc0010s|r
+Damage: |cffffcc00105|r (fan of knives)
+Movement speed: |cffffcc00+100|r
+Cooldown: |cffffcc0010s|r, |cffffcc000.75s|r (fan of knives)
+Duration: |cffffcc006s|r
+Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3015
-// Items: I0CC (Blade Cyclone), Name (Name)
+// Items: I0CC (Bladestorm), Name (Name)
 {
-Blade Cyclone
-}
-
-STRING 3016
-// Abilities: A04L (Blade Cyclone Damage), Name (Name)
-{
-Blade Cyclone Damage
+Bladestorm
 }
 
 STRING 3017
-// Items: I0CD (Blade Cyclone), Name (Name)
+// Items: I0CD (Bladestorm), Name (Name)
 {
-Blade Cyclone
+Bladestorm
 }
 
 STRING 3018
