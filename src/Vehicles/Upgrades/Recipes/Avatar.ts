@@ -7,21 +7,24 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
 interface Form {
-  // Seconds since the last Avatar began, and since the last slam
-  since: number;
+  // Which slam of the build-up is next, and seconds until it
   slam: number;
+  left: number;
+  // Avatar slams left
+  avatarSlams: number;
   // The hero's own scale while it is an Avatar
   scale: number | undefined;
   effect: Effect | undefined;
   timer: Timer;
 }
 
-// Every 3 seconds a thunder clap (A03Z: 60 within 250, slowed 3 s) around the
-// hero when an enemy ground unit is within 300. Every 16 seconds the hero is
-// an Avatar for 8 s, twice its size: then every second a clap (A05N: 100
-// within 500, slowed 3 s) when an enemy ground unit is within 550
+// A thunder clap (A03Z: 60 within 250, slowed 3 s) around the hero after 8
+// seconds, then after 6, 5, 4, 3, 2 and 1.5, ever more often. At 30 seconds
+// the hero is an Avatar for 5 s, twice its size: a clap (A05N: 300 within 500,
+// slowed 3 s) every second. Then it starts over. The build-up waits while no
+// enemy ground unit is within 800
 export class Avatar extends WeaponUpgradeRecipe {
-  public readonly cooldown = 16;
+  public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I076");
   public readonly merchantItemTypeId = FourCC("I077");
   public readonly recipe: number[] = [FourCC("I05C"), FourCC("I05C")];
@@ -30,6 +33,9 @@ export class Avatar extends WeaponUpgradeRecipe {
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly clapAbilityId: number = FourCC("A03Z");
   private readonly avatarClapAbilityId: number = FourCC("A05N");
+  // Seconds from each slam of the build-up to the next; the last one leads
+  // to the Avatar at 30 seconds
+  private readonly buildUp: number[] = [6, 5, 4, 3, 2, 1.5, 0.5];
 
   public onAcquire(
     vehicle: Vehicle,
@@ -39,42 +45,66 @@ export class Avatar extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const form: Form = {
-      since: 0,
       slam: 0,
+      left: this.cooldown,
+      avatarSlams: 0,
       scale: undefined,
       effect: undefined,
       timer: TimerUtils.newTimer(),
     };
     this.forms.set(itemId, form);
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
+    const startCooldown = (seconds: number) => {
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        seconds,
+      );
+    };
+    startCooldown(this.cooldown);
 
-    form.timer.start(0.5, true, () => {
+    form.timer.start(0.1, true, () => {
       const hero = vehicle.unit;
-      form.since += 0.5;
-      form.slam += 0.5;
-      if (form.since >= this.cooldown) {
-        form.since = 0;
-        hero.startAbilityCooldown(
-          weaponDummyAbilityIds[weaponIndex],
-          this.cooldown,
-        );
-        this.grow(form, hero);
-      } else if (form.since >= 8 && form.scale != null) {
-        this.shrink(form, hero);
+      form.left -= 0.1;
+      if (form.left > 0.01) return;
+
+      if (form.avatarSlams > 0) {
+        form.avatarSlams--;
+        this.clap(hero, owner, this.avatarClapAbilityId);
+        if (form.avatarSlams > 0) {
+          form.left = 1;
+          startCooldown(1);
+          return;
+        }
+        // The last Avatar slam: a second later it starts over
+        form.slam = 0;
+        form.left = 1 + this.cooldown;
+        const shrink = TimerUtils.newTimer();
+        shrink.start(1, false, () => {
+          TimerUtils.releaseTimer(shrink);
+          if (form.scale != null) this.shrink(form, vehicle.unit);
+          if (this.forms.get(itemId) === form) startCooldown(this.cooldown);
+        });
+        return;
       }
 
-      const avatar = form.scale != null;
-      if (form.slam < (avatar ? 1 : 3)) return;
-      if (!this.enemiesWithin(owner, hero, avatar ? 550 : 300)) return;
-      form.slam = 0;
+      if (!this.enemiesWithin(owner, hero, 800)) {
+        form.left = 0;
+        return;
+      }
 
-      const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
-      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-      dummy.addAbility(avatar ? this.avatarClapAbilityId : this.clapAbilityId);
-      dummy.issueImmediateOrder("thunderclap");
+      if (form.slam < this.buildUp.length) {
+        this.clap(hero, owner, this.clapAbilityId);
+        form.left = this.buildUp[form.slam];
+        form.slam++;
+        startCooldown(form.left);
+        return;
+      }
+
+      // 30 seconds in
+      this.grow(form, hero);
+      this.clap(hero, owner, this.avatarClapAbilityId);
+      form.avatarSlams = 4;
+      form.left = 1;
+      startCooldown(1);
     });
   }
 
@@ -90,6 +120,13 @@ export class Avatar extends WeaponUpgradeRecipe {
     if (form == null) return;
     TimerUtils.releaseTimer(form.timer);
     if (form.scale != null) this.shrink(form, vehicle.unit);
+  }
+
+  private clap(hero: Unit, owner: MapPlayer, abilityId: number) {
+    const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
+    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
+    dummy.addAbility(abilityId);
+    dummy.issueImmediateOrder("thunderclap");
   }
 
   private grow(form: Form, hero: Unit) {
