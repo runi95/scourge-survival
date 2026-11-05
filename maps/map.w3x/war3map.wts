@@ -7793,13 +7793,13 @@ Purchase Blast Furnace
 STRING 1924
 // Items: I056 (Blast Furnace), Description (Description)
 {
-Spawns a Pocket Factory every 60 seconds that burns every enemy unit around it. Its Clockwerk Goblins are on fire too.
+Your hero's flames burn hotter and wider with every load of coal goblins bring it from their factory.
 }
 
 STRING 1925
 // Items: I056 (Blast Furnace), Ubertip (Tooltip - Extended)
 {
-Spawns a Pocket Factory every 60 seconds that burns every enemy unit around it. Its Clockwerk Goblins are on fire too.
+Your hero's flames burn hotter and wider with every load of coal goblins bring it from their factory.
 }
 
 STRING 1926
@@ -7817,27 +7817,27 @@ Purchase Blast Furnace
 STRING 1928
 // Items: I057 (Blast Furnace), Ubertip (Tooltip - Extended)
 {
-Spawns a Pocket Factory every 60 seconds that burns every enemy unit around it. Its Clockwerk Goblins are on fire too.
+Engulfs your hero in flames that burn every enemy unit close to it. Every 40 seconds goblins set up a Pocket Factory nearby, and every 4 seconds it sends a goblin running to your hero with a load of coal. Every load makes the flames burn hotter and reach farther for 15 seconds, up to 6 loads. A goblin destroyed on its way explodes.
 
-Damage: |cffffcc008 (attack) + 12/s (burn) + 60 (explosion)|r
-Cooldown: |cffffcc0060s (factory) + 5s (goblin)|r
-Area of effect (factory): |cffffcc00300|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00normal (attack) + spell (burn, explosion)|r
-Health: |cffffcc00600 (factory) + 125 (goblin)|r
+Damage: |cffffcc0020|r per second, |cffffcc00+8|r per load (flames), |cffffcc0060|r (explosion)
+Area of effect: |cffffcc00220|r, |cffffcc00+15|r per load
+Cooldown: |cffffcc0040s|r (factory), |cffffcc004s|r (goblin)
+Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (explosion)
+Damage type: |cffffcc00spell|r
+Health: |cffffcc00600|r (factory), |cffffcc00125|r (goblin)
 }
 
 STRING 1929
 // Items: I057 (Blast Furnace), Description (Description)
 {
-Spawns a Pocket Factory every 60 seconds that burns every enemy unit around it. Its Clockwerk Goblins are on fire too.
+Engulfs your hero in flames that burn every enemy unit close to it. Every 40 seconds goblins set up a Pocket Factory nearby, and every 4 seconds it sends a goblin running to your hero with a load of coal. Every load makes the flames burn hotter and reach farther for 15 seconds, up to 6 loads. A goblin destroyed on its way explodes.
 
-Damage: |cffffcc008 (attack) + 12/s (burn) + 60 (explosion)|r
-Cooldown: |cffffcc0060s (factory) + 5s (goblin)|r
-Area of effect (factory): |cffffcc00300|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00normal (attack) + spell (burn, explosion)|r
-Health: |cffffcc00600 (factory) + 125 (goblin)|r
+Damage: |cffffcc0020|r per second, |cffffcc00+8|r per load (flames), |cffffcc0060|r (explosion)
+Area of effect: |cffffcc00220|r, |cffffcc00+15|r per load
+Cooldown: |cffffcc0040s|r (factory), |cffffcc004s|r (goblin)
+Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (explosion)
+Damage type: |cffffcc00spell|r
+Health: |cffffcc00600|r (factory), |cffffcc00125|r (goblin)
 }
 
 STRING 1930
@@ -7853,19 +7853,13 @@ Blast Furnace Immolation
 }
 
 STRING 1933
-// Units: n011 (Burning Clockwerk Goblin), Name (Name)
+// Units: n011 (Stoker Goblin), Name (Name)
 {
-Burning Clockwerk Goblin
+Stoker Goblin
 }
 
 STRING 1934
 // Items: I057 (Blast Furnace), Name (Name)
-{
-Blast Furnace
-}
-
-STRING 1935
-// Abilities: A03W (Blast Furnace), Name (Name)
 {
 Blast Furnace
 }
