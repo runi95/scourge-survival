@@ -10,15 +10,17 @@ const MULT = Math.PI / 180;
 interface Run {
   x: number;
   y: number;
-  // Distance run since the last throw, and which way
-  distance: number;
+  // How far its legs have taken it from where it last threw, and which way it
+  // was last heading
+  dx: number;
+  dy: number;
   radians: number;
   timers: Timer[];
 }
 
-// Every 4 seconds 2 javelins, one more per 125 run since the last throw, up to
-// 10, fanned out 60 degrees the way the hero was running (or facing): 1200 a
-// second for 800, 220 to every enemy within 70 of their line
+// Every 4 seconds 2 javelins, one more per 200 the hero has got from where it
+// last threw, up to 10, fanned out 60 degrees the way it was running (or facing):
+// 1200 a second for 800, 220 to every enemy within 70 of their line
 export class Momentum extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I084");
@@ -37,7 +39,8 @@ export class Momentum extends WeaponUpgradeRecipe {
     const run: Run = {
       x: vehicle.unit.x,
       y: vehicle.unit.y,
-      distance: 0,
+      dx: 0,
+      dy: 0,
       radians: vehicle.unit.facing * MULT,
       timers: [],
     };
@@ -54,7 +57,8 @@ export class Momentum extends WeaponUpgradeRecipe {
       if (moved < 1) return;
       // Moved by something else than its legs
       if (moved > 100) return;
-      run.distance += moved;
+      run.dx += dx;
+      run.dy += dy;
       run.radians = Atan2(dy, dx);
     });
 
@@ -65,10 +69,12 @@ export class Momentum extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      const javelins = Math.min(10, 2 + Math.floor(run.distance / 125));
+      const distance = Math.sqrt(run.dx * run.dx + run.dy * run.dy);
+      const javelins = Math.min(10, 2 + Math.floor(distance / 200));
       // Facing somewhere else since it stopped
-      const radians = run.distance < 125 ? hero.facing * MULT : run.radians;
-      run.distance = 0;
+      const radians = distance < 200 ? hero.facing * MULT : run.radians;
+      run.dx = 0;
+      run.dy = 0;
       this.fling(hero, owner, radians, javelins);
     });
     run.timers.push(pace, throws);
