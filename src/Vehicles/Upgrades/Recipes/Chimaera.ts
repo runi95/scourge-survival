@@ -7,6 +7,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
+const MULT = Math.PI / 180;
+
 interface Beast {
   unit: Unit;
   // Seconds of venom left on every enemy spat on
@@ -14,12 +16,12 @@ interface Beast {
   timers: Timer[];
 }
 
-// A Chimaera (e009, invulnerable) flies by the hero. Every second its venom head
-// spits (u02S: 25, poison A05S: 10 a second for 4 s, -25% movement speed) at a
-// random enemy within 700 of it, one without venom if there is any. Every 3
-// seconds its fire head breathes at the nearest enemy with venom within 800, for
-// 800 (1200 a second): 50 to every enemy within 100 of the line, 150 if it has
-// venom, which burns away
+// A Chimaera (e009, invulnerable) flies by the hero, 300 from it on a side set by
+// its weapon slot. Every second its venom head spits (u02S: 25, poison A05S: 10 a
+// second for 4 s, -25% movement speed) at a random enemy within 700 of it, one
+// without venom if there is any. Every 3 seconds its fire head breathes at the
+// nearest enemy with venom within 800, for 800 (1200 a second): 50 to every enemy
+// within 100 of the line, 150 if it has venom, which burns away
 export class Chimaera extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0DW");
@@ -45,11 +47,16 @@ export class Chimaera extends WeaponUpgradeRecipe {
     };
     this.beasts.set(itemId, beast);
 
+    // Its own spot by the hero, so that several don't fly on top of each other
+    const radians = 60 * weaponIndex * MULT;
+    const offsetX = 300 * Math.cos(radians);
+    const offsetY = 300 * Math.sin(radians);
     const follow = TimerUtils.newTimer();
     follow.start(0.5, true, () => {
-      const { x, y } = vehicle.unit;
+      const x = vehicle.unit.x + offsetX;
+      const y = vehicle.unit.y + offsetY;
       const d = (x - beast.unit.x) ** 2 + (y - beast.unit.y) ** 2;
-      if (d > 200 * 200) beast.unit.issueOrderAt("move", x, y);
+      if (d > 100 * 100) beast.unit.issueOrderAt("move", x, y);
     });
 
     const spits = TimerUtils.newTimer();
