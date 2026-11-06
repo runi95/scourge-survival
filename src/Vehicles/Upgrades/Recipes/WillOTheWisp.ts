@@ -1,9 +1,9 @@
 import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 interface Wisp {
@@ -13,10 +13,9 @@ interface Wisp {
   timers: Timer[];
 }
 
-// A wisp (n023): 45 a second to every enemy within 250 of it. Every 1.5 seconds
-// a spear (u01S: 15, poison A045) at the enemy within 800 of the hero nearest
-// the wisp, other than the one it clings to. The wisp flies to the speared
-// enemy at 500 a second, or back to the hero with no enemy in range
+// A wisp (n023, with A05R: -25% movement speed within 250): 55 a second to every
+// enemy within 250 of it. Every 1.5 seconds it flies at 500 a second to a random
+// enemy within 800 of the hero, or back to the hero with none
 export class WillOTheWisp extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I0D0");
@@ -25,7 +24,6 @@ export class WillOTheWisp extends WeaponUpgradeRecipe {
 
   private readonly wisps = new Map<number, Wisp>();
   private readonly wispUnitId: number = FourCC("n023");
-  private readonly spearUnitId: number = FourCC("u01S");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -80,7 +78,7 @@ export class WillOTheWisp extends WeaponUpgradeRecipe {
         ).destroy();
         vehicle.unit.damageTarget(
           u.handle,
-          45,
+          55,
           false,
           false,
           ATTACK_TYPE_NORMAL,
@@ -92,28 +90,15 @@ export class WillOTheWisp extends WeaponUpgradeRecipe {
       at.destroy();
     });
 
-    const spears = TimerUtils.newTimer();
-    spears.start(this.cooldown, true, () => {
-      const target = this.nearestToWisp(vehicle.unit, owner, wisp);
-      if (target == null) {
-        if (wisp.prey != null && !wisp.prey.isAlive()) wisp.prey = undefined;
-        return;
-      }
+    const hop = TimerUtils.newTimer();
+    hop.start(this.cooldown, true, () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      const spear = Unit.create(
-        owner,
-        this.spearUnitId,
-        vehicle.unit.x,
-        vehicle.unit.y,
-      );
-      spear.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
-      spear.issueTargetOrder("attack", target);
-      wisp.prey = target;
+      wisp.prey = this.randomEnemy(vehicle.unit, owner);
     });
-    wisp.timers.push(flit, burn, spears);
+    wisp.timers.push(flit, burn, hop);
   }
 
   public onDrop(
@@ -131,31 +116,19 @@ export class WillOTheWisp extends WeaponUpgradeRecipe {
     wisp.unit.destroy();
   }
 
-  private nearestToWisp(
-    hero: Unit,
-    owner: MapPlayer,
-    wisp: Wisp,
-  ): Unit | undefined {
-    let target: Unit | undefined;
-    let nearest = 0;
-    let only: Unit | undefined;
+  private randomEnemy(hero: Unit, owner: MapPlayer): Unit | undefined {
+    const enemies: Unit[] = [];
     const grp = Group.fromRange(800, hero.point);
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      only = u;
-      if (u === wisp.prey) return;
 
-      const d = (u.x - wisp.unit.x) ** 2 + (u.y - wisp.unit.y) ** 2;
-      if (target == null || d < nearest) {
-        target = u;
-        nearest = d;
-      }
+      enemies.push(u);
     });
     grp.destroy();
-    // A lone enemy keeps it
-    return target ?? only;
+    if (enemies.length === 0) return undefined;
+    return enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
   }
 }

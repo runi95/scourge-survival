@@ -16893,13 +16893,13 @@ Purchase Will-o'-the-Wisp
 STRING 3110
 // Items: I0D0 (Will-o'-the-Wisp), Description (Description)
 {
-A flame burns everything around it and flits to whichever enemy your hero's poisoned spear just hit.
+A poisonous flame flits from enemy to enemy, burning and slowing everything around it.
 }
 
 STRING 3111
 // Items: I0D0 (Will-o'-the-Wisp), Ubertip (Tooltip - Extended)
 {
-A flame burns everything around it and flits to whichever enemy your hero's poisoned spear just hit.
+A poisonous flame flits from enemy to enemy, burning and slowing everything around it.
 }
 
 STRING 3112
@@ -16917,29 +16917,29 @@ Purchase Will-o'-the-Wisp
 STRING 3114
 // Items: I0D1 (Will-o'-the-Wisp), Ubertip (Tooltip - Extended)
 {
-A will-o'-the-wisp burns every enemy unit around it. Every 1.5 seconds your hero throws a poisoned spear at the enemy unit nearest the wisp, slowing it, and the wisp flits over to the speared enemy and clings to it until the next spear. With no enemy in range it comes back to your hero.
+A will-o'-the-wisp flits from enemy to enemy around your hero, burning every enemy unit near it. Its poisonous fumes slow them. With no enemy around it comes back to your hero.
 
-Damage: |cffffcc0045|r per second (flames), |cffffcc0015|r (spear)
-Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc001.5s|r
+Damage: |cffffcc0055|r per second
+Slow: |cffffcc00-25% movement speed|r
+Cooldown: |cffffcc001.5s|r (flit)
 Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r around the wisp
+Area of effect: |cffffcc00250|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r (flames), |cffffcc00piercing|r (spear)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3115
 // Items: I0D1 (Will-o'-the-Wisp), Description (Description)
 {
-A will-o'-the-wisp burns every enemy unit around it. Every 1.5 seconds your hero throws a poisoned spear at the enemy unit nearest the wisp, slowing it, and the wisp flits over to the speared enemy and clings to it until the next spear. With no enemy in range it comes back to your hero.
+A will-o'-the-wisp flits from enemy to enemy around your hero, burning every enemy unit near it. Its poisonous fumes slow them. With no enemy around it comes back to your hero.
 
-Damage: |cffffcc0045|r per second (flames), |cffffcc0015|r (spear)
-Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc001.5s|r
+Damage: |cffffcc0055|r per second
+Slow: |cffffcc00-25% movement speed|r
+Cooldown: |cffffcc001.5s|r (flit)
 Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r around the wisp
+Area of effect: |cffffcc00250|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r (flames), |cffffcc00piercing|r (spear)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3116
@@ -20256,5 +20256,11 @@ STRING 3637
 // Abilities: A05O (Thermal Shock Chill), EditorSuffix (Editor Suffix)
 {
 (Slow)
+}
+
+STRING 3638
+// Abilities: A05R (Will-o'-the-Wisp Fumes), Name (Name)
+{
+Will-o'-the-Wisp Fumes
 }
 
