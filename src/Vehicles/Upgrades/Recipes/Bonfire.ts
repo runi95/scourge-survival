@@ -137,7 +137,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
         ).destroy();
         hero.damageTarget(
           u.handle,
-          10 + 25 * fire.stage,
+          7 + 15 * fire.stage,
           false,
           false,
           ATTACK_TYPE_NORMAL,
