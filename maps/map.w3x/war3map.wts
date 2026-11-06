@@ -18243,13 +18243,13 @@ Purchase Bushwhack
 STRING 3284
 // Items: I0E6 (Bushwhack), Description (Description)
 {
-Treants disguised as trees take root next to your hero. When an enemy comes near, a dagger strikes it from the branches and the tree wakes up.
+Treants disguised as trees take root next to your hero, up to 5. When an enemy comes near, a dagger strikes it from the branches and the tree wakes up.
 }
 
 STRING 3285
 // Items: I0E6 (Bushwhack), Ubertip (Tooltip - Extended)
 {
-Treants disguised as trees take root next to your hero. When an enemy comes near, a dagger strikes it from the branches and the tree wakes up.
+Treants disguised as trees take root next to your hero, up to 5. When an enemy comes near, a dagger strikes it from the branches and the tree wakes up.
 }
 
 STRING 3286
@@ -18267,7 +18267,7 @@ Purchase Bushwhack
 STRING 3288
 // Items: I0E7 (Bushwhack), Ubertip (Tooltip - Extended)
 {
-Every 3 seconds a sleeping Treant takes root next to your hero, disguised as a tree, up to 5. When an enemy ground unit comes near one it wakes up: a poisoned dagger strikes the enemy from the branches, hurting and slowing it, and the Treant fights by your side for 15 seconds.
+Every 3 seconds a sleeping Treant takes root next to your hero, disguised as a tree. At most 5 can wait at a time, and the number on the item shows how many do; with 5 set no more take root until one has woken. When an enemy ground unit comes near one it wakes up: a poisoned dagger strikes the enemy from the branches, hurting and slowing it, and the Treant fights by your side for 15 seconds.
 
 Damage: |cffffcc00250 + 30 every 3s for 9s|r (dagger), |cffffcc0041 - 43|r (Treant)
 Slow: |cffffcc00-50% movement speed for 9s|r
@@ -18281,7 +18281,7 @@ Damage type: |cffffcc00spell|r (dagger), |cffffcc00normal|r (Treant)
 STRING 3289
 // Items: I0E7 (Bushwhack), Description (Description)
 {
-Every 3 seconds a sleeping Treant takes root next to your hero, disguised as a tree, up to 5. When an enemy ground unit comes near one it wakes up: a poisoned dagger strikes the enemy from the branches, hurting and slowing it, and the Treant fights by your side for 15 seconds.
+Every 3 seconds a sleeping Treant takes root next to your hero, disguised as a tree. At most 5 can wait at a time, and the number on the item shows how many do; with 5 set no more take root until one has woken. When an enemy ground unit comes near one it wakes up: a poisoned dagger strikes the enemy from the branches, hurting and slowing it, and the Treant fights by your side for 15 seconds.
 
 Damage: |cffffcc00250 + 30 every 3s for 9s|r (dagger), |cffffcc0041 - 43|r (Treant)
 Slow: |cffffcc00-50% movement speed for 9s|r

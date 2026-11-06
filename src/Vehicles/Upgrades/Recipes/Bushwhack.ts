@@ -22,9 +22,10 @@ interface Grove {
 }
 
 // Every 3 seconds a sleeper (a tree effect) on walkable ground 150 from the
-// hero, a third of a turn on from the last, up to 5 (the oldest goes). 1.5 s
-// later the nearest enemy ground unit within 300 wakes it: a dagger (A05E: 250 + 30 every 3s for 9s, -50% movement)
-// at that enemy, and a Treant (e003: 42, 15 s) in its place
+// hero, a third of a turn on from the last, unless 5 are set; the item's charges
+// show how many are. 1.5 s later the nearest enemy ground unit within 300 wakes
+// it: a dagger (A05E: 250 + 30 every 3s for 9s, -50% movement) at that enemy, and
+// a Treant (e003: 42, 15 s) in its place
 export class Bushwhack extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0E6");
@@ -39,22 +40,23 @@ export class Bushwhack extends WeaponUpgradeRecipe {
   public onAcquire(
     vehicle: Vehicle,
     owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
     weaponIndex: number,
   ): void {
     const grove: Grove = { sleepers: [], timers: [] };
     this.groves.set(itemId, grove);
+    item.charges = 0;
 
     let turn = 0;
     const plant = TimerUtils.newTimer();
     plant.start(this.cooldown, true, () => {
+      if (grove.sleepers.length >= 5) return;
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      if (grove.sleepers.length >= 5) this.remove(grove.sleepers.shift());
       turn = (turn + 120) % 360;
       let x = hero.x;
       let y = hero.y;
@@ -70,12 +72,13 @@ export class Bushwhack extends WeaponUpgradeRecipe {
         y,
       ).destroy();
       const tree = Effect.create(
-        "Doodads/Ashenvale/Plants/AshenCanopyTree/AshenCanopyTree0.mdl",
+        "Doodads/Barrens/Plants/Barrens_TreeDoodad/Barrens_TreeDoodad0.mdl",
         x,
         y,
       );
-      tree.scale = 0.5;
+      tree.scale = 0.6;
       grove.sleepers.push({ tree, x, y, drowsy: 1.5 });
+      item.charges = grove.sleepers.length;
     });
 
     const watch = TimerUtils.newTimer();
@@ -87,6 +90,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
         const prey = this.nearest(owner, sleeper);
         if (prey == null) continue;
         grove.sleepers.splice(i, 1);
+        item.charges = grove.sleepers.length;
         this.wake(owner, sleeper, prey);
       }
     });
@@ -96,7 +100,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
   public onDrop(
     _vehicle: Vehicle,
     _owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
     _weaponIndex: number,
   ): void {
@@ -106,6 +110,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
     for (const t of grove.timers) TimerUtils.releaseTimer(t);
     for (const sleeper of grove.sleepers) this.remove(sleeper);
     grove.sleepers.length = 0;
+    item.charges = 0;
   }
 
   private remove(sleeper: Sleeper) {
