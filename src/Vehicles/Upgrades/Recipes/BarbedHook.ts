@@ -7,9 +7,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// A barbed spear flies at the farthest enemy within 800 and hooks it, and its
-// chain reels the enemy back to the hero. The hooked enemy is cut on the hook,
-// and every enemy it is dragged through is cut and slowed
 export class BarbedHook extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0CE");
@@ -114,7 +111,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
     spear: Effect,
     chain: lightning,
   ): void {
-    this.cut(owner, hooked, 200);
+    this.cut(owner, hooked, 150);
     const distance = Math.sqrt(
       (hooked.x - hero.x) ** 2 + (hooked.y - hero.y) ** 2,
     );
@@ -157,7 +154,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
         if (cut.has(u.id)) return;
 
         cut.add(u.id);
-        this.cut(owner, u, 150);
+        this.cut(owner, u, 90);
       });
       grp.destroy();
     });

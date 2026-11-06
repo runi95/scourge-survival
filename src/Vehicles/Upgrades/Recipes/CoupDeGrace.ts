@@ -13,12 +13,6 @@ interface Hunt {
   timers: Timer[];
 }
 
-// Every 0.75 seconds a poisoned spear (u01S: 15, -25% movement for 2s) at the
-// nearest enemy within 600 that no spear has poisoned yet (else the nearest).
-// Every 2 seconds a poisoned dagger (A047: 100 + 30 every 3s for 9s, -50%
-// movement) at the spear-poisoned enemy within 600 with the lowest share of
-// its life (else the nearest enemy); a spear-poisoned enemy the dagger leaves
-// below 40% of its life takes 200 more
 export class CoupDeGrace extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0EW");
@@ -129,7 +123,7 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
       ).destroy();
       hero.damageTarget(
         struck.handle,
-        200,
+        150,
         false,
         false,
         ATTACK_TYPE_NORMAL,

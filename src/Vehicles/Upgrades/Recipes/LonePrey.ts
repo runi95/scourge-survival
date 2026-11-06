@@ -7,9 +7,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every second the hero shoots a poisoned arrow (A05B: 40 + 15 every 3s for 9s,
-// -50% move fading) at a random enemy within 800. An enemy with no other enemy
-// within 300 takes 50% more (A05C: 60 + 22.5 every 3s)
 export class LonePrey extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0DK");

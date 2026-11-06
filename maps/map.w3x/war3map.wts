@@ -20240,12 +20240,6 @@ STRING 3634
 Wicker Man Roots
 }
 
-STRING 3635
-// Units: u02R (Deadwood Branch), Name (Name)
-{
-Deadwood Branch
-}
-
 STRING 3636
 // Doodads: D002 (Mist), Name (Name)
 {
@@ -20280,5 +20274,29 @@ STRING 3641
 // Items: I0DX (Chimaera), Name (Name)
 {
 Chimaera
+}
+
+STRING 3642
+// Units: e002 (Corrupted Treant), Name (Name)
+{
+Corrupted Treant
+}
+
+STRING 3643
+// Units: u02R (Branch), EditorSuffix (Name - Editor Suffix)
+{
+(Deadwood)
+}
+
+STRING 3644
+// Units: u02R (Branch), Name (Name)
+{
+Branch
+}
+
+STRING 3645
+// Units: e002 (Corrupted Treant), EditorSuffix (Name - Editor Suffix)
+{
+(Deadwood)
 }
 

@@ -20,9 +20,6 @@ interface Grove {
   timers: Timer[];
 }
 
-// Every 10 seconds 2 Treants (e003: 42, 300 life). Every 1.25 seconds each one
-// hurls a branch (u02R: 40, poison A045) at the nearest enemy within 600 of it
-// and is 10% smaller. After 6 branches it falls apart
 export class Deadwood extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0EK");
@@ -30,7 +27,7 @@ export class Deadwood extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I05N"), FourCC("I05O")];
 
   private readonly groves = new Map<number, Grove>();
-  private readonly treantUnitId: number = FourCC("e003");
+  private readonly treantUnitId: number = FourCC("e002");
   private readonly branchUnitId: number = FourCC("u02R");
 
   public onAcquire(
