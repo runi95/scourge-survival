@@ -18,7 +18,7 @@ interface Run {
 
 // Every 4 seconds 2 javelins, one more per 125 run since the last throw, up to
 // 10, fanned out 60 degrees the way the hero was running (or facing): 1200 a
-// second for 800, 180 to every enemy within 70 of their line
+// second for 800, 220 to every enemy within 70 of their line
 export class Momentum extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I084");
@@ -145,7 +145,7 @@ export class Momentum extends WeaponUpgradeRecipe {
         if (!hit.unit.isAlive()) continue;
         hero.damageTarget(
           hit.unit.handle,
-          180,
+          220,
           false,
           false,
           ATTACK_TYPE_PIERCE,

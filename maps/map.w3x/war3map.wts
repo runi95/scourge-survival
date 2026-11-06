@@ -11221,7 +11221,7 @@ STRING 2389
 {
 Every 4 seconds your hero flings javelins the way it was running, straight through every enemy unit in their way. The farther it has run since the last throw, the more javelins it flings: a full volley takes almost all 4 seconds of running. Standing still it throws 2 the way it faces.
 
-Damage: |cffffcc00180|r per javelin
+Damage: |cffffcc00220|r per javelin
 Javelins: |cffffcc002|r, |cffffcc00+1|r per 125 run, up to |cffffcc0010|r
 Cooldown: |cffffcc004s|r
 Range: |cffffcc00800|r
@@ -11234,7 +11234,7 @@ STRING 2390
 {
 Every 4 seconds your hero flings javelins the way it was running, straight through every enemy unit in their way. The farther it has run since the last throw, the more javelins it flings: a full volley takes almost all 4 seconds of running. Standing still it throws 2 the way it faces.
 
-Damage: |cffffcc00180|r per javelin
+Damage: |cffffcc00220|r per javelin
 Javelins: |cffffcc002|r, |cffffcc00+1|r per 125 run, up to |cffffcc0010|r
 Cooldown: |cffffcc004s|r
 Range: |cffffcc00800|r
