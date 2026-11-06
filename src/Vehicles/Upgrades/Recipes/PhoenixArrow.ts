@@ -3,13 +3,14 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every 2 seconds an arrow (120, 1200 a second) at the enemy with the least
-// life within 800. If it kills, it flies on from there to the enemy with the
-// least life within 600 of it for 40 more, up to 10 times
+// Every 0.4 seconds an arrow (35, 1200 a second) at a random enemy within 800.
+// If it kills, it flies on from there to a random enemy within 600 of it for 15
+// more, up to 10 times
 export class PhoenixArrow extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 0.4;
   public readonly itemTypeId = FourCC("I0E0");
   public readonly merchantItemTypeId = FourCC("I0E1");
   public readonly recipe: number[] = [FourCC("I04P"), FourCC("I04P")];
@@ -27,13 +28,13 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, () => {
       const hero = vehicle.unit;
-      const target = this.weakest(owner, hero.x, hero.y, 800);
+      const target = this.randomEnemy(owner, hero.x, hero.y, 800);
       if (target == null) return;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.fly(hero, owner, hero.x, hero.y, target, 120, 0);
+      this.fly(hero, owner, hero.x, hero.y, target, 35, 0);
     });
   }
 
@@ -49,13 +50,13 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  private weakest(
+  private randomEnemy(
     owner: MapPlayer,
     x: number,
     y: number,
     range: number,
   ): Unit | undefined {
-    let weakest: Unit | undefined;
+    const enemies: Unit[] = [];
     const at = Point.create(x, y);
     const grp = Group.fromRange(range, at);
     grp.for((u) => {
@@ -63,13 +64,13 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
       if (!u.isVisible(owner)) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (weakest != null && u.life >= weakest.life) return;
 
-      weakest = u;
+      enemies.push(u);
     });
     grp.destroy();
     at.destroy();
-    return weakest;
+    if (enemies.length === 0) return undefined;
+    return enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
   }
 
   private fly(
@@ -120,9 +121,9 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
         ax,
         ay,
       ).destroy();
-      const next = this.weakest(owner, ax, ay, 600);
+      const next = this.randomEnemy(owner, ax, ay, 600);
       if (next == null) return;
-      this.fly(hero, owner, ax, ay, next, damage + 40, rebirths + 1);
+      this.fly(hero, owner, ax, ay, next, damage + 15, rebirths + 1);
     });
   }
 }

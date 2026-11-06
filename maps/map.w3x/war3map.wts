@@ -18049,13 +18049,13 @@ Purchase Phoenix Arrow
 STRING 3259
 // Items: I0E0 (Phoenix Arrow), Description (Description)
 {
-A burning arrow at the weakest enemy. If it kills, it is reborn from the ashes and flies on, hotter than before.
+A stream of burning arrows at random enemies. One that kills is reborn from the ashes and flies on, hotter than before.
 }
 
 STRING 3260
 // Items: I0E0 (Phoenix Arrow), Ubertip (Tooltip - Extended)
 {
-A burning arrow at the weakest enemy. If it kills, it is reborn from the ashes and flies on, hotter than before.
+A stream of burning arrows at random enemies. One that kills is reborn from the ashes and flies on, hotter than before.
 }
 
 STRING 3261
@@ -18073,11 +18073,11 @@ Purchase Phoenix Arrow
 STRING 3263
 // Items: I0E1 (Phoenix Arrow), Ubertip (Tooltip - Extended)
 {
-Every 2 seconds your hero looses a phoenix arrow at the enemy unit with the least life within range. If it kills, the phoenix is reborn from the ashes and flies on to the enemy unit with the least life near where it fell, hitting harder, for as long as it keeps killing.
+Your hero looses a stream of phoenix arrows at random enemy units within range. An arrow that kills is reborn from the ashes and flies on to a random enemy unit near where it fell, hitting harder, for as long as it keeps killing.
 
-Damage: |cffffcc00120|r, |cffffcc00+40|r per rebirth
+Damage: |cffffcc0035|r, |cffffcc00+15|r per rebirth
 Rebirths: up to |cffffcc0010|r
-Cooldown: |cffffcc002s|r
+Cooldown: |cffffcc000.4s|r
 Range: |cffffcc00800|r, |cffffcc00600|r (rebirth)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -18086,11 +18086,11 @@ Damage type: |cffffcc00spell|r
 STRING 3264
 // Items: I0E1 (Phoenix Arrow), Description (Description)
 {
-Every 2 seconds your hero looses a phoenix arrow at the enemy unit with the least life within range. If it kills, the phoenix is reborn from the ashes and flies on to the enemy unit with the least life near where it fell, hitting harder, for as long as it keeps killing.
+Your hero looses a stream of phoenix arrows at random enemy units within range. An arrow that kills is reborn from the ashes and flies on to a random enemy unit near where it fell, hitting harder, for as long as it keeps killing.
 
-Damage: |cffffcc00120|r, |cffffcc00+40|r per rebirth
+Damage: |cffffcc0035|r, |cffffcc00+15|r per rebirth
 Rebirths: up to |cffffcc0010|r
-Cooldown: |cffffcc002s|r
+Cooldown: |cffffcc000.4s|r
 Range: |cffffcc00800|r, |cffffcc00600|r (rebirth)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
