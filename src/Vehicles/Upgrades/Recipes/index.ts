@@ -223,7 +223,7 @@ export * from "./Earthbind";
 export * from "./RootedTreants";
 export * from "./Wildseed";
 export * from "./PowderKeg";
-export * from "./MarshGas";
+export * from "./Chimaera";
 export * from "./Fever";
 export * from "./PhoenixArrow";
 export * from "./FunnelCloud";

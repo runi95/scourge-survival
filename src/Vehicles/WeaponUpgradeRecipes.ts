@@ -228,7 +228,7 @@ export const weaponRecipes = [
   new Recipes.RootedTreants(),
   new Recipes.Wildseed(),
   new Recipes.PowderKeg(),
-  new Recipes.MarshGas(),
+  new Recipes.Chimaera(),
   new Recipes.Fever(),
   new Recipes.PhoenixArrow(),
   new Recipes.FunnelCloud(),
