@@ -127,6 +127,14 @@ export class Avatar extends WeaponUpgradeRecipe {
     dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     dummy.addAbility(abilityId);
     dummy.issueImmediateOrder("thunderclap");
+    // The dummy has no model to show the ability's own art on
+    const effect = Effect.create(
+      "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
+      hero.x,
+      hero.y,
+    );
+    if (abilityId === this.avatarClapAbilityId) effect.scale = 2;
+    effect.destroy();
   }
 
   private grow(form: Form, hero: Unit) {
