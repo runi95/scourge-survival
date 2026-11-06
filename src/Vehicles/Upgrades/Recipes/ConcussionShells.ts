@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -65,6 +65,11 @@ export class ConcussionShells extends WeaponUpgradeRecipe {
             dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
             dummy.addAbility(this.abilityId);
             dummy.issueImmediateOrder("thunderclap");
+            Effect.create(
+              "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
+              at.x,
+              at.y,
+            ).destroy();
           }
         });
       }

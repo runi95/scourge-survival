@@ -76,6 +76,11 @@ export class Firewater extends WeaponUpgradeRecipe {
       dummy.addAbility(this.clapAbilityId);
       dummy.issueImmediateOrder("thunderclap");
       Effect.create(
+        "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
+        hero.x,
+        hero.y,
+      ).destroy();
+      Effect.create(
         "Abilities/Spells/Other/StrongDrink/BrewmasterMissile.mdl",
         hero.x,
         hero.y,

@@ -56,6 +56,11 @@ export class FrozenEcho extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.clapAbilityId);
       dummy.issueImmediateOrder("thunderclap");
+      Effect.create(
+        "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
+        x,
+        y,
+      ).destroy();
       this.echo(hero, owner, x, y);
     });
   }

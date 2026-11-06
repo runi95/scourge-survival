@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -60,6 +60,11 @@ export class MountainKing extends WeaponUpgradeRecipe {
         dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
         dummy.addAbility(this.ability2Id);
         dummy.issueImmediateOrder("thunderclap");
+        Effect.create(
+          "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
+          hx,
+          hy,
+        ).destroy();
       }
     };
 

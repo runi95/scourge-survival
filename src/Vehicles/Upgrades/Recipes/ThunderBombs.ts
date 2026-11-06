@@ -66,6 +66,11 @@ export class ThunderBombs extends WeaponUpgradeRecipe {
           dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
           dummy.addAbility(this.abilityId);
           dummy.issueImmediateOrder("thunderclap");
+          Effect.create(
+            "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
+            target.x,
+            target.y,
+          ).destroy();
         }
       }
     };
