@@ -22,7 +22,7 @@ interface Storm {
   timer: Timer;
 }
 
-// Every 7 seconds a storm full of whipping vines settles on the largest group
+// Every 30 seconds a storm full of whipping vines settles on the largest group
 // of enemy ground units within 800 and stays there for 6 seconds. Every enemy
 // ground unit within 400 of its eye, and every one walking in later, is caught
 // by the vines and held in the winds: lifted off its feet, it circles the eye
@@ -30,7 +30,7 @@ interface Storm {
 // can't move or fight and is strangled for 80 a second. When the storm dies
 // down it lets go of them all in a heap at its eye
 export class StranglingWinds extends WeaponUpgradeRecipe {
-  public readonly cooldown = 7;
+  public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0EA");
   public readonly merchantItemTypeId = FourCC("I0EB");
   public readonly recipe: number[] = [FourCC("I00X"), FourCC("I05P")];

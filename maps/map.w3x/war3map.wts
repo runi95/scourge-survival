@@ -18389,10 +18389,10 @@ Purchase Strangling Winds
 STRING 3304
 // Items: I0EB (Strangling Winds), Ubertip (Tooltip - Extended)
 {
-Every 7 seconds a storm full of whipping vines settles on the largest group of enemy ground units nearby and stays there for 6 seconds. Every enemy ground unit around its eye, and every one walking in later, is caught by the vines and held in the winds: lifted off its feet, it circles the eye ever closer, can't move or fight and is strangled. When the storm dies down it drops them all in a heap at its eye.
+Every 30 seconds a storm full of whipping vines settles on the largest group of enemy ground units nearby and stays there for 6 seconds. Every enemy ground unit around its eye, and every one walking in later, is caught by the vines and held in the winds: lifted off its feet, it circles the eye ever closer, can't move or fight and is strangled. When the storm dies down it drops them all in a heap at its eye.
 
 Damage: |cffffcc0080 per second|r (every enemy held)
-Cooldown: |cffffcc007s|r
+Cooldown: |cffffcc0030s|r
 Duration: |cffffcc006s|r
 Range: |cffffcc00800|r
 Area of effect: |cffffcc00400|r
@@ -18403,10 +18403,10 @@ Damage type: |cffffcc00spell|r
 STRING 3305
 // Items: I0EB (Strangling Winds), Description (Description)
 {
-Every 7 seconds a storm full of whipping vines settles on the largest group of enemy ground units nearby and stays there for 6 seconds. Every enemy ground unit around its eye, and every one walking in later, is caught by the vines and held in the winds: lifted off its feet, it circles the eye ever closer, can't move or fight and is strangled. When the storm dies down it drops them all in a heap at its eye.
+Every 30 seconds a storm full of whipping vines settles on the largest group of enemy ground units nearby and stays there for 6 seconds. Every enemy ground unit around its eye, and every one walking in later, is caught by the vines and held in the winds: lifted off its feet, it circles the eye ever closer, can't move or fight and is strangled. When the storm dies down it drops them all in a heap at its eye.
 
 Damage: |cffffcc0080 per second|r (every enemy held)
-Cooldown: |cffffcc007s|r
+Cooldown: |cffffcc0030s|r
 Duration: |cffffcc006s|r
 Range: |cffffcc00800|r
 Area of effect: |cffffcc00400|r
