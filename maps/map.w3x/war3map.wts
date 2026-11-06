@@ -11195,13 +11195,13 @@ Purchase Momentum
 STRING 2385
 // Items: I084 (Momentum), Description (Description)
 {
-The farther your hero has run since its last throw, the more javelins its momentum flings the way it was running.
+The farther your hero has got from where it last threw, the more javelins its momentum flings the way it was running.
 }
 
 STRING 2386
 // Items: I084 (Momentum), Ubertip (Tooltip - Extended)
 {
-The farther your hero has run since its last throw, the more javelins its momentum flings the way it was running.
+The farther your hero has got from where it last threw, the more javelins its momentum flings the way it was running.
 }
 
 STRING 2387
@@ -11219,10 +11219,10 @@ Purchase Momentum
 STRING 2389
 // Items: I085 (Momentum), Ubertip (Tooltip - Extended)
 {
-Every 4 seconds your hero flings javelins the way it was running, straight through every enemy unit in their way. The farther it has run since the last throw, the more javelins it flings: a full volley takes almost all 4 seconds of running. Standing still it throws 2 the way it faces.
+Every 4 seconds your hero flings javelins the way it was running, straight through every enemy unit in their way. The farther it has got from where it last threw, the more javelins it flings. Only real ground covered counts: running back and forth or in circles doesn't. A full volley takes a long straight run, and a fast hero gets there sooner. Standing still it throws 2 the way it faces.
 
 Damage: |cffffcc00220|r per javelin
-Javelins: |cffffcc002|r, |cffffcc00+1|r per 125 run, up to |cffffcc0010|r
+Javelins: |cffffcc002|r, |cffffcc00+1|r per 200 from the last throw, up to |cffffcc0010|r
 Cooldown: |cffffcc004s|r
 Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
@@ -11232,10 +11232,10 @@ Damage type: |cffffcc00piercing|r
 STRING 2390
 // Items: I085 (Momentum), Description (Description)
 {
-Every 4 seconds your hero flings javelins the way it was running, straight through every enemy unit in their way. The farther it has run since the last throw, the more javelins it flings: a full volley takes almost all 4 seconds of running. Standing still it throws 2 the way it faces.
+Every 4 seconds your hero flings javelins the way it was running, straight through every enemy unit in their way. The farther it has got from where it last threw, the more javelins it flings. Only real ground covered counts: running back and forth or in circles doesn't. A full volley takes a long straight run, and a fast hero gets there sooner. Standing still it throws 2 the way it faces.
 
 Damage: |cffffcc00220|r per javelin
-Javelins: |cffffcc002|r, |cffffcc00+1|r per 125 run, up to |cffffcc0010|r
+Javelins: |cffffcc002|r, |cffffcc00+1|r per 200 from the last throw, up to |cffffcc0010|r
 Cooldown: |cffffcc004s|r
 Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
@@ -17933,7 +17933,7 @@ A two-headed Chimaera flies by your hero. One head spits venom that slows and po
 }
 
 STRING 3245
-// Items: I0DW (Chimaera), Name (Name)
+// Units: e009 (Chimaera), Name (Name)
 {
 Chimaera
 }
@@ -17973,7 +17973,7 @@ Damage type: |cffffcc00piercing|r (venom), |cffffcc00spell|r (fire)
 }
 
 STRING 3249
-// Items: I0DX (Chimaera), Name (Name)
+// Items: I0DW (Chimaera), Name (Name)
 {
 Chimaera
 }
@@ -20277,7 +20277,7 @@ Chimaera Spit
 }
 
 STRING 3641
-// Units: e009 (Chimaera), Name (Name)
+// Items: I0DX (Chimaera), Name (Name)
 {
 Chimaera
 }
