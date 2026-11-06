@@ -6,9 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every 0.4 seconds an arrow (35, 1200 a second) at a random enemy within 800.
-// If it kills, it flies on from there to a random enemy within 600 of it for 15
-// more, up to 10 times
 export class PhoenixArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.4;
   public readonly itemTypeId = FourCC("I0E0");
@@ -28,13 +25,13 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, () => {
       const hero = vehicle.unit;
-      const target = this.randomEnemy(owner, hero.x, hero.y, 800);
+      const target = this.randomEnemy(owner, hero.x, hero.y);
       if (target == null) return;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.fly(hero, owner, hero.x, hero.y, target, 35, 0);
+      this.fly(hero, owner, hero.x, hero.y, target);
     });
   }
 
@@ -54,11 +51,10 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     owner: MapPlayer,
     x: number,
     y: number,
-    range: number,
   ): Unit | undefined {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
+    const grp = Group.fromRange(800, at);
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
@@ -79,8 +75,6 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     x: number,
     y: number,
     target: Unit,
-    damage: number,
-    rebirths: number,
   ) {
     const missile = Effect.create(
       "Abilities/Weapons/PhoenixMissile/Phoenix_Missile.mdl",
@@ -106,14 +100,14 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
       if (!target.isAlive()) return;
       hero.damageTarget(
         target.handle,
-        damage,
+        15,
         false,
         false,
         ATTACK_TYPE_NORMAL,
         DAMAGE_TYPE_MAGIC,
         WEAPON_TYPE_WHOKNOWS,
       );
-      if (target.isAlive() || rebirths >= 10) return;
+      if (target.isAlive()) return;
 
       // Reborn from the ashes
       Effect.create(
@@ -121,9 +115,9 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
         ax,
         ay,
       ).destroy();
-      const next = this.randomEnemy(owner, ax, ay, 600);
+      const next = this.randomEnemy(owner, ax, ay);
       if (next == null) return;
-      this.fly(hero, owner, ax, ay, next, damage + 15, rebirths + 1);
+      this.fly(hero, owner, ax, ay, next);
     });
   }
 }
