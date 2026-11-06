@@ -116,6 +116,7 @@ export class Pounce extends WeaponUpgradeRecipe {
     const sx = wolf.x;
     const sy = wolf.y;
     wolf.setAnimation("attack");
+    wolf.queueAnimation("stand");
     let step = 0;
     const t = TimerUtils.newTimer();
     t.start(0.05, true, () => {

@@ -142,6 +142,7 @@ export class Chimaera extends WeaponUpgradeRecipe {
     const sa = Math.sin(radians);
     beast.unit.setFacingEx(radians * bj_RADTODEG);
     beast.unit.setAnimation("attack");
+    beast.unit.queueAnimation("stand");
 
     const hits: { unit: Unit; step: number }[] = [];
     for (const u of this.enemiesAround(owner, beast.unit, 800)) {

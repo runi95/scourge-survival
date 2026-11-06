@@ -64,6 +64,7 @@ export class Wingshot extends WeaponUpgradeRecipe {
         const unit = Unit.create(owner, this.treantUnitTypeId, x, y);
         unit.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
         unit.setAnimation("birth");
+        unit.queueAnimation("stand");
         hunt.treants.push(unit);
       }
     };
@@ -82,6 +83,7 @@ export class Wingshot extends WeaponUpgradeRecipe {
         const prey = this.nearestOnTheGround(owner, hunt, treant);
         if (prey == null) continue;
         treant.setAnimation("attack");
+        treant.queueAnimation("stand");
         this.toss(hunt, prey);
         this.shoot(vehicle.unit, prey, 90);
       }

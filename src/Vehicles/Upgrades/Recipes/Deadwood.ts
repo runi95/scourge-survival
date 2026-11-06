@@ -55,6 +55,7 @@ export class Deadwood extends WeaponUpgradeRecipe {
         const y = hero.y + 150 * Math.sin(radians);
         const unit = Unit.create(owner, this.treantUnitId, x, y);
         unit.setAnimation("birth");
+        unit.queueAnimation("stand");
         grove.trees.push({
           unit,
           branches: 6,
