@@ -185,7 +185,7 @@ export * from "./NovaMine";
 export * from "./ClingingSwarm";
 export * from "./CreepingShadow";
 export * from "./DeathRay";
-export * from "./Gibbet";
+export * from "./Bonestitch";
 export * from "./ShadowSpire";
 export * from "./ShadowVolley";
 export * from "./MeatWagon";

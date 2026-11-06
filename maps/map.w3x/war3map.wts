@@ -15479,65 +15479,71 @@ Death Ray
 }
 
 STRING 2927
-// Items: I0BS (Gibbet), Tip (Tooltip - Basic)
+// Items: I0BS (Bonestitch), Tip (Tooltip - Basic)
 {
-Purchase Gibbet
+Purchase Bonestitch
 }
 
 STRING 2928
-// Items: I0BS (Gibbet), Description (Description)
+// Items: I0BS (Bonestitch), Description (Description)
 {
-Spikes string enemies up in the air, and shadow bolts keep them hanging there.
+Shadow bolts curse the enemies one by one, and spikes stitch every cursed enemy together, tearing through whatever stands between them.
 }
 
 STRING 2929
-// Items: I0BS (Gibbet), Ubertip (Tooltip - Extended)
+// Items: I0BS (Bonestitch), Ubertip (Tooltip - Extended)
 {
-Spikes string enemies up in the air, and shadow bolts keep them hanging there.
+Shadow bolts curse the enemies one by one, and spikes stitch every cursed enemy together, tearing through whatever stands between them.
 }
 
 STRING 2930
-// Items: I0BS (Gibbet), Name (Name)
+// Items: I0BS (Bonestitch), Name (Name)
 {
-Gibbet
+Bonestitch
 }
 
 STRING 2931
-// Items: I0BT (Gibbet), Tip (Tooltip - Basic)
+// Items: I0BT (Bonestitch), Tip (Tooltip - Basic)
 {
-Purchase Gibbet
+Purchase Bonestitch
 }
 
 STRING 2932
-// Items: I0BT (Gibbet), Ubertip (Tooltip - Extended)
+// Items: I0BT (Bonestitch), Ubertip (Tooltip - Extended)
 {
-Every 3 seconds spikes run through the ground towards the nearest enemy ground unit. Every enemy ground unit they reach is hurt and strung up in the air, helpless. While an enemy hangs there your hero fires shadow bolts at it twice a second, cursing it like your Shadow Bolts do, and every bolt keeps it up longer. With nobody hanging, a bolt goes to the nearest enemy unit every 1.5 seconds.
+Every second your hero fires a shadow bolt at a random enemy unit in range, one that isn't cursed yet if it can. Every curse makes the next bolts hit that enemy harder. Every 3 seconds spikes leave your hero and run from one cursed enemy ground unit to the next, nearest first, hurting and stunning every enemy ground unit along the seam. The more cursed an enemy is, the more the spikes hurt it.
 
-Damage: |cffffcc00120|r (spikes), |cffffcc0038 - 42|r (bolt)
-Hanging: |cffffcc001.5s|r, |cffffcc00+0.5s|r per bolt, up to |cffffcc005s|r, then not again for |cffffcc005s|r
-Cooldown: |cffffcc003s|r (spikes), |cffffcc000.5s|r (bolts)
-Range: |cffffcc00800|r (spikes), |cffffcc00600|r (bolts)
-Targets: |cffffcc00ground only!|r (spikes), |cffffcc00air & ground|r (bolts)
-Damage type: |cffffcc00spell|r (spikes), |cffffcc00magic|r (bolts)
+Damage: |cffffcc0038 - 42|r, |cffffcc00+10%|r per curse (bolt), |cffffcc0090|r, |cffffcc00+10%|r per curse (spikes)
+Curses: up to |cffffcc0010|r
+Cursed enemies stitched: up to |cffffcc006|r
+Stun duration: |cffffcc001s|r
+Cooldown: |cffffcc001s|r (bolt), |cffffcc003s|r (spikes)
+Range: |cffffcc00600|r (bolt), |cffffcc00800|r (spikes)
+Area of effect: |cffffcc00110|r around the seam
+Targets: |cffffcc00air & ground|r (bolt), |cffffcc00ground only!|r (spikes)
+Damage type: |cffffcc00magic|r
 }
 
 STRING 2933
-// Items: I0BT (Gibbet), Description (Description)
+// Items: I0BT (Bonestitch), Description (Description)
 {
-Every 3 seconds spikes run through the ground towards the nearest enemy ground unit. Every enemy ground unit they reach is hurt and strung up in the air, helpless. While an enemy hangs there your hero fires shadow bolts at it twice a second, cursing it like your Shadow Bolts do, and every bolt keeps it up longer. With nobody hanging, a bolt goes to the nearest enemy unit every 1.5 seconds.
+Every second your hero fires a shadow bolt at a random enemy unit in range, one that isn't cursed yet if it can. Every curse makes the next bolts hit that enemy harder. Every 3 seconds spikes leave your hero and run from one cursed enemy ground unit to the next, nearest first, hurting and stunning every enemy ground unit along the seam. The more cursed an enemy is, the more the spikes hurt it.
 
-Damage: |cffffcc00120|r (spikes), |cffffcc0038 - 42|r (bolt)
-Hanging: |cffffcc001.5s|r, |cffffcc00+0.5s|r per bolt, up to |cffffcc005s|r, then not again for |cffffcc005s|r
-Cooldown: |cffffcc003s|r (spikes), |cffffcc000.5s|r (bolts)
-Range: |cffffcc00800|r (spikes), |cffffcc00600|r (bolts)
-Targets: |cffffcc00ground only!|r (spikes), |cffffcc00air & ground|r (bolts)
-Damage type: |cffffcc00spell|r (spikes), |cffffcc00magic|r (bolts)
+Damage: |cffffcc0038 - 42|r, |cffffcc00+10%|r per curse (bolt), |cffffcc0090|r, |cffffcc00+10%|r per curse (spikes)
+Curses: up to |cffffcc0010|r
+Cursed enemies stitched: up to |cffffcc006|r
+Stun duration: |cffffcc001s|r
+Cooldown: |cffffcc001s|r (bolt), |cffffcc003s|r (spikes)
+Range: |cffffcc00600|r (bolt), |cffffcc00800|r (spikes)
+Area of effect: |cffffcc00110|r around the seam
+Targets: |cffffcc00air & ground|r (bolt), |cffffcc00ground only!|r (spikes)
+Damage type: |cffffcc00magic|r
 }
 
 STRING 2934
-// Items: I0BT (Gibbet), Name (Name)
+// Items: I0BT (Bonestitch), Name (Name)
 {
-Gibbet
+Bonestitch
 }
 
 STRING 2935
