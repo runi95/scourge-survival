@@ -248,5 +248,5 @@ export const weaponRecipes = [
   new Recipes.Joyride(),
   new Recipes.CoupDeGrace(),
   new Recipes.Warden(),
-  new Recipes.Torchwood(),
+  new Recipes.Wingshot(),
 ];

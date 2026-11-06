@@ -19189,67 +19189,69 @@ Warden
 }
 
 STRING 3405
-// Items: I0F0 (Torchwood), Tip (Tooltip - Basic)
+// Items: I0F0 (Wingshot), Tip (Tooltip - Basic)
 {
-Purchase Torchwood
+Purchase Wingshot
 }
 
 STRING 3406
-// Items: I0F0 (Torchwood), Description (Description)
+// Items: I0F0 (Wingshot), Description (Description)
 {
-Your hero's searing arrows set its own Treants alight. A lit Treant burns everything around it until it burns up, and bursts in flames when it falls.
+Treants throw the enemies they fight high into the air, and your hero shoots them on the wing with searing arrows.
 }
 
 STRING 3407
-// Items: I0F0 (Torchwood), Ubertip (Tooltip - Extended)
+// Items: I0F0 (Wingshot), Ubertip (Tooltip - Extended)
 {
-Your hero's searing arrows set its own Treants alight. A lit Treant burns everything around it until it burns up, and bursts in flames when it falls.
+Treants throw the enemies they fight high into the air, and your hero shoots them on the wing with searing arrows.
 }
 
 STRING 3408
-// Items: I0F0 (Torchwood), Name (Name)
+// Items: I0F0 (Wingshot), Name (Name)
 {
-Torchwood
+Wingshot
 }
 
 STRING 3409
-// Items: I0F1 (Torchwood), Tip (Tooltip - Basic)
+// Items: I0F1 (Wingshot), Tip (Tooltip - Basic)
 {
-Purchase Torchwood
+Purchase Wingshot
 }
 
 STRING 3410
-// Items: I0F1 (Torchwood), Ubertip (Tooltip - Extended)
+// Items: I0F1 (Wingshot), Ubertip (Tooltip - Extended)
 {
-Summons 2 Treants every 15 seconds that fight by your side. Every 3 seconds your hero's searing arrow lights the Treant with the most enemy units around it. A lit Treant burns every enemy unit around it and slowly burns up itself. When it falls it bursts in flames, hurting every enemy unit around it.
+Every 15 seconds 2 Treants join your hero. Every 2 seconds each of them throws the nearest enemy ground unit high into the air, and your hero looses a searing arrow at it before it comes down. It is stunned until it lands. Your hero's other arrows only go for enemies that fly.
 
-Damage: |cffffcc0041 - 43|r (Treant), |cffffcc0020|r per second (burn), |cffffcc0060|r (burst)
-Cooldown: |cffffcc0015s|r (Treants), |cffffcc003s|r (arrow)
-Area of effect: |cffffcc00200|r (burn), |cffffcc00250|r (burst)
-Health: |cffffcc00300|r, |cffffcc00-30|r per second when lit
-Duration: |cffffcc0015s|r
-Targets: |cffffcc00air & ground|r (fire), |cffffcc00ground only!|r (Treant)
-Damage type: |cffffcc00normal|r (Treant), |cffffcc00spell|r (fire)
+Damage: |cffffcc0090|r (thrown enemy), |cffffcc0040|r (flying enemy), |cffffcc0041 - 43|r (Treant)
+Stun duration: |cffffcc001.1s|r
+Cooldown: |cffffcc0015s|r (Treants), |cffffcc002s|r (throw), |cffffcc001.5s|r (flying enemy)
+Area of effect: |cffffcc00200|r (throw)
+Range: |cffffcc00800|r (flying enemy)
+Treants: |cffffcc00300|r health, |cffffcc0015s|r
+Targets: |cffffcc00ground only!|r (throw, Treant), |cffffcc00air only!|r (other arrows)
+Damage type: |cffffcc00piercing|r (arrow), |cffffcc00normal|r (Treant)
 }
 
 STRING 3411
-// Items: I0F1 (Torchwood), Description (Description)
+// Items: I0F1 (Wingshot), Description (Description)
 {
-Summons 2 Treants every 15 seconds that fight by your side. Every 3 seconds your hero's searing arrow lights the Treant with the most enemy units around it. A lit Treant burns every enemy unit around it and slowly burns up itself. When it falls it bursts in flames, hurting every enemy unit around it.
+Every 15 seconds 2 Treants join your hero. Every 2 seconds each of them throws the nearest enemy ground unit high into the air, and your hero looses a searing arrow at it before it comes down. It is stunned until it lands. Your hero's other arrows only go for enemies that fly.
 
-Damage: |cffffcc0041 - 43|r (Treant), |cffffcc0020|r per second (burn), |cffffcc0060|r (burst)
-Cooldown: |cffffcc0015s|r (Treants), |cffffcc003s|r (arrow)
-Area of effect: |cffffcc00200|r (burn), |cffffcc00250|r (burst)
-Health: |cffffcc00300|r, |cffffcc00-30|r per second when lit
-Duration: |cffffcc0015s|r
-Targets: |cffffcc00air & ground|r (fire), |cffffcc00ground only!|r (Treant)
-Damage type: |cffffcc00normal|r (Treant), |cffffcc00spell|r (fire)
+Damage: |cffffcc0090|r (thrown enemy), |cffffcc0040|r (flying enemy), |cffffcc0041 - 43|r (Treant)
+Stun duration: |cffffcc001.1s|r
+Cooldown: |cffffcc0015s|r (Treants), |cffffcc002s|r (throw), |cffffcc001.5s|r (flying enemy)
+Area of effect: |cffffcc00200|r (throw)
+Range: |cffffcc00800|r (flying enemy)
+Treants: |cffffcc00300|r health, |cffffcc0015s|r
+Targets: |cffffcc00ground only!|r (throw, Treant), |cffffcc00air only!|r (other arrows)
+Damage type: |cffffcc00piercing|r (arrow), |cffffcc00normal|r (Treant)
 }
 
 STRING 3412
-// Items: I0F1 (Torchwood), Name (Name)
+// Items: I0F1 (Wingshot), Name (Name)
 {
-Torchwood
+Wingshot
 }
 
 STRING 3414
