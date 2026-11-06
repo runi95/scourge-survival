@@ -17553,12 +17553,12 @@ Purchase Lone Prey
 }
 
 STRING 3196
-// Items: I0DL (Lone Prey), Ubertip (Tooltip - Extended)
+// Items: I0DL (shop), Ubertip (Tooltip - Extended)
 {
 Every second your hero shoots a poisoned arrow at a random enemy unit within range. The poison keeps hurting and slowing it. An enemy unit with no other enemy unit near it takes 50% more damage from both.
 
-Damage: |cffffcc0080|r, |cffffcc00120|r (no enemy near)
-Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc0045|r (no enemy near), |cffffcc00-50%|r movement speed (fading)
+Damage: |cffffcc0040|r, |cffffcc0060|r (no enemy near)
+Poison: |cffffcc0015 every 3s for 9s|r, |cffffcc0022.5|r (no enemy near), |cffffcc00-50%|r movement speed (fading)
 Near: within |cffffcc00300|r
 Cooldown: |cffffcc001s|r
 Range: |cffffcc00800|r
@@ -17567,12 +17567,12 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 3197
-// Items: I0DL (Lone Prey), Description (Description)
+// Items: I0DL (shop), Description (Description)
 {
 Every second your hero shoots a poisoned arrow at a random enemy unit within range. The poison keeps hurting and slowing it. An enemy unit with no other enemy unit near it takes 50% more damage from both.
 
-Damage: |cffffcc0080|r, |cffffcc00120|r (no enemy near)
-Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc0045|r (no enemy near), |cffffcc00-50%|r movement speed (fading)
+Damage: |cffffcc0040|r, |cffffcc0060|r (no enemy near)
+Poison: |cffffcc0015 every 3s for 9s|r, |cffffcc0022.5|r (no enemy near), |cffffcc00-50%|r movement speed (fading)
 Near: within |cffffcc00300|r
 Cooldown: |cffffcc001s|r
 Range: |cffffcc00800|r
