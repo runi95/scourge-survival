@@ -74,7 +74,7 @@ export * from "./NerubianAmbush";
 export * from "./Tripwire";
 export * from "./NerubianTower";
 export * from "./DragonWhelpForge";
-export * from "./BlastFurnace";
+export * from "./Bonfire";
 export * from "./HeatSeekers";
 export * from "./SteamRockets";
 export * from "./CloudSeeders";

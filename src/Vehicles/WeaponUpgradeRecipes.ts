@@ -79,7 +79,7 @@ export const weaponRecipes = [
   new Recipes.Tripwire(),
   new Recipes.NerubianTower(),
   new Recipes.DragonWhelpForge(),
-  new Recipes.BlastFurnace(),
+  new Recipes.Bonfire(),
   new Recipes.HeatSeekers(),
   new Recipes.SteamRockets(),
   new Recipes.CloudSeeders(),

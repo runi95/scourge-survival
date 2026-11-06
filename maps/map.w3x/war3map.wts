@@ -7785,65 +7785,59 @@ Dragon Whelp Forge
 }
 
 STRING 1923
-// Items: I056 (Blast Furnace), Tip (Tooltip - Basic)
+// Items: I056 (Bonfire), Tip (Tooltip - Basic)
 {
-Purchase Blast Furnace
+Purchase Bonfire
 }
 
 STRING 1924
-// Items: I056 (Blast Furnace), Description (Description)
+// Items: I056 (Bonfire), Description (Description)
 {
-Your hero's flames burn hotter and wider with every load of coal goblins bring it from their factory.
+Goblins light a bonfire next to your hero that burns every enemy around it. Stay close to stoke it: it grows bigger, hotter and wider.
 }
 
 STRING 1925
-// Items: I056 (Blast Furnace), Ubertip (Tooltip - Extended)
+// Items: I056 (Bonfire), Ubertip (Tooltip - Extended)
 {
-Your hero's flames burn hotter and wider with every load of coal goblins bring it from their factory.
-}
-
-STRING 1926
-// Units: n012 (Blast Furnace), Name (Name)
-{
-Blast Furnace
+Goblins light a bonfire next to your hero that burns every enemy around it. Stay close to stoke it: it grows bigger, hotter and wider.
 }
 
 STRING 1927
-// Items: I057 (Blast Furnace), Tip (Tooltip - Basic)
+// Items: I057 (Bonfire), Tip (Tooltip - Basic)
 {
-Purchase Blast Furnace
+Purchase Bonfire
 }
 
 STRING 1928
-// Items: I057 (Blast Furnace), Ubertip (Tooltip - Extended)
+// Items: I057 (Bonfire), Ubertip (Tooltip - Extended)
 {
-Engulfs your hero in flames that burn every enemy unit close to it. Every 40 seconds goblins set up a Pocket Factory nearby, and every 4 seconds it sends a goblin running to your hero with a load of coal. Every load makes the flames burn hotter and reach farther for 15 seconds, up to 6 loads. A goblin destroyed on its way explodes.
+Every 30 seconds goblins light a bonfire next to your hero, and the last one goes out. It burns every enemy unit around it. While your hero stays close it stokes the fire, which grows bigger, burns hotter and reaches farther every second. Left alone, it dies down again.
 
-Damage: |cffffcc0020|r per second, |cffffcc00+8|r per load (flames), |cffffcc0060|r (explosion)
-Area of effect: |cffffcc00220|r, |cffffcc00+15|r per load
-Cooldown: |cffffcc0040s|r (factory), |cffffcc004s|r (goblin)
-Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (explosion)
+Damage: |cffffcc0020|r per second, |cffffcc00+3|r per second of stoking, up to |cffffcc0050|r
+Area of effect: |cffffcc00250|r, |cffffcc00+5|r per second of stoking, up to |cffffcc00300|r
+Stoking range: |cffffcc00350|r
+Cooldown: |cffffcc0030s|r
+Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
-Health: |cffffcc00600|r (factory), |cffffcc00125|r (goblin)
 }
 
 STRING 1929
-// Items: I057 (Blast Furnace), Description (Description)
+// Items: I057 (Bonfire), Description (Description)
 {
-Engulfs your hero in flames that burn every enemy unit close to it. Every 40 seconds goblins set up a Pocket Factory nearby, and every 4 seconds it sends a goblin running to your hero with a load of coal. Every load makes the flames burn hotter and reach farther for 15 seconds, up to 6 loads. A goblin destroyed on its way explodes.
+Every 30 seconds goblins light a bonfire next to your hero, and the last one goes out. It burns every enemy unit around it. While your hero stays close it stokes the fire, which grows bigger, burns hotter and reaches farther every second. Left alone, it dies down again.
 
-Damage: |cffffcc0020|r per second, |cffffcc00+8|r per load (flames), |cffffcc0060|r (explosion)
-Area of effect: |cffffcc00220|r, |cffffcc00+15|r per load
-Cooldown: |cffffcc0040s|r (factory), |cffffcc004s|r (goblin)
-Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (explosion)
+Damage: |cffffcc0020|r per second, |cffffcc00+3|r per second of stoking, up to |cffffcc0050|r
+Area of effect: |cffffcc00250|r, |cffffcc00+5|r per second of stoking, up to |cffffcc00300|r
+Stoking range: |cffffcc00350|r
+Cooldown: |cffffcc0030s|r
+Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
-Health: |cffffcc00600|r (factory), |cffffcc00125|r (goblin)
 }
 
 STRING 1930
-// Items: I056 (Blast Furnace), Name (Name)
+// Items: I056 (Bonfire), Name (Name)
 {
-Blast Furnace
+Bonfire
 }
 
 STRING 1931
@@ -7852,16 +7846,10 @@ STRING 1931
 Blast Furnace Immolation
 }
 
-STRING 1933
-// Units: n011 (Stoker Goblin), Name (Name)
-{
-Stoker Goblin
-}
-
 STRING 1934
-// Items: I057 (Blast Furnace), Name (Name)
+// Items: I057 (Bonfire), Name (Name)
 {
-Blast Furnace
+Bonfire
 }
 
 STRING 1936
