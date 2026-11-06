@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -49,6 +49,11 @@ export class TremorMine extends WeaponUpgradeRecipe {
         dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
         dummy.addAbility(this.abilityId);
         dummy.issueImmediateOrder("stomp");
+        Effect.create(
+          "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+          hx,
+          hy,
+        ).destroy();
       }
     });
   }

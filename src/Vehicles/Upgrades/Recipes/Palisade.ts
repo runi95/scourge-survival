@@ -72,6 +72,11 @@ export class Palisade extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.warStompAbilityId);
       dummy.issueImmediateOrder("stomp");
+      Effect.create(
+        "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+        x,
+        y,
+      ).destroy();
 
       const stayed = x === fort.lastX && y === fort.lastY;
       fort.height = stayed ? Math.min(3, fort.height + 1) : 1;

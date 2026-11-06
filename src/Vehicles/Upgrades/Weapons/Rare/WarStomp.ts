@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
@@ -64,6 +64,11 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.warStompAbilityId);
       dummy.issueImmediateOrder("stomp");
+      Effect.create(
+        "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+        x,
+        y,
+      ).destroy();
     });
   }
 

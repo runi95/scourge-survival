@@ -71,6 +71,11 @@ export class SeismicCharges extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.warStompAbilityId);
       dummy.issueImmediateOrder("stomp");
+      Effect.create(
+        "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+        hero.x,
+        hero.y,
+      ).destroy();
       while (field.charges.length > 0) {
         this.blow(hero, owner, field.charges.shift());
       }

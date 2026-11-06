@@ -83,6 +83,11 @@ export class Piledriver extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.poundAbilityId);
       dummy.issueImmediateOrder("stomp");
+      Effect.create(
+        "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+        x,
+        y,
+      ).destroy();
     });
 
     const t = TimerUtils.newTimer();

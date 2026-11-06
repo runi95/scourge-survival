@@ -127,6 +127,11 @@ export class TremorLines extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.warStompAbilityId);
       dummy.issueImmediateOrder("stomp");
+      Effect.create(
+        "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+        hero.x,
+        hero.y,
+      ).destroy();
       for (const line of ropes.lines) {
         const { x, y } = line.netted;
         Effect.create(
