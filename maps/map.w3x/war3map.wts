@@ -7793,13 +7793,13 @@ Purchase Bonfire
 STRING 1924
 // Items: I056 (Bonfire), Description (Description)
 {
-Goblins light a bonfire next to your hero that burns every enemy around it. Stay close to stoke it: it grows bigger, hotter and wider.
+Goblins build a bonfire next to your hero. Stay close and it catches fire, then every 5 seconds grows bigger and hotter, turning from red to orange to blue.
 }
 
 STRING 1925
 // Items: I056 (Bonfire), Ubertip (Tooltip - Extended)
 {
-Goblins light a bonfire next to your hero that burns every enemy around it. Stay close to stoke it: it grows bigger, hotter and wider.
+Goblins build a bonfire next to your hero. Stay close and it catches fire, then every 5 seconds grows bigger and hotter, turning from red to orange to blue.
 }
 
 STRING 1927
@@ -7811,12 +7811,12 @@ Purchase Bonfire
 STRING 1928
 // Items: I057 (Bonfire), Ubertip (Tooltip - Extended)
 {
-Every 30 seconds goblins light a bonfire next to your hero, and the last one goes out. It burns every enemy unit around it. While your hero stays close it stokes the fire, which grows bigger, burns hotter and reaches farther every second. Left alone, it dies down again.
+Goblins build an unlit bonfire next to your hero. If your hero is close 5 seconds later it catches fire with a red flame and burns every enemy unit around it. If your hero is close another 5 seconds later it grows and burns orange, and 5 seconds after that it grows and burns blue. A stage your hero misses is tried again 5 seconds later. At its hottest it burns for 10 seconds, then goes out and goblins build the next one. A bonfire your hero misses 3 times in a row goes out early.
 
-Damage: |cffffcc0020|r per second, |cffffcc00+3|r per second of stoking, up to |cffffcc0050|r
-Area of effect: |cffffcc00250|r, |cffffcc00+5|r per second of stoking, up to |cffffcc00300|r
-Stoking range: |cffffcc00350|r
-Cooldown: |cffffcc0030s|r
+Damage: |cffffcc0035|r (red), |cffffcc0060|r (orange), |cffffcc0085|r (blue) per second
+Area of effect: |cffffcc00250|r (red), |cffffcc00275|r (orange), |cffffcc00300|r (blue)
+Stoking: |cffffcc00every 5s|r within |cffffcc00350|r
+Duration: |cffffcc0010s|r (blue)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -7824,12 +7824,12 @@ Damage type: |cffffcc00spell|r
 STRING 1929
 // Items: I057 (Bonfire), Description (Description)
 {
-Every 30 seconds goblins light a bonfire next to your hero, and the last one goes out. It burns every enemy unit around it. While your hero stays close it stokes the fire, which grows bigger, burns hotter and reaches farther every second. Left alone, it dies down again.
+Goblins build an unlit bonfire next to your hero. If your hero is close 5 seconds later it catches fire with a red flame and burns every enemy unit around it. If your hero is close another 5 seconds later it grows and burns orange, and 5 seconds after that it grows and burns blue. A stage your hero misses is tried again 5 seconds later. At its hottest it burns for 10 seconds, then goes out and goblins build the next one. A bonfire your hero misses 3 times in a row goes out early.
 
-Damage: |cffffcc0020|r per second, |cffffcc00+3|r per second of stoking, up to |cffffcc0050|r
-Area of effect: |cffffcc00250|r, |cffffcc00+5|r per second of stoking, up to |cffffcc00300|r
-Stoking range: |cffffcc00350|r
-Cooldown: |cffffcc0030s|r
+Damage: |cffffcc0035|r (red), |cffffcc0060|r (orange), |cffffcc0085|r (blue) per second
+Area of effect: |cffffcc00250|r (red), |cffffcc00275|r (orange), |cffffcc00300|r (blue)
+Stoking: |cffffcc00every 5s|r within |cffffcc00350|r
+Duration: |cffffcc0010s|r (blue)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }

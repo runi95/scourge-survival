@@ -9,11 +9,16 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 interface Fire {
-  effect: Effect;
+  pit: Effect;
+  flame: Effect | undefined;
   x: number;
   y: number;
-  // Seconds of stoking, 0 to 10
-  heat: number;
+  // 0 is unlit, 3 is as big as it gets
+  stage: number;
+  // Seconds until the next stoking, or until it burns out at stage 3
+  left: number;
+  // Stokings in a row the hero wasn't close for
+  missed: number;
 }
 
 interface Pit {
@@ -21,17 +26,27 @@ interface Pit {
   timers: Timer[];
 }
 
-// Every 30 seconds a bonfire on walkable ground 150 from the hero, replacing the
-// last one. Every second 20 + 3 per heat to every enemy within 250 + 5 per heat
-// of it. A second with the hero within 350 of it is +1 heat, up to 10; without
-// it -1. Each heat is a tenth more of the model's starting size
 export class Bonfire extends WeaponUpgradeRecipe {
-  public readonly cooldown = 30;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I056");
   public readonly merchantItemTypeId = FourCC("I057");
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I005")];
 
   private readonly pits = new Map<number, Pit>();
+  // The flame of each lit stage: the same fire in red (ours), orange and blue
+  private readonly flames: { model: string; scale: number }[] = [
+    { model: "war3mapImported/BonfireFlameRed.mdx", scale: 0.45 },
+    {
+      model:
+        "Doodads/Cinematic/TownBurningFireEmitter/TownBurningFireEmitter.mdl",
+      scale: 0.65,
+    },
+    {
+      model:
+        "Doodads/Cinematic/TownBurningFireEmitterBlue/TownBurningFireEmitterBlue.mdl",
+      scale: 0.9,
+    },
+  ];
 
   public onAcquire(
     vehicle: Vehicle,
@@ -43,13 +58,17 @@ export class Bonfire extends WeaponUpgradeRecipe {
     const pit: Pit = { fire: undefined, timers: [] };
     this.pits.set(itemId, pit);
 
-    const light = () => {
-      const hero = vehicle.unit;
-      hero.startAbilityCooldown(
+    const startCooldown = (seconds: number) => {
+      vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
-        this.cooldown,
+        seconds,
       );
-      if (pit.fire != null) pit.fire.effect.destroy();
+    };
+
+    const build = () => {
+      const hero = vehicle.unit;
+      if (pit.fire != null) this.putOut(pit.fire);
+      startCooldown(5);
       const start = RandomNumberGenerator.random(0, 359);
       let x = hero.x;
       let y = hero.y;
@@ -59,31 +78,53 @@ export class Bonfire extends WeaponUpgradeRecipe {
         y = hero.y + 150 * Math.sin(radians);
         if (!IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) break;
       }
-      const effect = Effect.create(
-        "Doodads/Northrend/Props/FirePit/FirePit.mdl",
+      pit.fire = {
+        pit: Effect.create(
+          "Doodads/Northrend/Props/FirePitTrashed/FirePitTrashed.mdl",
+          x,
+          y,
+        ),
+        flame: undefined,
         x,
         y,
-      );
-      effect.scale = 2;
-      pit.fire = { effect, x, y, heat: 0 };
+        stage: 0,
+        left: 5,
+        missed: 0,
+      };
     };
-    light();
-    const lighting = TimerUtils.newTimer();
-    lighting.start(this.cooldown, true, light);
+    build();
 
     const burning = TimerUtils.newTimer();
     burning.start(1, true, () => {
       const hero = vehicle.unit;
       const fire = pit.fire;
-      const d = (hero.x - fire.x) ** 2 + (hero.y - fire.y) ** 2;
-      fire.heat = Math.max(
-        0,
-        Math.min(10, fire.heat + (d <= 350 * 350 ? 1 : -1)),
-      );
-      fire.effect.scale = 2 + 0.1 * fire.heat;
+      fire.left--;
+      if (fire.left <= 0) {
+        // Burned out
+        if (fire.stage === 3) {
+          build();
+          return;
+        }
+        const d = (hero.x - fire.x) ** 2 + (hero.y - fire.y) ** 2;
+        if (d <= 350 * 350) {
+          this.stoke(fire);
+          fire.missed = 0;
+          fire.left = fire.stage === 3 ? 10 : 5;
+        } else {
+          fire.missed++;
+          fire.left = 5;
+          // Left behind for good: the hero gets a new one
+          if (fire.missed >= 3) {
+            build();
+            return;
+          }
+        }
+        startCooldown(fire.left);
+      }
+      if (fire.stage === 0) return;
 
       const at = Point.create(fire.x, fire.y);
-      const grp = Group.fromRange(250 + 5 * fire.heat, at);
+      const grp = Group.fromRange(225 + 25 * fire.stage, at);
       grp.for((u) => {
         if (!u.isAlive()) return;
         if (!u.isEnemy(owner)) return;
@@ -96,7 +137,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
         ).destroy();
         hero.damageTarget(
           u.handle,
-          20 + 3 * fire.heat,
+          10 + 25 * fire.stage,
           false,
           false,
           ATTACK_TYPE_NORMAL,
@@ -108,7 +149,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
       at.destroy();
     });
 
-    pit.timers.push(lighting, burning);
+    pit.timers.push(burning);
   }
 
   public onDrop(
@@ -122,6 +163,25 @@ export class Bonfire extends WeaponUpgradeRecipe {
     this.pits.delete(itemId);
     if (pit == null) return;
     for (const t of pit.timers) TimerUtils.releaseTimer(t);
-    if (pit.fire != null) pit.fire.effect.destroy();
+    if (pit.fire != null) this.putOut(pit.fire);
+  }
+
+  private stoke(fire: Fire) {
+    if (fire.flame != null) fire.flame.destroy();
+    const { model, scale } = this.flames[fire.stage];
+    fire.flame = Effect.create(model, fire.x, fire.y);
+    fire.flame.scale = scale;
+    fire.stage++;
+    fire.pit.scale = 1 + 0.2 * fire.stage;
+    Effect.create(
+      "Abilities/Spells/Other/Incinerate/FireLordDeathExplode.mdl",
+      fire.x,
+      fire.y,
+    ).destroy();
+  }
+
+  private putOut(fire: Fire) {
+    if (fire.flame != null) fire.flame.destroy();
+    fire.pit.destroy();
   }
 }
