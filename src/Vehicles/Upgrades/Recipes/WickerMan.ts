@@ -6,25 +6,30 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-interface Cage {
-  prey: Unit;
-  // Seconds of it left, and until its next burn
-  left: number;
+interface Effigy {
+  figure: Effect;
+  flames: Effect | undefined;
+  x: number;
+  y: number;
+  held: Set<Unit>;
+  // Seconds it has been weaving, and fires left
+  age: number;
+  burns: number;
   burn: number;
-  flames: Effect;
 }
 
 interface Wickers {
-  cages: Cage[];
+  effigies: Effigy[];
   timers: Timer[];
 }
 
-// Every 3.5 seconds an arrow (20, 1200 a second) at the enemy ground unit with
-// the most life within 700: it is rooted (A05Q: 40 a second, disarmed, 4 s) and
-// every second 30 to every enemy within 250 of it. If it dies while caged, the
-// nearest enemy ground unit within 400 of it that isn't caged is caged anew
+// Every 6 seconds a wicker man in the largest group of enemy ground units within
+// 800. For 3 seconds it roots (A05Q: 15 a second, disarmed, 6 s) every enemy
+// ground unit that comes within 250. Then an arrow (1200 a second) from the hero
+// lights it: 3 fires a second apart, 30 + 8 per enemy it holds, up to 5, to every
+// enemy within 250
 export class WickerMan extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3.5;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0EC");
   public readonly merchantItemTypeId = FourCC("I0ED");
   public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05P")];
@@ -40,24 +45,50 @@ export class WickerMan extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const set: Wickers = { cages: [], timers: [] };
+    const set: Wickers = { effigies: [], timers: [] };
     this.sets.set(itemId, set);
 
-    const arrows = TimerUtils.newTimer();
-    arrows.start(this.cooldown, true, () => {
+    const weaving = TimerUtils.newTimer();
+    weaving.start(this.cooldown, true, () => {
       const hero = vehicle.unit;
-      const target = this.toughest(hero, owner, set);
-      if (target == null) return;
+      const heart = this.largestGroup(hero, owner);
+      if (heart == null) return;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.shoot(hero, owner, set, target);
+      const { x, y } = heart;
+      Effect.create(
+        "Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.mdl",
+        x,
+        y,
+      ).destroy();
+      const figure = Effect.create("Units/NightElf/Ent/Ent.mdl", x, y);
+      figure.scale = 2;
+      figure.setColorByPlayer(owner);
+      figure.setColor(255, 210, 130);
+      set.effigies.push({
+        figure,
+        flames: undefined,
+        x,
+        y,
+        held: new Set<Unit>(),
+        age: 0,
+        burns: 0,
+        burn: 0,
+      });
     });
 
-    const burning = TimerUtils.newTimer();
-    burning.start(0.5, true, () => this.burn(vehicle.unit, owner, set));
-    set.timers.push(arrows, burning);
+    const tending = TimerUtils.newTimer();
+    tending.start(0.25, true, () => {
+      for (let i = set.effigies.length - 1; i >= 0; i--) {
+        if (!this.tend(vehicle.unit, owner, set.effigies[i])) {
+          this.remove(set.effigies[i]);
+          set.effigies.splice(i, 1);
+        }
+      }
+    });
+    set.timers.push(weaving, tending);
   }
 
   public onDrop(
@@ -71,33 +102,93 @@ export class WickerMan extends WeaponUpgradeRecipe {
     this.sets.delete(itemId);
     if (set == null) return;
     for (const t of set.timers) TimerUtils.releaseTimer(t);
-    for (const cage of set.cages) cage.flames.destroy();
-    set.cages.length = 0;
+    for (const effigy of set.effigies) this.remove(effigy);
+    set.effigies.length = 0;
   }
 
-  private toughest(
-    hero: Unit,
+  private remove(effigy: Effigy) {
+    effigy.burns = -1;
+    if (effigy.flames != null) effigy.flames.destroy();
+    effigy.figure.setAlpha(0);
+    effigy.figure.setTimeScale(0);
+    effigy.figure.destroy();
+  }
+
+  private enemiesAround(
     owner: MapPlayer,
-    set: Wickers,
-  ): Unit | undefined {
-    let target: Unit | undefined;
-    const grp = Group.fromRange(700, hero.point);
+    x: number,
+    y: number,
+    radius: number,
+  ): Unit[] {
+    const enemies: Unit[] = [];
+    const at = Point.create(x, y);
+    const grp = Group.fromRange(radius, at);
     grp.for((u) => {
       if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-      if (set.cages.some((c) => c.prey === u)) return;
-      if (target != null && u.life <= target.life) return;
 
-      target = u;
+      enemies.push(u);
     });
     grp.destroy();
-    return target;
+    at.destroy();
+    return enemies;
   }
 
-  private shoot(hero: Unit, owner: MapPlayer, set: Wickers, target: Unit) {
+  private largestGroup(hero: Unit, owner: MapPlayer): Unit | undefined {
+    const ground = this.enemiesAround(owner, hero.x, hero.y, 800).filter(
+      (u) => u.isVisible(owner) && !u.isUnitType(UNIT_TYPE_FLYING),
+    );
+    let heart: Unit | undefined;
+    let most = 0;
+    for (const u of ground) {
+      let around = 0;
+      for (const other of ground) {
+        const d = (u.x - other.x) ** 2 + (u.y - other.y) ** 2;
+        if (d <= 250 * 250) around++;
+      }
+      if (around > most) {
+        heart = u;
+        most = around;
+      }
+    }
+    return heart;
+  }
+
+  // False once it has burned down
+  private tend(hero: Unit, owner: MapPlayer, effigy: Effigy): boolean {
+    effigy.age += 0.25;
+    if (effigy.age < 3) {
+      this.grab(owner, effigy);
+      return true;
+    }
+    if (effigy.flames == null) {
+      if (effigy.age === 3) this.shoot(hero, effigy);
+      return true;
+    }
+    effigy.burn -= 0.25;
+    if (effigy.burn > 0) return true;
+    effigy.burn = 1;
+    effigy.burns--;
+    if (effigy.burns < 0) return false;
+    this.burn(hero, owner, effigy);
+    return true;
+  }
+
+  private grab(owner: MapPlayer, effigy: Effigy) {
+    for (const u of this.enemiesAround(owner, effigy.x, effigy.y, 250)) {
+      if (u.isUnitType(UNIT_TYPE_FLYING)) continue;
+      if (effigy.held.has(u)) continue;
+
+      effigy.held.add(u);
+      const dummy = Unit.create(owner, this.dummyUnitId, u.x, u.y);
+      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 7);
+      dummy.addAbility(this.rootsAbilityId);
+      dummy.issueTargetOrder("entanglingroots", u);
+    }
+  }
+
+  private shoot(hero: Unit, effigy: Effigy) {
     const missile = Effect.create(
       "Abilities/Weapons/SearingArrow/SearingArrowMissile.mdl",
       hero.x,
@@ -106,8 +197,8 @@ export class WickerMan extends WeaponUpgradeRecipe {
     missile.z = 90;
     const t = TimerUtils.newTimer();
     t.start(0.03, true, () => {
-      const dx = target.x - missile.x;
-      const dy = target.y - missile.y;
+      const dx = effigy.x - missile.x;
+      const dy = effigy.y - missile.y;
       const d = Math.sqrt(dx * dx + dy * dy);
       if (d > 36) {
         missile.x += (36 * dx) / d;
@@ -117,107 +208,43 @@ export class WickerMan extends WeaponUpgradeRecipe {
       }
       TimerUtils.releaseTimer(t);
       missile.destroy();
-      if (!target.isAlive()) return;
+      // Taken away with the weapon
+      if (effigy.burns < 0) return;
+
+      Effect.create(
+        "Abilities/Spells/Other/Incinerate/FireLordDeathExplode.mdl",
+        effigy.x,
+        effigy.y,
+      ).destroy();
+      effigy.flames = Effect.create(
+        "Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.mdl",
+        effigy.x,
+        effigy.y,
+      );
+      effigy.flames.scale = 3;
+      effigy.burns = 3;
+    });
+  }
+
+  private burn(hero: Unit, owner: MapPlayer, effigy: Effigy) {
+    let holding = 0;
+    for (const u of effigy.held) if (u.isAlive()) holding++;
+    const damage = 30 + 8 * Math.min(5, holding);
+    for (const u of this.enemiesAround(owner, effigy.x, effigy.y, 250)) {
+      Effect.createAttachment(
+        "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",
+        u,
+        "head",
+      ).destroy();
       hero.damageTarget(
-        target.handle,
-        20,
+        u.handle,
+        damage,
         false,
         false,
-        ATTACK_TYPE_PIERCE,
-        DAMAGE_TYPE_NORMAL,
+        ATTACK_TYPE_NORMAL,
+        DAMAGE_TYPE_MAGIC,
         WEAPON_TYPE_WHOKNOWS,
       );
-      if (target.isAlive()) this.weave(owner, set, target);
-    });
-  }
-
-  private weave(owner: MapPlayer, set: Wickers, prey: Unit) {
-    if (set.cages.some((c) => c.prey === prey)) return;
-    const dummy = Unit.create(owner, this.dummyUnitId, prey.x, prey.y);
-    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 5);
-    dummy.addAbility(this.rootsAbilityId);
-    dummy.issueTargetOrder("entanglingroots", prey);
-    set.cages.push({
-      prey,
-      left: 4,
-      burn: 0,
-      flames: Effect.createAttachment(
-        "Abilities/Spells/Other/ImmolationRed/ImmolationRedTarget.mdl",
-        prey,
-        "origin",
-      ),
-    });
-  }
-
-  private burn(hero: Unit, owner: MapPlayer, set: Wickers) {
-    for (let i = set.cages.length - 1; i >= 0; i--) {
-      const cage = set.cages[i];
-      if (!cage.prey.isAlive()) {
-        set.cages.splice(i, 1);
-        cage.flames.destroy();
-        const next = this.nearestTo(owner, set, cage.prey.x, cage.prey.y);
-        if (next != null) this.weave(owner, set, next);
-        continue;
-      }
-      cage.left -= 0.5;
-      if (cage.left <= 0) {
-        set.cages.splice(i, 1);
-        cage.flames.destroy();
-        continue;
-      }
-      cage.burn -= 0.5;
-      if (cage.burn > 0) continue;
-      cage.burn = 1;
-      const grp = Group.fromRange(250, cage.prey.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        Effect.createAttachment(
-          "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",
-          u,
-          "head",
-        ).destroy();
-        hero.damageTarget(
-          u.handle,
-          30,
-          false,
-          false,
-          ATTACK_TYPE_NORMAL,
-          DAMAGE_TYPE_MAGIC,
-          WEAPON_TYPE_WHOKNOWS,
-        );
-      });
-      grp.destroy();
     }
-  }
-
-  private nearestTo(
-    owner: MapPlayer,
-    set: Wickers,
-    x: number,
-    y: number,
-  ): Unit | undefined {
-    let next: Unit | undefined;
-    let nearest = 0;
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(400, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-      if (set.cages.some((c) => c.prey === u)) return;
-
-      const d = (u.x - x) ** 2 + (u.y - y) ** 2;
-      if (next == null || d < nearest) {
-        next = u;
-        nearest = d;
-      }
-    });
-    grp.destroy();
-    at.destroy();
-    return next;
   }
 }

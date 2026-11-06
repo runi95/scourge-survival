@@ -18431,13 +18431,13 @@ Purchase Wicker Man
 STRING 3308
 // Items: I0EC (Wicker Man), Description (Description)
 {
-Vines weave a burning wicker cage around the toughest enemy. It burns everything around it, and if the one inside dies, the vines leap to the next.
+Vines weave a wicker man among the enemies that grabs and holds everything that comes near. Then your hero's burning arrow sets it alight, and the more it holds, the hotter it burns.
 }
 
 STRING 3309
 // Items: I0EC (Wicker Man), Ubertip (Tooltip - Extended)
 {
-Vines weave a burning wicker cage around the toughest enemy. It burns everything around it, and if the one inside dies, the vines leap to the next.
+Vines weave a wicker man among the enemies that grabs and holds everything that comes near. Then your hero's burning arrow sets it alight, and the more it holds, the hotter it burns.
 }
 
 STRING 3310
@@ -18455,29 +18455,29 @@ Purchase Wicker Man
 STRING 3312
 // Items: I0ED (Wicker Man), Ubertip (Tooltip - Extended)
 {
-Every 3.5 seconds your hero shoots a vine arrow at the enemy ground unit with the most life within range. Vines weave a wicker man around it, holding it in place and stopping it from attacking, and the arrow sets it alight. The wicker man hurts the enemy inside and burns every enemy unit around it. If the enemy inside dies, the burning vines leap to the nearest enemy ground unit and start over.
+Every 6 seconds vines weave a wicker man in the thickest group of enemy ground units. For 3 seconds it grabs every enemy ground unit that comes near, holding it in roots that hurt it and keep it from attacking. Then your hero shoots a burning arrow into it and it goes up in flames, burning every enemy unit around it 3 times. The more enemies it holds, the hotter it burns.
 
-Damage: |cffffcc0020|r (arrow), |cffffcc0040|r per second (roots), |cffffcc0030|r per second (burn)
-Duration: |cffffcc004s|r
-Cooldown: |cffffcc003.5s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00250|r (burn), |cffffcc00400|r (leap)
-Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (burn)
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (roots, burn)
+Damage: |cffffcc0030|r, |cffffcc00+8|r per enemy held, up to |cffffcc0070|r (flames), |cffffcc0015|r per second (roots)
+Duration: |cffffcc006s|r (roots)
+Cooldown: |cffffcc006s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00250|r
+Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (roots)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3313
 // Items: I0ED (Wicker Man), Description (Description)
 {
-Every 3.5 seconds your hero shoots a vine arrow at the enemy ground unit with the most life within range. Vines weave a wicker man around it, holding it in place and stopping it from attacking, and the arrow sets it alight. The wicker man hurts the enemy inside and burns every enemy unit around it. If the enemy inside dies, the burning vines leap to the nearest enemy ground unit and start over.
+Every 6 seconds vines weave a wicker man in the thickest group of enemy ground units. For 3 seconds it grabs every enemy ground unit that comes near, holding it in roots that hurt it and keep it from attacking. Then your hero shoots a burning arrow into it and it goes up in flames, burning every enemy unit around it 3 times. The more enemies it holds, the hotter it burns.
 
-Damage: |cffffcc0020|r (arrow), |cffffcc0040|r per second (roots), |cffffcc0030|r per second (burn)
-Duration: |cffffcc004s|r
-Cooldown: |cffffcc003.5s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00250|r (burn), |cffffcc00400|r (leap)
-Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (burn)
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00spell|r (roots, burn)
+Damage: |cffffcc0030|r, |cffffcc00+8|r per enemy held, up to |cffffcc0070|r (flames), |cffffcc0015|r per second (roots)
+Duration: |cffffcc006s|r (roots)
+Cooldown: |cffffcc006s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00250|r
+Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (roots)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3314
