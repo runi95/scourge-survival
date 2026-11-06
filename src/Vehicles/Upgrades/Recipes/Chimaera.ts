@@ -16,12 +16,6 @@ interface Beast {
   timers: Timer[];
 }
 
-// A Chimaera (e009, invulnerable) flies by the hero, 300 from it on a side set by
-// its weapon slot. Every second its venom head spits (u02S: 25, poison A05S: 10 a
-// second for 4 s, -25% movement speed) at a random enemy within 700 of it, one
-// without venom if there is any. Every 3 seconds its fire head breathes at the
-// nearest enemy with venom within 800, for 800 (1200 a second): 50 to every enemy
-// within 100 of the line, 150 if it has venom, which burns away
 export class Chimaera extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0DW");
@@ -187,7 +181,7 @@ export class Chimaera extends WeaponUpgradeRecipe {
         ).destroy();
         hero.damageTarget(
           hit.unit.handle,
-          venomous ? 150 : 50,
+          venomous ? 100 : 35,
           false,
           false,
           ATTACK_TYPE_NORMAL,
