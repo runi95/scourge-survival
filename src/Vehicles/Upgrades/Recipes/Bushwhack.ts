@@ -21,13 +21,8 @@ interface Grove {
   timers: Timer[];
 }
 
-// Every 3 seconds a sleeper (a tree effect) on walkable ground 150 from the
-// hero, a third of a turn on from the last, unless 5 are set; the item's charges
-// show how many are. 1.5 s later the nearest enemy ground unit within 300 wakes
-// it: a dagger (A05E: 250 + 30 every 3s for 9s, -50% movement) at that enemy, and
-// a Treant (e003: 42, 15 s) in its place
 export class Bushwhack extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0E6");
   public readonly merchantItemTypeId = FourCC("I0E7");
   public readonly recipe: number[] = [FourCC("I05N"), FourCC("I05Q")];
