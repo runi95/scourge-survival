@@ -1,7 +1,6 @@
 import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
@@ -11,17 +10,15 @@ const MULT = Math.PI / 180;
 interface Run {
   x: number;
   y: number;
-  // Distance run since the last stomp, and which way
+  // Distance run since the last throw, and which way
   distance: number;
   radians: number;
   timers: Timer[];
 }
 
-// Every 4 seconds a stomp (A043: 90 within 300, 1.5 s stun), and 15 more to
-// every enemy ground unit within 300 per 100 run since the last stomp, up to
-// 165 more. 2 javelins, one more per 100 run, up to 10, fanned out 60 degrees
-// the way the hero was running (or facing): 1200 a second for 800, 50 to every
-// enemy within 70 of their line
+// Every 4 seconds 2 javelins, one more per 125 run since the last throw, up to
+// 10, fanned out 60 degrees the way the hero was running (or facing): 1200 a
+// second for 800, 180 to every enemy within 70 of their line
 export class Momentum extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I084");
@@ -29,8 +26,6 @@ export class Momentum extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I05H")];
 
   private readonly runs = new Map<number, Run>();
-  private readonly dummyUnitId: number = FourCC("u000");
-  private readonly warStompAbilityId: number = FourCC("A043");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -63,21 +58,20 @@ export class Momentum extends WeaponUpgradeRecipe {
       run.radians = Atan2(dy, dx);
     });
 
-    const stomps = TimerUtils.newTimer();
-    stomps.start(this.cooldown, true, () => {
+    const throws = TimerUtils.newTimer();
+    throws.start(this.cooldown, true, () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      const steps = Math.min(11, Math.floor(run.distance / 100));
+      const javelins = Math.min(10, 2 + Math.floor(run.distance / 125));
       // Facing somewhere else since it stopped
-      const radians = run.distance < 100 ? hero.facing * MULT : run.radians;
+      const radians = run.distance < 125 ? hero.facing * MULT : run.radians;
       run.distance = 0;
-      this.stomp(hero, owner, steps);
-      this.fling(hero, owner, radians, Math.min(10, 2 + steps));
+      this.fling(hero, owner, radians, javelins);
     });
-    run.timers.push(pace, stomps);
+    run.timers.push(pace, throws);
   }
 
   public onDrop(
@@ -105,26 +99,6 @@ export class Momentum extends WeaponUpgradeRecipe {
     });
     grp.destroy();
     return enemies;
-  }
-
-  private stomp(hero: Unit, owner: MapPlayer, steps: number) {
-    const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
-    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    dummy.addAbility(this.warStompAbilityId);
-    dummy.issueImmediateOrder("stomp");
-    if (steps === 0) return;
-    for (const u of this.enemies(hero, owner, 300)) {
-      if (u.isUnitType(UNIT_TYPE_FLYING)) continue;
-      hero.damageTarget(
-        u.handle,
-        15 * steps,
-        false,
-        false,
-        ATTACK_TYPE_NORMAL,
-        DAMAGE_TYPE_MAGIC,
-        WEAPON_TYPE_WHOKNOWS,
-      );
-    }
   }
 
   private fling(
@@ -171,7 +145,7 @@ export class Momentum extends WeaponUpgradeRecipe {
         if (!hit.unit.isAlive()) continue;
         hero.damageTarget(
           hit.unit.handle,
-          50,
+          180,
           false,
           false,
           ATTACK_TYPE_PIERCE,
