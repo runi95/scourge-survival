@@ -7539,7 +7539,7 @@ STRING 1887
 {
 Sends spikes burrowing after the enemy ground unit farthest from your hero, anywhere in your area. They curve to follow it, impaling every enemy ground unit on their way, and erupt under it once they catch up, tossing it and the enemies behind it into the air. New spikes set out 2 seconds after the last ones have erupted.
 
-Damage: |cffffcc00100|r (on the way) + |cffffcc00150|r (eruption) + |cffffcc00250|r (prey)
+Damage: |cffffcc0070|r (on the way) + |cffffcc00105|r (eruption) + |cffffcc00175|r (prey)
 Cooldown: |cffffcc002s|r (after the eruption)
 Stun duration: |cffffcc001s|r (eruption)
 Targets: |cffffcc00ground only!|r
@@ -7551,7 +7551,7 @@ STRING 1888
 {
 Sends spikes burrowing after the enemy ground unit farthest from your hero, anywhere in your area. They curve to follow it, impaling every enemy ground unit on their way, and erupt under it once they catch up, tossing it and the enemies behind it into the air. New spikes set out 2 seconds after the last ones have erupted.
 
-Damage: |cffffcc00100|r (on the way) + |cffffcc00150|r (eruption) + |cffffcc00250|r (prey)
+Damage: |cffffcc0070|r (on the way) + |cffffcc00105|r (eruption) + |cffffcc00175|r (prey)
 Cooldown: |cffffcc002s|r (after the eruption)
 Stun duration: |cffffcc001s|r (eruption)
 Targets: |cffffcc00ground only!|r

@@ -16,8 +16,9 @@ interface Hunt {
 
 // Sends spikes burrowing after the enemy ground unit farthest from the hero
 // anywhere in the player's area. They curve to follow it, impaling every enemy
-// on their way, and erupt under it once they catch up. New spikes set out 2
-// seconds after the last ones erupted
+// on their way (70), and erupt under it once they catch up (105 to what they
+// toss, 175 more to the prey). New spikes set out 2 seconds after the last
+// ones erupted
 export class NerubianAmbush extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I04Y");
@@ -128,7 +129,7 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
           impaled.add(u.id);
           hero.damageTarget(
             u.handle,
-            100,
+            70,
             false,
             false,
             ATTACK_TYPE_NORMAL,
@@ -152,6 +153,12 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
       );
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
       dummy.addAbility(this.impaleAbilityId);
+      BlzSetAbilityRealLevelField(
+        dummy.getAbility(this.impaleAbilityId),
+        ABILITY_RLF_DAMAGE_DEALT_UIM3,
+        0,
+        105,
+      );
       dummy.issueOrderAt(
         "impale",
         x + 100 * Math.cos(angle),
@@ -160,7 +167,7 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
       if (prey.isAlive() && left <= 150) {
         hero.damageTarget(
           prey.handle,
-          250,
+          175,
           false,
           false,
           ATTACK_TYPE_NORMAL,
