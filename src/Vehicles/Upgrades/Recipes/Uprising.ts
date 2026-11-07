@@ -1,86 +1,96 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
+import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
-// Skeleton Warriors claw their way out of the ground beneath the 2 enemies
-// nearest the hero, driving spikes up through them and on away from the
-// hero, then stay to fight
+const MULT = Math.PI / 180;
+
+interface Grave {
+  item: Item;
+  owner: MapPlayer;
+  skeletons: Unit[];
+  timer: Timer;
+}
+
+// The item's charges are its stacks, 1 to start with. Every enemy killed by
+// one of the player's units adds a stack, up to 4. Every 5 seconds as many
+// Skeleton Warriors (u02T: 300 life, 20 s) as there are stacks rise around
+// the hero, and the stacks go back to 1
 export class Uprising extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0A4");
   public readonly merchantItemTypeId = FourCC("I0A5");
   public readonly recipe: number[] = [FourCC("I05K"), FourCC("I001")];
 
-  private readonly timers = new Map<number, Timer>();
-  private readonly itemSkeletons = new Map<number, Unit[]>();
-  private readonly dummyUnitId: number = FourCC("u000");
-  private readonly skeletonUnitTypeId: number = FourCC("u01A");
-  private readonly impaleAbilityId: number = FourCC("A00A");
+  private readonly graves = new Map<number, Grave>();
+  private readonly skeletonUnitTypeId: number = FourCC("u02T");
+
+  public onInitialize(): void {
+    const trig = Trigger.create();
+    trig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_DEATH);
+    trig.addAction(() => {
+      const killer = GetKillingUnit();
+      if (killer == null) return;
+      const killerOwner = GetPlayerId(GetOwningPlayer(killer));
+      const dying = GetTriggerUnit();
+      this.graves.forEach((grave) => {
+        if (grave.owner.id !== killerOwner) return;
+        if (!IsUnitEnemy(dying, grave.owner.handle)) return;
+        if (grave.item.charges < 4) grave.item.charges += 1;
+      });
+    });
+  }
 
   public onAcquire(
     vehicle: Vehicle,
     owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
-      vehicle.unit.startAbilityCooldown(
+    item.charges = 1;
+    const grave: Grave = {
+      item,
+      owner,
+      skeletons: [],
+      timer: TimerUtils.newTimer(),
+    };
+    this.graves.set(itemId, grave);
+
+    grave.timer.start(this.cooldown, true, () => {
+      const hero = vehicle.unit;
+      hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-
-      const { x, y } = vehicle.unit;
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(500, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
-      // The nearest, then the nearest at least 150 away from it
-      const risen: Unit[] = [];
-      for (let i = 0; i < 2; i++) {
-        let nearest: Unit | undefined;
-        let nearestDistance = 0;
-        for (const enemy of enemies) {
-          if (
-            risen.some(
-              (r) =>
-                (r.x - enemy.x) * (r.x - enemy.x) +
-                  (r.y - enemy.y) * (r.y - enemy.y) <
-                150 * 150,
-            )
-          )
-            continue;
-          const distance =
-            (enemy.x - x) * (enemy.x - x) + (enemy.y - y) * (enemy.y - y);
-          if (nearest != null && distance >= nearestDistance) continue;
-          nearest = enemy;
-          nearestDistance = distance;
-        }
-        if (nearest == null) break;
-        risen.push(nearest);
+      const count = Math.max(1, item.charges);
+      item.charges = 1;
+      grave.skeletons = grave.skeletons.filter((s) => s.isAlive());
+      const start = RandomNumberGenerator.random(0, 359);
+      for (let i = 0; i < count; i++) {
+        const radians = (start + (360 * i) / count) * MULT;
+        const x = hero.x + 150 * Math.cos(radians);
+        const y = hero.y + 150 * Math.sin(radians);
+        Effect.create(
+          "Abilities/Spells/Undead/RaiseSkeletonWarrior/RaiseSkeleton.mdl",
+          x,
+          y,
+        ).destroy();
+        const skeleton = Unit.create(
+          owner,
+          this.skeletonUnitTypeId,
+          x,
+          y,
+          radians / MULT,
+        );
+        skeleton.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
+        skeleton.setAnimation("birth");
+        skeleton.queueAnimation("stand");
+        grave.skeletons.push(skeleton);
       }
-
-      const skeletons = (this.itemSkeletons.get(itemId) ?? []).filter((s) =>
-        s.isAlive(),
-      );
-      for (const enemy of risen) {
-        skeletons.push(this.rise(owner, x, y, enemy));
-      }
-      this.itemSkeletons.set(itemId, skeletons);
     });
   }
 
@@ -91,47 +101,12 @@ export class Uprising extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-
-    const skeletons = this.itemSkeletons.get(itemId);
-    this.itemSkeletons.delete(itemId);
-    if (skeletons == null) return;
-    for (const skeleton of skeletons) {
+    const grave = this.graves.get(itemId);
+    this.graves.delete(itemId);
+    if (grave == null) return;
+    TimerUtils.releaseTimer(grave.timer);
+    for (const skeleton of grave.skeletons) {
       if (skeleton.isAlive()) skeleton.kill();
     }
-  }
-
-  // The spikes start just in front of the enemy and run on away from the
-  // hero at (hx, hy)
-  private rise(owner: MapPlayer, hx: number, hy: number, enemy: Unit): Unit {
-    const { x, y } = enemy;
-    const angle = Math.atan2(y - hy, x - hx);
-    const dummy = Unit.create(
-      owner,
-      this.dummyUnitId,
-      x - 50 * Math.cos(angle),
-      y - 50 * Math.sin(angle),
-    );
-    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
-    dummy.addAbility(this.impaleAbilityId);
-    dummy.issueOrderAt(
-      "impale",
-      x + 100 * Math.cos(angle),
-      y + 100 * Math.sin(angle),
-    );
-
-    Effect.create(
-      "Abilities/Spells/Undead/RaiseSkeletonWarrior/RaiseSkeleton.mdl",
-      x,
-      y,
-    ).destroy();
-    const skeleton = Unit.create(owner, this.skeletonUnitTypeId, x, y);
-    skeleton.facing = (angle * 180) / Math.PI;
-    skeleton.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 12);
-    skeleton.setAnimation("birth");
-    skeleton.queueAnimation("stand");
-    return skeleton;
   }
 }

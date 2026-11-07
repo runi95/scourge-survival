@@ -13515,13 +13515,13 @@ Purchase Uprising
 STRING 2679
 // Items: I0A4 (Uprising), Description (Description)
 {
-The dead claw their way up beneath the enemies nearest your hero, driving spikes up through them, then stay to fight.
+Every kill calls another Skeleton Warrior. Every 5 seconds they all rise around your hero together.
 }
 
 STRING 2680
 // Items: I0A4 (Uprising), Ubertip (Tooltip - Extended)
 {
-The dead claw their way up beneath the enemies nearest your hero, driving spikes up through them, then stay to fight.
+Every kill calls another Skeleton Warrior. Every 5 seconds they all rise around your hero together.
 }
 
 STRING 2681
@@ -13539,31 +13539,29 @@ Purchase Uprising
 STRING 2683
 // Items: I0A5 (Uprising), Ubertip (Tooltip - Extended)
 {
-Every 4 seconds a Skeleton Warrior claws its way out of the ground beneath each of the 2 enemy ground units nearest your hero. It drives spikes up through the enemy and on away from your hero, hurting and stunning every enemy ground unit in the line, then stays to fight.
+Every 5 seconds raises a Skeleton Warrior around your hero for every stack, then goes back to 1 stack. Every enemy you kill adds a stack, up to 4.
 
-Damage: |cffffcc00150|r (spikes) + |cffffcc0026 - 42|r (skeleton)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00500|r
-Stun duration: |cffffcc001s|r
-Health: |cffffcc00200|r (skeleton)
-Duration: |cffffcc0012s|r (skeleton)
+Damage: |cffffcc0032 - 48|r (skeleton)
+Skeletons: |cffffcc001 - 4|r every |cffffcc005s|r
+Cooldown: |cffffcc005s|r
+Health: |cffffcc00300|r (skeleton)
+Duration: |cffffcc0020s|r (skeleton)
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (spikes) + |cffffcc00normal|r (skeleton)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2684
 // Items: I0A5 (Uprising), Description (Description)
 {
-Every 4 seconds a Skeleton Warrior claws its way out of the ground beneath each of the 2 enemy ground units nearest your hero. It drives spikes up through the enemy and on away from your hero, hurting and stunning every enemy ground unit in the line, then stays to fight.
+Every 5 seconds raises a Skeleton Warrior around your hero for every stack, then goes back to 1 stack. Every enemy you kill adds a stack, up to 4.
 
-Damage: |cffffcc00150|r (spikes) + |cffffcc0026 - 42|r (skeleton)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00500|r
-Stun duration: |cffffcc001s|r
-Health: |cffffcc00200|r (skeleton)
-Duration: |cffffcc0012s|r (skeleton)
+Damage: |cffffcc0032 - 48|r (skeleton)
+Skeletons: |cffffcc001 - 4|r every |cffffcc005s|r
+Cooldown: |cffffcc005s|r
+Health: |cffffcc00300|r (skeleton)
+Duration: |cffffcc0020s|r (skeleton)
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (spikes) + |cffffcc00normal|r (skeleton)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2685
@@ -20298,5 +20296,11 @@ STRING 3646
 // Abilities: A05T (Forked Lightning Cone), Name (Name)
 {
 Forked Lightning Cone
+}
+
+STRING 3647
+// Units: u02T (Skeleton Warrior), Name (Name)
+{
+Skeleton Warrior
 }
 
