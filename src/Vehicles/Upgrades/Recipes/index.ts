@@ -138,7 +138,7 @@ export * from "./Pounce";
 export * from "./SeismicCharges";
 export * from "./TremorMine";
 export * from "./Palisade";
-export * from "./TremorLines";
+export * from "./Roundup";
 export * from "./SpiritPack";
 export * from "./Unleashed";
 export * from "./WolfPit";

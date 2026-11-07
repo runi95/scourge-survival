@@ -12399,69 +12399,67 @@ Palisade
 }
 
 STRING 2539
-// Items: I096 (Tremor Lines), Tip (Tooltip - Basic)
+// Items: I096 (Roundup), Tip (Tooltip - Basic)
 {
-Purchase Tremor Lines
+Purchase Roundup
 }
 
 STRING 2540
-// Items: I096 (Tremor Lines), Description (Description)
+// Items: I096 (Roundup), Description (Description)
 {
-Throws nets at enemies beyond the reach of your hero's stomp, each one roped back to your hero. When your hero stomps, the shock runs down every rope and erupts around every netted enemy too.
+Lassos flying and faraway enemies, hauls them in to your hero's feet and stomps on them as they land.
 }
 
 STRING 2541
-// Items: I096 (Tremor Lines), Ubertip (Tooltip - Extended)
+// Items: I096 (Roundup), Ubertip (Tooltip - Extended)
 {
-Throws nets at enemies beyond the reach of your hero's stomp, each one roped back to your hero. When your hero stomps, the shock runs down every rope and erupts around every netted enemy too.
+Lassos flying and faraway enemies, hauls them in to your hero's feet and stomps on them as they land.
 }
 
 STRING 2542
-// Items: I096 (Tremor Lines), Name (Name)
+// Items: I096 (Roundup), Name (Name)
 {
-Tremor Lines
+Roundup
 }
 
 STRING 2543
-// Items: I097 (Tremor Lines), Tip (Tooltip - Basic)
+// Items: I097 (Roundup), Tip (Tooltip - Basic)
 {
-Purchase Tremor Lines
+Purchase Roundup
 }
 
 STRING 2544
-// Items: I097 (Tremor Lines), Ubertip (Tooltip - Extended)
+// Items: I097 (Roundup), Ubertip (Tooltip - Extended)
 {
-Every 1.5 seconds throws a net at a random enemy unit 300 to 800 away from your hero (or nearer, when none is that far), damaging it and holding it in place; flying units are pulled to the ground. Each net is roped back to your hero while it holds. Every 4 seconds your hero stomps the ground, hurting and stunning every enemy ground unit around it, and the shock runs down every rope: around every netted enemy the ground erupts too, hurting and stunning every enemy unit around it.
+Every 4 seconds lassos 3 enemy units within range, flying units first and then the ground units farthest from your hero, and hauls them in to its feet. As they land, your hero stomps the ground, hurting and stunning every enemy ground unit around it and every enemy it hauled in.
 
-Damage: |cffffcc0040|r (net), |cffffcc0090|r (stomp, and around every netted enemy)
+Damage: |cffffcc00120|r
 Stun duration: |cffffcc001.5s|r
-Hold duration: |cffffcc003s|r
-Area of effect: |cffffcc00300|r (stomp), |cffffcc00175|r (around every netted enemy)
-Cooldown: |cffffcc001.5s|r (nets), |cffffcc004s|r (stomp)
-Range: |cffffcc00300 - 800|r (nets)
-Targets: |cffffcc00air & ground|r
+Cooldown: |cffffcc004s|r
+Range: |cffffcc00800|r (lasso; ground units at least |cffffcc00300|r away)
+Area of effect: |cffffcc00300|r (stomp)
+Targets: |cffffcc00air & ground|r (lasso), |cffffcc00ground only!|r (stomp)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2545
-// Items: I097 (Tremor Lines), Description (Description)
+// Items: I097 (Roundup), Description (Description)
 {
-Every 1.5 seconds throws a net at a random enemy unit 300 to 800 away from your hero (or nearer, when none is that far), damaging it and holding it in place; flying units are pulled to the ground. Each net is roped back to your hero while it holds. Every 4 seconds your hero stomps the ground, hurting and stunning every enemy ground unit around it, and the shock runs down every rope: around every netted enemy the ground erupts too, hurting and stunning every enemy unit around it.
+Every 4 seconds lassos 3 enemy units within range, flying units first and then the ground units farthest from your hero, and hauls them in to its feet. As they land, your hero stomps the ground, hurting and stunning every enemy ground unit around it and every enemy it hauled in.
 
-Damage: |cffffcc0040|r (net), |cffffcc0090|r (stomp, and around every netted enemy)
+Damage: |cffffcc00120|r
 Stun duration: |cffffcc001.5s|r
-Hold duration: |cffffcc003s|r
-Area of effect: |cffffcc00300|r (stomp), |cffffcc00175|r (around every netted enemy)
-Cooldown: |cffffcc001.5s|r (nets), |cffffcc004s|r (stomp)
-Range: |cffffcc00300 - 800|r (nets)
-Targets: |cffffcc00air & ground|r
+Cooldown: |cffffcc004s|r
+Range: |cffffcc00800|r (lasso; ground units at least |cffffcc00300|r away)
+Area of effect: |cffffcc00300|r (stomp)
+Targets: |cffffcc00air & ground|r (lasso), |cffffcc00ground only!|r (stomp)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2546
-// Items: I097 (Tremor Lines), Name (Name)
+// Items: I097 (Roundup), Name (Name)
 {
-Tremor Lines
+Roundup
 }
 
 STRING 2547

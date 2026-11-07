@@ -143,7 +143,7 @@ export const weaponRecipes = [
   new Recipes.SeismicCharges(),
   new Recipes.TremorMine(),
   new Recipes.Palisade(),
-  new Recipes.TremorLines(),
+  new Recipes.Roundup(),
   new Recipes.SpiritPack(),
   new Recipes.Unleashed(),
   new Recipes.WolfPit(),
