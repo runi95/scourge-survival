@@ -236,7 +236,7 @@ export const weaponRecipes = [
   new Recipes.Bushwhack(),
   new Recipes.Garrote(),
   new Recipes.StranglingWinds(),
-  new Recipes.WickerMan(),
+  new Recipes.BriarPatch(),
   new Recipes.ThornsAura(),
   new Recipes.BrambleBurst(),
   new Recipes.Bloodroot(),

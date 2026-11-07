@@ -231,7 +231,7 @@ export * from "./SmokeBomb";
 export * from "./Bushwhack";
 export * from "./Garrote";
 export * from "./StranglingWinds";
-export * from "./WickerMan";
+export * from "./BriarPatch";
 export * from "./ThornsAura";
 export * from "./BrambleBurst";
 export * from "./Bloodroot";

@@ -18409,67 +18409,69 @@ Strangling Winds
 }
 
 STRING 3307
-// Items: I0EC (Wicker Man), Tip (Tooltip - Basic)
+// Items: I0EC (Briar Patch), Tip (Tooltip - Basic)
 {
-Purchase Wicker Man
+Purchase Briar Patch
 }
 
 STRING 3308
-// Items: I0EC (Wicker Man), Description (Description)
+// Items: I0EC (Briar Patch), Description (Description)
 {
-Vines weave a wicker man among the enemies that grabs and holds everything that comes near. Then your hero's burning arrow sets it alight, and the more it holds, the hotter it burns.
+Fires searing arrows that explode where they land and leave a patch of briars behind, slowing and hurting every enemy that wades through it.
 }
 
 STRING 3309
-// Items: I0EC (Wicker Man), Ubertip (Tooltip - Extended)
+// Items: I0EC (Briar Patch), Ubertip (Tooltip - Extended)
 {
-Vines weave a wicker man among the enemies that grabs and holds everything that comes near. Then your hero's burning arrow sets it alight, and the more it holds, the hotter it burns.
+Fires searing arrows that explode where they land and leave a patch of briars behind, slowing and hurting every enemy that wades through it.
 }
 
 STRING 3310
-// Items: I0EC (Wicker Man), Name (Name)
+// Items: I0EC (Briar Patch), Name (Name)
 {
-Wicker Man
+Briar Patch
 }
 
 STRING 3311
-// Items: I0ED (Wicker Man), Tip (Tooltip - Basic)
+// Items: I0ED (Briar Patch), Tip (Tooltip - Basic)
 {
-Purchase Wicker Man
+Purchase Briar Patch
 }
 
 STRING 3312
-// Items: I0ED (Wicker Man), Ubertip (Tooltip - Extended)
+// Items: I0ED (Briar Patch), Ubertip (Tooltip - Extended)
 {
-Every 6 seconds vines weave a wicker man in the thickest group of enemy ground units. For 3 seconds it grabs every enemy ground unit that comes near, holding it in roots that hurt it and keep it from attacking. Then your hero shoots a burning arrow into it and it goes up in flames, burning every enemy unit around it 3 times. The more enemies it holds, the hotter it burns.
+Every 3 seconds fires a searing arrow at the spot where a nearby enemy unit stands. It explodes on impact, hurting every enemy unit around it, and leaves a patch of briars on the ground for 6 seconds. Enemy ground units in the briars are slowed and take damage every second.
 
-Damage: |cffffcc0030|r, |cffffcc00+8|r per enemy held, up to |cffffcc0070|r (flames), |cffffcc0015|r per second (roots)
-Duration: |cffffcc006s|r (roots)
-Cooldown: |cffffcc006s|r
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (roots)
+Damage: |cffffcc0070|r (explosion), |cffffcc0020|r per second (briars)
+Slow: |cffffcc00-40% movement speed|r (briars)
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00700|r
+Area of effect: |cffffcc00150|r (explosion), |cffffcc00200|r (briars)
+Duration: |cffffcc006s|r (briars)
+Targets: |cffffcc00air & ground|r (explosion), |cffffcc00ground only!|r (briars)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3313
-// Items: I0ED (Wicker Man), Description (Description)
+// Items: I0ED (Briar Patch), Description (Description)
 {
-Every 6 seconds vines weave a wicker man in the thickest group of enemy ground units. For 3 seconds it grabs every enemy ground unit that comes near, holding it in roots that hurt it and keep it from attacking. Then your hero shoots a burning arrow into it and it goes up in flames, burning every enemy unit around it 3 times. The more enemies it holds, the hotter it burns.
+Every 3 seconds fires a searing arrow at the spot where a nearby enemy unit stands. It explodes on impact, hurting every enemy unit around it, and leaves a patch of briars on the ground for 6 seconds. Enemy ground units in the briars are slowed and take damage every second.
 
-Damage: |cffffcc0030|r, |cffffcc00+8|r per enemy held, up to |cffffcc0070|r (flames), |cffffcc0015|r per second (roots)
-Duration: |cffffcc006s|r (roots)
-Cooldown: |cffffcc006s|r
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00air & ground|r (flames), |cffffcc00ground only!|r (roots)
+Damage: |cffffcc0070|r (explosion), |cffffcc0020|r per second (briars)
+Slow: |cffffcc00-40% movement speed|r (briars)
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00700|r
+Area of effect: |cffffcc00150|r (explosion), |cffffcc00200|r (briars)
+Duration: |cffffcc006s|r (briars)
+Targets: |cffffcc00air & ground|r (explosion), |cffffcc00ground only!|r (briars)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3314
-// Items: I0ED (Wicker Man), Name (Name)
+// Items: I0ED (Briar Patch), Name (Name)
 {
-Wicker Man
+Briar Patch
 }
 
 STRING 3315
@@ -20214,12 +20216,6 @@ STRING 3633
 Will-o'-the-Wisp
 }
 
-STRING 3634
-// Abilities: A05Q (Wicker Man Roots), Name (Name)
-{
-Wicker Man Roots
-}
-
 STRING 3636
 // Doodads: D002 (Mist), Name (Name)
 {
@@ -20296,5 +20292,29 @@ STRING 3648
 // Units: e00A (Ranger), Name (Name)
 {
 Ranger
+}
+
+STRING 3649
+// Buffs: B00F (buff), Tip (Tooltip)
+{
+Briar Patch
+}
+
+STRING 3650
+// Buffs: B00F (buff), Ubertip (Tooltip - Extended)
+{
+This unit is wading through briars; it moves slower.
+}
+
+STRING 3651
+// Buffs: B00F (buff), Name (Name)
+{
+Briar Patch
+}
+
+STRING 3652
+// Abilities: A05U (Briar Patch Vines), Name (Name)
+{
+Briar Patch Vines
 }
 
