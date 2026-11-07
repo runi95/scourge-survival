@@ -7,22 +7,14 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
 interface Form {
-  // Which slam of the build-up is next, and seconds until it
   slam: number;
   left: number;
-  // Avatar slams left
   avatarSlams: number;
-  // The hero's own scale while it is an Avatar
   scale: number | undefined;
   effect: Effect | undefined;
   timer: Timer;
 }
 
-// A thunder clap (A03Z: 60 within 250, slowed 3 s) around the hero after 8
-// seconds, then after 6, 5, 4, 3, 2 and 1.5, ever more often. At 30 seconds
-// the hero is an Avatar for 5 s, twice its size: a clap (A05N: 300 within 500,
-// slowed 3 s) every second. Then it starts over. The build-up waits while no
-// enemy ground unit is within 800
 export class Avatar extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I076");
@@ -33,8 +25,6 @@ export class Avatar extends WeaponUpgradeRecipe {
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly clapAbilityId: number = FourCC("A03Z");
   private readonly avatarClapAbilityId: number = FourCC("A05N");
-  // Seconds from each slam of the build-up to the next; the last one leads
-  // to the Avatar at 30 seconds
   private readonly buildUp: number[] = [6, 5, 4, 3, 2, 1.5, 0.5];
 
   public onAcquire(
@@ -127,7 +117,6 @@ export class Avatar extends WeaponUpgradeRecipe {
     dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     dummy.addAbility(abilityId);
     dummy.issueImmediateOrder("thunderclap");
-    // The dummy has no model to show the ability's own art on
     const effect = Effect.create(
       "Abilities/Spells/Human/ThunderClap/ThunderClapCaster.mdl",
       hero.x,

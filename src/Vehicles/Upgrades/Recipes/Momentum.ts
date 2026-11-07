@@ -10,17 +10,12 @@ const MULT = Math.PI / 180;
 interface Run {
   x: number;
   y: number;
-  // How far its legs have taken it from where it last threw, and which way it
-  // was last heading
   dx: number;
   dy: number;
   radians: number;
   timers: Timer[];
 }
 
-// Every 4 seconds 2 javelins, one more per 200 the hero has got from where it
-// last threw, up to 10, fanned out 60 degrees the way it was running (or facing):
-// 1200 a second for 800, 220 to every enemy within 70 of their line
 export class Momentum extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I084");
@@ -151,7 +146,7 @@ export class Momentum extends WeaponUpgradeRecipe {
         if (!hit.unit.isAlive()) continue;
         hero.damageTarget(
           hit.unit.handle,
-          220,
+          150,
           false,
           false,
           ATTACK_TYPE_PIERCE,

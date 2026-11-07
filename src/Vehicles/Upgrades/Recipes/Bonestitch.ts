@@ -8,11 +8,6 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// Every second a bolt (u02I: 38 - 42, curses like Shadow Bolt) at a random enemy
-// within 600, one without a curse if there is any. Every 3 seconds spikes run
-// from the hero (1200 a second) to the nearest cursed enemy ground unit within
-// 800 of it, on to the nearest one from there, up to 6: 90 + 10% per curse and a
-// 1 s stun to every enemy ground unit within 110 of them, once
 export class Bonestitch extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0BS");
