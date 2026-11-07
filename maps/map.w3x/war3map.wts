@@ -17783,13 +17783,13 @@ Purchase Wildseed
 STRING 3225
 // Items: I0DS (Wildseed), Description (Description)
 {
-Sows seed pods under your hero. A trampled pod bursts and reseeds the ground around it; an untouched one wakes as a Treant.
+Leaves seed pods underneath your hero. A pod an enemy steps near bursts; a pod left alone grows into a Treant that fights by your side.
 }
 
 STRING 3226
 // Items: I0DS (Wildseed), Ubertip (Tooltip - Extended)
 {
-Sows seed pods under your hero. A trampled pod bursts and reseeds the ground around it; an untouched one wakes as a Treant.
+Leaves seed pods underneath your hero. A pod an enemy steps near bursts; a pod left alone grows into a Treant that fights by your side.
 }
 
 STRING 3228
@@ -17801,9 +17801,9 @@ Purchase Wildseed
 STRING 3229
 // Items: I0DT (Wildseed), Ubertip (Tooltip - Extended)
 {
-Leaves a seed pod under your hero every 3 seconds, up to 6 pods. When an enemy ground unit steps near a pod, it bursts, hurting every enemy ground unit around it, and flings 2 new pods into the ground nearby, so the field spreads into the crowd that walks into it. A pod nobody steps on for 12 seconds takes root and wakes as a Treant that fights by your side, up to 3 Treants at a time.
+Leaves a seed pod underneath your hero every 3 seconds. Either way it pays off: when an enemy ground unit steps near a pod, it bursts, hurting every enemy ground unit around it, and a pod nobody steps near for 8 seconds takes root and wakes as a Treant that fights by your side.
 
-Damage: |cffffcc0080|r (burst) + |cffffcc0041 - 43|r (Treant)
+Damage: |cffffcc00120|r (burst) + |cffffcc0041 - 43|r (Treant)
 Cooldown: |cffffcc003s|r
 Area of effect: |cffffcc00175|r (trigger), |cffffcc00200|r (burst)
 Pod arming delay: |cffffcc002s|r
@@ -17815,9 +17815,9 @@ Damage type: |cffffcc00spell|r (burst) + |cffffcc00normal|r (Treant)
 STRING 3230
 // Items: I0DT (Wildseed), Description (Description)
 {
-Leaves a seed pod under your hero every 3 seconds, up to 6 pods. When an enemy ground unit steps near a pod, it bursts, hurting every enemy ground unit around it, and flings 2 new pods into the ground nearby, so the field spreads into the crowd that walks into it. A pod nobody steps on for 12 seconds takes root and wakes as a Treant that fights by your side, up to 3 Treants at a time.
+Leaves a seed pod underneath your hero every 3 seconds. Either way it pays off: when an enemy ground unit steps near a pod, it bursts, hurting every enemy ground unit around it, and a pod nobody steps near for 8 seconds takes root and wakes as a Treant that fights by your side.
 
-Damage: |cffffcc0080|r (burst) + |cffffcc0041 - 43|r (Treant)
+Damage: |cffffcc00120|r (burst) + |cffffcc0041 - 43|r (Treant)
 Cooldown: |cffffcc003s|r
 Area of effect: |cffffcc00175|r (trigger), |cffffcc00200|r (burst)
 Pod arming delay: |cffffcc002s|r

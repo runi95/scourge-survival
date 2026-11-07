@@ -5,7 +5,6 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
-import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
 interface Pod {
   effect: Effect;
@@ -14,11 +13,10 @@ interface Pod {
   armedAge: number;
 }
 
-// Leaves a seed pod under the hero every 3 seconds, up to 6 pods. A pod an
-// enemy ground unit steps on bursts, hurting every enemy ground unit around
-// it, and flings 2 new pods into the ground nearby, so the field spreads into
-// the crowd that walks into it. A pod nobody steps on for 12 seconds takes
-// root and wakes as a Treant, up to 3 Treants at a time
+// Leaves a seed pod under the hero every 3 seconds, armed 2 seconds later. A
+// pod an enemy ground unit comes within 175 of bursts for 120 on every enemy
+// ground unit within 200. A pod nobody steps on for 8 seconds takes root and
+// wakes as a Treant (e003, 15 s)
 export class Wildseed extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0DS");
@@ -31,7 +29,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
   private readonly itemTreants = new Map<number, Unit[]>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly treantUnitTypeId: number = FourCC("e003");
-  private readonly maxPods = 6;
 
   public onAcquire(
     vehicle: Vehicle,
@@ -52,8 +49,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      if (pods.length >= this.maxPods) return;
-
       // A pod under the hero arms after 2 seconds
       pods.push(this.plant(vehicle.unit.x, vehicle.unit.y, 2));
     });
@@ -65,34 +60,17 @@ export class Wildseed extends WeaponUpgradeRecipe {
         if (!treants[i].isAlive()) treants.splice(i, 1);
       }
 
-      const burst: Pod[] = [];
       for (let i = pods.length - 1; i >= 0; i--) {
         const pod = pods[i];
         pod.age += 0.25;
         if (pod.age >= pod.armedAge && this.touched(owner, pod.at)) {
           pods.splice(i, 1);
-          burst.push(pod);
-        } else if (pod.age >= 12 && treants.length < 3) {
+          this.burst(owner, pod);
+          pod.at.destroy();
+        } else if (pod.age >= 8) {
           pods.splice(i, 1);
           treants.push(this.sprout(owner, pod));
         }
-      }
-
-      for (const pod of burst) {
-        this.burst(owner, pod);
-        // It flings 2 new pods 150 - 250 away, armed 2 seconds after landing
-        for (let i = 0; i < 2 && pods.length < this.maxPods; i++) {
-          const angle = RandomNumberGenerator.random(0, 359) * bj_DEGTORAD;
-          const distance = RandomNumberGenerator.random(150, 250);
-          pods.push(
-            this.plant(
-              pod.at.x + distance * Math.cos(angle),
-              pod.at.y + distance * Math.sin(angle),
-              2,
-            ),
-          );
-        }
-        pod.at.destroy();
       }
     });
   }
@@ -145,7 +123,7 @@ export class Wildseed extends WeaponUpgradeRecipe {
     return touched;
   }
 
-  // The pod bursts for 80 on every enemy ground unit within 200
+  // The pod bursts for 120 on every enemy ground unit within 200
   private burst(owner: MapPlayer, pod: Pod): void {
     pod.effect.destroy();
     Effect.create(
@@ -166,7 +144,7 @@ export class Wildseed extends WeaponUpgradeRecipe {
 
       dummy.damageTarget(
         u.handle,
-        80,
+        120,
         false,
         false,
         ATTACK_TYPE_NORMAL,
