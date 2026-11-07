@@ -91,7 +91,7 @@ export * from "./IceElemental";
 export * from "./Riptide";
 export * from "./HammerAndAnvil";
 export * from "./Permafrost";
-export * from "./ThermalShock";
+export * from "./RainOfFire";
 export * from "./Frostbite";
 export * from "./IceRockets";
 export * from "./FrozenEcho";

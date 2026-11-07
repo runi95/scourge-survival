@@ -96,7 +96,7 @@ export const weaponRecipes = [
   new Recipes.Riptide(),
   new Recipes.HammerAndAnvil(),
   new Recipes.Permafrost(),
-  new Recipes.ThermalShock(),
+  new Recipes.RainOfFire(),
   new Recipes.Frostbite(),
   new Recipes.IceRockets(),
   new Recipes.FrozenEcho(),

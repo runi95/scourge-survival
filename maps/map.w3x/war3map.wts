@@ -9359,67 +9359,65 @@ Permafrost
 }
 
 STRING 2154
-// Items: I06K (Thermal Shock), Tip (Tooltip - Basic)
+// Items: I06K (Rain of Fire), Tip (Tooltip - Basic)
 {
-Purchase Thermal Shock
+Purchase Rain of Fire
 }
 
 STRING 2155
-// Items: I06K (Thermal Shock), Description (Description)
+// Items: I06K (Rain of Fire), Description (Description)
 {
-Ice shards chill the largest group. A fireball then cracks every chilled enemy it reaches, and the shock runs on to every chilled enemy next to it.
+Calls down waves of burning rocks on the largest group of enemies. Every enemy they hit keeps burning.
 }
 
 STRING 2156
-// Items: I06K (Thermal Shock), Ubertip (Tooltip - Extended)
+// Items: I06K (Rain of Fire), Ubertip (Tooltip - Extended)
 {
-Ice shards chill the largest group. A fireball then cracks every chilled enemy it reaches, and the shock runs on to every chilled enemy next to it.
+Calls down waves of burning rocks on the largest group of enemies. Every enemy they hit keeps burning.
 }
 
 STRING 2157
-// Items: I06K (Thermal Shock), Name (Name)
+// Items: I06K (Rain of Fire), Name (Name)
 {
-Thermal Shock
+Rain of Fire
 }
 
 STRING 2158
-// Items: I06L (Thermal Shock), Tip (Tooltip - Basic)
+// Items: I06L (Rain of Fire), Tip (Tooltip - Basic)
 {
-Purchase Thermal Shock
+Purchase Rain of Fire
 }
 
 STRING 2159
-// Items: I06L (Thermal Shock), Ubertip (Tooltip - Extended)
+// Items: I06L (Rain of Fire), Ubertip (Tooltip - Extended)
 {
-Every 2 seconds a wave of ice shards falls on the largest group of enemy units within range, hurting and chilling them. A second later a fireball flies at a chilled enemy. The sudden heat cracks every chilled enemy it hits, and the shock runs on to every chilled enemy next to it, all the way through the group. A cracked enemy is no longer chilled.
+Every 4 seconds calls down a Rain of Fire on the largest group of enemy units within range: 4 waves of burning rocks that hurt every enemy unit in the area and set it on fire for 3 seconds.
 
-Damage: |cffffcc0040|r (ice) + |cffffcc00100|r (fireball) + |cffffcc00180|r (shock)
-Slow: |cffffcc00-40%|r movement speed for |cffffcc006s|r (chilled)
-Cooldown: |cffffcc002s|r
+Damage: |cffffcc004 x 90|r + |cffffcc0020|r per second for |cffffcc003s|r (burning)
+Cooldown: |cffffcc004s|r
 Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r (ice), |cffffcc00125|r (fireball), |cffffcc00200|r (spread of the shock)
+Area of effect: |cffffcc00250|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2160
-// Items: I06L (Thermal Shock), Description (Description)
+// Items: I06L (Rain of Fire), Description (Description)
 {
-Every 2 seconds a wave of ice shards falls on the largest group of enemy units within range, hurting and chilling them. A second later a fireball flies at a chilled enemy. The sudden heat cracks every chilled enemy it hits, and the shock runs on to every chilled enemy next to it, all the way through the group. A cracked enemy is no longer chilled.
+Every 4 seconds calls down a Rain of Fire on the largest group of enemy units within range: 4 waves of burning rocks that hurt every enemy unit in the area and set it on fire for 3 seconds.
 
-Damage: |cffffcc0040|r (ice) + |cffffcc00100|r (fireball) + |cffffcc00180|r (shock)
-Slow: |cffffcc00-40%|r movement speed for |cffffcc006s|r (chilled)
-Cooldown: |cffffcc002s|r
+Damage: |cffffcc004 x 90|r + |cffffcc0020|r per second for |cffffcc003s|r (burning)
+Cooldown: |cffffcc004s|r
 Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r (ice), |cffffcc00125|r (fireball), |cffffcc00200|r (spread of the shock)
+Area of effect: |cffffcc00250|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2161
-// Items: I06L (Thermal Shock), Name (Name)
+// Items: I06L (Rain of Fire), Name (Name)
 {
-Thermal Shock
+Rain of Fire
 }
 
 STRING 2162
@@ -20158,24 +20156,6 @@ STRING 3626
 Whirligig
 }
 
-STRING 3627
-// Buffs/Effects: B00E (), Bufftip (Tooltip)
-{
-Chilled
-}
-
-STRING 3628
-// Buffs/Effects: B00E (), Buffubertip (Tooltip - Extended)
-{
-This unit is slowed; its movement speed is reduced.
-}
-
-STRING 3629
-// Abilities: A05O (Thermal Shock Chill), Name (Name)
-{
-Thermal Shock Chill
-}
-
 STRING 3630
 // Abilities: A05P (Pack Howl Shockwave), Name (Name)
 {
@@ -20204,12 +20184,6 @@ STRING 3636
 // Doodads: D002 (Mist), Name (Name)
 {
 Mist
-}
-
-STRING 3637
-// Abilities: A05O (Thermal Shock Chill), EditorSuffix (Editor Suffix)
-{
-(Slow)
 }
 
 STRING 3638
@@ -20300,5 +20274,11 @@ STRING 3652
 // Abilities: A05U (Briar Patch Vines), Name (Name)
 {
 Briar Patch Vines
+}
+
+STRING 3653
+// Abilities: A05V (Rain of Fire), Name (Name)
+{
+Rain of Fire
 }
 
