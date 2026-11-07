@@ -234,7 +234,7 @@ export const weaponRecipes = [
   new Recipes.FunnelCloud(),
   new Recipes.SmokeBomb(),
   new Recipes.Bushwhack(),
-  new Recipes.Garrote(),
+  new Recipes.Nightshade(),
   new Recipes.StranglingWinds(),
   new Recipes.BriarPatch(),
   new Recipes.ThornsAura(),

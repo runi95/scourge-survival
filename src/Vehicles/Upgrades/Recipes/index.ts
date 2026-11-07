@@ -229,7 +229,7 @@ export * from "./PhoenixArrow";
 export * from "./FunnelCloud";
 export * from "./SmokeBomb";
 export * from "./Bushwhack";
-export * from "./Garrote";
+export * from "./Nightshade";
 export * from "./StranglingWinds";
 export * from "./BriarPatch";
 export * from "./ThornsAura";

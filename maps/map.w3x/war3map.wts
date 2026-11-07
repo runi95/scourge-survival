@@ -18267,63 +18267,65 @@ Bushwhack
 }
 
 STRING 3291
-// Items: I0E8 (Garrote), Tip (Tooltip - Basic)
+// Items: I0E8 (Nightshade), Tip (Tooltip - Basic)
 {
-Purchase Garrote
+Purchase Nightshade
 }
 
 STRING 3292
-// Items: I0E8 (Garrote), Description (Description)
+// Items: I0E8 (Nightshade), Description (Description)
 {
-A vine cord from the shadows seizes the enemy that last struck your hero and strangles it, twice as hard every second, until it dies. Then it whips on to the next one.
+Vines from the shadows drag the enemy that last struck your hero under the ground, then throw it back out with a poisoned dagger in it.
 }
 
 STRING 3293
-// Items: I0E8 (Garrote), Ubertip (Tooltip - Extended)
+// Items: I0E8 (Nightshade), Ubertip (Tooltip - Extended)
 {
-A vine cord from the shadows seizes the enemy that last struck your hero and strangles it, twice as hard every second, until it dies. Then it whips on to the next one.
+Vines from the shadows drag the enemy that last struck your hero under the ground, then throw it back out with a poisoned dagger in it.
 }
 
 STRING 3294
-// Items: I0E8 (Garrote), Name (Name)
+// Items: I0E8 (Nightshade), Name (Name)
 {
-Garrote
+Nightshade
 }
 
 STRING 3295
-// Items: I0E9 (Garrote), Tip (Tooltip - Basic)
+// Items: I0E9 (Nightshade), Tip (Tooltip - Basic)
 {
-Purchase Garrote
+Purchase Nightshade
 }
 
 STRING 3296
-// Items: I0E9 (Garrote), Ubertip (Tooltip - Extended)
+// Items: I0E9 (Nightshade), Ubertip (Tooltip - Extended)
 {
-A vine cord from the shadows seizes the enemy ground unit that last struck your hero (or the nearest one) and holds it in place, unable to attack. It strangles it twice as hard every second for as long as it holds, until its victim dies. Then the cord whips on to the next enemy at once, keeping half of the strength it had built up.
+Every 2 seconds vines reach out of the shadows and drag the enemy ground unit that last struck your hero (or the nearest one) under the ground. For 3 seconds it is out of the fight and strangled. Then the vines throw it back out where it was, and a poisoned dagger strikes it: the poison keeps hurting and slowing it.
 
-Damage: |cffffcc0040|r the first second, doubling every second up to |cffffcc00320|r per second
-On a kill: the next victim starts at |cffffcc00half|r the strength reached
-Range: |cffffcc00600|r (the cord snaps beyond |cffffcc00800|r)
+Damage: |cffffcc0070|r per second (under the ground), |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r (dagger)
+Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00600|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3297
-// Items: I0E9 (Garrote), Description (Description)
+// Items: I0E9 (Nightshade), Description (Description)
 {
-A vine cord from the shadows seizes the enemy ground unit that last struck your hero (or the nearest one) and holds it in place, unable to attack. It strangles it twice as hard every second for as long as it holds, until its victim dies. Then the cord whips on to the next enemy at once, keeping half of the strength it had built up.
+Every 2 seconds vines reach out of the shadows and drag the enemy ground unit that last struck your hero (or the nearest one) under the ground. For 3 seconds it is out of the fight and strangled. Then the vines throw it back out where it was, and a poisoned dagger strikes it: the poison keeps hurting and slowing it.
 
-Damage: |cffffcc0040|r the first second, doubling every second up to |cffffcc00320|r per second
-On a kill: the next victim starts at |cffffcc00half|r the strength reached
-Range: |cffffcc00600|r (the cord snaps beyond |cffffcc00800|r)
+Damage: |cffffcc0070|r per second (under the ground), |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r (dagger)
+Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00600|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3298
-// Items: I0E9 (Garrote), Name (Name)
+// Items: I0E9 (Nightshade), Name (Name)
 {
-Garrote
+Nightshade
 }
 
 STRING 3299
@@ -19914,12 +19916,6 @@ STRING 3585
 // Abilities: A05E (Sneak Attack Dagger), Name (Name)
 {
 Sneak Attack Dagger
-}
-
-STRING 3586
-// Abilities: A05F (Garrote Vines), Name (Name)
-{
-Garrote Vines
 }
 
 STRING 3587
