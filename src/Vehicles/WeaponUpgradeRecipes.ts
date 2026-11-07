@@ -224,7 +224,7 @@ export const weaponRecipes = [
   new Recipes.AcidBomb(),
   new Recipes.LonePrey(),
   new Recipes.RootMine(),
-  new Recipes.Earthbind(),
+  new Recipes.Maypole(),
   new Recipes.RootedTreants(),
   new Recipes.Wildseed(),
   new Recipes.PowderKeg(),

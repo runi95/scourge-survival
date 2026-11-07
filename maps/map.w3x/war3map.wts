@@ -17629,63 +17629,67 @@ Root Mine
 }
 
 STRING 3208
-// Items: I0DO (Earthbind), Tip (Tooltip - Basic)
+// Items: I0DO (Maypole), Tip (Tooltip - Basic)
 {
-Purchase Earthbind
+Purchase Maypole
 }
 
 STRING 3209
-// Items: I0DO (Earthbind), Description (Description)
+// Items: I0DO (Maypole), Description (Description)
 {
-Fires vine-trailing rockets that tear enemy flyers out of the sky and bind them to the ground, then root the enemies that attack from afar.
+Anchors a goblin rocket on a vine in the thick of the enemies. It whirls around the anchor, winding the vine tighter, and ties up everyone it wraps.
 }
 
 STRING 3210
-// Items: I0DO (Earthbind), Ubertip (Tooltip - Extended)
+// Items: I0DO (Maypole), Ubertip (Tooltip - Extended)
 {
-Fires vine-trailing rockets that tear enemy flyers out of the sky and bind them to the ground, then root the enemies that attack from afar.
+Anchors a goblin rocket on a vine in the thick of the enemies. It whirls around the anchor, winding the vine tighter, and ties up everyone it wraps.
 }
 
 STRING 3211
-// Items: I0DO (Earthbind), Name (Name)
+// Items: I0DO (Maypole), Name (Name)
 {
-Earthbind
+Maypole
 }
 
 STRING 3212
-// Items: I0DP (Earthbind), Tip (Tooltip - Basic)
+// Items: I0DP (Maypole), Tip (Tooltip - Basic)
 {
-Purchase Earthbind
+Purchase Maypole
 }
 
 STRING 3213
-// Items: I0DP (Earthbind), Ubertip (Tooltip - Extended)
+// Items: I0DP (Maypole), Ubertip (Tooltip - Extended)
 {
-Fires 2 vine-trailing rockets at 2 different enemy units within range that aren't held yet: flyers first, then enemies that attack from range, then anyone. A flyer that is hit is torn out of the sky and bound to the ground by the vines; a ground unit is rooted in place. Either way it is held in place and the vines hurt it every second; a rooted ground unit cannot attack either.
+Every 5 seconds fires a goblin rocket on a vine into the largest group of enemy units within range. The vine roots itself in the ground there, and the rocket whirls around it 3 times, winding the vine in tighter every turn and striking every enemy unit it passes. Once the vine is wound up, every enemy ground unit around the anchor is tangled up in it: hurt, rooted in place and hurt every second.
 
-Damage: |cffffcc0030|r (rocket) + |cffffcc0050|r per second for |cffffcc002.5s|r (vines)
-Cooldown: |cffffcc002s|r
+Damage: |cffffcc0040|r (rocket, every turn), |cffffcc00100|r + |cffffcc0050|r per second (tangled)
+Root duration: |cffffcc002.5s|r
+Cooldown: |cffffcc005s|r
 Range: |cffffcc00800|r
-Targets: |cffffcc00air first|r, then ranged, then any
+Area of effect: |cffffcc00350|r (whirl), |cffffcc00250|r (tangle)
+Targets: |cffffcc00air & ground|r (rocket), |cffffcc00ground only!|r (tangle)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3214
-// Items: I0DP (Earthbind), Description (Description)
+// Items: I0DP (Maypole), Description (Description)
 {
-Fires 2 vine-trailing rockets at 2 different enemy units within range that aren't held yet: flyers first, then enemies that attack from range, then anyone. A flyer that is hit is torn out of the sky and bound to the ground by the vines; a ground unit is rooted in place. Either way it is held in place and the vines hurt it every second; a rooted ground unit cannot attack either.
+Every 5 seconds fires a goblin rocket on a vine into the largest group of enemy units within range. The vine roots itself in the ground there, and the rocket whirls around it 3 times, winding the vine in tighter every turn and striking every enemy unit it passes. Once the vine is wound up, every enemy ground unit around the anchor is tangled up in it: hurt, rooted in place and hurt every second.
 
-Damage: |cffffcc0030|r (rocket) + |cffffcc0050|r per second for |cffffcc002.5s|r (vines)
-Cooldown: |cffffcc002s|r
+Damage: |cffffcc0040|r (rocket, every turn), |cffffcc00100|r + |cffffcc0050|r per second (tangled)
+Root duration: |cffffcc002.5s|r
+Cooldown: |cffffcc005s|r
 Range: |cffffcc00800|r
-Targets: |cffffcc00air first|r, then ranged, then any
+Area of effect: |cffffcc00350|r (whirl), |cffffcc00250|r (tangle)
+Targets: |cffffcc00air & ground|r (rocket), |cffffcc00ground only!|r (tangle)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3215
-// Items: I0DP (Earthbind), Name (Name)
+// Items: I0DP (Maypole), Name (Name)
 {
-Earthbind
+Maypole
 }
 
 STRING 3216
@@ -19880,30 +19884,6 @@ STRING 3575
 // Abilities: A057 (Acid Bomb (weapon)), Name (Name)
 {
 Acid Bomb (weapon)
-}
-
-STRING 3576
-// Buffs/Effects: B00D (Earthbind), EditorName (Name (Editor Only))
-{
-Earthbind
-}
-
-STRING 3577
-// Buffs/Effects: B00D (Earthbind), Bufftip (Tooltip)
-{
-Earthbind
-}
-
-STRING 3578
-// Buffs/Effects: B00D (Earthbind), Buffubertip (Tooltip - Extended)
-{
-This unit has been dragged to the ground by vines; it cannot move or fly.
-}
-
-STRING 3579
-// Abilities: A058 (Earthbind (weapon)), Name (Name)
-{
-Earthbind (weapon)
 }
 
 STRING 3580

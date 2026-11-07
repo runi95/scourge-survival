@@ -219,7 +219,7 @@ export * from "./VolatileToxin";
 export * from "./AcidBomb";
 export * from "./LonePrey";
 export * from "./RootMine";
-export * from "./Earthbind";
+export * from "./Maypole";
 export * from "./RootedTreants";
 export * from "./Wildseed";
 export * from "./PowderKeg";
