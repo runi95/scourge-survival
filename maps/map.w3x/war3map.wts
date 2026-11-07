@@ -4327,13 +4327,13 @@ Purchase Crucible
 STRING 1314
 // Items: I031 (Crucible), Description (Description)
 {
-Goblins tip out a crucible of molten iron that floods towards the largest enemy group, burning everything in it. When it cools, every enemy still standing in it is cast in iron.
+Goblins tip out crucibles of molten iron next to your hero. The iron slowly spreads around them, burning every enemy in it, and casts them in iron as it cools.
 }
 
 STRING 1315
 // Items: I031 (Crucible), Ubertip (Tooltip - Extended)
 {
-Goblins tip out a crucible of molten iron that floods towards the largest enemy group, burning everything in it. When it cools, every enemy still standing in it is cast in iron.
+Goblins tip out crucibles of molten iron next to your hero. The iron slowly spreads around them, burning every enemy in it, and casts them in iron as it cools.
 }
 
 STRING 1316
@@ -4351,13 +4351,12 @@ Purchase Crucible
 STRING 1318
 // Items: I032 (Crucible), Ubertip (Tooltip - Extended)
 {
-Every 3 seconds goblins tip out a crucible of molten iron next to your hero. The iron floods towards the largest group of enemy ground units within 800, burning every enemy ground unit standing in it. After 3 seconds the iron cools, and every enemy ground unit still standing in it is cast in iron, unable to move or attack for 2 seconds.
+Every 10 seconds goblins tip out a crucible next to your hero. Molten iron slowly spreads out around it, burning every enemy ground unit standing in it. When it cools, every enemy ground unit still standing in it is cast in iron, unable to move or attack for 2 seconds.
 
-Damage: |cffffcc00100|r per second
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00800|r
-Width: |cffffcc00240|r
-Duration: |cffffcc003s|r (molten), |cffffcc002s|r (cast in iron)
+Damage: |cffffcc0090|r per second
+Cooldown: |cffffcc0010s|r
+Area of effect: grows by |cffffcc0050|r every second, up to |cffffcc00400|r
+Duration: |cffffcc0010s|r (molten), |cffffcc002s|r (cast in iron)
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
@@ -4365,13 +4364,12 @@ Damage type: |cffffcc00spell|r
 STRING 1319
 // Items: I032 (Crucible), Description (Description)
 {
-Every 3 seconds goblins tip out a crucible of molten iron next to your hero. The iron floods towards the largest group of enemy ground units within 800, burning every enemy ground unit standing in it. After 3 seconds the iron cools, and every enemy ground unit still standing in it is cast in iron, unable to move or attack for 2 seconds.
+Every 10 seconds goblins tip out a crucible next to your hero. Molten iron slowly spreads out around it, burning every enemy ground unit standing in it. When it cools, every enemy ground unit still standing in it is cast in iron, unable to move or attack for 2 seconds.
 
-Damage: |cffffcc00100|r per second
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00800|r
-Width: |cffffcc00240|r
-Duration: |cffffcc003s|r (molten), |cffffcc002s|r (cast in iron)
+Damage: |cffffcc0090|r per second
+Cooldown: |cffffcc0010s|r
+Area of effect: grows by |cffffcc0050|r every second, up to |cffffcc00400|r
+Duration: |cffffcc0010s|r (molten), |cffffcc002s|r (cast in iron)
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
