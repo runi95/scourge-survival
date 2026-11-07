@@ -1,29 +1,25 @@
 import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
-
-interface Stake {
-  unit: Unit;
-  boulders: number;
-  // Seconds until it can call a boulder again
-  reload: number;
-}
+import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
 interface Zone {
-  stakes: Stake[];
+  stake: Unit | undefined;
+  markers: Effect[];
+  // Seconds the current kill zone has left
+  left: number;
   timers: Timer[];
 }
 
-// Every 4 seconds a stake (n01T, 40 s) under the hero, up to 4 (the oldest
-// goes). An enemy ground unit within 250 of a stake calls a boulder onto it
-// (0.4 s fall, 60 to every enemy ground unit within 250), at most one every
-// 2.5 s; a stake is spent after 2
+// Every 30 seconds a ranging stake (n01T) under the hero marks a kill zone
+// 450 around it for 20 s, ringed by 8 small stakes. Every 0.4 s while it
+// lasts a boulder falls (0.4 s) on a random enemy ground unit in the zone: 45
+// to every enemy ground unit within 150 of where it lands
 export class KillZone extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I08K");
   public readonly merchantItemTypeId = FourCC("I08L");
   public readonly recipe: number[] = [FourCC("I05F"), FourCC("I003")];
@@ -38,42 +34,49 @@ export class KillZone extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const zone: Zone = { stakes: [], timers: [] };
+    const zone: Zone = { stake: undefined, markers: [], left: 0, timers: [] };
     this.zones.set(itemId, zone);
 
-    const plant = TimerUtils.newTimer();
-    plant.start(this.cooldown, true, () => {
+    const plant = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      if (zone.stakes.length >= 4) this.spend(zone, zone.stakes[0]);
-      const unit = Unit.create(owner, this.stakeUnitId, hero.x, hero.y, 270);
-      unit.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 40);
-      zone.stakes.push({ unit, boulders: 2, reload: 0 });
-    });
-
-    const watch = TimerUtils.newTimer();
-    watch.start(0.25, true, () => {
-      for (let i = zone.stakes.length - 1; i >= 0; i--) {
-        const stake = zone.stakes[i];
-        if (!stake.unit.isAlive()) {
-          zone.stakes.splice(i, 1);
-          continue;
-        }
-        stake.reload -= 0.25;
-        if (stake.reload > 0) continue;
-        const { x, y } = stake.unit;
-        if (this.enemies(x, y, 250, owner).length === 0) continue;
-
-        stake.reload = 2.5;
-        stake.boulders--;
-        this.drop(vehicle.unit, owner, x, y);
-        if (stake.boulders <= 0) this.spend(zone, stake);
+      this.clear(zone);
+      const { x, y } = hero;
+      zone.stake = Unit.create(owner, this.stakeUnitId, x, y, 270);
+      zone.left = 20;
+      for (let i = 0; i < 8; i++) {
+        const radians = (i * Math.PI) / 4;
+        const marker = Effect.create(
+          "units/orc/SentryWard/SentryWard.mdl",
+          x + 450 * Math.cos(radians),
+          y + 450 * Math.sin(radians),
+        );
+        marker.scale = 0.4;
+        zone.markers.push(marker);
       }
+    };
+    plant();
+    const plants = TimerUtils.newTimer();
+    plants.start(this.cooldown, true, plant);
+
+    const barrage = TimerUtils.newTimer();
+    barrage.start(0.4, true, () => {
+      const { stake } = zone;
+      if (stake == null) return;
+      zone.left -= 0.4;
+      if (zone.left <= 0) {
+        this.clear(zone);
+        return;
+      }
+      const inside = this.enemies(stake.x, stake.y, 450, owner);
+      if (inside.length === 0) return;
+      const target = inside[RandomNumberGenerator.random(0, inside.length - 1)];
+      this.drop(vehicle.unit, owner, target.x, target.y);
     });
-    zone.timers.push(plant, watch);
+    zone.timers.push(plants, barrage);
   }
 
   public onDrop(
@@ -88,16 +91,22 @@ export class KillZone extends WeaponUpgradeRecipe {
     if (zone == null) return;
     for (const t of zone.timers) TimerUtils.releaseTimer(t);
     zone.timers.length = 0;
-    while (zone.stakes.length > 0) this.spend(zone, zone.stakes[0]);
+    this.clear(zone);
   }
 
-  private spend(zone: Zone, stake: Stake) {
-    const i = zone.stakes.indexOf(stake);
-    if (i >= 0) zone.stakes.splice(i, 1);
-    if (stake.unit.isAlive()) stake.unit.kill();
+  private clear(zone: Zone) {
+    if (zone.stake != null) zone.stake.kill();
+    zone.stake = undefined;
+    for (const marker of zone.markers) {
+      // Without the ward's death sound
+      marker.setAlpha(0);
+      marker.setTimeScale(0);
+      marker.destroy();
+    }
+    zone.markers.length = 0;
   }
 
-  // A boulder falls onto the stake
+  // A boulder falls onto the spot
   private drop(hero: Unit, owner: MapPlayer, x: number, y: number) {
     const fall = Effect.create(
       "Abilities/Weapons/DemolisherMissile/DemolisherMissile.mdl",
@@ -117,10 +126,10 @@ export class KillZone extends WeaponUpgradeRecipe {
       }
       TimerUtils.releaseTimer(t);
       fall.destroy();
-      for (const u of this.enemies(x, y, 250, owner)) {
+      for (const u of this.enemies(x, y, 150, owner)) {
         hero.damageTarget(
           u.handle,
-          60,
+          45,
           false,
           false,
           ATTACK_TYPE_SIEGE,

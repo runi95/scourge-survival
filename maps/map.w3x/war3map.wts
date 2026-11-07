@@ -11701,13 +11701,13 @@ Purchase Kill Zone
 STRING 2450
 // Items: I08K (Kill Zone), Description (Description)
 {
-Plants ranging stakes underneath your hero instead of mines. A stake doesn't explode: when an enemy steps near it, the catapult, already ranged on the spot, drops a boulder right on it.
+Plants a ranging stake underneath your hero that marks out a kill zone. Until it is gone, your catapult keeps dropping boulders on every enemy that walks into it.
 }
 
 STRING 2451
 // Items: I08K (Kill Zone), Ubertip (Tooltip - Extended)
 {
-Plants ranging stakes underneath your hero instead of mines. A stake doesn't explode: when an enemy steps near it, the catapult, already ranged on the spot, drops a boulder right on it.
+Plants a ranging stake underneath your hero that marks out a kill zone. Until it is gone, your catapult keeps dropping boulders on every enemy that walks into it.
 }
 
 STRING 2452
@@ -11725,13 +11725,13 @@ Purchase Kill Zone
 STRING 2454
 // Items: I08L (Kill Zone), Ubertip (Tooltip - Extended)
 {
-Plants a ranging stake underneath your hero every 4 seconds, up to 4 at a time. A stake doesn't explode. When an enemy ground unit comes within 250 of it, your catapult, already ranged on the spot, drops a boulder right on the stake, crushing every enemy ground unit around it. A stake calls down 2 boulders, at most one every 2.5 seconds, before it is spent.
+Every 30 seconds plants a ranging stake underneath your hero, marking out a kill zone around it for 20 seconds. Your catapult, already ranged on the spot, keeps dropping boulders on the enemy ground units inside it until it is gone, crushing every enemy ground unit around where they land.
 
-Damage: |cffffcc0060|r per boulder
-Area of effect: |cffffcc00250|r
-Boulders: |cffffcc002|r per stake
-Cooldown: |cffffcc004s|r (stakes), |cffffcc002.5s|r (boulders per stake)
-Stakes: up to |cffffcc004|r, |cffffcc0040s|r each
+Damage: |cffffcc0045|r per boulder
+Boulders: |cffffcc001|r every |cffffcc000.4s|r
+Area of effect: |cffffcc00450|r (kill zone), |cffffcc00150|r (boulder)
+Cooldown: |cffffcc0030s|r
+Duration: |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00siege|r
 }
@@ -11739,13 +11739,13 @@ Damage type: |cffffcc00siege|r
 STRING 2455
 // Items: I08L (Kill Zone), Description (Description)
 {
-Plants a ranging stake underneath your hero every 4 seconds, up to 4 at a time. A stake doesn't explode. When an enemy ground unit comes within 250 of it, your catapult, already ranged on the spot, drops a boulder right on the stake, crushing every enemy ground unit around it. A stake calls down 2 boulders, at most one every 2.5 seconds, before it is spent.
+Every 30 seconds plants a ranging stake underneath your hero, marking out a kill zone around it for 20 seconds. Your catapult, already ranged on the spot, keeps dropping boulders on the enemy ground units inside it until it is gone, crushing every enemy ground unit around where they land.
 
-Damage: |cffffcc0060|r per boulder
-Area of effect: |cffffcc00250|r
-Boulders: |cffffcc002|r per stake
-Cooldown: |cffffcc004s|r (stakes), |cffffcc002.5s|r (boulders per stake)
-Stakes: up to |cffffcc004|r, |cffffcc0040s|r each
+Damage: |cffffcc0045|r per boulder
+Boulders: |cffffcc001|r every |cffffcc000.4s|r
+Area of effect: |cffffcc00450|r (kill zone), |cffffcc00150|r (boulder)
+Cooldown: |cffffcc0030s|r
+Duration: |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00siege|r
 }
