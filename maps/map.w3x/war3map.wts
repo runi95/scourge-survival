@@ -19175,69 +19175,65 @@ Warden
 }
 
 STRING 3405
-// Items: I0F0 (Wingshot), Tip (Tooltip - Basic)
+// Items: I0F0 (Ranger), Tip (Tooltip - Basic)
 {
-Purchase Wingshot
+Purchase Ranger
 }
 
 STRING 3406
-// Items: I0F0 (Wingshot), Description (Description)
+// Items: I0F0 (Ranger), Description (Description)
 {
-Treants throw the enemies they fight high into the air, and your hero shoots them on the wing with searing arrows.
+Summons a Ranger by your hero's side that fires searing arrows at enemies, and summons a new one when it falls.
 }
 
 STRING 3407
-// Items: I0F0 (Wingshot), Ubertip (Tooltip - Extended)
+// Items: I0F0 (Ranger), Ubertip (Tooltip - Extended)
 {
-Treants throw the enemies they fight high into the air, and your hero shoots them on the wing with searing arrows.
+Summons a Ranger by your hero's side that fires searing arrows at enemies, and summons a new one when it falls.
 }
 
 STRING 3408
-// Items: I0F0 (Wingshot), Name (Name)
+// Items: I0F0 (Ranger), Name (Name)
 {
-Wingshot
+Ranger
 }
 
 STRING 3409
-// Items: I0F1 (Wingshot), Tip (Tooltip - Basic)
+// Items: I0F1 (Ranger), Tip (Tooltip - Basic)
 {
-Purchase Wingshot
+Purchase Ranger
 }
 
 STRING 3410
-// Items: I0F1 (Wingshot), Ubertip (Tooltip - Extended)
+// Items: I0F1 (Ranger), Ubertip (Tooltip - Extended)
 {
-Every 15 seconds 2 Treants join your hero. Every 2 seconds each of them throws the nearest enemy ground unit high into the air, and your hero looses a searing arrow at it before it comes down. It is stunned until it lands. Your hero's other arrows only go for enemies that fly.
+Summons a Ranger by your hero's side that fires searing arrows at nearby enemy units. If it falls, a new one is summoned 10 seconds later.
 
-Damage: |cffffcc0090|r (thrown enemy), |cffffcc0040|r (flying enemy), |cffffcc0041 - 43|r (Treant)
-Stun duration: |cffffcc001.1s|r
-Cooldown: |cffffcc0015s|r (Treants), |cffffcc002s|r (throw), |cffffcc001.5s|r (flying enemy)
-Area of effect: |cffffcc00200|r (throw)
-Range: |cffffcc00800|r (flying enemy)
-Treants: |cffffcc00300|r health, |cffffcc0015s|r
-Targets: |cffffcc00ground only!|r (throw, Treant), |cffffcc00air only!|r (other arrows)
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00normal|r (Treant)
+Damage: |cffffcc00130 - 150|r
+Cooldown: |cffffcc001s|r (arrows), |cffffcc0010s|r (after it falls)
+Range: |cffffcc00700|r
+Health: |cffffcc00600|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 3411
-// Items: I0F1 (Wingshot), Description (Description)
+// Items: I0F1 (Ranger), Description (Description)
 {
-Every 15 seconds 2 Treants join your hero. Every 2 seconds each of them throws the nearest enemy ground unit high into the air, and your hero looses a searing arrow at it before it comes down. It is stunned until it lands. Your hero's other arrows only go for enemies that fly.
+Summons a Ranger by your hero's side that fires searing arrows at nearby enemy units. If it falls, a new one is summoned 10 seconds later.
 
-Damage: |cffffcc0090|r (thrown enemy), |cffffcc0040|r (flying enemy), |cffffcc0041 - 43|r (Treant)
-Stun duration: |cffffcc001.1s|r
-Cooldown: |cffffcc0015s|r (Treants), |cffffcc002s|r (throw), |cffffcc001.5s|r (flying enemy)
-Area of effect: |cffffcc00200|r (throw)
-Range: |cffffcc00800|r (flying enemy)
-Treants: |cffffcc00300|r health, |cffffcc0015s|r
-Targets: |cffffcc00ground only!|r (throw, Treant), |cffffcc00air only!|r (other arrows)
-Damage type: |cffffcc00piercing|r (arrow), |cffffcc00normal|r (Treant)
+Damage: |cffffcc00130 - 150|r
+Cooldown: |cffffcc001s|r (arrows), |cffffcc0010s|r (after it falls)
+Range: |cffffcc00700|r
+Health: |cffffcc00600|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 3412
-// Items: I0F1 (Wingshot), Name (Name)
+// Items: I0F1 (Ranger), Name (Name)
 {
-Wingshot
+Ranger
 }
 
 STRING 3414
@@ -20298,5 +20294,11 @@ STRING 3647
 // Units: u02T (Skeleton Warrior), Name (Name)
 {
 Skeleton Warrior
+}
+
+STRING 3648
+// Units: e00A (Ranger), Name (Name)
+{
+Ranger
 }
 

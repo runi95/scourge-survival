@@ -243,4 +243,4 @@ export * from "./Miasma";
 export * from "./Joyride";
 export * from "./CoupDeGrace";
 export * from "./Warden";
-export * from "./Wingshot";
+export * from "./Ranger";
