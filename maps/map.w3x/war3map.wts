@@ -1833,11 +1833,11 @@ Ammo Dump
 STRING 805
 // Items: I01G (Ammo Dump), Ubertip (Tooltip - Extended)
 {
-Every 30 seconds goblins drop an Ammo Dump next to your hero. While your hero stands within 400 of a dump its cannon fires twice a second at the nearest enemy unit, using up the dump's 40 shells; away from a dump it fires once every 2 seconds. A dump that is destroyed, or that still has shells when the next one arrives, blows up, harder the more shells it has left.
+Every 30 seconds goblins drop an Ammo Dump next to your hero. While it stands, your hero's cannon fires a shell at the nearest enemy unit twice a second, wherever your hero is. If the enemies destroy the dump, the cannon falls silent until the next one arrives.
 
-Damage: |cffffcc0045|r (shell), |cffffcc0010|r per shell left (explosion)
-Area of effect: |cffffcc00150|r (shell), |cffffcc00400|r (explosion)
-Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells near a dump), |cffffcc002s|r (otherwise)
+Damage: |cffffcc0035|r
+Area of effect: |cffffcc00150|r
+Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells)
 Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r
@@ -1853,11 +1853,11 @@ Purchase Ammo Dump
 STRING 807
 // Items: I01G (Ammo Dump), Description (Description)
 {
-Every 30 seconds goblins drop an Ammo Dump next to your hero. While your hero stands within 400 of a dump its cannon fires twice a second at the nearest enemy unit, using up the dump's 40 shells; away from a dump it fires once every 2 seconds. A dump that is destroyed, or that still has shells when the next one arrives, blows up, harder the more shells it has left.
+Every 30 seconds goblins drop an Ammo Dump next to your hero. While it stands, your hero's cannon fires a shell at the nearest enemy unit twice a second, wherever your hero is. If the enemies destroy the dump, the cannon falls silent until the next one arrives.
 
-Damage: |cffffcc0045|r (shell), |cffffcc0010|r per shell left (explosion)
-Area of effect: |cffffcc00150|r (shell), |cffffcc00400|r (explosion)
-Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells near a dump), |cffffcc002s|r (otherwise)
+Damage: |cffffcc0035|r
+Area of effect: |cffffcc00150|r
+Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells)
 Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r
@@ -1873,13 +1873,13 @@ Purchase Ammo Dump
 STRING 809
 // Items: I01H (Ammo Dump), Description (Description)
 {
-Goblins drop Ammo Dumps next to your hero. Stay near one and its cannon fires much faster; a dump that is destroyed with shells left blows up.
+Goblins drop Ammo Dumps next to your hero. While one stands, your hero's cannon fires twice a second.
 }
 
 STRING 810
 // Items: I01H (Ammo Dump), Ubertip (Tooltip - Extended)
 {
-Goblins drop Ammo Dumps next to your hero. Stay near one and its cannon fires much faster; a dump that is destroyed with shells left blows up.
+Goblins drop Ammo Dumps next to your hero. While one stands, your hero's cannon fires twice a second.
 }
 
 STRING 811

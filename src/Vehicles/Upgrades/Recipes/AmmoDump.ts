@@ -10,18 +10,14 @@ const MULT = Math.PI / 180;
 
 interface Battery {
   dump: Unit | undefined;
-  shells: number;
-  // Seconds until the cannon can fire again
-  reload: number;
   timers: Timer[];
 }
 
-// Every 30 seconds an Ammo Dump (n01Z: 500 life) with 40 shells on walkable
-// ground 200 from the hero. Within 400 of the dump the hero fires one of its
-// shells every 0.5 seconds at the nearest enemy unit within 700, otherwise a
-// shell of its own every 2 seconds: 45 to every enemy within 150 of where it
-// lands. A dump that is destroyed, or still has shells when the next one
-// comes, blows up for 10 per shell left to every enemy within 400
+// Every 30 seconds an Ammo Dump (n01Z: 500 life) on walkable ground 200 from
+// the hero, replacing the last one. While it stands the hero fires a shell
+// every 0.5 seconds at the nearest enemy unit within 700, wherever the hero
+// is: 35 to every enemy within 150 of where it lands. Once the enemies
+// destroy the dump the cannon is silent until the next one
 export class AmmoDump extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I01H");
@@ -38,12 +34,7 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const battery: Battery = {
-      dump: undefined,
-      shells: 0,
-      reload: 0,
-      timers: [],
-    };
+    const battery: Battery = { dump: undefined, timers: [] };
     this.batteries.set(itemId, battery);
 
     const drop = () => {
@@ -52,7 +43,7 @@ export class AmmoDump extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.retire(hero, owner, battery);
+      this.carryOff(battery);
       const start = RandomNumberGenerator.random(0, 359);
       let x = hero.x;
       let y = hero.y;
@@ -63,45 +54,25 @@ export class AmmoDump extends WeaponUpgradeRecipe {
         if (!IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) break;
       }
       battery.dump = Unit.create(owner, this.dumpUnitId, x, y, 270);
-      battery.shells = 40;
     };
     drop();
     const dumps = TimerUtils.newTimer();
     dumps.start(this.cooldown, true, drop);
 
     const cannon = TimerUtils.newTimer();
-    cannon.start(0.25, true, () => {
+    cannon.start(0.5, true, () => {
+      if (battery.dump == null || !battery.dump.isAlive()) return;
       const hero = vehicle.unit;
-      // Destroyed by the enemies
-      if (battery.dump != null && !battery.dump.isAlive()) {
-        this.retire(hero, owner, battery);
-      }
-      battery.reload -= 0.25;
-      if (battery.reload > 0) return;
       const target = this.nearest(hero, owner);
       if (target == null) return;
-
-      const { dump } = battery;
-      const near =
-        dump != null &&
-        (dump.x - hero.x) ** 2 + (dump.y - hero.y) ** 2 <= 400 * 400;
-      battery.reload = near ? 0.5 : 2;
       this.fire(hero, owner, target);
-      if (!near) return;
-
-      battery.shells--;
-      if (battery.shells > 0) return;
-      // The goblins carry off an empty dump
-      battery.dump = undefined;
-      dump.show = false;
-      dump.kill();
     });
     battery.timers.push(dumps, cannon);
   }
 
   public onDrop(
-    vehicle: Vehicle,
-    owner: MapPlayer,
+    _vehicle: Vehicle,
+    _owner: MapPlayer,
     _item: Item,
     itemId: number,
     _weaponIndex: number,
@@ -110,40 +81,16 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     this.batteries.delete(itemId);
     if (battery == null) return;
     for (const t of battery.timers) TimerUtils.releaseTimer(t);
-    this.retire(vehicle.unit, owner, battery);
+    this.carryOff(battery);
   }
 
-  // A dump with shells left goes up where it stands
-  private retire(hero: Unit, owner: MapPlayer, battery: Battery) {
-    const { dump, shells } = battery;
+  // The goblins take the old dump away
+  private carryOff(battery: Battery) {
+    const { dump } = battery;
     battery.dump = undefined;
-    if (dump == null) return;
-    const damage = 10 * shells;
-    if (dump.isAlive()) dump.kill();
-    Effect.create(
-      "Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.mdl",
-      dump.x,
-      dump.y,
-    ).destroy();
-    const at = Point.create(dump.x, dump.y);
-    const grp = Group.fromRange(400, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      hero.damageTarget(
-        u.handle,
-        damage,
-        false,
-        false,
-        ATTACK_TYPE_SIEGE,
-        DAMAGE_TYPE_NORMAL,
-        WEAPON_TYPE_WHOKNOWS,
-      );
-    });
-    grp.destroy();
-    at.destroy();
+    if (dump == null || !dump.isAlive()) return;
+    dump.show = false;
+    dump.kill();
   }
 
   private nearest(hero: Unit, owner: MapPlayer): Unit | undefined {
@@ -205,7 +152,7 @@ export class AmmoDump extends WeaponUpgradeRecipe {
 
         hero.damageTarget(
           u.handle,
-          45,
+          35,
           false,
           false,
           ATTACK_TYPE_SIEGE,
