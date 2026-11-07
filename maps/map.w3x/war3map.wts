@@ -15511,13 +15511,13 @@ Purchase Bonestitch
 STRING 2932
 // Items: I0BT (Bonestitch), Ubertip (Tooltip - Extended)
 {
-Every second your hero fires a shadow bolt at a random enemy unit in range, one that isn't cursed yet if it can. Every curse makes the next bolts hit that enemy harder. Every 3 seconds spikes leave your hero and run from one cursed enemy ground unit to the next, nearest first, hurting and stunning every enemy ground unit along the seam. The more cursed an enemy is, the more the spikes hurt it.
+Every 2 seconds your hero fires a shadow bolt at a random enemy unit in range, one that isn't cursed yet if it can. Every curse makes the next bolts hit that enemy harder. Every 6 seconds spikes leave your hero and run from one cursed enemy ground unit to the next, nearest first, hurting and stunning every enemy ground unit along the seam. The more cursed an enemy is, the more the spikes hurt it.
 
 Damage: |cffffcc0038 - 42|r, |cffffcc00+10%|r per curse (bolt), |cffffcc0090|r, |cffffcc00+10%|r per curse (spikes)
 Curses: up to |cffffcc0010|r
 Cursed enemies stitched: up to |cffffcc006|r
 Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc001s|r (bolt), |cffffcc003s|r (spikes)
+Cooldown: |cffffcc002s|r (bolt), |cffffcc006s|r (spikes)
 Range: |cffffcc00600|r (bolt), |cffffcc00800|r (spikes)
 Area of effect: |cffffcc00110|r around the seam
 Targets: |cffffcc00air & ground|r (bolt), |cffffcc00ground only!|r (spikes)
@@ -15527,13 +15527,13 @@ Damage type: |cffffcc00magic|r
 STRING 2933
 // Items: I0BT (Bonestitch), Description (Description)
 {
-Every second your hero fires a shadow bolt at a random enemy unit in range, one that isn't cursed yet if it can. Every curse makes the next bolts hit that enemy harder. Every 3 seconds spikes leave your hero and run from one cursed enemy ground unit to the next, nearest first, hurting and stunning every enemy ground unit along the seam. The more cursed an enemy is, the more the spikes hurt it.
+Every 2 seconds your hero fires a shadow bolt at a random enemy unit in range, one that isn't cursed yet if it can. Every curse makes the next bolts hit that enemy harder. Every 6 seconds spikes leave your hero and run from one cursed enemy ground unit to the next, nearest first, hurting and stunning every enemy ground unit along the seam. The more cursed an enemy is, the more the spikes hurt it.
 
 Damage: |cffffcc0038 - 42|r, |cffffcc00+10%|r per curse (bolt), |cffffcc0090|r, |cffffcc00+10%|r per curse (spikes)
 Curses: up to |cffffcc0010|r
 Cursed enemies stitched: up to |cffffcc006|r
 Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc001s|r (bolt), |cffffcc003s|r (spikes)
+Cooldown: |cffffcc002s|r (bolt), |cffffcc006s|r (spikes)
 Range: |cffffcc00600|r (bolt), |cffffcc00800|r (spikes)
 Area of effect: |cffffcc00110|r around the seam
 Targets: |cffffcc00air & ground|r (bolt), |cffffcc00ground only!|r (spikes)

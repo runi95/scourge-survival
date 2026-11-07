@@ -9,7 +9,7 @@ import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
 export class Bonestitch extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0BS");
   public readonly merchantItemTypeId = FourCC("I0BT");
   public readonly recipe: number[] = [FourCC("I05J"), FourCC("I001")];
@@ -26,7 +26,7 @@ export class Bonestitch extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const bolts = TimerUtils.newTimer();
-    bolts.start(1, true, () => {
+    bolts.start(2, true, () => {
       const hero = vehicle.unit;
       const target = this.boltTarget(hero, owner);
       if (target == null) return;
