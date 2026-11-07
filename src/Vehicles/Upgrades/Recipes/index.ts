@@ -65,7 +65,7 @@ export * from "./GraveTrap";
 export * from "./AncientOfWind";
 export * from "./VolcanicEruption";
 export * from "./Starfall";
-export * from "./Metamorphosis";
+export * from "./Pyre";
 export * from "./ImpalingCross";
 export * from "./Shatter";
 export * from "./Contagion";

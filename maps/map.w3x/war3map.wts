@@ -6359,73 +6359,65 @@ Starfall
 }
 
 STRING 1597
-// Items: I04M (Metamorphosis), Tip (Tooltip - Basic)
+// Items: I04M (Pyre), Tip (Tooltip - Basic)
 {
-Purchase Metamorphosis
+Purchase Pyre
 }
 
 STRING 1598
-// Items: I04M (Metamorphosis), Description (Description)
+// Items: I04M (Pyre), Description (Description)
 {
-Flames that feed your hero's fury. At full fury it becomes a demon for a while.
+Flames around your hero that spread: every enemy that dies in them becomes a pyre that burns its neighbours.
 }
 
 STRING 1599
-// Items: I04M (Metamorphosis), Ubertip (Tooltip - Extended)
+// Items: I04M (Pyre), Ubertip (Tooltip - Extended)
 {
-Flames that feed your hero's fury. At full fury it becomes a demon for a while.
+Flames around your hero that spread: every enemy that dies in them becomes a pyre that burns its neighbours.
 }
 
 STRING 1600
-// Items: I04M (Metamorphosis), Name (Name)
+// Items: I04M (Pyre), Name (Name)
 {
-Metamorphosis
+Pyre
 }
 
 STRING 1601
-// Items: I04N (Metamorphosis), Tip (Tooltip - Basic)
+// Items: I04N (Pyre), Tip (Tooltip - Basic)
 {
-Purchase Metamorphosis
+Purchase Pyre
 }
 
 STRING 1602
-// Items: I04N (Metamorphosis), Ubertip (Tooltip - Extended)
+// Items: I04N (Pyre), Ubertip (Tooltip - Extended)
 {
-Engulfs your hero in flames that burn every enemy unit close to it. Every enemy burned feeds its fury. At full fury your hero metamorphoses into a demon for 12 seconds: it has 500 more life, its flames burn hotter and farther out, and it hurls a chaos bolt at the nearest enemy unit every second.
+Engulfs your hero in flames that burn every enemy unit close to it. An enemy unit that dies in the flames goes up as a pyre where it fell, burning every enemy unit around it for 5 seconds, and an enemy that dies in a pyre becomes a pyre too.
 
-Damage: |cffffcc0030|r per second, as a demon |cffffcc0060|r per second + |cffffcc00140|r (chaos bolt)
-Full fury: |cffffcc0080|r (|cffffcc001|r per second per enemy burned)
-Area of effect: |cffffcc00220|r, as a demon |cffffcc00300|r
-Range: |cffffcc00600|r (chaos bolt)
-Duration: |cffffcc0012s|r
+Damage: |cffffcc0040|r per second (flames), |cffffcc0030|r per second (pyre)
+Area of effect: |cffffcc00220|r (flames), |cffffcc00200|r (pyre)
+Duration: |cffffcc005s|r (pyre)
+Pyres: up to |cffffcc008|r at a time
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r (flames), |cffffcc00chaos|r (chaos bolt)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 1603
-// Items: I04N (Metamorphosis), Description (Description)
+// Items: I04N (Pyre), Description (Description)
 {
-Engulfs your hero in flames that burn every enemy unit close to it. Every enemy burned feeds its fury. At full fury your hero metamorphoses into a demon for 12 seconds: it has 500 more life, its flames burn hotter and farther out, and it hurls a chaos bolt at the nearest enemy unit every second.
+Engulfs your hero in flames that burn every enemy unit close to it. An enemy unit that dies in the flames goes up as a pyre where it fell, burning every enemy unit around it for 5 seconds, and an enemy that dies in a pyre becomes a pyre too.
 
-Damage: |cffffcc0030|r per second, as a demon |cffffcc0060|r per second + |cffffcc00140|r (chaos bolt)
-Full fury: |cffffcc0080|r (|cffffcc001|r per second per enemy burned)
-Area of effect: |cffffcc00220|r, as a demon |cffffcc00300|r
-Range: |cffffcc00600|r (chaos bolt)
-Duration: |cffffcc0012s|r
+Damage: |cffffcc0040|r per second (flames), |cffffcc0030|r per second (pyre)
+Area of effect: |cffffcc00220|r (flames), |cffffcc00200|r (pyre)
+Duration: |cffffcc005s|r (pyre)
+Pyres: up to |cffffcc008|r at a time
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r (flames), |cffffcc00chaos|r (chaos bolt)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 1604
-// Items: I04N (Metamorphosis), Name (Name)
+// Items: I04N (Pyre), Name (Name)
 {
-Metamorphosis
-}
-
-STRING 1605
-// Units: e001 (Demon Hunter (Demon Form)), Name (Name)
-{
-Demon Hunter (Demon Form)
+Pyre
 }
 
 STRING 1608

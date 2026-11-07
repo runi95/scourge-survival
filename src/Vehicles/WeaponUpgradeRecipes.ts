@@ -70,7 +70,7 @@ export const weaponRecipes = [
   new Recipes.AncientOfWind(),
   new Recipes.VolcanicEruption(),
   new Recipes.Starfall(),
-  new Recipes.Metamorphosis(),
+  new Recipes.Pyre(),
   new Recipes.ImpalingCross(),
   new Recipes.Shatter(),
   new Recipes.Contagion(),
