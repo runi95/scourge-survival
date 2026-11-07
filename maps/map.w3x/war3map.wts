@@ -11043,65 +11043,65 @@ Stampede
 }
 
 STRING 2368
-// Items: I080 (Snagline), Tip (Tooltip - Basic)
+// Items: I080 (Wrecking Ball), Tip (Tooltip - Basic)
 {
-Purchase Snagline
+Purchase Wrecking Ball
 }
 
 STRING 2369
-// Items: I080 (Snagline), Description (Description)
+// Items: I080 (Wrecking Ball), Description (Description)
 {
-Nets hold enemies in place. A shockwave that reaches a net snags on it and splits in two.
+Nets the nearest enemy and bowls it through the thickest group of enemies, knocking down every enemy in its way.
 }
 
 STRING 2370
-// Items: I080 (Snagline), Ubertip (Tooltip - Extended)
+// Items: I080 (Wrecking Ball), Ubertip (Tooltip - Extended)
 {
-Nets hold enemies in place. A shockwave that reaches a net snags on it and splits in two.
+Nets the nearest enemy and bowls it through the thickest group of enemies, knocking down every enemy in its way.
 }
 
 STRING 2371
-// Items: I080 (Snagline), Name (Name)
+// Items: I080 (Wrecking Ball), Name (Name)
 {
-Snagline
+Wrecking Ball
 }
 
 STRING 2372
-// Items: I081 (Snagline), Tip (Tooltip - Basic)
+// Items: I081 (Wrecking Ball), Tip (Tooltip - Basic)
 {
-Purchase Snagline
+Purchase Wrecking Ball
 }
 
 STRING 2373
-// Items: I081 (Snagline), Ubertip (Tooltip - Extended)
+// Items: I081 (Wrecking Ball), Ubertip (Tooltip - Extended)
 {
-Every second throws a net at a random enemy unit within range, holding it in place; flying units are pulled to the ground. Every 3 seconds a shockwave runs at the nearest netted enemy. A shockwave that reaches a netted enemy snags on the net and splits in two, tearing off to both sides, and those split again at every other net they reach.
+Every 3 seconds throws a net over the nearest enemy unit and bowls it, net and all, along the ground through the largest group of enemy units nearby. It tears through every enemy unit in its way like a shockwave, and stays held in the net where it ends up.
 
-Damage: |cffffcc0050|r
+Damage: |cffffcc00140|r (every enemy on its way), |cffffcc00140|r (the netted enemy)
 Hold duration: |cffffcc003s|r
-Cooldown: |cffffcc001s|r (net), |cffffcc003s|r (shockwave)
-Range: |cffffcc00800|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00600|r (net), up to |cffffcc00900|r (bowl)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2374
-// Items: I081 (Snagline), Description (Description)
+// Items: I081 (Wrecking Ball), Description (Description)
 {
-Every second throws a net at a random enemy unit within range, holding it in place; flying units are pulled to the ground. Every 3 seconds a shockwave runs at the nearest netted enemy. A shockwave that reaches a netted enemy snags on the net and splits in two, tearing off to both sides, and those split again at every other net they reach.
+Every 3 seconds throws a net over the nearest enemy unit and bowls it, net and all, along the ground through the largest group of enemy units nearby. It tears through every enemy unit in its way like a shockwave, and stays held in the net where it ends up.
 
-Damage: |cffffcc0050|r
+Damage: |cffffcc00140|r (every enemy on its way), |cffffcc00140|r (the netted enemy)
 Hold duration: |cffffcc003s|r
-Cooldown: |cffffcc001s|r (net), |cffffcc003s|r (shockwave)
-Range: |cffffcc00800|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00600|r (net), up to |cffffcc00900|r (bowl)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2375
-// Items: I081 (Snagline), Name (Name)
+// Items: I081 (Wrecking Ball), Name (Name)
 {
-Snagline
+Wrecking Ball
 }
 
 STRING 2376

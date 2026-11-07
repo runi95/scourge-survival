@@ -122,7 +122,7 @@ export const weaponRecipes = [
   new Recipes.SeismicBoulder(),
   new Recipes.Earthsplitter(),
   new Recipes.PackHowl(),
-  new Recipes.Snagline(),
+  new Recipes.WreckingBall(),
   new Recipes.Skewer(),
   new Recipes.Momentum(),
   new Recipes.Fetch(),
