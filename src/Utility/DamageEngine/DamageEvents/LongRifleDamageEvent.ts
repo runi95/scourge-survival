@@ -20,9 +20,6 @@ export class LongRifleDamageEvent implements DamageEvent {
           2,
         ),
     );
-    damageInstance.damage = Math.max(
-      75,
-      Math.min(1, distance / 1500) * damageInstance.damage,
-    );
+    damageInstance.damage = 300 + Math.min(1, distance / 1500) * 450;
   }
 }

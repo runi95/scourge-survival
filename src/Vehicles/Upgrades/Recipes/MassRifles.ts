@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 const MULT = Math.PI / 180;
 
 export class MassRifles extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I02H");
   public readonly merchantItemTypeId = FourCC("I02G");
   public readonly recipe: number[] = [FourCC("I00Y"), FourCC("I00Y")];
@@ -45,7 +45,7 @@ export class MassRifles extends WeaponUpgradeRecipe {
         return;
       }
 
-      if (iterations >= 10) {
+      if (iterations >= 15) {
         const destination = this.itemToDestinationMap1.get(itemId);
         if (destination == null) {
           this.itemIterations.set(itemId, 0);
@@ -62,21 +62,21 @@ export class MassRifles extends WeaponUpgradeRecipe {
         this.itemToDestinationMap2.delete(itemId);
         this.itemToDestinationMap3.delete(itemId);
       } else {
-        if (iterations === 9) {
+        if (iterations === 14) {
           this.spawnRifleman(
             owner,
             itemId,
             this.itemToDestinationMap3,
             this.itemRiflemanMap3,
           );
-        } else if (iterations === 8) {
+        } else if (iterations === 13) {
           this.spawnRifleman(
             owner,
             itemId,
             this.itemToDestinationMap2,
             this.itemRiflemanMap2,
           );
-        } else if (iterations === 7) {
+        } else if (iterations === 12) {
           this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap3);
           this.spawnRifleman(
             owner,
@@ -84,9 +84,9 @@ export class MassRifles extends WeaponUpgradeRecipe {
             this.itemToDestinationMap1,
             this.itemRiflemanMap1,
           );
-        } else if (iterations === 6) {
+        } else if (iterations === 11) {
           this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap2);
-        } else if (iterations === 5) {
+        } else if (iterations === 10) {
           this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap1);
         } else if (iterations === 1) {
           this.blinkOut(this.itemRiflemanMap1, itemId);

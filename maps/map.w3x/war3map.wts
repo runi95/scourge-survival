@@ -3652,7 +3652,7 @@ STRING 1203
 Fire off 3 long rifles, dealing damage based on distance to the target.
 
 Damage: |cffffcc0075 - 750 (x3)|r
-Cooldown: |cffffcc005s|r
+Cooldown: |cffffcc008s|r
 Range: |cffffcc001500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
@@ -3664,7 +3664,7 @@ STRING 1204
 Fire off 3 long rifles, dealing damage based on distance to the target.
 
 Damage: |cffffcc0075 - 750 (x3)|r
-Cooldown: |cffffcc005s|r
+Cooldown: |cffffcc008s|r
 Range: |cffffcc001500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
