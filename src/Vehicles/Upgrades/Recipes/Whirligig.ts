@@ -1,7 +1,6 @@
 import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
@@ -26,12 +25,13 @@ interface Mill {
   spin: Timer;
 }
 
-// Every 20 seconds a Whirligig (n020: 300 life, 20 s) on walkable ground 200
-// from the hero. It turns 120 degrees a second and every 0.2 seconds throws a
-// javelin out of both arms: 1200 a second for 840, 25 to every enemy within
-// 70 of its line
+// Every 10 seconds a Whirligig (n020) on walkable ground 200 from the hero.
+// 0.5 s later it springs 150 up and spins 3 rounds of 2 s (180 degrees a
+// second), every 0.1 seconds throwing a javelin out of both arms: 1200 a
+// second for 840, 25 to every enemy within 70 of its line. Then it drops and
+// folds up
 export class Whirligig extends WeaponUpgradeRecipe {
-  public readonly cooldown = 20;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I03P");
   public readonly merchantItemTypeId = FourCC("I03Q");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I00O")];
@@ -63,7 +63,6 @@ export class Whirligig extends WeaponUpgradeRecipe {
         if (!IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) break;
       }
       const unit = Unit.create(owner, this.millUnitId, x, y, start);
-      unit.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
       this.spin(hero, owner, unit, start);
     };
     build();
@@ -96,9 +95,15 @@ export class Whirligig extends WeaponUpgradeRecipe {
     mill.spin.start(0.05, true, () => {
       if (unit.isAlive()) {
         mill.step++;
-        mill.degrees = (mill.degrees + 6) % 360;
-        BlzSetUnitFacingEx(unit.handle, mill.degrees);
-        if (mill.step % 4 === 0) this.throwBoth(mill, owner);
+        // Sprung up after 0.5 s, 3 rounds of 40 steps, then down again
+        if (mill.step === 10) unit.setflyHeight(150, 600);
+        if (mill.step > 15 && mill.step <= 135) {
+          mill.degrees = (mill.degrees + 9) % 360;
+          BlzSetUnitFacingEx(unit.handle, mill.degrees);
+          if (mill.step % 2 === 0) this.throwBoth(mill, owner);
+        }
+        if (mill.step === 135) unit.setflyHeight(0, 600);
+        if (mill.step === 145) unit.kill();
       }
       for (let i = mill.javelins.length - 1; i >= 0; i--) {
         const javelin = mill.javelins[i];
@@ -163,7 +168,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
         x,
         y,
       );
-      effect.z = 90;
+      effect.z = 140;
       effect.setYaw(radians);
       mill.javelins.push({
         effect,

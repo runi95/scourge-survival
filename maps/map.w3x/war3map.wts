@@ -5153,13 +5153,13 @@ Purchase Whirligig
 STRING 1430
 // Items: I03P (Whirligig), Description (Description)
 {
-Goblins set up a machine that spins like a lawn sprinkler, spraying javelins through everything around it.
+Goblins set down a spring-loaded machine that springs up into the air and spins 3 times, spraying javelins through everything around it.
 }
 
 STRING 1431
 // Items: I03P (Whirligig), Ubertip (Tooltip - Extended)
 {
-Goblins set up a machine that spins like a lawn sprinkler, spraying javelins through everything around it.
+Goblins set down a spring-loaded machine that springs up into the air and spins 3 times, spraying javelins through everything around it.
 }
 
 STRING 1432
@@ -5177,31 +5177,27 @@ Purchase Whirligig
 STRING 1434
 // Items: I03Q (Whirligig), Ubertip (Tooltip - Extended)
 {
-Every 20 seconds goblins set up a Whirligig next to your hero. It spins around once every 3 seconds, spraying javelins out of both its arms. They fly straight on to the end of their range, through every enemy unit in their way.
+Every 10 seconds goblins set down a spring-loaded Whirligig next to your hero. It springs up into the air and spins around 3 times, once every 2 seconds, spraying javelins out of both its arms. They fly straight on to the end of their range, through every enemy unit in their way.
 
 Damage: |cffffcc0025|r per javelin
-Javelins: |cffffcc002|r every |cffffcc000.2s|r
-Cooldown: |cffffcc0020s|r
+Javelins: |cffffcc002|r every |cffffcc000.1s|r, for |cffffcc006s|r
+Cooldown: |cffffcc0010s|r
 Range: |cffffcc00840|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
-Health: |cffffcc00300|r
-Duration: |cffffcc0020s|r
 }
 
 STRING 1435
 // Items: I03Q (Whirligig), Description (Description)
 {
-Every 20 seconds goblins set up a Whirligig next to your hero. It spins around once every 3 seconds, spraying javelins out of both its arms. They fly straight on to the end of their range, through every enemy unit in their way.
+Every 10 seconds goblins set down a spring-loaded Whirligig next to your hero. It springs up into the air and spins around 3 times, once every 2 seconds, spraying javelins out of both its arms. They fly straight on to the end of their range, through every enemy unit in their way.
 
 Damage: |cffffcc0025|r per javelin
-Javelins: |cffffcc002|r every |cffffcc000.2s|r
-Cooldown: |cffffcc0020s|r
+Javelins: |cffffcc002|r every |cffffcc000.1s|r, for |cffffcc006s|r
+Cooldown: |cffffcc0010s|r
 Range: |cffffcc00840|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
-Health: |cffffcc00300|r
-Duration: |cffffcc0020s|r
 }
 
 STRING 1436
