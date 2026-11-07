@@ -16861,67 +16861,61 @@ Firestreak
 }
 
 STRING 3109
-// Items: I0D0 (Will-o'-the-Wisp), Tip (Tooltip - Basic)
+// Items: I0D0 (Burning Sap), Tip (Tooltip - Basic)
 {
-Purchase Will-o'-the-Wisp
+Purchase Burning Sap
 }
 
 STRING 3110
-// Items: I0D0 (Will-o'-the-Wisp), Description (Description)
+// Items: I0D0 (Burning Sap), Description (Description)
 {
-A poisonous flame flits from enemy to enemy, burning and slowing everything around it.
+Throws spears tipped with burning sap. Every enemy hit is slowed and drips burning puddles wherever it goes, setting the enemies around and behind it alight.
 }
 
 STRING 3111
-// Items: I0D0 (Will-o'-the-Wisp), Ubertip (Tooltip - Extended)
+// Items: I0D0 (Burning Sap), Ubertip (Tooltip - Extended)
 {
-A poisonous flame flits from enemy to enemy, burning and slowing everything around it.
-}
-
-STRING 3112
-// Units: n023 (Will-o'-the-Wisp), Name (Name)
-{
-Will-o'-the-Wisp
+Throws spears tipped with burning sap. Every enemy hit is slowed and drips burning puddles wherever it goes, setting the enemies around and behind it alight.
 }
 
 STRING 3113
-// Items: I0D1 (Will-o'-the-Wisp), Tip (Tooltip - Basic)
+// Items: I0D1 (Burning Sap), Tip (Tooltip - Basic)
 {
-Purchase Will-o'-the-Wisp
+Purchase Burning Sap
 }
 
 STRING 3114
-// Items: I0D1 (Will-o'-the-Wisp), Ubertip (Tooltip - Extended)
+// Items: I0D1 (Burning Sap), Ubertip (Tooltip - Extended)
 {
-A will-o'-the-wisp flits from enemy to enemy around your hero, burning every enemy unit near it. Its poisonous fumes slow them. With no enemy around it comes back to your hero.
+Every 1.5 seconds throws a spear tipped with burning sap at a random enemy unit within range, slowing it. For 6 seconds the sap drips from it, leaving burning puddles wherever it stands or walks. Every enemy ground unit standing in a puddle burns.
 
-Damage: |cffffcc0055|r per second
-Slow: |cffffcc00-25% movement speed|r
-Cooldown: |cffffcc001.5s|r (flit)
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Damage: |cffffcc0030|r (spear), |cffffcc0030|r per second (puddles)
+Slow: |cffffcc00-25% movement speed|r for |cffffcc006s|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc00700|r
+Area of effect: |cffffcc00120|r (puddle), |cffffcc002.5s|r each
+Targets: |cffffcc00air & ground|r (spear), |cffffcc00ground only!|r (puddles)
+Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (puddles)
 }
 
 STRING 3115
-// Items: I0D1 (Will-o'-the-Wisp), Description (Description)
+// Items: I0D1 (Burning Sap), Description (Description)
 {
-A will-o'-the-wisp flits from enemy to enemy around your hero, burning every enemy unit near it. Its poisonous fumes slow them. With no enemy around it comes back to your hero.
+Every 1.5 seconds throws a spear tipped with burning sap at a random enemy unit within range, slowing it. For 6 seconds the sap drips from it, leaving burning puddles wherever it stands or walks. Every enemy ground unit standing in a puddle burns.
 
-Damage: |cffffcc0055|r per second
-Slow: |cffffcc00-25% movement speed|r
-Cooldown: |cffffcc001.5s|r (flit)
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Damage: |cffffcc0030|r (spear), |cffffcc0030|r per second (puddles)
+Slow: |cffffcc00-25% movement speed|r for |cffffcc006s|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc00700|r
+Area of effect: |cffffcc00120|r (puddle), |cffffcc002.5s|r each
+Targets: |cffffcc00air & ground|r (spear), |cffffcc00ground only!|r (puddles)
+Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (puddles)
 }
 
 STRING 3116
-// Items: I0D0 (Will-o'-the-Wisp), Name (Name)
+// Items: I0D0 (Burning Sap), Name (Name)
 {
-Will-o'-the-Wisp
+Burning Sap
 }
 
 STRING 3117
@@ -20171,21 +20165,15 @@ Lurkers
 }
 
 STRING 3633
-// Items: I0D1 (Will-o'-the-Wisp), Name (Name)
+// Items: I0D1 (Burning Sap), Name (Name)
 {
-Will-o'-the-Wisp
+Burning Sap
 }
 
 STRING 3636
 // Doodads: D002 (Mist), Name (Name)
 {
 Mist
-}
-
-STRING 3638
-// Abilities: A05R (Will-o'-the-Wisp Fumes), Name (Name)
-{
-Will-o'-the-Wisp Fumes
 }
 
 STRING 3639
@@ -20294,5 +20282,11 @@ STRING 3656
 // Abilities: A05X (Inferno), Name (Name)
 {
 Inferno
+}
+
+STRING 3657
+// Abilities: A05Y (Burning Sap Slow), Name (Name)
+{
+Burning Sap Slow
 }
 

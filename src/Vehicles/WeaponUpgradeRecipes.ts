@@ -212,7 +212,7 @@ export const weaponRecipes = [
   new Recipes.RicochetArrow(),
   new Recipes.Firestorm(),
   new Recipes.Firestreak(),
-  new Recipes.WillOTheWisp(),
+  new Recipes.BurningSap(),
   new Recipes.Bandsaw(),
   new Recipes.Watchers(),
   new Recipes.Caltrops(),

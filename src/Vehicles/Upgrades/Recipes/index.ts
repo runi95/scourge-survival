@@ -207,7 +207,7 @@ export * from "./DryadVolley";
 export * from "./RicochetArrow";
 export * from "./Firestorm";
 export * from "./Firestreak";
-export * from "./WillOTheWisp";
+export * from "./BurningSap";
 export * from "./Bandsaw";
 export * from "./Watchers";
 export * from "./Caltrops";
