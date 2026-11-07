@@ -12917,69 +12917,75 @@ Sky Net
 }
 
 STRING 2604
-// Items: I09M (Bear Trap), Tip (Tooltip - Basic)
+// Items: I09M (Tangle), Tip (Tooltip - Basic)
 {
-Purchase Bear Trap
+Purchase Tangle
 }
 
 STRING 2605
-// Items: I09M (Bear Trap), Description (Description)
+// Items: I09M (Tangle), Description (Description)
 {
-Sets steel traps underneath your hero instead of mines. A trap doesn't explode: it snaps shut on the first enemy that comes near and holds it, biting it every second until it dies, then sets itself again.
+Sets snares underneath your hero. The net that springs out keeps spreading from enemy to enemy, catching a whole crowd.
 }
 
 STRING 2606
-// Items: I09M (Bear Trap), Ubertip (Tooltip - Extended)
+// Items: I09M (Tangle), Ubertip (Tooltip - Extended)
 {
-Sets steel traps underneath your hero instead of mines. A trap doesn't explode: it snaps shut on the first enemy that comes near and holds it, biting it every second until it dies, then sets itself again.
+Sets snares underneath your hero. The net that springs out keeps spreading from enemy to enemy, catching a whole crowd.
 }
 
 STRING 2607
-// Units: n01B (Bear Trap), Name (Name)
+// Units: n01B (Snare), Name (Name)
 {
-Bear Trap
+Snare
 }
 
 STRING 2608
-// Items: I09N (Bear Trap), Tip (Tooltip - Basic)
+// Items: I09N (Tangle), Tip (Tooltip - Basic)
 {
-Purchase Bear Trap
+Purchase Tangle
 }
 
 STRING 2609
-// Items: I09N (Bear Trap), Ubertip (Tooltip - Extended)
+// Items: I09N (Tangle), Ubertip (Tooltip - Extended)
 {
-Sets a steel trap underneath your hero every 3 seconds, up to 5 at a time. A trap doesn't explode. Armed 2 seconds after it is set, it snaps shut on the first enemy ground unit that comes within 200 of it, yanking it onto the trap and holding it there. It bites its catch every second for as long as it lives, then sets itself again.
+Sets a snare underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed snare, a net springs out and catches it, then keeps spreading to the enemy unit nearest one it holds, up to 6 enemies. Every enemy caught is hurt and held in place.
 
-Damage: |cffffcc0050|r per second
-Traps: up to |cffffcc005|r, |cffffcc0030s|r each
+Damage: |cffffcc00120|r per enemy caught
+Enemies caught: up to |cffffcc006|r
+Hold duration: |cffffcc003s|r
 Cooldown: |cffffcc003s|r
-Targets: |cffffcc00ground only!|r
+Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (spread)
+Snare activation delay: |cffffcc002s|r
+Targets: |cffffcc00air & ground|r (spread), |cffffcc00ground only!|r (trigger)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2610
-// Items: I09N (Bear Trap), Description (Description)
+// Items: I09N (Tangle), Description (Description)
 {
-Sets a steel trap underneath your hero every 3 seconds, up to 5 at a time. A trap doesn't explode. Armed 2 seconds after it is set, it snaps shut on the first enemy ground unit that comes within 200 of it, yanking it onto the trap and holding it there. It bites its catch every second for as long as it lives, then sets itself again.
+Sets a snare underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed snare, a net springs out and catches it, then keeps spreading to the enemy unit nearest one it holds, up to 6 enemies. Every enemy caught is hurt and held in place.
 
-Damage: |cffffcc0050|r per second
-Traps: up to |cffffcc005|r, |cffffcc0030s|r each
+Damage: |cffffcc00120|r per enemy caught
+Enemies caught: up to |cffffcc006|r
+Hold duration: |cffffcc003s|r
 Cooldown: |cffffcc003s|r
-Targets: |cffffcc00ground only!|r
+Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (spread)
+Snare activation delay: |cffffcc002s|r
+Targets: |cffffcc00air & ground|r (spread), |cffffcc00ground only!|r (trigger)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2611
-// Items: I09M (Bear Trap), Name (Name)
+// Items: I09M (Tangle), Name (Name)
 {
-Bear Trap
+Tangle
 }
 
 STRING 2612
-// Items: I09N (Bear Trap), Name (Name)
+// Items: I09N (Tangle), Name (Name)
 {
-Bear Trap
+Tangle
 }
 
 STRING 2613

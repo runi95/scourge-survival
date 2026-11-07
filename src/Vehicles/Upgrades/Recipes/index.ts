@@ -146,7 +146,7 @@ export * from "./Den";
 export * from "./Encircle";
 export * from "./Tunneler";
 export * from "./SkyNet";
-export * from "./BearTrap";
+export * from "./Tangle";
 export * from "./SittingDucks";
 export * from "./NetVolley";
 export * from "./SpearVolley";
