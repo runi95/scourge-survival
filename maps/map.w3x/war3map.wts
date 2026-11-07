@@ -5447,13 +5447,13 @@ Purchase Forked Lightning
 STRING 1471
 // Items: I03X (Forked Lightning), Description (Description)
 {
-A bolt of lightning that splits in two at every enemy it strikes.
+Calls forth a cone of forked lightning at the thickest part of the enemy ranks.
 }
 
 STRING 1472
 // Items: I03X (Forked Lightning), Ubertip (Tooltip - Extended)
 {
-A bolt of lightning that splits in two at every enemy it strikes.
+Calls forth a cone of forked lightning at the thickest part of the enemy ranks.
 }
 
 STRING 1474
@@ -5465,12 +5465,13 @@ Purchase Forked Lightning
 STRING 1475
 // Items: I03Y (Forked Lightning), Ubertip (Tooltip - Extended)
 {
-Every 2 seconds a bolt of lightning strikes the nearest enemy unit within range. At every enemy it hits, it forks towards the 2 nearest enemy units it hasn't struck yet, 2 times over, weakening with each fork.
+Every 1.5 seconds your hero calls forth a cone of forked lightning at the enemy unit within range with the most enemies behind it. It strikes up to 5 enemy units in the cone, those nearest the target first.
 
-Damage: |cffffcc00170|r, |cffffcc00145|r (first forks), |cffffcc00125|r (last forks)
-Enemies hit: up to |cffffcc007|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00700|r, |cffffcc00450|r (forks)
+Damage: |cffffcc00175|r
+Enemies hit: up to |cffffcc005|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc00700|r
+Area of effect: a cone |cffffcc00900|r long, |cffffcc00600|r wide at its end
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -5478,12 +5479,13 @@ Damage type: |cffffcc00spell|r
 STRING 1476
 // Items: I03Y (Forked Lightning), Description (Description)
 {
-Every 2 seconds a bolt of lightning strikes the nearest enemy unit within range. At every enemy it hits, it forks towards the 2 nearest enemy units it hasn't struck yet, 2 times over, weakening with each fork.
+Every 1.5 seconds your hero calls forth a cone of forked lightning at the enemy unit within range with the most enemies behind it. It strikes up to 5 enemy units in the cone, those nearest the target first.
 
-Damage: |cffffcc00170|r, |cffffcc00145|r (first forks), |cffffcc00125|r (last forks)
-Enemies hit: up to |cffffcc007|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00700|r, |cffffcc00450|r (forks)
+Damage: |cffffcc00175|r
+Enemies hit: up to |cffffcc005|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc00700|r
+Area of effect: a cone |cffffcc00900|r long, |cffffcc00600|r wide at its end
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -20290,5 +20292,11 @@ STRING 3645
 // Units: e002 (Corrupted Treant), EditorSuffix (Name - Editor Suffix)
 {
 (Deadwood)
+}
+
+STRING 3646
+// Abilities: A05T (Forked Lightning Cone), Name (Name)
+{
+Forked Lightning Cone
 }
 

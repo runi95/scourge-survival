@@ -1,20 +1,24 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Timer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Every 2 seconds a bolt at the nearest enemy unit within 700: 170. 0.15
-// seconds later it forks from there to the 2 nearest enemies within 450 it
-// hasn't struck: 145 each. Those fork again the same way: 125 each
+// Every 1.5 seconds a dummy at the hero casts Forked Lightning (A05T, ACfl:
+// 175 to the 5 enemies nearest the target in a cone 900 long, 125 to either
+// side at the caster and 300 at its end) at the enemy unit within 700 whose
+// cone holds the most enemy units
 export class ForkedLightning extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I03X");
   public readonly merchantItemTypeId = FourCC("I03Y");
   public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
+  private readonly dummyUnitId: number = FourCC("u000");
+  private readonly forkAbilityId: number = FourCC("A05T");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -27,41 +31,25 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, () => {
       const hero = vehicle.unit;
-      const struck = new Set<Unit>();
-      const [first] = this.nearest(hero, hero.x, hero.y, 700, 1, owner, struck);
-      if (first == null) return;
+      const target = this.aim(hero, owner);
+      if (target == null) return;
 
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.strike(hero, hero, first, 170, struck);
-
-      let tier = [first];
-      let damage = 145;
-      const fork = TimerUtils.newTimer();
-      fork.start(0.15, true, () => {
-        const next: Unit[] = [];
-        for (const from of tier) {
-          const forks = this.nearest(
-            hero,
-            from.x,
-            from.y,
-            450,
-            2,
-            owner,
-            struck,
-          );
-          for (const to of forks) {
-            this.strike(hero, from, to, damage, struck);
-            next.push(to);
-          }
-        }
-        tier = next;
-        damage = 125;
-        if (next.length > 0 && next.length < 3) return;
-        TimerUtils.releaseTimer(fork);
-      });
+      const facing =
+        (Atan2(target.y - hero.y, target.x - hero.x) * 180) / Math.PI;
+      const dummy = Unit.create(
+        owner,
+        this.dummyUnitId,
+        hero.x,
+        hero.y,
+        facing,
+      );
+      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
+      dummy.addAbility(this.forkAbilityId);
+      dummy.issueTargetOrder("forkedlightning", target);
     });
   }
 
@@ -77,71 +65,45 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  private nearest(
-    hero: Unit,
-    x: number,
-    y: number,
-    range: number,
-    count: number,
-    owner: MapPlayer,
-    struck: Set<Unit>,
-  ): Unit[] {
-    const found: { unit: Unit; d: number }[] = [];
-    const at = hero.point;
-    at.x = x;
-    at.y = y;
-    const grp = Group.fromRange(range, at);
+  // The enemy within 700 whose cone holds the most enemies (the nearest of
+  // those that tie)
+  private aim(hero: Unit, owner: MapPlayer): Unit | undefined {
+    const enemies: Unit[] = [];
+    const grp = Group.fromRange(900, hero.point);
     grp.for((u) => {
-      if (struck.has(u)) return;
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
 
-      found.push({ unit: u, d: (u.x - x) ** 2 + (u.y - y) ** 2 });
+      enemies.push(u);
     });
     grp.destroy();
-    at.destroy();
-    found.sort((a, b) => a.d - b.d);
-    return found.slice(0, count).map((f) => f.unit);
-  }
 
-  private strike(
-    hero: Unit,
-    from: Unit,
-    to: Unit,
-    damage: number,
-    struck: Set<Unit>,
-  ) {
-    struck.add(to);
-    const arc = AddLightningEx(
-      "FORK",
-      false,
-      from.x,
-      from.y,
-      from.getflyHeight() + 60,
-      to.x,
-      to.y,
-      to.getflyHeight() + 60,
-    );
-    const fade = TimerUtils.newTimer();
-    fade.start(0.3, false, () => {
-      TimerUtils.releaseTimer(fade);
-      DestroyLightning(arc);
-    });
-    Effect.createAttachment(
-      "Abilities/Spells/Other/ForkedLightning/ForkedLightningTarget.mdl",
-      to,
-      "chest",
-    ).destroy();
-    hero.damageTarget(
-      to.handle,
-      damage,
-      false,
-      false,
-      ATTACK_TYPE_NORMAL,
-      DAMAGE_TYPE_MAGIC,
-      WEAPON_TYPE_WHOKNOWS,
-    );
+    let best: Unit | undefined;
+    let most = 0;
+    let nearest = 0;
+    for (const c of enemies) {
+      const cx = c.x - hero.x;
+      const cy = c.y - hero.y;
+      const d = Math.sqrt(cx * cx + cy * cy);
+      if (d > 700) continue;
+      const ca = d > 1 ? cx / d : 1;
+      const sa = d > 1 ? cy / d : 0;
+      let count = 0;
+      for (const v of enemies) {
+        const vx = v.x - hero.x;
+        const vy = v.y - hero.y;
+        const along = vx * ca + vy * sa;
+        if (along < 0 || along > 900) continue;
+        if (Math.abs(vx * sa - vy * ca) <= 125 + (175 * along) / 900) count++;
+      }
+      if (best == null || count > most || (count === most && d < nearest)) {
+        best = c;
+        most = count;
+        nearest = d;
+      }
+    }
+    return best;
   }
 }
