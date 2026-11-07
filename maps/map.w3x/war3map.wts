@@ -7553,73 +7553,65 @@ Nerubian Ambush
 }
 
 STRING 1892
-// Items: I050 (Tripwire), Tip (Tooltip - Basic)
+// Items: I050 (Booby Trap), Tip (Tooltip - Basic)
 {
-Purchase Tripwire
+Purchase Booby Trap
 }
 
 STRING 1893
-// Items: I050 (Tripwire), Description (Description)
+// Items: I050 (Booby Trap), Description (Description)
 {
-Plants mines around your hero, each wired to the one before it. Enemies that cross a wire trip over it and set off both of its mines.
+Booby-traps your hero. An enemy that strikes it sets off a blast that hurts and cripples every enemy around your hero.
 }
 
 STRING 1894
-// Items: I050 (Tripwire), Ubertip (Tooltip - Extended)
+// Items: I050 (Booby Trap), Ubertip (Tooltip - Extended)
 {
-Plants mines around your hero, each wired to the one before it. Enemies that cross a wire trip over it and set off both of its mines.
-}
-
-STRING 1895
-// Units: n00Y (Tripwire Mine), Name (Name)
-{
-Tripwire Mine
+Booby-traps your hero. An enemy that strikes it sets off a blast that hurts and cripples every enemy around your hero.
 }
 
 STRING 1896
-// Items: I051 (Tripwire), Tip (Tooltip - Basic)
+// Items: I051 (Booby Trap), Tip (Tooltip - Basic)
 {
-Purchase Tripwire
+Purchase Booby Trap
 }
 
 STRING 1897
-// Items: I051 (Tripwire), Ubertip (Tooltip - Extended)
+// Items: I051 (Booby Trap), Ubertip (Tooltip - Extended)
 {
-Plants a mine near your hero every 1.5 seconds, wired to the one planted before it, up to 6 mines. An enemy ground unit that crosses a wire trips over it: it is crippled, and both mines on the wire blow up, snapping every other wire tied to them.
+Booby-traps your hero. When an enemy unit strikes it, the charge goes off, hurting every enemy unit around your hero and crippling them: they move slower and their attacks are slower and weaker. The trap re-arms 2.5 seconds later.
 
-Damage: |cffffcc00175|r (per mine)
-Cooldown: |cffffcc001.5s|r
-Area of effect: |cffffcc00200|r (per mine)
-Wire length: |cffffcc00600|r (at most)
-Cripple duration: |cffffcc003s|r
-Targets: |cffffcc00ground only!|r
+Damage: |cffffcc00110|r
+Cripple: |cffffcc00-50% movement speed|r, slower and weaker attacks for |cffffcc003s|r
+Cooldown: |cffffcc002.5s|r (re-arm)
+Area of effect: |cffffcc00300|r
+Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 1898
-// Items: I051 (Tripwire), Description (Description)
+// Items: I051 (Booby Trap), Description (Description)
 {
-Plants a mine near your hero every 1.5 seconds, wired to the one planted before it, up to 6 mines. An enemy ground unit that crosses a wire trips over it: it is crippled, and both mines on the wire blow up, snapping every other wire tied to them.
+Booby-traps your hero. When an enemy unit strikes it, the charge goes off, hurting every enemy unit around your hero and crippling them: they move slower and their attacks are slower and weaker. The trap re-arms 2.5 seconds later.
 
-Damage: |cffffcc00175|r (per mine)
-Cooldown: |cffffcc001.5s|r
-Area of effect: |cffffcc00200|r (per mine)
-Wire length: |cffffcc00600|r (at most)
-Cripple duration: |cffffcc003s|r
-Targets: |cffffcc00ground only!|r
+Damage: |cffffcc00110|r
+Cripple: |cffffcc00-50% movement speed|r, slower and weaker attacks for |cffffcc003s|r
+Cooldown: |cffffcc002.5s|r (re-arm)
+Area of effect: |cffffcc00300|r
+Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 1899
-// Items: I050 (Tripwire), Name (Name)
+// Items: I050 (Booby Trap), Name (Name)
 {
-Tripwire
+Booby Trap
 }
 
 STRING 1902
-// Items: I051 (Tripwire), Name (Name)
+// Items: I051 (Booby Trap), Name (Name)
 {
-Tripwire
+Booby Trap
 }
 
 STRING 1903
