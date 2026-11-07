@@ -18981,69 +18981,65 @@ Miasma
 }
 
 STRING 3381
-// Items: I0EU (Joyride), Tip (Tooltip - Basic)
+// Items: I0EU (Mass Shadow Strike), Tip (Tooltip - Basic)
 {
-Purchase Joyride
+Purchase Mass Shadow Strike
 }
 
 STRING 3382
-// Items: I0EU (Joyride), Description (Description)
+// Items: I0EU (Mass Shadow Strike), Description (Description)
 {
-Stabs a lit goblin rocket into the nearest enemy, which then takes it on a joyride into the largest enemy group nearby and blows up there, spraying poison.
+Throws a poisoned dagger at every enemy around your hero at once. The poison keeps hurting and slowing them.
 }
 
 STRING 3383
-// Items: I0EU (Joyride), Ubertip (Tooltip - Extended)
+// Items: I0EU (Mass Shadow Strike), Ubertip (Tooltip - Extended)
 {
-Stabs a lit goblin rocket into the nearest enemy, which then takes it on a joyride into the largest enemy group nearby and blows up there, spraying poison.
+Throws a poisoned dagger at every enemy around your hero at once. The poison keeps hurting and slowing them.
 }
 
 STRING 3384
-// Items: I0EU (Joyride), Name (Name)
+// Items: I0EU (Mass Shadow Strike), Name (Name)
 {
-Joyride
+Mass Shadow Strike
 }
 
 STRING 3385
-// Items: I0EV (Joyride), Tip (Tooltip - Basic)
+// Items: I0EV (Mass Shadow Strike), Tip (Tooltip - Basic)
 {
-Purchase Joyride
+Purchase Mass Shadow Strike
 }
 
 STRING 3386
-// Items: I0EV (Joyride), Ubertip (Tooltip - Extended)
+// Items: I0EV (Mass Shadow Strike), Ubertip (Tooltip - Extended)
 {
-Stabs a poisoned dagger with a goblin rocket strapped to it into the nearest enemy unit. A moment later the rocket ignites and carries its helpless host through the air into the largest enemy group nearby, where it crashes and explodes: every enemy around is stunned and poisoned, the poison hurting and slowing them for 9 seconds.
+Every 5 seconds throws a poisoned dagger at every enemy unit within range at once. The poison keeps hurting and slowing them.
 
-Damage: |cffffcc00100|r (dagger) + |cffffcc00100|r (crash, every enemy around)
-Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc00-50%|r movement speed (fading)
-Stun: |cffffcc001s|r (crash)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00700|r (dagger), |cffffcc00900|r (flight)
-Area of effect: |cffffcc00250|r
+Damage: |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r
+Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
+Cooldown: |cffffcc005s|r
+Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3387
-// Items: I0EV (Joyride), Description (Description)
+// Items: I0EV (Mass Shadow Strike), Description (Description)
 {
-Stabs a poisoned dagger with a goblin rocket strapped to it into the nearest enemy unit. A moment later the rocket ignites and carries its helpless host through the air into the largest enemy group nearby, where it crashes and explodes: every enemy around is stunned and poisoned, the poison hurting and slowing them for 9 seconds.
+Every 5 seconds throws a poisoned dagger at every enemy unit within range at once. The poison keeps hurting and slowing them.
 
-Damage: |cffffcc00100|r (dagger) + |cffffcc00100|r (crash, every enemy around)
-Poison: |cffffcc0030 every 3s for 9s|r, |cffffcc00-50%|r movement speed (fading)
-Stun: |cffffcc001s|r (crash)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00700|r (dagger), |cffffcc00900|r (flight)
-Area of effect: |cffffcc00250|r
+Damage: |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r
+Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
+Cooldown: |cffffcc005s|r
+Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3388
-// Items: I0EV (Joyride), Name (Name)
+// Items: I0EV (Mass Shadow Strike), Name (Name)
 {
-Joyride
+Mass Shadow Strike
 }
 
 STRING 3389
@@ -19931,9 +19927,9 @@ Earthbind (weapon)
 }
 
 STRING 3580
-// Abilities: A059 (Joyride venom (weapon)), Name (Name)
+// Abilities: A059 (Mass Shadow Strike), Name (Name)
 {
-Joyride venom (weapon)
+Mass Shadow Strike
 }
 
 STRING 3581

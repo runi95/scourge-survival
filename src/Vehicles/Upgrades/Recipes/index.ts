@@ -240,7 +240,7 @@ export * from "./Timber";
 export * from "./TreantGrove";
 export * from "./TwinStrike";
 export * from "./Miasma";
-export * from "./Joyride";
+export * from "./MassShadowStrike";
 export * from "./CoupDeGrace";
 export * from "./Warden";
 export * from "./Ranger";
