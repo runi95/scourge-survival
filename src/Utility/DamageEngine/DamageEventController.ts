@@ -36,7 +36,6 @@ import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEven
 import { BloodScentDamageEvent } from "./DamageEvents/BloodScentDamageEvent";
 import { DischargeDamageEvent } from "./DamageEvents/DischargeDamageEvent";
 import { ThunderFangsDamageEvent } from "./DamageEvents/ThunderFangsDamageEvent";
-import { SittingDucksDamageEvent } from "./DamageEvents/SittingDucksDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -81,10 +80,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new BloodScentDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
-      new SittingDucksDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(

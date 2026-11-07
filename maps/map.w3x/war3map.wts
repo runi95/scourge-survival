@@ -12989,65 +12989,63 @@ Tangle
 }
 
 STRING 2613
-// Items: I09O (Sitting Ducks), Tip (Tooltip - Basic)
+// Items: I09O (Stakeout), Tip (Tooltip - Basic)
 {
-Purchase Sitting Ducks
+Purchase Stakeout
 }
 
 STRING 2614
-// Items: I09O (Sitting Ducks), Description (Description)
+// Items: I09O (Stakeout), Description (Description)
 {
-Hurls spears at the enemy that has stood still the longest. The longer a target has stood still, the harder the spear hits, and nets hold moving enemies still for the spears.
+The longer your hero stands still, the more enemies around it are netted and staked to the ground. They stay held until your hero moves.
 }
 
 STRING 2615
-// Items: I09O (Sitting Ducks), Ubertip (Tooltip - Extended)
+// Items: I09O (Stakeout), Ubertip (Tooltip - Extended)
 {
-Hurls spears at the enemy that has stood still the longest. The longer a target has stood still, the harder the spear hits, and nets hold moving enemies still for the spears.
+The longer your hero stands still, the more enemies around it are netted and staked to the ground. They stay held until your hero moves.
 }
 
 STRING 2616
-// Items: I09O (Sitting Ducks), Name (Name)
+// Items: I09O (Stakeout), Name (Name)
 {
-Sitting Ducks
+Stakeout
 }
 
 STRING 2617
-// Items: I09P (Sitting Ducks), Tip (Tooltip - Basic)
+// Items: I09P (Stakeout), Tip (Tooltip - Basic)
 {
-Purchase Sitting Ducks
+Purchase Stakeout
 }
 
 STRING 2618
-// Items: I09P (Sitting Ducks), Ubertip (Tooltip - Extended)
+// Items: I09P (Stakeout), Ubertip (Tooltip - Extended)
 {
-Every 0.4 seconds hurls a spear at the enemy unit within range that has stood still the longest. A spear hits 50% harder for every second its target has stood still, up to 3 times as hard after 4 seconds; enemies attacking your hero stand still too. Every 3 seconds a net goes to the nearest enemy unit that is on the move, damaging it and holding it in place, and flying units are pulled to the ground.
+While your hero stands still, it nets one more enemy unit around it every second and stakes it to the ground with a spear, up to 6. Staked enemies are held in place and hurt every second for as long as your hero stays put; flying units are pulled to the ground. When your hero moves, they all break free.
 
-Damage: |cffffcc0015 - 29|r (spear), up to 3 times as much against an enemy that stood still for 4 seconds, |cffffcc0040|r (net)
-Hold duration: |cffffcc003s|r
-Cooldown: |cffffcc000.4s|r (spears), |cffffcc003s|r (net)
-Range: |cffffcc00800|r (spears), |cffffcc00600|r (net)
+Damage: |cffffcc0080|r (spear), |cffffcc0040|r per second (staked)
+Enemies staked: up to |cffffcc006|r, |cffffcc001|r more every second
+Range: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (net)
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2619
-// Items: I09P (Sitting Ducks), Description (Description)
+// Items: I09P (Stakeout), Description (Description)
 {
-Every 0.4 seconds hurls a spear at the enemy unit within range that has stood still the longest. A spear hits 50% harder for every second its target has stood still, up to 3 times as hard after 4 seconds; enemies attacking your hero stand still too. Every 3 seconds a net goes to the nearest enemy unit that is on the move, damaging it and holding it in place, and flying units are pulled to the ground.
+While your hero stands still, it nets one more enemy unit around it every second and stakes it to the ground with a spear, up to 6. Staked enemies are held in place and hurt every second for as long as your hero stays put; flying units are pulled to the ground. When your hero moves, they all break free.
 
-Damage: |cffffcc0015 - 29|r (spear), up to 3 times as much against an enemy that stood still for 4 seconds, |cffffcc0040|r (net)
-Hold duration: |cffffcc003s|r
-Cooldown: |cffffcc000.4s|r (spears), |cffffcc003s|r (net)
-Range: |cffffcc00800|r (spears), |cffffcc00600|r (net)
+Damage: |cffffcc0080|r (spear), |cffffcc0040|r per second (staked)
+Enemies staked: up to |cffffcc006|r, |cffffcc001|r more every second
+Range: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (net)
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2620
-// Items: I09P (Sitting Ducks), Name (Name)
+// Items: I09P (Stakeout), Name (Name)
 {
-Sitting Ducks
+Stakeout
 }
 
 STRING 2621
@@ -20012,12 +20010,6 @@ STRING 3599
 // Units: o007 (Spirit Pup), Name (Name)
 {
 Spirit Pup
-}
-
-STRING 3600
-// Units: u02O (Sitting Ducks Spear), Name (Name)
-{
-Sitting Ducks Spear
 }
 
 STRING 3602
