@@ -7,10 +7,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// Every 3 seconds a bolt (A05J: 60 to air and ground along 1100, 100
-// wide, at 1500 a second) at the enemy within 1100 whose line from the hero
-// holds the most enemies; the farthest enemy on that line is stunned for
-// 1.5 s when the bolt gets to it
 export class Skewer extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I082");

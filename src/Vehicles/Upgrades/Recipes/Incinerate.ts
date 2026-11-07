@@ -8,11 +8,6 @@ import { Group } from "../../../Utility/Group";
 import { GameMap } from "../../../Game/GameMap";
 import { IncinerateDamageEvent } from "../../../Utility/DamageEngine/DamageEvents/IncinerateDamageEvent";
 
-// Every 0.5 seconds a rocket (u00Q: 25, +10 for every rocket that hit the
-// target before, up to +100; IncinerateDamageEvent) at the enemy it hit last,
-// or the nearest enemy within 650 once that one is gone or out of range. An
-// incinerated scourge unit that dies, however it dies, explodes: 25 for every
-// rocket that hit it to every enemy within 200, each of them incinerated once
 export class Incinerate extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.5;
   public readonly itemTypeId = FourCC("I01K");

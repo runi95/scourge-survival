@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class ShadowVolley extends WeaponUpgradeRecipe {
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0BW");
   public readonly merchantItemTypeId = FourCC("I0BX");
   public readonly recipe: number[] = [FourCC("I05J"), FourCC("I05J")];
