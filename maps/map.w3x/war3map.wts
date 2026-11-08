@@ -19175,7 +19175,7 @@ Summons a Ranger by your hero's side that fires searing arrows at enemies, and s
 }
 
 STRING 3408
-// Items: I0F0 (Ranger), Name (Name)
+// Units: e00A (Ranger), Name (Name)
 {
 Ranger
 }
@@ -19213,7 +19213,7 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 3412
-// Items: I0F1 (Ranger), Name (Name)
+// Items: I0F0 (Ranger), Name (Name)
 {
 Ranger
 }
@@ -20207,25 +20207,25 @@ Skeleton Warrior
 }
 
 STRING 3648
-// Units: e00A (Ranger), Name (Name)
+// Items: I0F1 (Ranger), Name (Name)
 {
 Ranger
 }
 
 STRING 3649
-// Buffs: B00F (buff), Tip (Tooltip)
+// Buffs/Effects: B00F (Briar Patch), Bufftip (Tooltip)
 {
 Briar Patch
 }
 
 STRING 3650
-// Buffs: B00F (buff), Ubertip (Tooltip - Extended)
+// Buffs/Effects: B00F (Briar Patch), Buffubertip (Tooltip - Extended)
 {
 This unit is wading through briars; it moves slower.
 }
 
 STRING 3651
-// Buffs: B00F (buff), Name (Name)
+// Buffs/Effects: B00F (Briar Patch), EditorName (Name (Editor Only))
 {
 Briar Patch
 }
@@ -20264,5 +20264,17 @@ STRING 3657
 // Abilities: A05Y (Burning Sap Slow), Name (Name)
 {
 Burning Sap Slow
+}
+
+STRING 3658
+// Units: e00A (Ranger), EditorSuffix (Name - Editor Suffix)
+{
+(Ranger)
+}
+
+STRING 3659
+// Abilities: A05Y (Burning Sap Slow), EditorSuffix (Editor Suffix)
+{
+(Slow)
 }
 
