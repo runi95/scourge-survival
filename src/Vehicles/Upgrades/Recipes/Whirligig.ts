@@ -29,29 +29,13 @@ interface Mill {
   spin: Timer;
 }
 
-// Every 10 seconds a Whirligig (a Shredder effect, its animation at double
-// speed) on walkable ground 200 from the hero. 0.5 s later it springs 150 up
-// and spins 3 rounds of 2 s (180 degrees a second), every 0.1 seconds
-// throwing a javelin out of both arms: 1200 a second for 840, 25 to every
-// enemy within 70 of its line. Then it drops and is gone
+// Every 10 seconds a Whirligig (a Shredder effect, WhirligigShredder.mdx:
+// its body spin looping, at double speed) on walkable ground 200 from the
+// hero. 0.5 s later it springs 150 up and spins 3 rounds of 2 s (180 degrees
+// a second), every 0.1 seconds throwing a javelin out of both arms: 1200 a
+// second for 840, 25 to every enemy within 70 of its line. Then it drops and
+// is gone
 export class Whirligig extends WeaponUpgradeRecipe {
-  // The Shredder's animation, as ConvertAnimType's number (4 is stand). The
-  // debug command -whirlanim <n> changes it while testing which number is
-  // its Stand 4
-  private static animType = 4;
-  private static readonly MILLS = new Set<Mill>();
-
-  public static setAnimType(animType: number): void {
-    Whirligig.animType = animType;
-    for (const mill of Whirligig.MILLS) {
-      if (!mill.done) Whirligig.animate(mill.effect);
-    }
-  }
-
-  private static animate(effect: Effect): void {
-    effect.playWithTimeScale(ConvertAnimType(Whirligig.animType), 2);
-  }
-
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I03P");
   public readonly merchantItemTypeId = FourCC("I03Q");
@@ -82,12 +66,13 @@ export class Whirligig extends WeaponUpgradeRecipe {
         if (!IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) break;
       }
       const effect = Effect.create(
-        "Units/Creeps/IronGolem/IronGolem.mdl",
+        "war3mapImported/WhirligigShredder.mdx",
         x,
         y,
       );
       effect.setYaw(start * MULT);
-      Whirligig.animate(effect);
+      // Its only sequence: the spin
+      effect.playWithTimeScale(ANIM_TYPE_STAND, 2);
       this.spin(hero, owner, effect, x, y, start);
     };
     build();
@@ -126,7 +111,6 @@ export class Whirligig extends WeaponUpgradeRecipe {
       javelins: [],
       spin: TimerUtils.newTimer(),
     };
-    Whirligig.MILLS.add(mill);
     mill.spin.start(0.05, true, () => {
       if (!mill.done) {
         mill.step++;
@@ -179,7 +163,6 @@ export class Whirligig extends WeaponUpgradeRecipe {
       }
       if (!mill.done || mill.javelins.length > 0) return;
       TimerUtils.releaseTimer(mill.spin);
-      Whirligig.MILLS.delete(mill);
     });
   }
 
