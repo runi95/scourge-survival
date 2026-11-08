@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
@@ -18,27 +18,46 @@ interface Javelin {
 }
 
 interface Mill {
-  unit: Unit;
+  effect: Effect;
+  x: number;
+  y: number;
   degrees: number;
   step: number;
+  // Gone once its 3 rounds are over; its javelins still fly on
+  done: boolean;
   javelins: Javelin[];
   spin: Timer;
 }
 
-// Every 10 seconds a Whirligig (n020) on walkable ground 200 from the hero.
-// 0.5 s later it springs 150 up and spins 3 rounds of 2 s (180 degrees a
-// second), every 0.1 seconds throwing a javelin out of both arms: 1200 a
-// second for 840, 25 to every enemy within 70 of its line. Then it drops and
-// folds up
+// Every 10 seconds a Whirligig (a Shredder effect, its animation at double
+// speed) on walkable ground 200 from the hero. 0.5 s later it springs 150 up
+// and spins 3 rounds of 2 s (180 degrees a second), every 0.1 seconds
+// throwing a javelin out of both arms: 1200 a second for 840, 25 to every
+// enemy within 70 of its line. Then it drops and is gone
 export class Whirligig extends WeaponUpgradeRecipe {
+  // The Shredder's animation, as ConvertAnimType's number (4 is stand). The
+  // debug command -whirlanim <n> changes it while testing which number is
+  // its Stand 4
+  private static animType = 4;
+  private static readonly MILLS = new Set<Mill>();
+
+  public static setAnimType(animType: number): void {
+    Whirligig.animType = animType;
+    for (const mill of Whirligig.MILLS) {
+      if (!mill.done) Whirligig.animate(mill.effect);
+    }
+  }
+
+  private static animate(effect: Effect): void {
+    effect.playWithTimeScale(ConvertAnimType(Whirligig.animType), 2);
+  }
+
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I03P");
   public readonly merchantItemTypeId = FourCC("I03Q");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I00O")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly mills = new Set<Mill>();
-  private readonly millUnitId: number = FourCC("n020");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -62,8 +81,14 @@ export class Whirligig extends WeaponUpgradeRecipe {
         y = hero.y + 200 * Math.sin(radians);
         if (!IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) break;
       }
-      const unit = Unit.create(owner, this.millUnitId, x, y, start);
-      this.spin(hero, owner, unit, start);
+      const effect = Effect.create(
+        "Units/Creeps/IronGolem/IronGolem.mdl",
+        x,
+        y,
+      );
+      effect.setYaw(start * MULT);
+      Whirligig.animate(effect);
+      this.spin(hero, owner, effect, x, y, start);
     };
     build();
     const t: Timer = TimerUtils.newTimer();
@@ -83,27 +108,47 @@ export class Whirligig extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  private spin(hero: Unit, owner: MapPlayer, unit: Unit, degrees: number) {
+  private spin(
+    hero: Unit,
+    owner: MapPlayer,
+    effect: Effect,
+    x: number,
+    y: number,
+    degrees: number,
+  ) {
     const mill: Mill = {
-      unit,
+      effect,
+      x,
+      y,
       degrees,
       step: 0,
+      done: false,
       javelins: [],
       spin: TimerUtils.newTimer(),
     };
-    this.mills.add(mill);
+    Whirligig.MILLS.add(mill);
     mill.spin.start(0.05, true, () => {
-      if (unit.isAlive()) {
+      if (!mill.done) {
         mill.step++;
-        // Sprung up after 0.5 s, 3 rounds of 40 steps, then down again
-        if (mill.step === 10) unit.setflyHeight(150, 600);
+        // Sprung up 150 after 0.5 s, 3 rounds of 40 steps, then down again
+        if (mill.step > 10 && mill.step <= 15) {
+          effect.setHeight(30 * (mill.step - 10));
+        }
         if (mill.step > 15 && mill.step <= 135) {
           mill.degrees = (mill.degrees + 9) % 360;
-          BlzSetUnitFacingEx(unit.handle, mill.degrees);
+          effect.setYaw(mill.degrees * MULT);
           if (mill.step % 2 === 0) this.throwBoth(mill, owner);
         }
-        if (mill.step === 135) unit.setflyHeight(0, 600);
-        if (mill.step === 145) unit.kill();
+        if (mill.step > 135 && mill.step <= 140) {
+          effect.setHeight(30 * (140 - mill.step));
+        }
+        if (mill.step === 145) {
+          mill.done = true;
+          // Gone without its death and its sound
+          effect.setAlpha(0);
+          effect.setTimeScale(0);
+          effect.destroy();
+        }
       }
       for (let i = mill.javelins.length - 1; i >= 0; i--) {
         const javelin = mill.javelins[i];
@@ -132,16 +177,17 @@ export class Whirligig extends WeaponUpgradeRecipe {
         javelin.effect.destroy();
         mill.javelins.splice(i, 1);
       }
-      if (unit.isAlive() || mill.javelins.length > 0) return;
+      if (!mill.done || mill.javelins.length > 0) return;
       TimerUtils.releaseTimer(mill.spin);
-      this.mills.delete(mill);
+      Whirligig.MILLS.delete(mill);
     });
   }
 
   private throwBoth(mill: Mill, owner: MapPlayer) {
-    const { x, y } = mill.unit;
+    const { x, y } = mill;
     const enemies: Unit[] = [];
-    const grp = Group.fromRange(840, mill.unit.point);
+    const at = Point.create(x, y);
+    const grp = Group.fromRange(840, at);
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isEnemy(owner)) return;
@@ -150,6 +196,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
       enemies.push(u);
     });
     grp.destroy();
+    at.destroy();
 
     for (const degrees of [mill.degrees, mill.degrees + 180]) {
       const radians = degrees * MULT;

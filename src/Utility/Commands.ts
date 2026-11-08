@@ -8,6 +8,7 @@ import { Globals } from "./Globals";
 import type { Spawner } from "../Game/Spawner";
 import { parseRace, Race } from "../Game/Race";
 import { Difficulty, parseDifficulty } from "../Game/Difficulty";
+import { Whirligig } from "../Vehicles/Upgrades/Recipes/Whirligig";
 
 const COMMAND_PREFIX = "-";
 
@@ -225,6 +226,15 @@ export class Commands {
           tmp.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 5);
 
           print(`${x}, ${y} => ${tmp.x}, ${tmp.y}`);
+        })();
+        break;
+      case "whirlanim":
+        // Which ConvertAnimType number the Whirligig's Shredder plays, to
+        // find its Stand 4
+        (() => {
+          if (args.length !== 1) return;
+          Whirligig.setAnimType(Number(args[0]));
+          print(`Whirligig animation: ConvertAnimType(${args[0]})`);
         })();
         break;
       case "debug":

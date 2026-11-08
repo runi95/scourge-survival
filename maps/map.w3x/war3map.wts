@@ -5162,12 +5162,6 @@ STRING 1431
 Goblins set down a spring-loaded machine that springs up into the air and spins 3 times, spraying javelins through everything around it.
 }
 
-STRING 1432
-// Units: n020 (Whirligig), Name (Name)
-{
-Whirligig
-}
-
 STRING 1433
 // Items: I03Q (Whirligig), Tip (Tooltip - Basic)
 {
