@@ -5153,13 +5153,13 @@ Purchase Whirligig
 STRING 1430
 // Items: I03P (Whirligig), Description (Description)
 {
-Goblins set down a spring-loaded machine that springs up into the air and spins 3 times, spraying javelins through everything around it.
+Goblins set down a whirling machine that sprays javelins through everything around it.
 }
 
 STRING 1431
 // Items: I03P (Whirligig), Ubertip (Tooltip - Extended)
 {
-Goblins set down a spring-loaded machine that springs up into the air and spins 3 times, spraying javelins through everything around it.
+Goblins set down a whirling machine that sprays javelins through everything around it.
 }
 
 STRING 1433
@@ -5171,7 +5171,7 @@ Purchase Whirligig
 STRING 1434
 // Items: I03Q (Whirligig), Ubertip (Tooltip - Extended)
 {
-Every 10 seconds goblins set down a spring-loaded Whirligig next to your hero. It springs up into the air and spins around 3 times, once every 2 seconds, spraying javelins out of both its arms. They fly straight on to the end of their range, through every enemy unit in their way.
+Every 10 seconds goblins set down a Whirligig next to your hero. For 6 seconds it whirls, spraying javelins out of both its arms in 3 full sweeps, one every 2 seconds. They fly straight on to the end of their range, through every enemy unit in their way.
 
 Damage: |cffffcc0025|r per javelin
 Javelins: |cffffcc002|r every |cffffcc000.1s|r, for |cffffcc006s|r
@@ -5184,7 +5184,7 @@ Damage type: |cffffcc00piercing|r
 STRING 1435
 // Items: I03Q (Whirligig), Description (Description)
 {
-Every 10 seconds goblins set down a spring-loaded Whirligig next to your hero. It springs up into the air and spins around 3 times, once every 2 seconds, spraying javelins out of both its arms. They fly straight on to the end of their range, through every enemy unit in their way.
+Every 10 seconds goblins set down a Whirligig next to your hero. For 6 seconds it whirls, spraying javelins out of both its arms in 3 full sweeps, one every 2 seconds. They fly straight on to the end of their range, through every enemy unit in their way.
 
 Damage: |cffffcc0025|r per javelin
 Javelins: |cffffcc002|r every |cffffcc000.1s|r, for |cffffcc006s|r

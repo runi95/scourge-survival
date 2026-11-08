@@ -30,11 +30,10 @@ interface Mill {
 }
 
 // Every 10 seconds a Whirligig (a Shredder effect, WhirligigShredder.mdx:
-// its body spin looping, at double speed) on walkable ground 200 from the
-// hero. 0.5 s later it springs 150 up and spins 3 rounds of 2 s (180 degrees
-// a second), every 0.1 seconds throwing a javelin out of both arms: 1200 a
-// second for 840, 25 to every enemy within 70 of its line. Then it drops and
-// is gone
+// its body spin looping, at double speed; the effect itself never turns or
+// lifts) on walkable ground 200 from the hero. For 3 rounds of 2 s (180
+// degrees a second) it throws a javelin both ways every 0.1 seconds: 1200 a
+// second for 840, 25 to every enemy within 70 of its line. Then it is gone
 export class Whirligig extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I03P");
@@ -114,19 +113,11 @@ export class Whirligig extends WeaponUpgradeRecipe {
     mill.spin.start(0.05, true, () => {
       if (!mill.done) {
         mill.step++;
-        // Sprung up 150 after 0.5 s, 3 rounds of 40 steps, then down again
-        if (mill.step > 10 && mill.step <= 15) {
-          effect.setHeight(30 * (mill.step - 10));
-        }
-        if (mill.step > 15 && mill.step <= 135) {
-          mill.degrees = (mill.degrees + 9) % 360;
-          effect.setYaw(mill.degrees * MULT);
-          if (mill.step % 2 === 0) this.throwBoth(mill, owner);
-        }
-        if (mill.step > 135 && mill.step <= 140) {
-          effect.setHeight(30 * (140 - mill.step));
-        }
-        if (mill.step === 145) {
+        // 3 rounds of 40 steps. Only the javelins go round; the model spins
+        // by its own animation
+        mill.degrees = (mill.degrees + 9) % 360;
+        if (mill.step % 2 === 0) this.throwBoth(mill, owner);
+        if (mill.step === 120) {
           mill.done = true;
           // Gone without its death and its sound
           effect.setAlpha(0);
