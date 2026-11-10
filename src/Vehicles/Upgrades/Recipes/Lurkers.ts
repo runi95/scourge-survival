@@ -10,6 +10,8 @@ import { StunUtils } from "../../../Utility/StunUtils";
 interface Lurker {
   unit: Unit | undefined;
   buried: boolean;
+  // Fallen and turned into an ethereal wolf (o00E) for a while
+  ethereal: boolean;
   // Seconds until it can burst out again, fights on, or comes back
   wait: number;
 }
@@ -19,12 +21,15 @@ interface Pack {
   timer: Timer;
 }
 
-// 2 Spirit Wolves (o004) lie buried (hidden) 150 from the hero. An enemy
+// 2 Spirit Wolves (o00D) lie buried (hidden) 150 from the hero. An enemy
 // ground unit within 250 of a buried one brings it bursting out: 180 to
 // every enemy ground unit within 250, stunned for 1 s. It fights for 6 s,
 // then burrows where it stands, ready to burst out again 1 s later. A buried
-// wolf more than 800 from the hero burrows back up to it; a fallen one comes
-// back buried by the hero 10 seconds later
+// wolf more than 800 from the hero burrows back up to it. A wolf that falls
+// doesn't die (A060, Phoenix): it turns into an ethereal wolf (o00E: no
+// attack, the player can move it) and 10 seconds later back into a Spirit
+// Wolf, which fights for 6 s before it burrows. An ethereal wolf that is
+// killed comes back buried by the hero 10 seconds later
 export class Lurkers extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I09C");
@@ -32,7 +37,8 @@ export class Lurkers extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I05I"), FourCC("I003")];
 
   private readonly packs = new Map<number, Pack>();
-  private readonly wolfUnitTypeId: number = FourCC("o004");
+  private readonly wolfUnitTypeId: number = FourCC("o00D");
+  private readonly etherealUnitTypeId: number = FourCC("o00E");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -44,7 +50,12 @@ export class Lurkers extends WeaponUpgradeRecipe {
     const pack: Pack = { lurkers: [], timer: TimerUtils.newTimer() };
     this.packs.set(itemId, pack);
     for (let i = 0; i < 2; i++) {
-      const lurker: Lurker = { unit: undefined, buried: true, wait: 0 };
+      const lurker: Lurker = {
+        unit: undefined,
+        buried: true,
+        ethereal: false,
+        wait: 0,
+      };
       this.summon(vehicle.unit, owner, lurker, i * 180);
       pack.lurkers.push(lurker);
     }
@@ -66,6 +77,24 @@ export class Lurkers extends WeaponUpgradeRecipe {
           }
           if (lurker.wait <= 0) this.summon(hero, owner, lurker, i * 180);
           return;
+        }
+
+        if (wolf.typeId == this.etherealUnitTypeId) {
+          if (!lurker.ethereal) {
+            lurker.ethereal = true;
+            lurker.buried = false;
+            wolf.show = true;
+            hero.startAbilityCooldown(
+              weaponDummyAbilityIds[weaponIndex],
+              this.cooldown,
+            );
+          }
+          return;
+        }
+        if (lurker.ethereal) {
+          // A Spirit Wolf again
+          lurker.ethereal = false;
+          lurker.wait = 6;
         }
 
         const far = (wolf.x - hero.x) ** 2 + (wolf.y - hero.y) ** 2 > 800 * 800;
@@ -107,6 +136,7 @@ export class Lurkers extends WeaponUpgradeRecipe {
     lurker.unit = wolf;
     this.bury(hero, wolf, angle);
     lurker.buried = true;
+    lurker.ethereal = false;
     lurker.wait = 1;
   }
 
