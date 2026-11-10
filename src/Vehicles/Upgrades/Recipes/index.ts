@@ -79,7 +79,7 @@ export * from "./HeatSeekers";
 export * from "./SteamRockets";
 export * from "./CloudSeeders";
 export * from "./ThunderBombs";
-export * from "./Relay";
+export * from "./StormRing";
 export * from "./FrostCannon";
 export * from "./ConcussionShells";
 export * from "./SkippingShot";
