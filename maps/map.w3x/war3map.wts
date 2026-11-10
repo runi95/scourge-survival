@@ -16441,67 +16441,67 @@ Burning Treant
 }
 
 STRING 3060
-// Items: I0CO (Harvester), Tip (Tooltip - Basic)
+// Items: I0CO (Wood Chipper), Tip (Tooltip - Basic)
 {
-Purchase Harvester
+Purchase Wood Chipper
 }
 
 STRING 3061
-// Items: I0CO (Harvester), Description (Description)
+// Items: I0CO (Wood Chipper), Description (Description)
 {
-Sends a goblin harvester plowing through the largest enemy group. Its vines carry off every enemy in its way and plant them far from your hero.
+Goblins set up a wood chipper next to your hero. Its vines drag enemies in one after another and feed them to the blades.
 }
 
 STRING 3062
-// Items: I0CO (Harvester), Ubertip (Tooltip - Extended)
+// Items: I0CO (Wood Chipper), Ubertip (Tooltip - Extended)
 {
-Sends a goblin harvester plowing through the largest enemy group. Its vines carry off every enemy in its way and plant them far from your hero.
+Goblins set up a wood chipper next to your hero. Its vines drag enemies in one after another and feed them to the blades.
 }
 
 STRING 3063
-// Items: I0CO (Harvester), Name (Name)
+// Items: I0CO (Wood Chipper), Name (Name)
 {
-Harvester
+Wood Chipper
 }
 
 STRING 3064
-// Items: I0CP (Harvester), Tip (Tooltip - Basic)
+// Items: I0CP (Wood Chipper), Tip (Tooltip - Basic)
 {
-Purchase Harvester
+Purchase Wood Chipper
 }
 
 STRING 3065
-// Items: I0CP (Harvester), Ubertip (Tooltip - Extended)
+// Items: I0CP (Wood Chipper), Ubertip (Tooltip - Extended)
 {
-Every 8 seconds a goblin harvester drives out from your hero through the largest group of enemy ground units within range. The vines of its reel catch every enemy ground unit in front of it and carry it along under the blades, and at the end of the row they plant the whole catch there, rooted in place.
+Every 20 seconds goblins set up a wood chipper next to your hero, replacing the last one. Its 2 vines each seize the nearest enemy ground unit, drag it into the chipper and hold it under the blades for up to 3 seconds. Then it is thrown back out and the vine seizes the next one.
 
-Damage: |cffffcc0025|r every 0.25s while carried + |cffffcc0050 per second|r while rooted
-Cooldown: |cffffcc008s|r
-Range: |cffffcc00800|r, drives |cffffcc00700|r
-Area of effect: |cffffcc00130|r in front of the harvester
-Roots: |cffffcc002.5s|r
+Damage: |cffffcc0080|r per second (under the blades)
+Vines: |cffffcc002|r
+Held: up to |cffffcc003s|r, then safe from the vines for |cffffcc003s|r
+Cooldown: |cffffcc0020s|r
+Range: |cffffcc00500|r from the chipper
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3066
-// Items: I0CP (Harvester), Description (Description)
+// Items: I0CP (Wood Chipper), Description (Description)
 {
-Every 8 seconds a goblin harvester drives out from your hero through the largest group of enemy ground units within range. The vines of its reel catch every enemy ground unit in front of it and carry it along under the blades, and at the end of the row they plant the whole catch there, rooted in place.
+Every 20 seconds goblins set up a wood chipper next to your hero, replacing the last one. Its 2 vines each seize the nearest enemy ground unit, drag it into the chipper and hold it under the blades for up to 3 seconds. Then it is thrown back out and the vine seizes the next one.
 
-Damage: |cffffcc0025|r every 0.25s while carried + |cffffcc0050 per second|r while rooted
-Cooldown: |cffffcc008s|r
-Range: |cffffcc00800|r, drives |cffffcc00700|r
-Area of effect: |cffffcc00130|r in front of the harvester
-Roots: |cffffcc002.5s|r
+Damage: |cffffcc0080|r per second (under the blades)
+Vines: |cffffcc002|r
+Held: up to |cffffcc003s|r, then safe from the vines for |cffffcc003s|r
+Cooldown: |cffffcc0020s|r
+Range: |cffffcc00500|r from the chipper
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3067
-// Items: I0CP (Harvester), Name (Name)
+// Items: I0CP (Wood Chipper), Name (Name)
 {
-Harvester
+Wood Chipper
 }
 
 STRING 3068
@@ -20290,5 +20290,11 @@ STRING 3668
 // Units: n025 (Quilbeast), Name (Name)
 {
 Quilbeast
+}
+
+STRING 3669
+// Units: n026 (Wood Chipper), Name (Name)
+{
+Wood Chipper
 }
 

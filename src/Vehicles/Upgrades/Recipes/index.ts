@@ -201,7 +201,7 @@ export * from "./BlazingArrows";
 export * from "./Firewheel";
 export * from "./Brushfire";
 export * from "./BurningTreants";
-export * from "./Harvester";
+export * from "./WoodChipper";
 export * from "./DryadGrove";
 export * from "./DryadVolley";
 export * from "./RicochetArrow";
