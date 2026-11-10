@@ -3,71 +3,48 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-const MULT = Math.PI / 180;
-
-interface Battery {
-  dump: Unit | undefined;
-  timers: Timer[];
-}
-
-// Every 30 seconds an Ammo Dump (n01Z: 500 life) on walkable ground 200 from
-// the hero, replacing the last one. While it stands the hero fires a shell
-// every 0.5 seconds at the nearest enemy unit within 700, wherever the hero
-// is: 35 to every enemy within 150 of where it lands. Once the enemies
-// destroy the dump the cannon is silent until the next one
+// 30 shells, shown as the item's charges. While any are left the hero fires
+// one every 0.5 seconds at the nearest enemy unit within 700: 35 to every
+// enemy within 150 of where it lands. The last shell starts a 10 second
+// cooldown, after which the dump is back at 30
 export class AmmoDump extends WeaponUpgradeRecipe {
-  public readonly cooldown = 30;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I01H");
   public readonly merchantItemTypeId = FourCC("I01G");
   public readonly recipe: number[] = [FourCC("I000"), FourCC("I00O")];
 
-  private readonly batteries = new Map<number, Battery>();
-  private readonly dumpUnitId: number = FourCC("n01Z");
+  private readonly batteries = new Map<number, Timer[]>();
 
   public onAcquire(
     vehicle: Vehicle,
     owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
     weaponIndex: number,
   ): void {
-    const battery: Battery = { dump: undefined, timers: [] };
-    this.batteries.set(itemId, battery);
-
-    const drop = () => {
-      const hero = vehicle.unit;
-      hero.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        this.cooldown,
-      );
-      this.carryOff(battery);
-      const start = RandomNumberGenerator.random(0, 359);
-      let x = hero.x;
-      let y = hero.y;
-      for (let i = 0; i < 12; i++) {
-        const radians = (start + 30 * i) * MULT;
-        x = hero.x + 200 * Math.cos(radians);
-        y = hero.y + 200 * Math.sin(radians);
-        if (!IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) break;
-      }
-      battery.dump = Unit.create(owner, this.dumpUnitId, x, y, 270);
-    };
-    drop();
-    const dumps = TimerUtils.newTimer();
-    dumps.start(this.cooldown, true, drop);
-
+    item.charges = 30;
+    const restock = TimerUtils.newTimer();
     const cannon = TimerUtils.newTimer();
     cannon.start(0.5, true, () => {
-      if (battery.dump == null || !battery.dump.isAlive()) return;
+      if (item.charges < 1) return;
       const hero = vehicle.unit;
       const target = this.nearest(hero, owner);
       if (target == null) return;
       this.fire(hero, owner, target);
+      item.charges -= 1;
+      if (item.charges > 0) return;
+
+      hero.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
+      );
+      restock.start(this.cooldown, false, () => {
+        item.charges = 30;
+      });
     });
-    battery.timers.push(dumps, cannon);
+    this.batteries.set(itemId, [cannon, restock]);
   }
 
   public onDrop(
@@ -77,20 +54,10 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const battery = this.batteries.get(itemId);
+    const timers = this.batteries.get(itemId);
     this.batteries.delete(itemId);
-    if (battery == null) return;
-    for (const t of battery.timers) TimerUtils.releaseTimer(t);
-    this.carryOff(battery);
-  }
-
-  // The goblins take the old dump away
-  private carryOff(battery: Battery) {
-    const { dump } = battery;
-    battery.dump = undefined;
-    if (dump == null || !dump.isAlive()) return;
-    dump.show = false;
-    dump.kill();
+    if (timers == null) return;
+    for (const t of timers) TimerUtils.releaseTimer(t);
   }
 
   private nearest(hero: Unit, owner: MapPlayer): Unit | undefined {

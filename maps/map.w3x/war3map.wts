@@ -1812,12 +1812,6 @@ STRING 793
 (Clockwerk Goblin)
 }
 
-STRING 794
-// Units: n01Z (Ammo Dump), Name (Name)
-{
-Ammo Dump
-}
-
 STRING 795
 // Units: n00Q (Crucible), EditorSuffix (Name - Editor Suffix)
 {
@@ -1833,15 +1827,15 @@ Ammo Dump
 STRING 805
 // Items: I01G (Ammo Dump), Ubertip (Tooltip - Extended)
 {
-Every 30 seconds goblins drop an Ammo Dump next to your hero. While it stands, your hero's cannon fires a shell at the nearest enemy unit twice a second, wherever your hero is. If the enemies destroy the dump, the cannon falls silent until the next one arrives.
+Your hero carries an ammo dump of 30 shells, shown as charges. Its cannon fires a shell at the nearest enemy unit twice a second, each one using up a charge. Once the last shell is fired the dump takes 10 seconds to restock to 30.
 
 Damage: |cffffcc0035|r
 Area of effect: |cffffcc00150|r
-Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells)
+Shells: |cffffcc0030|r, one every |cffffcc000.5s|r
+Cooldown: |cffffcc0010s|r (restocking)
 Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r
-Health: |cffffcc00500|r (dump)
 }
 
 STRING 806
@@ -1853,15 +1847,15 @@ Purchase Ammo Dump
 STRING 807
 // Items: I01G (Ammo Dump), Description (Description)
 {
-Every 30 seconds goblins drop an Ammo Dump next to your hero. While it stands, your hero's cannon fires a shell at the nearest enemy unit twice a second, wherever your hero is. If the enemies destroy the dump, the cannon falls silent until the next one arrives.
+Your hero carries an ammo dump of 30 shells, shown as charges. Its cannon fires a shell at the nearest enemy unit twice a second, each one using up a charge. Once the last shell is fired the dump takes 10 seconds to restock to 30.
 
 Damage: |cffffcc0035|r
 Area of effect: |cffffcc00150|r
-Cooldown: |cffffcc0030s|r (dump), |cffffcc000.5s|r (shells)
+Shells: |cffffcc0030|r, one every |cffffcc000.5s|r
+Cooldown: |cffffcc0010s|r (restocking)
 Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r
-Health: |cffffcc00500|r (dump)
 }
 
 STRING 808
@@ -1873,13 +1867,13 @@ Purchase Ammo Dump
 STRING 809
 // Items: I01H (Ammo Dump), Description (Description)
 {
-Goblins drop Ammo Dumps next to your hero. While one stands, your hero's cannon fires twice a second.
+Your hero's cannon fires twice a second from an ammo dump of 30 shells, then takes 10 seconds to restock.
 }
 
 STRING 810
 // Items: I01H (Ammo Dump), Ubertip (Tooltip - Extended)
 {
-Goblins drop Ammo Dumps next to your hero. While one stands, your hero's cannon fires twice a second.
+Your hero's cannon fires twice a second from an ammo dump of 30 shells, then takes 10 seconds to restock.
 }
 
 STRING 811
