@@ -236,7 +236,7 @@ export * from "./ThornsAura";
 export * from "./BrambleBurst";
 export * from "./Bloodroot";
 export * from "./Deadwood";
-export * from "./Timber";
+export * from "./RoughLanding";
 export * from "./TreantGrove";
 export * from "./TwinStrike";
 export * from "./Miasma";

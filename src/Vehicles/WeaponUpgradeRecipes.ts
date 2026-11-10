@@ -241,7 +241,7 @@ export const weaponRecipes = [
   new Recipes.BrambleBurst(),
   new Recipes.Bloodroot(),
   new Recipes.Deadwood(),
-  new Recipes.Timber(),
+  new Recipes.RoughLanding(),
   new Recipes.TreantGrove(),
   new Recipes.TwinStrike(),
   new Recipes.Miasma(),

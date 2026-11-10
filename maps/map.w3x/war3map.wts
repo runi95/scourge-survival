@@ -18673,69 +18673,67 @@ Deadwood
 }
 
 STRING 3348
-// Items: I0EM (Timber), Tip (Tooltip - Basic)
+// Items: I0EM (Rough Landing), Tip (Tooltip - Basic)
 {
-Purchase Timber
+Purchase Rough Landing
 }
 
 STRING 3349
-// Items: I0EM (Timber), Description (Description)
+// Items: I0EM (Rough Landing), Description (Description)
 {
-Summons Treants with goblin felling charges in their roots. When one falls, it topples onto the largest enemy group nearby, crushing everything under its trunk.
+Fires a goblin rocket with a Treant riding on it at a random enemy. The rocket explodes where it lands, and the battered Treant climbs out of the blast and fights.
 }
 
 STRING 3350
-// Items: I0EM (Timber), Ubertip (Tooltip - Extended)
+// Items: I0EM (Rough Landing), Ubertip (Tooltip - Extended)
 {
-Summons Treants with goblin felling charges in their roots. When one falls, it topples onto the largest enemy group nearby, crushing everything under its trunk.
+Fires a goblin rocket with a Treant riding on it at a random enemy. The rocket explodes where it lands, and the battered Treant climbs out of the blast and fights.
 }
 
 STRING 3351
-// Items: I0EM (Timber), Name (Name)
+// Items: I0EM (Rough Landing), Name (Name)
 {
-Timber
+Rough Landing
 }
 
 STRING 3352
-// Items: I0EN (Timber), Tip (Tooltip - Basic)
+// Items: I0EN (Rough Landing), Tip (Tooltip - Basic)
 {
-Purchase Timber
+Purchase Rough Landing
 }
 
 STRING 3353
-// Items: I0EN (Timber), Ubertip (Tooltip - Extended)
+// Items: I0EN (Rough Landing), Ubertip (Tooltip - Extended)
 {
-Summons 2 Treants every 10 seconds, each with a goblin felling charge in its roots. When a Treant has fought for 10 seconds, or is cut down sooner, the charge blows and the Treant topples towards the largest enemy group nearby. Every enemy ground unit under its trunk is crushed and stunned.
+Every 5 seconds a goblin rocket with a Treant riding on it is fired at where a random enemy unit within range stands. It comes in from behind your hero, flies over it and explodes where it lands, hurting every enemy unit around it. The Treant survives the landing with half of its health and fights on there for 15 seconds.
 
-Treant damage: |cffffcc0041 - 43|r
-Treant health: |cffffcc00300|r
-Crush damage: |cffffcc00200|r (every enemy under the trunk)
-Stun: |cffffcc001.5s|r
-Trunk: |cffffcc00450|r long, |cffffcc00200|r wide
-Cooldown: |cffffcc0010s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r (Treants), |cffffcc00spell|r (crush)
+Damage: |cffffcc00180|r (explosion), |cffffcc0041 - 43|r (Treant)
+Area of effect: |cffffcc00250|r
+Treant health: |cffffcc00150|r of |cffffcc00300|r
+Cooldown: |cffffcc005s|r
+Range: |cffffcc001000|r
+Targets: |cffffcc00air & ground|r (explosion), |cffffcc00ground only!|r (Treant)
+Damage type: |cffffcc00spell|r (explosion), |cffffcc00normal|r (Treant)
 }
 
 STRING 3354
-// Items: I0EN (Timber), Description (Description)
+// Items: I0EN (Rough Landing), Description (Description)
 {
-Summons 2 Treants every 10 seconds, each with a goblin felling charge in its roots. When a Treant has fought for 10 seconds, or is cut down sooner, the charge blows and the Treant topples towards the largest enemy group nearby. Every enemy ground unit under its trunk is crushed and stunned.
+Every 5 seconds a goblin rocket with a Treant riding on it is fired at where a random enemy unit within range stands. It comes in from behind your hero, flies over it and explodes where it lands, hurting every enemy unit around it. The Treant survives the landing with half of its health and fights on there for 15 seconds.
 
-Treant damage: |cffffcc0041 - 43|r
-Treant health: |cffffcc00300|r
-Crush damage: |cffffcc00200|r (every enemy under the trunk)
-Stun: |cffffcc001.5s|r
-Trunk: |cffffcc00450|r long, |cffffcc00200|r wide
-Cooldown: |cffffcc0010s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r (Treants), |cffffcc00spell|r (crush)
+Damage: |cffffcc00180|r (explosion), |cffffcc0041 - 43|r (Treant)
+Area of effect: |cffffcc00250|r
+Treant health: |cffffcc00150|r of |cffffcc00300|r
+Cooldown: |cffffcc005s|r
+Range: |cffffcc001000|r
+Targets: |cffffcc00air & ground|r (explosion), |cffffcc00ground only!|r (Treant)
+Damage type: |cffffcc00spell|r (explosion), |cffffcc00normal|r (Treant)
 }
 
 STRING 3355
-// Items: I0EN (Timber), Name (Name)
+// Items: I0EN (Rough Landing), Name (Name)
 {
-Timber
+Rough Landing
 }
 
 STRING 3356
