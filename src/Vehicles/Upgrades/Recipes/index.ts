@@ -83,7 +83,7 @@ export * from "./StormRing";
 export * from "./FrostCannon";
 export * from "./ConcussionShells";
 export * from "./SkippingShot";
-export * from "./BubbleMachine";
+export * from "./Cascade";
 export * from "./WeatherMachine";
 export * from "./KnightStables";
 export * from "./GryphonRoost";

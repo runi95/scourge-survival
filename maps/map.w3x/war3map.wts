@@ -8821,69 +8821,63 @@ Skipping Shot
 }
 
 STRING 2084
-// Items: I064 (Bubble Machine), Tip (Tooltip - Basic)
+// Items: I064 (Cascade), Tip (Tooltip - Basic)
 {
-Purchase Bubble Machine
+Purchase Cascade
 }
 
 STRING 2085
-// Items: I064 (Bubble Machine), Description (Description)
+// Items: I064 (Cascade), Description (Description)
 {
-Goblins hook a Water Elemental up to a bubble machine. It blows bubbles that drift after the nearest enemies and trap them: a trapped enemy floats helpless and drowning until its bubble bursts, drenching everything around it.
+Summons a great Water Elemental that fights by your side. When it falls it splits into two smaller ones, and each of those splits again.
 }
 
 STRING 2086
-// Items: I064 (Bubble Machine), Ubertip (Tooltip - Extended)
+// Items: I064 (Cascade), Ubertip (Tooltip - Extended)
 {
-Goblins hook a Water Elemental up to a bubble machine. It blows bubbles that drift after the nearest enemies and trap them: a trapped enemy floats helpless and drowning until its bubble bursts, drenching everything around it.
-}
-
-STRING 2087
-// Units: n01X (Bubble Machine), Name (Name)
-{
-Bubble Machine
+Summons a great Water Elemental that fights by your side. When it falls it splits into two smaller ones, and each of those splits again.
 }
 
 STRING 2088
-// Items: I065 (Bubble Machine), Tip (Tooltip - Basic)
+// Items: I065 (Cascade), Tip (Tooltip - Basic)
 {
-Purchase Bubble Machine
+Purchase Cascade
 }
 
 STRING 2089
-// Items: I065 (Bubble Machine), Ubertip (Tooltip - Extended)
+// Items: I065 (Cascade), Ubertip (Tooltip - Extended)
 {
-Every 15 seconds goblins set up a bubble machine near your hero, with a Water Elemental hooked up to it that attacks nearby enemy units. Every 3 seconds the machine blows a bubble that drifts after the nearest enemy unit that isn't trapped yet. The bubble traps it for 3 seconds: it can't move or attack, and it drowns. Then the bubble bursts, drenching every enemy unit around it.
+Summons a great Water Elemental every 30 seconds that fights by your side. When it falls or its time runs out, it splits into 2 Water Elementals, and each of those splits into 2 lesser ones.
 
-Damage: |cffffcc0028 - 35|r (Water Elemental), |cffffcc0025|r per second (drowning), |cffffcc0060|r (burst)
-Cooldown: |cffffcc0015s|r (machine), |cffffcc003s|r (bubble), |cffffcc000.5s|r (Water Elemental)
-Trap duration: |cffffcc003s|r
-Range: |cffffcc00700|r (bubble), |cffffcc00500|r (Water Elemental)
-Area of effect: |cffffcc00200|r (burst)
+Damage: |cffffcc0070 - 80|r (great), |cffffcc0038 - 44|r, |cffffcc0020 - 24|r (lesser)
+Attack cooldown: |cffffcc001s|r
+Health: |cffffcc00900|r (great), |cffffcc00450|r, |cffffcc00225|r (lesser)
+Lasts: |cffffcc0020s|r (great), |cffffcc0015s|r (the others)
+Cooldown: |cffffcc0030s|r
+Range: |cffffcc00300|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r (Water Elemental), |cffffcc00spell|r (bubble)
-Duration: |cffffcc0014s|r (machine and Water Elemental)
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2090
-// Items: I065 (Bubble Machine), Description (Description)
+// Items: I065 (Cascade), Description (Description)
 {
-Every 15 seconds goblins set up a bubble machine near your hero, with a Water Elemental hooked up to it that attacks nearby enemy units. Every 3 seconds the machine blows a bubble that drifts after the nearest enemy unit that isn't trapped yet. The bubble traps it for 3 seconds: it can't move or attack, and it drowns. Then the bubble bursts, drenching every enemy unit around it.
+Summons a great Water Elemental every 30 seconds that fights by your side. When it falls or its time runs out, it splits into 2 Water Elementals, and each of those splits into 2 lesser ones.
 
-Damage: |cffffcc0028 - 35|r (Water Elemental), |cffffcc0025|r per second (drowning), |cffffcc0060|r (burst)
-Cooldown: |cffffcc0015s|r (machine), |cffffcc003s|r (bubble), |cffffcc000.5s|r (Water Elemental)
-Trap duration: |cffffcc003s|r
-Range: |cffffcc00700|r (bubble), |cffffcc00500|r (Water Elemental)
-Area of effect: |cffffcc00200|r (burst)
+Damage: |cffffcc0070 - 80|r (great), |cffffcc0038 - 44|r, |cffffcc0020 - 24|r (lesser)
+Attack cooldown: |cffffcc001s|r
+Health: |cffffcc00900|r (great), |cffffcc00450|r, |cffffcc00225|r (lesser)
+Lasts: |cffffcc0020s|r (great), |cffffcc0015s|r (the others)
+Cooldown: |cffffcc0030s|r
+Range: |cffffcc00300|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r (Water Elemental), |cffffcc00spell|r (bubble)
-Duration: |cffffcc0014s|r (machine and Water Elemental)
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2091
-// Items: I064 (Bubble Machine), Name (Name)
+// Items: I064 (Cascade), Name (Name)
 {
-Bubble Machine
+Cascade
 }
 
 STRING 2092
@@ -19999,9 +19993,9 @@ Cloud Seeder
 }
 
 STRING 3608
-// Items: I065 (Bubble Machine), Name (Name)
+// Items: I065 (Cascade), Name (Name)
 {
-Bubble Machine
+Cascade
 }
 
 STRING 3609
@@ -20260,5 +20254,23 @@ STRING 3659
 // Abilities: A05Y (Burning Sap Slow), EditorSuffix (Editor Suffix)
 {
 (Slow)
+}
+
+STRING 3660
+// Units: h00H (Great Water Elemental), Name (Name)
+{
+Great Water Elemental
+}
+
+STRING 3661
+// Units: h00I (Water Elemental), Name (Name)
+{
+Water Elemental
+}
+
+STRING 3662
+// Units: h00J (Lesser Water Elemental), Name (Name)
+{
+Lesser Water Elemental
 }
 

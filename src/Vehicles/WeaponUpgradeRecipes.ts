@@ -88,7 +88,7 @@ export const weaponRecipes = [
   new Recipes.FrostCannon(),
   new Recipes.ConcussionShells(),
   new Recipes.SkippingShot(),
-  new Recipes.BubbleMachine(),
+  new Recipes.Cascade(),
   new Recipes.WeatherMachine(),
   new Recipes.KnightStables(),
   new Recipes.GryphonRoost(),
