@@ -11021,65 +11021,67 @@ Stampede
 }
 
 STRING 2368
-// Items: I080 (Wrecking Ball), Tip (Tooltip - Basic)
+// Items: I080 (Dragnet), Tip (Tooltip - Basic)
 {
-Purchase Wrecking Ball
+Purchase Dragnet
 }
 
 STRING 2369
-// Items: I080 (Wrecking Ball), Description (Description)
+// Items: I080 (Dragnet), Description (Description)
 {
-Nets the nearest enemy and bowls it through the thickest group of enemies, knocking down every enemy in its way.
+Throws nets over every enemy around your hero, then fires shockwaves in all directions through the catch.
 }
 
 STRING 2370
-// Items: I080 (Wrecking Ball), Ubertip (Tooltip - Extended)
+// Items: I080 (Dragnet), Ubertip (Tooltip - Extended)
 {
-Nets the nearest enemy and bowls it through the thickest group of enemies, knocking down every enemy in its way.
+Throws nets over every enemy around your hero, then fires shockwaves in all directions through the catch.
 }
 
 STRING 2371
-// Items: I080 (Wrecking Ball), Name (Name)
+// Items: I080 (Dragnet), Name (Name)
 {
-Wrecking Ball
+Dragnet
 }
 
 STRING 2372
-// Items: I081 (Wrecking Ball), Tip (Tooltip - Basic)
+// Items: I081 (Dragnet), Tip (Tooltip - Basic)
 {
-Purchase Wrecking Ball
+Purchase Dragnet
 }
 
 STRING 2373
-// Items: I081 (Wrecking Ball), Ubertip (Tooltip - Extended)
+// Items: I081 (Dragnet), Ubertip (Tooltip - Extended)
 {
-Every 3 seconds throws a net over the nearest enemy unit and bowls it, net and all, along the ground through the largest group of enemy units nearby. It tears through every enemy unit in its way like a shockwave, and stays held in the net where it ends up.
+A slow weapon that works in 12 second rounds. After 10 seconds nets are thrown over every enemy unit close to your hero, hurting them and holding them in place. 2 seconds later, with the catch still held, your hero fires 12 shockwaves in all directions.
 
-Damage: |cffffcc00140|r (every enemy on its way), |cffffcc00140|r (the netted enemy)
-Hold duration: |cffffcc003s|r
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00600|r (net), up to |cffffcc00900|r (bowl)
+Damage: |cffffcc0060|r (net), |cffffcc0080|r (each shockwave)
+Net duration: |cffffcc003s|r
+Area of effect: |cffffcc00400|r (nets)
+Shockwave distance: |cffffcc00800|r
+Cooldown: |cffffcc0012s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2374
-// Items: I081 (Wrecking Ball), Description (Description)
+// Items: I081 (Dragnet), Description (Description)
 {
-Every 3 seconds throws a net over the nearest enemy unit and bowls it, net and all, along the ground through the largest group of enemy units nearby. It tears through every enemy unit in its way like a shockwave, and stays held in the net where it ends up.
+A slow weapon that works in 12 second rounds. After 10 seconds nets are thrown over every enemy unit close to your hero, hurting them and holding them in place. 2 seconds later, with the catch still held, your hero fires 12 shockwaves in all directions.
 
-Damage: |cffffcc00140|r (every enemy on its way), |cffffcc00140|r (the netted enemy)
-Hold duration: |cffffcc003s|r
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00600|r (net), up to |cffffcc00900|r (bowl)
+Damage: |cffffcc0060|r (net), |cffffcc0080|r (each shockwave)
+Net duration: |cffffcc003s|r
+Area of effect: |cffffcc00400|r (nets)
+Shockwave distance: |cffffcc00800|r
+Cooldown: |cffffcc0012s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2375
-// Items: I081 (Wrecking Ball), Name (Name)
+// Items: I081 (Dragnet), Name (Name)
 {
-Wrecking Ball
+Dragnet
 }
 
 STRING 2376
@@ -20266,5 +20268,11 @@ STRING 3662
 // Units: h00J (Lesser Water Elemental), Name (Name)
 {
 Lesser Water Elemental
+}
+
+STRING 3663
+// Abilities: A05Z (Dragnet Shockwave), Name (Name)
+{
+Dragnet Shockwave
 }
 

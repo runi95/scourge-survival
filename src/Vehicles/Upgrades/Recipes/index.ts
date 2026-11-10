@@ -117,7 +117,7 @@ export * from "./RaiderCamp";
 export * from "./SeismicBoulder";
 export * from "./Earthsplitter";
 export * from "./PackHowl";
-export * from "./WreckingBall";
+export * from "./Dragnet";
 export * from "./Skewer";
 export * from "./Momentum";
 export * from "./Fetch";
