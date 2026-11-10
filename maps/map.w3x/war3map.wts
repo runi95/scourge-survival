@@ -17597,13 +17597,13 @@ Purchase Maypole
 STRING 3209
 // Items: I0DO (Maypole), Description (Description)
 {
-Anchors a goblin rocket on a vine in the thick of the enemies. It whirls around the anchor, winding the vine tighter, and ties up everyone it wraps.
+Ties a goblin rocket on a vine to the tree nearest the thick of the enemies. It whirls around the tree, and ties up everyone it wraps.
 }
 
 STRING 3210
 // Items: I0DO (Maypole), Ubertip (Tooltip - Extended)
 {
-Anchors a goblin rocket on a vine in the thick of the enemies. It whirls around the anchor, winding the vine tighter, and ties up everyone it wraps.
+Ties a goblin rocket on a vine to the tree nearest the thick of the enemies. It whirls around the tree, and ties up everyone it wraps.
 }
 
 STRING 3211
@@ -17621,13 +17621,12 @@ Purchase Maypole
 STRING 3213
 // Items: I0DP (Maypole), Ubertip (Tooltip - Extended)
 {
-Every 5 seconds fires a goblin rocket on a vine into the largest group of enemy units within range. The vine roots itself in the ground there, and the rocket whirls around it 3 times, winding the vine in tighter every turn and striking every enemy unit it passes. Once the vine is wound up, every enemy ground unit around the anchor is tangled up in it: hurt, rooted in place and hurt every second.
+Every 5 seconds a goblin rocket on a vine is tied to the tree nearest the largest group of enemy units within range. The rocket flies out from the tree and whirls around it through that group, striking every enemy unit it passes and wrapping it in the vine: 3 turns around a tree close by, 1 around one far away. Then every enemy ground unit it wrapped is tangled up: hurt, rooted in place and hurt every second.
 
-Damage: |cffffcc0040|r (rocket, every turn), |cffffcc00100|r + |cffffcc0050|r per second (tangled)
+Damage: |cffffcc0060|r (rocket, every turn), |cffffcc00130|r + |cffffcc0050|r per second (tangled)
 Root duration: |cffffcc002.5s|r
 Cooldown: |cffffcc005s|r
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00350|r (whirl), |cffffcc00250|r (tangle)
+Range: |cffffcc00800|r, a tree within |cffffcc001600|r of the enemies
 Targets: |cffffcc00air & ground|r (rocket), |cffffcc00ground only!|r (tangle)
 Damage type: |cffffcc00spell|r
 }
@@ -17635,13 +17634,12 @@ Damage type: |cffffcc00spell|r
 STRING 3214
 // Items: I0DP (Maypole), Description (Description)
 {
-Every 5 seconds fires a goblin rocket on a vine into the largest group of enemy units within range. The vine roots itself in the ground there, and the rocket whirls around it 3 times, winding the vine in tighter every turn and striking every enemy unit it passes. Once the vine is wound up, every enemy ground unit around the anchor is tangled up in it: hurt, rooted in place and hurt every second.
+Every 5 seconds a goblin rocket on a vine is tied to the tree nearest the largest group of enemy units within range. The rocket flies out from the tree and whirls around it through that group, striking every enemy unit it passes and wrapping it in the vine: 3 turns around a tree close by, 1 around one far away. Then every enemy ground unit it wrapped is tangled up: hurt, rooted in place and hurt every second.
 
-Damage: |cffffcc0040|r (rocket, every turn), |cffffcc00100|r + |cffffcc0050|r per second (tangled)
+Damage: |cffffcc0060|r (rocket, every turn), |cffffcc00130|r + |cffffcc0050|r per second (tangled)
 Root duration: |cffffcc002.5s|r
 Cooldown: |cffffcc005s|r
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00350|r (whirl), |cffffcc00250|r (tangle)
+Range: |cffffcc00800|r, a tree within |cffffcc001600|r of the enemies
 Targets: |cffffcc00air & ground|r (rocket), |cffffcc00ground only!|r (tangle)
 Damage type: |cffffcc00spell|r
 }

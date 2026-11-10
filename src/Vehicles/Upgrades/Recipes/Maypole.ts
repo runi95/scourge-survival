@@ -8,12 +8,15 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// Every 5 seconds a rocket on a vine, anchored at the enemy unit within 800
-// of the hero with the most enemies within 250 of it. It whirls around the
-// anchor 3 times in 3 s, the vine winding in from 350 to 50, and every enemy
-// unit within 90 of it takes 40 (at most once a turn). Then every enemy
-// ground unit within 250 of the anchor takes 100 and is rooted (A046,
-// Entangling Roots: 2.5 s, 50 a second)
+// Every 5 seconds a rocket on a vine, tied to the tree nearest the enemy unit
+// within 800 of the hero with the most enemies within 250 of it (within 1600
+// of that enemy; without a tree there is no maypole). The rocket flies out
+// from the tree and whirls around it for 3 s, the vine as long as the tree
+// is from that enemy: 3 turns up to 400, 2 up to 800, 1 beyond, the last one
+// ending on that enemy. Every enemy unit within 110 of the rocket takes 60
+// (at most once a turn) and is wrapped in the vine. Then every wrapped enemy
+// ground unit takes 130 and is rooted (A046, Entangling Roots: 2.5 s, 50 a
+// second)
 export class Maypole extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0DO");
@@ -23,6 +26,9 @@ export class Maypole extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly rootsAbilityId: number = FourCC("A046");
+  // The trees of the map: Lordaeron Summer Tree Wall and Cityscape Tree
+  private readonly treeTypeId: number = FourCC("LTlt");
+  private readonly cityTreeTypeId: number = FourCC("YTct");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -61,11 +67,20 @@ export class Maypole extends WeaponUpgradeRecipe {
         }
       }
 
+      const tree = this.nearestTree(anchor.x, anchor.y);
+      if (tree == null) return;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.whirl(hero, owner, anchor.x, anchor.y);
+      this.whirl(
+        hero,
+        owner,
+        GetDestructableX(tree),
+        GetDestructableY(tree),
+        anchor.x,
+        anchor.y,
+      );
     });
   }
 
@@ -81,42 +96,82 @@ export class Maypole extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  private whirl(hero: Unit, owner: MapPlayer, ax: number, ay: number) {
-    // From the side facing the hero, around 3 times in 100 steps
-    const start = Atan2(hero.y - ay, hero.x - ax) / MULT;
+  // The living tree nearest that spot, within 1600 of it
+  private nearestTree(x: number, y: number): destructable | undefined {
+    let tree: destructable | undefined;
+    let nearest = 0;
+    const area = Rect(x - 1600, y - 1600, x + 1600, y + 1600);
+    EnumDestructablesInRect(area, null, () => {
+      const d = GetEnumDestructable();
+      const typeId = GetDestructableTypeId(d);
+      if (typeId != this.treeTypeId && typeId != this.cityTreeTypeId) return;
+      if (GetDestructableLife(d) <= 0) return;
+
+      const distance =
+        (GetDestructableX(d) - x) ** 2 + (GetDestructableY(d) - y) ** 2;
+      if (tree == null || distance < nearest) {
+        tree = d;
+        nearest = distance;
+      }
+    });
+    RemoveRect(area);
+    return tree;
+  }
+
+  private whirl(
+    hero: Unit,
+    owner: MapPlayer,
+    tx: number,
+    ty: number,
+    ax: number,
+    ay: number,
+  ) {
+    const length = Math.max(
+      150,
+      Math.sqrt((ax - tx) * (ax - tx) + (ay - ty) * (ay - ty)),
+    );
+    const turns = length <= 400 ? 3 : length <= 800 ? 2 : 1;
+    // Its last turn ends on the anchor
+    const end = Atan2(ay - ty, ax - tx) / MULT;
     const pole = Effect.create(
       "Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.mdl",
-      ax,
-      ay,
+      tx,
+      ty,
     );
     const rocket = Effect.create(
       "Abilities/Weapons/RocketMissile/RocketMissile.mdl",
-      ax,
-      ay,
+      tx,
+      ty,
     );
     rocket.z = 60;
-    const vine = AddLightningEx("LEAS", false, ax, ay, 20, ax, ay, 60);
-    const at = Point.create(ax, ay);
+    const vine = AddLightningEx("LEAS", false, tx, ty, 150, tx, ty, 60);
+    const at = Point.create(tx, ty);
     let hit = new Set<Unit>();
+    const wrapped = new Set<Unit>();
+    let turn = 0;
     let step = 0;
 
     const t = TimerUtils.newTimer();
     t.start(0.03, true, () => {
       step++;
       const f = step / 100;
-      const degrees = start + 1080 * f;
-      const radius = 350 - 300 * f;
-      const x = ax + radius * Math.cos(degrees * MULT);
-      const y = ay + radius * Math.sin(degrees * MULT);
+      const degrees = end - 360 * turns * (1 - f);
+      // Out from the tree over the first fifth of its flight
+      const radius = length * Math.min(1, f * 5);
+      const x = tx + radius * Math.cos(degrees * MULT);
+      const y = ty + radius * Math.sin(degrees * MULT);
       rocket.x = x;
       rocket.y = y;
       rocket.setYaw((degrees + 90) * MULT);
-      MoveLightningEx(vine, false, ax, ay, 20, x, y, 60);
+      MoveLightningEx(vine, false, tx, ty, 150, x, y, 60);
       // A new turn: everyone can be struck again
-      if (step % 33 === 0) hit = new Set<Unit>();
+      if (Math.floor(turns * f) != turn) {
+        turn = Math.floor(turns * f);
+        hit = new Set<Unit>();
+      }
 
       at.setPosition(x, y);
-      const grp = Group.fromRange(90, at);
+      const grp = Group.fromRange(110, at);
       grp.for((u) => {
         if (hit.has(u)) return;
         if (!u.isAlive()) return;
@@ -124,9 +179,10 @@ export class Maypole extends WeaponUpgradeRecipe {
         if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
 
         hit.add(u);
+        wrapped.add(u);
         hero.damageTarget(
           u.handle,
-          40,
+          60,
           false,
           false,
           ATTACK_TYPE_NORMAL,
@@ -141,23 +197,20 @@ export class Maypole extends WeaponUpgradeRecipe {
       DestroyLightning(vine);
       rocket.destroy();
       pole.destroy();
-      this.tangle(hero, owner, at);
       at.destroy();
+      this.tangle(hero, owner, wrapped);
     });
   }
 
-  // The wound-up vine tangles everyone around the anchor
-  private tangle(hero: Unit, owner: MapPlayer, at: Point) {
-    const grp = Group.fromRange(250, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+  // The wound-up vine tangles everyone it wrapped
+  private tangle(hero: Unit, owner: MapPlayer, wrapped: Set<Unit>) {
+    for (const u of wrapped) {
+      if (!u.isAlive()) continue;
+      if (u.isUnitType(UNIT_TYPE_FLYING)) continue;
 
       hero.damageTarget(
         u.handle,
-        100,
+        130,
         false,
         false,
         ATTACK_TYPE_NORMAL,
@@ -165,12 +218,11 @@ export class Maypole extends WeaponUpgradeRecipe {
         WEAPON_TYPE_WHOKNOWS,
       );
       // A dummy can't root what the player can't see
-      if (!u.isAlive() || !u.isVisible(owner)) return;
+      if (!u.isAlive() || !u.isVisible(owner)) continue;
       const dummy = Unit.create(owner, this.dummyUnitId, u.x, u.y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.rootsAbilityId);
       dummy.issueTargetOrder("entanglingroots", u);
-    });
-    grp.destroy();
+    }
   }
 }
