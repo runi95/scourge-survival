@@ -18029,69 +18029,67 @@ Phoenix Arrow
 }
 
 STRING 3266
-// Items: I0E2 (Funnel Cloud), Tip (Tooltip - Basic)
+// Items: I0E2 (Wind Walk), Tip (Tooltip - Basic)
 {
-Purchase Funnel Cloud
+Purchase Wind Walk
 }
 
 STRING 3267
-// Items: I0E2 (Funnel Cloud), Description (Description)
+// Items: I0E2 (Wind Walk), Description (Description)
 {
-Dark funnel clouds stalk the strongest enemies, touching down on them again and again as twisters that hurl everything around into the air.
+Every 10 seconds your hero turns into wind: unseen, faster, and blowing aside every enemy it runs through. When it reappears it strikes the strongest enemy near it from the shadows.
 }
 
 STRING 3268
-// Items: I0E2 (Funnel Cloud), Ubertip (Tooltip - Extended)
+// Items: I0E2 (Wind Walk), Ubertip (Tooltip - Extended)
 {
-Dark funnel clouds stalk the strongest enemies, touching down on them again and again as twisters that hurl everything around into the air.
+Every 10 seconds your hero turns into wind: unseen, faster, and blowing aside every enemy it runs through. When it reappears it strikes the strongest enemy near it from the shadows.
 }
 
 STRING 3269
-// Items: I0E2 (Funnel Cloud), Name (Name)
+// Items: I0E2 (Wind Walk), Name (Name)
 {
-Funnel Cloud
+Wind Walk
 }
 
 STRING 3270
-// Items: I0E3 (Funnel Cloud), Tip (Tooltip - Basic)
+// Items: I0E3 (Wind Walk), Tip (Tooltip - Basic)
 {
-Purchase Funnel Cloud
+Purchase Wind Walk
 }
 
 STRING 3271
-// Items: I0E3 (Funnel Cloud), Ubertip (Tooltip - Extended)
+// Items: I0E3 (Wind Walk), Ubertip (Tooltip - Extended)
 {
-Every 3 seconds a dark funnel cloud singles out the enemy unit with the most life that no cloud is hunting yet and stalks it. It touches down on its prey as a twister at once and every 3 seconds after for 9 seconds, hurling the prey and every enemy around it into the air. When its prey dies, the cloud moves on to the strongest enemy nearby for the strikes it has left.
+Every 10 seconds your hero turns into wind for 3 seconds. It cannot be seen, moves faster, and blows aside and batters every enemy unit it passes. When it reappears it strikes the enemy unit with the most life near it from the shadows, with a poisoned dagger to follow.
 
-Damage: |cffffcc00150|r (prey) + |cffffcc0075|r (every other enemy around), per strike
-Strikes: |cffffcc004|r per cloud, |cffffcc003s|r apart
-Stun: |cffffcc001s|r (hurled into the air)
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00800|r (prey), |cffffcc00600|r (next prey)
-Area of effect: |cffffcc00250|r
+Damage: |cffffcc00160|r per second (wind), |cffffcc00600|r (strike) + Shadow Strike
+Movement speed: |cffffcc00+150|r
+Area of Effect: |cffffcc00300|r (wind), |cffffcc00400|r (strike)
+Duration: |cffffcc003s|r
+Cooldown: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3272
-// Items: I0E3 (Funnel Cloud), Description (Description)
+// Items: I0E3 (Wind Walk), Description (Description)
 {
-Every 3 seconds a dark funnel cloud singles out the enemy unit with the most life that no cloud is hunting yet and stalks it. It touches down on its prey as a twister at once and every 3 seconds after for 9 seconds, hurling the prey and every enemy around it into the air. When its prey dies, the cloud moves on to the strongest enemy nearby for the strikes it has left.
+Every 10 seconds your hero turns into wind for 3 seconds. It cannot be seen, moves faster, and blows aside and batters every enemy unit it passes. When it reappears it strikes the enemy unit with the most life near it from the shadows, with a poisoned dagger to follow.
 
-Damage: |cffffcc00150|r (prey) + |cffffcc0075|r (every other enemy around), per strike
-Strikes: |cffffcc004|r per cloud, |cffffcc003s|r apart
-Stun: |cffffcc001s|r (hurled into the air)
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00800|r (prey), |cffffcc00600|r (next prey)
-Area of effect: |cffffcc00250|r
+Damage: |cffffcc00160|r per second (wind), |cffffcc00600|r (strike) + Shadow Strike
+Movement speed: |cffffcc00+150|r
+Area of Effect: |cffffcc00300|r (wind), |cffffcc00400|r (strike)
+Duration: |cffffcc003s|r
+Cooldown: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3273
-// Items: I0E3 (Funnel Cloud), Name (Name)
+// Items: I0E3 (Wind Walk), Name (Name)
 {
-Funnel Cloud
+Wind Walk
 }
 
 STRING 3274
@@ -20288,5 +20286,11 @@ STRING 3669
 // Units: n026 (Wood Chipper), Name (Name)
 {
 Wood Chipper
+}
+
+STRING 3670
+// Abilities: A061 (Wind Walk Speed), Name (Name)
+{
+Wind Walk Speed
 }
 
