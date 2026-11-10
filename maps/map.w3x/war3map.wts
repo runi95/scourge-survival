@@ -17325,71 +17325,65 @@ Overgrowth
 }
 
 STRING 3174
-// Items: I0DG (Volatile Toxin), Tip (Tooltip - Basic)
+// Items: I0DG (Tripwires), Tip (Tooltip - Basic)
 {
-Purchase Volatile Toxin
+Purchase Tripwires
 }
 
 STRING 3175
-// Items: I0DG (Volatile Toxin), Description (Description)
+// Items: I0DG (Tripwires), Description (Description)
 {
-Leaves toxin traps under your hero. The enemy that steps on one is injected with a volatile poison and bursts among its friends a few seconds later.
+Throws poisoned spears that stay stuck in the ground, and strings tripwires between them. An enemy that touches a wire sets off a poison dart trap.
 }
 
 STRING 3176
-// Items: I0DG (Volatile Toxin), Ubertip (Tooltip - Extended)
+// Items: I0DG (Tripwires), Ubertip (Tooltip - Extended)
 {
-Leaves toxin traps under your hero. The enemy that steps on one is injected with a volatile poison and bursts among its friends a few seconds later.
+Throws poisoned spears that stay stuck in the ground, and strings tripwires between them. An enemy that touches a wire sets off a poison dart trap.
 }
 
 STRING 3178
-// Items: I0DH (Volatile Toxin), Tip (Tooltip - Basic)
+// Items: I0DH (Tripwires), Tip (Tooltip - Basic)
 {
-Purchase Volatile Toxin
+Purchase Tripwires
 }
 
 STRING 3179
-// Items: I0DH (Volatile Toxin), Ubertip (Tooltip - Extended)
+// Items: I0DH (Tripwires), Ubertip (Tooltip - Extended)
 {
-Leaves a toxin trap underneath your hero every 3 seconds. A trap doesn't explode: the first enemy ground unit that steps on it is injected with a volatile poison that slows it. 3 seconds later, or as soon as it dies, the poisoned enemy bursts wherever it has walked to, hurting every enemy around it and splashing them with the Dryad's slow poison.
+Throws a poisoned spear at a random enemy ground unit every 1.5 seconds. The spear stays stuck in the ground where the enemy stood, and a tripwire is strung between the last 4 spears. Every enemy ground unit that touches a wire sets off a trap that hurts it and hits it with another poisoned spear.
 
-Injection: |cffffcc0015|r + slow poison
-Burst damage: |cffffcc00100|r (every enemy around the carrier)
+Damage: |cffffcc0015|r (spear), |cffffcc0030|r + |cffffcc0015|r (wire)
 Poison: |cffffcc0010|r per second for |cffffcc002s|r, |cffffcc00-25%|r movement speed
-Fuse: |cffffcc003s|r
-Cooldown: |cffffcc003s|r
-Traps: up to |cffffcc0010|r, armed after |cffffcc001s|r, last |cffffcc0060s|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00ground|r (trap), |cffffcc00air & ground|r (burst)
-Damage type: |cffffcc00spell|r
+Cooldown: |cffffcc001.5s|r (spears), |cffffcc001s|r (each enemy on a wire)
+Range: |cffffcc00600|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r (wire), |cffffcc00piercing|r (spears)
 }
 
 STRING 3180
-// Items: I0DH (Volatile Toxin), Description (Description)
+// Items: I0DH (Tripwires), Description (Description)
 {
-Leaves a toxin trap underneath your hero every 3 seconds. A trap doesn't explode: the first enemy ground unit that steps on it is injected with a volatile poison that slows it. 3 seconds later, or as soon as it dies, the poisoned enemy bursts wherever it has walked to, hurting every enemy around it and splashing them with the Dryad's slow poison.
+Throws a poisoned spear at a random enemy ground unit every 1.5 seconds. The spear stays stuck in the ground where the enemy stood, and a tripwire is strung between the last 4 spears. Every enemy ground unit that touches a wire sets off a trap that hurts it and hits it with another poisoned spear.
 
-Injection: |cffffcc0015|r + slow poison
-Burst damage: |cffffcc00100|r (every enemy around the carrier)
+Damage: |cffffcc0015|r (spear), |cffffcc0030|r + |cffffcc0015|r (wire)
 Poison: |cffffcc0010|r per second for |cffffcc002s|r, |cffffcc00-25%|r movement speed
-Fuse: |cffffcc003s|r
-Cooldown: |cffffcc003s|r
-Traps: up to |cffffcc0010|r, armed after |cffffcc001s|r, last |cffffcc0060s|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00ground|r (trap), |cffffcc00air & ground|r (burst)
-Damage type: |cffffcc00spell|r
+Cooldown: |cffffcc001.5s|r (spears), |cffffcc001s|r (each enemy on a wire)
+Range: |cffffcc00600|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r (wire), |cffffcc00piercing|r (spears)
 }
 
 STRING 3181
-// Items: I0DG (Volatile Toxin), Name (Name)
+// Items: I0DG (Tripwires), Name (Name)
 {
-Volatile Toxin
+Tripwires
 }
 
 STRING 3182
-// Items: I0DH (Volatile Toxin), Name (Name)
+// Items: I0DH (Tripwires), Name (Name)
 {
-Volatile Toxin
+Tripwires
 }
 
 STRING 3183

@@ -215,7 +215,7 @@ export * from "./Buzzsaw";
 export * from "./ReturningBlades";
 export * from "./Hurricane";
 export * from "./Overgrowth";
-export * from "./VolatileToxin";
+export * from "./Tripwires";
 export * from "./AcidBomb";
 export * from "./LonePrey";
 export * from "./RootMine";
