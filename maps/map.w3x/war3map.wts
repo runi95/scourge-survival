@@ -17207,13 +17207,13 @@ Purchase Hurricane
 STRING 3159
 // Items: I0DC (Hurricane), Description (Description)
 {
-Your hero becomes the eye of a hurricane that has torn up 3 Treants. They whirl around it, sweeping in and out, battering and flinging away every enemy they crash into.
+A hurricane that has torn up 3 Treants drifts after the enemies, battering everything around it, and hurls its Treants at them one by one.
 }
 
 STRING 3160
 // Items: I0DC (Hurricane), Ubertip (Tooltip - Extended)
 {
-Your hero becomes the eye of a hurricane that has torn up 3 Treants. They whirl around it, sweeping in and out, battering and flinging away every enemy they crash into.
+A hurricane that has torn up 3 Treants drifts after the enemies, battering everything around it, and hurls its Treants at them one by one.
 }
 
 STRING 3161
@@ -17231,29 +17231,29 @@ Purchase Hurricane
 STRING 3163
 // Items: I0DD (Hurricane), Ubertip (Tooltip - Extended)
 {
-Your hero becomes the eye of a hurricane that has torn up 3 Treants. They whirl around your hero, one turn every 2 seconds, and their orbit sweeps out from 100 to 650 and back every 5 seconds. Every enemy a whirling Treant crashes into is battered, flung away from your hero and stunned.
+Every 15 seconds a hurricane that has torn up 3 Treants forms on your hero and blows for 12 seconds. It drifts after the nearest enemy and batters every enemy unit around it. Every 3 seconds it hurls one of its Treants at a random enemy ground unit: the Treant crashes down, hurting and stunning every enemy ground unit around it, and fights on there for 12 seconds.
 
-Damage: |cffffcc0085|r per crash (each Treant hits an enemy at most every 0.5s)
-Fling: |cffffcc00150|r away from your hero
-Stun: |cffffcc000.5s|r
-Orbit: |cffffcc00100 - 650|r, every |cffffcc005s|r
-Area of Effect: |cffffcc00100|r around each Treant
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Damage: |cffffcc0060|r per second (hurricane), |cffffcc00150|r (crash), |cffffcc0041 - 43|r (Treant)
+Stun duration: |cffffcc001s|r
+Area of Effect: |cffffcc00300|r (hurricane), |cffffcc00200|r (crash)
+Treants: |cffffcc00300|r health, |cffffcc0012s|r
+Cooldown: |cffffcc0015s|r
+Targets: |cffffcc00air & ground|r (hurricane), |cffffcc00ground only!|r (Treants)
+Damage type: |cffffcc00spell|r (hurricane, crash), |cffffcc00normal|r (Treant)
 }
 
 STRING 3164
 // Items: I0DD (Hurricane), Description (Description)
 {
-Your hero becomes the eye of a hurricane that has torn up 3 Treants. They whirl around your hero, one turn every 2 seconds, and their orbit sweeps out from 100 to 650 and back every 5 seconds. Every enemy a whirling Treant crashes into is battered, flung away from your hero and stunned.
+Every 15 seconds a hurricane that has torn up 3 Treants forms on your hero and blows for 12 seconds. It drifts after the nearest enemy and batters every enemy unit around it. Every 3 seconds it hurls one of its Treants at a random enemy ground unit: the Treant crashes down, hurting and stunning every enemy ground unit around it, and fights on there for 12 seconds.
 
-Damage: |cffffcc0085|r per crash (each Treant hits an enemy at most every 0.5s)
-Fling: |cffffcc00150|r away from your hero
-Stun: |cffffcc000.5s|r
-Orbit: |cffffcc00100 - 650|r, every |cffffcc005s|r
-Area of Effect: |cffffcc00100|r around each Treant
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Damage: |cffffcc0060|r per second (hurricane), |cffffcc00150|r (crash), |cffffcc0041 - 43|r (Treant)
+Stun duration: |cffffcc001s|r
+Area of Effect: |cffffcc00300|r (hurricane), |cffffcc00200|r (crash)
+Treants: |cffffcc00300|r health, |cffffcc0012s|r
+Cooldown: |cffffcc0015s|r
+Targets: |cffffcc00air & ground|r (hurricane), |cffffcc00ground only!|r (Treants)
+Damage type: |cffffcc00spell|r (hurricane, crash), |cffffcc00normal|r (Treant)
 }
 
 STRING 3165
