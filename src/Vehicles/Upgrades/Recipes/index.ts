@@ -198,7 +198,7 @@ export * from "./ArcherBarracks";
 export * from "./Bladestorm";
 export * from "./BarbedHook";
 export * from "./BlazingArrows";
-export * from "./StokedBlades";
+export * from "./Firewheel";
 export * from "./GraspingFlames";
 export * from "./BurningTreants";
 export * from "./Harvester";

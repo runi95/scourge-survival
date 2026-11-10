@@ -16243,65 +16243,63 @@ Blazing Arrows
 }
 
 STRING 3034
-// Items: I0CI (Stoked Blades), Tip (Tooltip - Basic)
+// Items: I0CI (Firewheel), Tip (Tooltip - Basic)
 {
-Purchase Stoked Blades
+Purchase Firewheel
 }
 
 STRING 3035
-// Items: I0CI (Stoked Blades), Description (Description)
+// Items: I0CI (Firewheel), Description (Description)
 {
-Your hero's flames heat its knives: every enemy burned makes the next fan of knives cut harder.
+Three burning spokes of knives wheel round your hero, cutting every enemy they sweep over and setting it alight.
 }
 
 STRING 3036
-// Items: I0CI (Stoked Blades), Ubertip (Tooltip - Extended)
+// Items: I0CI (Firewheel), Ubertip (Tooltip - Extended)
 {
-Your hero's flames heat its knives: every enemy burned makes the next fan of knives cut harder.
+Three burning spokes of knives wheel round your hero, cutting every enemy they sweep over and setting it alight.
 }
 
 STRING 3037
-// Items: I0CI (Stoked Blades), Name (Name)
+// Items: I0CI (Firewheel), Name (Name)
 {
-Stoked Blades
+Firewheel
 }
 
 STRING 3038
-// Items: I0CJ (Stoked Blades), Tip (Tooltip - Basic)
+// Items: I0CJ (Firewheel), Tip (Tooltip - Basic)
 {
-Purchase Stoked Blades
+Purchase Firewheel
 }
 
 STRING 3039
-// Items: I0CJ (Stoked Blades), Ubertip (Tooltip - Extended)
+// Items: I0CJ (Firewheel), Ubertip (Tooltip - Extended)
 {
-Engulfs your hero in flames that burn every enemy unit close to it, and every enemy burned heats your hero's knives. Every 3 seconds a fan of knives releases the heat at every enemy unit around your hero: each knife cuts harder for every enemy burned since the last fan, then the knives cool.
+Three burning spokes of knives wheel round your hero, a turn every 3 seconds. Every enemy unit a spoke sweeps over is cut and set alight.
 
-Damage: |cffffcc0020|r per second (flames), |cffffcc00105|r + |cffffcc004|r per heat (fan)
-Heat: |cffffcc001|r per enemy burned, |cffffcc0040|r at most
-Cooldown: |cffffcc001s|r (flames), |cffffcc003s|r (fan)
-Area of effect: |cffffcc00220|r (flames), |cffffcc00400|r (fan)
+Damage: |cffffcc0040|r (cut), |cffffcc0020|r per second for |cffffcc002s|r (burning)
+Spokes: |cffffcc003|r, one passes every |cffffcc001s|r
+Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00normal|r (flames), |cffffcc00spell|r (fan)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3040
-// Items: I0CJ (Stoked Blades), Description (Description)
+// Items: I0CJ (Firewheel), Description (Description)
 {
-Engulfs your hero in flames that burn every enemy unit close to it, and every enemy burned heats your hero's knives. Every 3 seconds a fan of knives releases the heat at every enemy unit around your hero: each knife cuts harder for every enemy burned since the last fan, then the knives cool.
+Three burning spokes of knives wheel round your hero, a turn every 3 seconds. Every enemy unit a spoke sweeps over is cut and set alight.
 
-Damage: |cffffcc0020|r per second (flames), |cffffcc00105|r + |cffffcc004|r per heat (fan)
-Heat: |cffffcc001|r per enemy burned, |cffffcc0040|r at most
-Cooldown: |cffffcc001s|r (flames), |cffffcc003s|r (fan)
-Area of effect: |cffffcc00220|r (flames), |cffffcc00400|r (fan)
+Damage: |cffffcc0040|r (cut), |cffffcc0020|r per second for |cffffcc002s|r (burning)
+Spokes: |cffffcc003|r, one passes every |cffffcc001s|r
+Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00normal|r (flames), |cffffcc00spell|r (fan)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3041
-// Items: I0CJ (Stoked Blades), Name (Name)
+// Items: I0CJ (Firewheel), Name (Name)
 {
-Stoked Blades
+Firewheel
 }
 
 STRING 3042

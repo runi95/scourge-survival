@@ -203,7 +203,7 @@ export const weaponRecipes = [
   new Recipes.Bladestorm(),
   new Recipes.BarbedHook(),
   new Recipes.BlazingArrows(),
-  new Recipes.StokedBlades(),
+  new Recipes.Firewheel(),
   new Recipes.GraspingFlames(),
   new Recipes.BurningTreants(),
   new Recipes.Harvester(),
