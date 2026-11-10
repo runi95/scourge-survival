@@ -9735,71 +9735,65 @@ Inferno
 }
 
 STRING 2204
-// Items: I06W (Reprisal), Tip (Tooltip - Basic)
+// Items: I06W (Molten Hammer), Tip (Tooltip - Basic)
 {
-Purchase Reprisal
+Purchase Molten Hammer
 }
 
 STRING 2205
-// Items: I06W (Reprisal), Description (Description)
+// Items: I06W (Molten Hammer), Description (Description)
 {
-A red-hot hammer for the enemy that last struck your hero. Every blow your hero takes makes the next one hotter.
+Throws a red-hot hammer into the largest enemy group. It lies where it fell, burning everything around it hotter and hotter, until your hero picks it up and throws it again.
 }
 
 STRING 2206
-// Items: I06W (Reprisal), Ubertip (Tooltip - Extended)
+// Items: I06W (Molten Hammer), Ubertip (Tooltip - Extended)
 {
-A red-hot hammer for the enemy that last struck your hero. Every blow your hero takes makes the next one hotter.
+Throws a red-hot hammer into the largest enemy group. It lies where it fell, burning everything around it hotter and hotter, until your hero picks it up and throws it again.
 }
 
 STRING 2207
-// Items: I06W (Reprisal), Name (Name)
+// Items: I06W (Molten Hammer), Name (Name)
 {
-Reprisal
+Molten Hammer
 }
 
 STRING 2208
-// Items: I06X (Reprisal), Tip (Tooltip - Basic)
+// Items: I06X (Molten Hammer), Tip (Tooltip - Basic)
 {
-Purchase Reprisal
+Purchase Molten Hammer
 }
 
 STRING 2209
-// Items: I06X (Reprisal), Ubertip (Tooltip - Extended)
+// Items: I06X (Molten Hammer), Ubertip (Tooltip - Extended)
 {
-Every 1.5 seconds your hero throws a red-hot hammer at the enemy unit that last struck it, or at the nearest enemy unit if none did. It stuns that enemy and explodes. Every blow your hero takes heats the next hammer, and its explosion hits harder and wider.
+Your hero has one red-hot hammer and throws it into the largest enemy group. It stuns the enemy it hits and burns every enemy around it. The hammer then lies where it fell, burning everything around it hotter every second. Walk over it to pick it up and throw it again 1 second later. Left alone it flies back after 10 seconds.
 
-Damage: |cffffcc0080|r (hammer) + |cffffcc0080|r (explosion), |cffffcc00+10|r per blow taken, up to |cffffcc008|r blows
-Area of effect: |cffffcc00150|r, |cffffcc00+10|r per blow taken
-Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc001.5s|r
-Range: |cffffcc00800|r
+Damage: |cffffcc00150|r (hammer), |cffffcc00100|r (enemies around it)
+Burn: |cffffcc0030|r per second, |cffffcc00+10|r for every second it has lain
+Stun: |cffffcc002s|r
+Area of effect: |cffffcc00200|r
+Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2210
-// Items: I06X (Reprisal), Description (Description)
+// Items: I06X (Molten Hammer), Description (Description)
 {
-Every 1.5 seconds your hero throws a red-hot hammer at the enemy unit that last struck it, or at the nearest enemy unit if none did. It stuns that enemy and explodes. Every blow your hero takes heats the next hammer, and its explosion hits harder and wider.
+Your hero has one red-hot hammer and throws it into the largest enemy group. It stuns the enemy it hits and burns every enemy around it. The hammer then lies where it fell, burning everything around it hotter every second. Walk over it to pick it up and throw it again 1 second later. Left alone it flies back after 10 seconds.
 
-Damage: |cffffcc0080|r (hammer) + |cffffcc0080|r (explosion), |cffffcc00+10|r per blow taken, up to |cffffcc008|r blows
-Area of effect: |cffffcc00150|r, |cffffcc00+10|r per blow taken
-Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc001.5s|r
-Range: |cffffcc00800|r
+Damage: |cffffcc00150|r (hammer), |cffffcc00100|r (enemies around it)
+Burn: |cffffcc0030|r per second, |cffffcc00+10|r for every second it has lain
+Stun: |cffffcc002s|r
+Area of effect: |cffffcc00200|r
+Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2211
-// Items: I06X (Reprisal), Name (Name)
-{
-Reprisal
-}
-
-STRING 2212
-// Abilities: A04G (Molten Hammer), Name (Name)
+// Items: I06X (Molten Hammer), Name (Name)
 {
 Molten Hammer
 }

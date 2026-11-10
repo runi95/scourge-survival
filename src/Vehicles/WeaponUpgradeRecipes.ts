@@ -102,7 +102,7 @@ export const weaponRecipes = [
   new Recipes.FrozenEcho(),
   new Recipes.IceHammer(),
   new Recipes.Inferno(),
-  new Recipes.Reprisal(),
+  new Recipes.MoltenHammer(),
   new Recipes.ThunderRifle(),
   new Recipes.StunningShot(),
   new Recipes.ThunderRockets(),
