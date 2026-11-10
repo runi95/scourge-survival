@@ -8,9 +8,10 @@ import { Group } from "../../../Utility/Group";
 
 // Every 4 seconds a dummy at the hero casts Rain of Fire (A05V, ANrf: 4 waves
 // of 90 within 250, every enemy hit burning for 20 a second for 3 s) on the
-// enemy unit within 800 with the most enemy units within 250 of it
+// enemy unit within 800 with the most enemy units within 250 of it, or on a
+// random point within 800 when there is no such enemy
 export class RainOfFire extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I06K");
   public readonly merchantItemTypeId = FourCC("I06L");
   public readonly recipe: number[] = [FourCC("I05E"), FourCC("I00V")];
@@ -41,21 +42,31 @@ export class RainOfFire extends WeaponUpgradeRecipe {
         enemies.push(u);
       });
       grp.destroy();
-      if (enemies.length === 0) return;
 
-      let target = enemies[0];
-      let most = 0;
-      for (const u of enemies) {
-        let around = 0;
-        for (const v of enemies) {
-          const dx = v.x - u.x;
-          const dy = v.y - u.y;
-          if (dx * dx + dy * dy <= 250 * 250) around++;
+      let x: number;
+      let y: number;
+      if (enemies.length === 0) {
+        const angle = GetRandomReal(0, 2 * Math.PI);
+        const dist = 800 * Math.sqrt(GetRandomReal(0, 1));
+        x = hero.x + dist * Math.cos(angle);
+        y = hero.y + dist * Math.sin(angle);
+      } else {
+        let target = enemies[0];
+        let most = 0;
+        for (const u of enemies) {
+          let around = 0;
+          for (const v of enemies) {
+            const dx = v.x - u.x;
+            const dy = v.y - u.y;
+            if (dx * dx + dy * dy <= 250 * 250) around++;
+          }
+          if (around > most) {
+            target = u;
+            most = around;
+          }
         }
-        if (around > most) {
-          target = u;
-          most = around;
-        }
+        x = target.x;
+        y = target.y;
       }
 
       hero.startAbilityCooldown(
@@ -65,7 +76,7 @@ export class RainOfFire extends WeaponUpgradeRecipe {
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
       dummy.addAbility(this.rainAbilityId);
-      dummy.issueOrderAt("rainoffire", target.x, target.y);
+      dummy.issueOrderAt("rainoffire", x, y);
     });
   }
 

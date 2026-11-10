@@ -62,7 +62,7 @@ export class Stakeout extends WeaponUpgradeRecipe {
       still += 0.25;
       const second = still % 1 === 0;
       for (const staked of watch.staked) {
-        if (second) this.hurt(hero, staked.unit, 40);
+        if (second) this.hurt(hero, staked.unit, 30);
         staked.renew -= 0.25;
         if (staked.renew > 0 || !staked.unit.isAlive()) continue;
         staked.renew = 2.5;
@@ -82,7 +82,7 @@ export class Stakeout extends WeaponUpgradeRecipe {
         prey.x,
         prey.y,
       ).destroy();
-      this.hurt(hero, prey, 80);
+      this.hurt(hero, prey, 60);
       this.net(owner, prey);
     });
   }

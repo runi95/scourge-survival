@@ -90,10 +90,10 @@ export class Pyre extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.burn(hero, owner, hero.x, hero.y, 220, 40);
+      this.burn(hero, owner, hero.x, hero.y, 220, 30);
       for (let i = blaze.fires.length - 1; i >= 0; i--) {
         const fire = blaze.fires[i];
-        this.burn(hero, owner, fire.x, fire.y, 200, 30);
+        this.burn(hero, owner, fire.x, fire.y, 200, 20);
         fire.left--;
         if (fire.left > 0) continue;
         fire.effect.destroy();

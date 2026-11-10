@@ -129,7 +129,7 @@ export class KillZone extends WeaponUpgradeRecipe {
       for (const u of this.enemies(x, y, 150, owner)) {
         hero.damageTarget(
           u.handle,
-          45,
+          32,
           false,
           false,
           ATTACK_TYPE_SIEGE,

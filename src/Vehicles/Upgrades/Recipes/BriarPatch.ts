@@ -13,7 +13,7 @@ import { Group } from "../../../Utility/Group";
 // (-40% movement speed to enemy ground units within 200), and every 0.5 s 10
 // to every enemy ground unit within 200
 export class BriarPatch extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0EC");
   public readonly merchantItemTypeId = FourCC("I0ED");
   public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05P")];
@@ -129,7 +129,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
       const r = i === 0 ? 0 : 120;
       const radians = offset + (i * Math.PI) / 2;
       const vine = Effect.create(
-        "Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.mdl",
+        "Abilities/Spells/NightElf/EntangleMine/Roots.mdl",
         x + r * Math.cos(radians),
         y + r * Math.sin(radians),
       );

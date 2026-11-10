@@ -11,7 +11,7 @@ import { Group } from "../../../Utility/Group";
 // side at the caster and 300 at its end) at the enemy unit within 700 whose
 // cone holds the most enemy units
 export class ForkedLightning extends WeaponUpgradeRecipe {
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I03X");
   public readonly merchantItemTypeId = FourCC("I03Y");
   public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I00N")];

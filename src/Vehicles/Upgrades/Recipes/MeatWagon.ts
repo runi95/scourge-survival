@@ -10,7 +10,7 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 export class MeatWagon extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0C0");
   public readonly merchantItemTypeId = FourCC("I0C1");
   public readonly recipe: number[] = [FourCC("I05K"), FourCC("I00N")];

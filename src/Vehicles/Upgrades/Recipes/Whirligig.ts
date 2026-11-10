@@ -29,11 +29,6 @@ interface Mill {
   spin: Timer;
 }
 
-// Every 10 seconds a Whirligig (a Shredder effect, WhirligigShredder.mdx:
-// its body spin looping, at double speed; the effect itself never turns or
-// lifts) on walkable ground 200 from the hero. For 3 rounds of 2 s (180
-// degrees a second) it throws a javelin both ways every 0.1 seconds: 1200 a
-// second for 840, 25 to every enemy within 70 of its line. Then it is gone
 export class Whirligig extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I03P");
@@ -69,9 +64,9 @@ export class Whirligig extends WeaponUpgradeRecipe {
         x,
         y,
       );
+      effect.scale = 0.5;
       effect.setYaw(start * MULT);
       // Its only sequence: the spin
-      effect.playWithTimeScale(ANIM_TYPE_STAND, 2);
       this.spin(hero, owner, effect, x, y, start);
     };
     build();
@@ -137,7 +132,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
           if (!hit.unit.isAlive()) continue;
           hero.damageTarget(
             hit.unit.handle,
-            25,
+            16,
             false,
             false,
             ATTACK_TYPE_PIERCE,

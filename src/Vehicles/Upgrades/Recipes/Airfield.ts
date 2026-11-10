@@ -33,7 +33,7 @@ interface Base {
 // 90 to every enemy within 200, and the machine flies back to the field and
 // rearms there for 1 second
 export class Airfield extends WeaponUpgradeRecipe {
-  public readonly cooldown = 30;
+  public readonly cooldown = 45;
   public readonly itemTypeId = FourCC("I02P");
   public readonly merchantItemTypeId = FourCC("I02Q");
   public readonly recipe: number[] = [FourCC("I006"), FourCC("I00O")];

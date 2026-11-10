@@ -4327,13 +4327,13 @@ Purchase Crucible
 STRING 1314
 // Items: I031 (Crucible), Description (Description)
 {
-Goblins tip out crucibles of molten iron next to your hero. The iron slowly spreads around them, burning every enemy in it, and casts them in iron as it cools.
+Goblins tip out crucibles of lava next to your hero. The lava slowly spreads around them with fire following behind it, burning every enemy in them.
 }
 
 STRING 1315
 // Items: I031 (Crucible), Ubertip (Tooltip - Extended)
 {
-Goblins tip out crucibles of molten iron next to your hero. The iron slowly spreads around them, burning every enemy in it, and casts them in iron as it cools.
+Goblins tip out crucibles of lava next to your hero. The lava slowly spreads around them with fire following behind it, burning every enemy in them.
 }
 
 STRING 1316
@@ -4351,12 +4351,12 @@ Purchase Crucible
 STRING 1318
 // Items: I032 (Crucible), Ubertip (Tooltip - Extended)
 {
-Every 10 seconds goblins tip out a crucible next to your hero. Molten iron slowly spreads out around it, burning every enemy ground unit standing in it. When it cools, every enemy ground unit still standing in it is cast in iron, unable to move or attack for 2 seconds.
+Every 26 seconds goblins tip out a crucible next to your hero. Lava slowly spreads out around it and fire follows a step behind, each burning every enemy ground unit standing in it. The lava cools first, and the fire burns on a little longer.
 
-Damage: |cffffcc0090|r per second
-Cooldown: |cffffcc0010s|r
-Area of effect: grows by |cffffcc0050|r every second, up to |cffffcc00400|r
-Duration: |cffffcc0010s|r (molten), |cffffcc002s|r (cast in iron)
+Damage: |cffffcc0060|r per second (lava), |cffffcc0040|r per second (fire), |cffffcc00100|r in both
+Cooldown: |cffffcc0026s|r
+Area of effect: grows by |cffffcc0030|r every second, up to |cffffcc00400|r; the fire is |cffffcc003s|r behind the lava
+Duration: |cffffcc0017s|r (lava), |cffffcc0017s|r (fire)
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
@@ -4364,12 +4364,12 @@ Damage type: |cffffcc00spell|r
 STRING 1319
 // Items: I032 (Crucible), Description (Description)
 {
-Every 10 seconds goblins tip out a crucible next to your hero. Molten iron slowly spreads out around it, burning every enemy ground unit standing in it. When it cools, every enemy ground unit still standing in it is cast in iron, unable to move or attack for 2 seconds.
+Every 26 seconds goblins tip out a crucible next to your hero. Lava slowly spreads out around it and fire follows a step behind, each burning every enemy ground unit standing in it. The lava cools first, and the fire burns on a little longer.
 
-Damage: |cffffcc0090|r per second
-Cooldown: |cffffcc0010s|r
-Area of effect: grows by |cffffcc0050|r every second, up to |cffffcc00400|r
-Duration: |cffffcc0010s|r (molten), |cffffcc002s|r (cast in iron)
+Damage: |cffffcc0060|r per second (lava), |cffffcc0040|r per second (fire), |cffffcc00100|r in both
+Cooldown: |cffffcc0026s|r
+Area of effect: grows by |cffffcc0030|r every second, up to |cffffcc00400|r; the fire is |cffffcc003s|r behind the lava
+Duration: |cffffcc0017s|r (lava), |cffffcc0017s|r (fire)
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
@@ -9711,14 +9711,14 @@ Purchase Inferno
 STRING 2201
 // Items: I06V (Inferno), Ubertip (Tooltip - Extended)
 {
-Every 5 seconds an Infernal crashes down from the sky onto the largest group of enemy ground units within range, hurting and stunning every enemy ground unit where it lands. Then it fights by your side for 10 seconds, burning every enemy unit around it.
+Every 30 seconds an Infernal crashes down from the sky onto the largest group of enemy ground units within range, hurting and stunning every enemy ground unit where it lands. Then it fights by your side for 45 seconds, burning every enemy unit around it. Keep it alive and two Infernals fight side by side until the first one burns out.
 
 Damage: |cffffcc00150|r (impact), |cffffcc0049 - 60|r (Infernal), |cffffcc0040|r per second (flames)
 Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc005s|r
+Cooldown: |cffffcc0030s|r
 Range: |cffffcc00900|r
 Area of effect: |cffffcc00250|r (impact), |cffffcc00220|r (flames)
-Infernal: |cffffcc001000|r health, |cffffcc0010s|r
+Infernal: |cffffcc001000|r health, |cffffcc0045s|r
 Targets: |cffffcc00ground only!|r (impact), |cffffcc00air & ground|r (flames)
 Damage type: |cffffcc00spell|r (impact, flames), |cffffcc00chaos|r (Infernal)
 }
@@ -9726,14 +9726,14 @@ Damage type: |cffffcc00spell|r (impact, flames), |cffffcc00chaos|r (Infernal)
 STRING 2202
 // Items: I06V (Inferno), Description (Description)
 {
-Every 5 seconds an Infernal crashes down from the sky onto the largest group of enemy ground units within range, hurting and stunning every enemy ground unit where it lands. Then it fights by your side for 10 seconds, burning every enemy unit around it.
+Every 30 seconds an Infernal crashes down from the sky onto the largest group of enemy ground units within range, hurting and stunning every enemy ground unit where it lands. Then it fights by your side for 45 seconds, burning every enemy unit around it. Keep it alive and two Infernals fight side by side until the first one burns out.
 
 Damage: |cffffcc00150|r (impact), |cffffcc0049 - 60|r (Infernal), |cffffcc0040|r per second (flames)
 Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc005s|r
+Cooldown: |cffffcc0030s|r
 Range: |cffffcc00900|r
 Area of effect: |cffffcc00250|r (impact), |cffffcc00220|r (flames)
-Infernal: |cffffcc001000|r health, |cffffcc0010s|r
+Infernal: |cffffcc001000|r health, |cffffcc0045s|r
 Targets: |cffffcc00ground only!|r (impact), |cffffcc00air & ground|r (flames)
 Damage type: |cffffcc00spell|r (impact, flames), |cffffcc00chaos|r (Infernal)
 }
@@ -16881,11 +16881,11 @@ Purchase Burning Sap
 STRING 3114
 // Items: I0D1 (Burning Sap), Ubertip (Tooltip - Extended)
 {
-Every 1.5 seconds throws a spear tipped with burning sap at a random enemy unit within range, slowing it. For 6 seconds the sap drips from it, leaving burning puddles wherever it stands or walks. Every enemy ground unit standing in a puddle burns.
+Every 4 seconds throws a spear tipped with burning sap at a random enemy unit within range, slowing it. For 6 seconds the sap drips from it, leaving burning puddles wherever it stands or walks. Every enemy ground unit standing in a puddle burns.
 
 Damage: |cffffcc0030|r (spear), |cffffcc0030|r per second (puddles)
 Slow: |cffffcc00-25% movement speed|r for |cffffcc006s|r
-Cooldown: |cffffcc001.5s|r
+Cooldown: |cffffcc004s|r
 Range: |cffffcc00700|r
 Area of effect: |cffffcc00120|r (puddle), |cffffcc002.5s|r each
 Targets: |cffffcc00air & ground|r (spear), |cffffcc00ground only!|r (puddles)
@@ -16895,11 +16895,11 @@ Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (puddles)
 STRING 3115
 // Items: I0D1 (Burning Sap), Description (Description)
 {
-Every 1.5 seconds throws a spear tipped with burning sap at a random enemy unit within range, slowing it. For 6 seconds the sap drips from it, leaving burning puddles wherever it stands or walks. Every enemy ground unit standing in a puddle burns.
+Every 4 seconds throws a spear tipped with burning sap at a random enemy unit within range, slowing it. For 6 seconds the sap drips from it, leaving burning puddles wherever it stands or walks. Every enemy ground unit standing in a puddle burns.
 
 Damage: |cffffcc0030|r (spear), |cffffcc0030|r per second (puddles)
 Slow: |cffffcc00-25% movement speed|r for |cffffcc006s|r
-Cooldown: |cffffcc001.5s|r
+Cooldown: |cffffcc004s|r
 Range: |cffffcc00700|r
 Area of effect: |cffffcc00120|r (puddle), |cffffcc002.5s|r each
 Targets: |cffffcc00air & ground|r (spear), |cffffcc00ground only!|r (puddles)

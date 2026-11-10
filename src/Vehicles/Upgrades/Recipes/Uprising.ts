@@ -20,7 +20,7 @@ interface Grave {
 // Skeleton Warriors (u02T: 300 life, 20 s) as there are stacks rise around
 // the hero, and the stacks go back to 1
 export class Uprising extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0A4");
   public readonly merchantItemTypeId = FourCC("I0A5");
   public readonly recipe: number[] = [FourCC("I05K"), FourCC("I001")];

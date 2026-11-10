@@ -6,13 +6,14 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Every 5 seconds a dummy at the hero casts Inferno (A05X, ANin) on the enemy
+// Every 30 seconds a dummy at the hero casts Inferno (A05X, ANin) on the enemy
 // ground unit within 900 with the most enemy ground units within 250 of it:
-// 1 second later an Infernal (n024: 1000 life, 10 s, A05W burning 40 a second
+// 1 second later an Infernal (n024: 1000 life, 45 s, A05W burning 40 a second
 // within 220) lands there for 150 to every enemy ground unit within 250,
-// stunned for 1 s
+// stunned for 1 s. One kept alive is still there for the first 15 s of the
+// next one
 export class Inferno extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I06U");
   public readonly merchantItemTypeId = FourCC("I06V");
   public readonly recipe: number[] = [FourCC("I00V"), FourCC("I05C")];

@@ -22,13 +22,13 @@ interface Grove {
   timers: Timer[];
 }
 
-// Every 1.5 seconds a sap-tipped spear (1000 a second) at a random enemy unit
+// Every 4 seconds a sap-tipped spear (1000 a second) at a random enemy unit
 // within 700, one not dripping if it can: 30, slowed by 25% for 6 s (A05Y).
 // For 6 s it drips a puddle of burning sap every 0.75 s where it is, each
 // burning 2.5 s: every 0.5 s 15 to every enemy ground unit within 120 of one
 // (once, however many it stands in)
 export class BurningSap extends WeaponUpgradeRecipe {
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0D0");
   public readonly merchantItemTypeId = FourCC("I0D1");
   public readonly recipe: number[] = [FourCC("I05O"), FourCC("I005")];

@@ -18,7 +18,7 @@ interface Pod {
 // ground unit within 200. A pod nobody steps on for 8 seconds takes root and
 // wakes as a Treant (e003, 15 s)
 export class Wildseed extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0DS");
   public readonly merchantItemTypeId = FourCC("I0DT");
   public readonly recipe: number[] = [FourCC("I05N"), FourCC("I003")];
@@ -99,11 +99,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
   }
 
   private plant(x: number, y: number, armedAge: number): Pod {
-    Effect.create(
-      "Objects/Spawnmodels/NightElf/NEDeathSmall/NEDeathSmall.mdl",
-      x,
-      y,
-    ).destroy();
     const effect = Effect.create(
       "Doodads/Ashenvale/Plants/AshenShrooms/AshenShrooms0.mdl",
       x,
@@ -144,7 +139,7 @@ export class Wildseed extends WeaponUpgradeRecipe {
 
       dummy.damageTarget(
         u.handle,
-        120,
+        80,
         false,
         false,
         ATTACK_TYPE_NORMAL,

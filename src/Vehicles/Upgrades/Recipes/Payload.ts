@@ -12,7 +12,7 @@ import { StunUtils } from "../../../Utility/StunUtils";
 // stun within 150, and every enemy ground unit within 400 thrown 150 outward
 // over 0.3 s
 export class Payload extends WeaponUpgradeRecipe {
-  public readonly cooldown = 7;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I08I");
   public readonly merchantItemTypeId = FourCC("I08J");
   public readonly recipe: number[] = [FourCC("I05F"), FourCC("I00N")];
