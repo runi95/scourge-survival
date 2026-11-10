@@ -16303,71 +16303,71 @@ Firewheel
 }
 
 STRING 3042
-// Items: I0CK (Grasping Flames), Tip (Tooltip - Basic)
+// Items: I0CK (Brushfire), Tip (Tooltip - Basic)
 {
-Purchase Grasping Flames
+Purchase Brushfire
 }
 
 STRING 3043
-// Items: I0CK (Grasping Flames), Description (Description)
+// Items: I0CK (Brushfire), Description (Description)
 {
-Engulfs your hero in flames. Enemies that stay in them are gripped by burning vines that hold them and keep them from attacking.
+Brush grows around your hero and entangles the enemies that wade into it. Then it all goes up in flames, hotter for every enemy it caught.
 }
 
 STRING 3044
-// Items: I0CK (Grasping Flames), Ubertip (Tooltip - Extended)
+// Items: I0CK (Brushfire), Ubertip (Tooltip - Extended)
 {
-Engulfs your hero in flames. Enemies that stay in them are gripped by burning vines that hold them and keep them from attacking.
+Brush grows around your hero and entangles the enemies that wade into it. Then it all goes up in flames, hotter for every enemy it caught.
 }
 
 STRING 3045
-// Items: I0CK (Grasping Flames), Name (Name)
+// Items: I0CK (Brushfire), Name (Name)
 {
-Grasping Flames
+Brushfire
 }
 
 STRING 3046
-// Items: I0CL (Grasping Flames), Tip (Tooltip - Basic)
+// Items: I0CL (Brushfire), Tip (Tooltip - Basic)
 {
-Purchase Grasping Flames
+Purchase Brushfire
 }
 
 STRING 3047
-// Items: I0CL (Grasping Flames), Ubertip (Tooltip - Extended)
+// Items: I0CL (Brushfire), Ubertip (Tooltip - Extended)
 {
-Engulfs your hero in flames that burn every enemy unit close to it. An enemy ground unit that stays in the flames for 2 seconds is gripped by burning vines: it is held in place and cannot attack for 3 seconds while it burns harder. It has to stay in the flames 2 more seconds after it breaks free to be gripped again.
+A weapon that works in 7 second rounds. For 4 seconds brush grows where your hero stands, and the first 4 enemy ground units to wade into it are entangled. Then the brush catches fire and burns every enemy in it for 3 seconds, hotter for every enemy it had entangled. The next brush grows wherever your hero stands by then.
 
-Damage: |cffffcc0020 per second|r + |cffffcc0040 per second|r while gripped
-Cooldown: |cffffcc001s|r
-Area of effect: |cffffcc00220|r
-Grip: after |cffffcc002s|r in the flames, for |cffffcc003s|r
-Targets: |cffffcc00air & ground|r, grips |cffffcc00ground only!|r
+Damage: |cffffcc0040|r per second (entangled), |cffffcc0050|r per second (fire), |cffffcc00+5|r per enemy entangled
+Entangled: |cffffcc002s|r, up to |cffffcc004|r enemies
+Area of effect: |cffffcc00350|r
+Cooldown: |cffffcc007s|r
+Targets: |cffffcc00air & ground|r (fire), |cffffcc00ground only!|r (entangling)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3048
-// Items: I0CL (Grasping Flames), Description (Description)
+// Items: I0CL (Brushfire), Description (Description)
 {
-Engulfs your hero in flames that burn every enemy unit close to it. An enemy ground unit that stays in the flames for 2 seconds is gripped by burning vines: it is held in place and cannot attack for 3 seconds while it burns harder. It has to stay in the flames 2 more seconds after it breaks free to be gripped again.
+A weapon that works in 7 second rounds. For 4 seconds brush grows where your hero stands, and the first 4 enemy ground units to wade into it are entangled. Then the brush catches fire and burns every enemy in it for 3 seconds, hotter for every enemy it had entangled. The next brush grows wherever your hero stands by then.
 
-Damage: |cffffcc0020 per second|r + |cffffcc0040 per second|r while gripped
-Cooldown: |cffffcc001s|r
-Area of effect: |cffffcc00220|r
-Grip: after |cffffcc002s|r in the flames, for |cffffcc003s|r
-Targets: |cffffcc00air & ground|r, grips |cffffcc00ground only!|r
+Damage: |cffffcc0040|r per second (entangled), |cffffcc0050|r per second (fire), |cffffcc00+5|r per enemy entangled
+Entangled: |cffffcc002s|r, up to |cffffcc004|r enemies
+Area of effect: |cffffcc00350|r
+Cooldown: |cffffcc007s|r
+Targets: |cffffcc00air & ground|r (fire), |cffffcc00ground only!|r (entangling)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3049
-// Items: I0CL (Grasping Flames), Name (Name)
+// Items: I0CL (Brushfire), Name (Name)
 {
-Grasping Flames
+Brushfire
 }
 
 STRING 3050
-// Abilities: A04M (Grasping Flames), Name (Name)
+// Abilities: A04M (roots), Name (Name)
 {
-Grasping Flames
+Brushfire
 }
 
 STRING 3051

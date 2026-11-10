@@ -199,7 +199,7 @@ export * from "./Bladestorm";
 export * from "./BarbedHook";
 export * from "./BlazingArrows";
 export * from "./Firewheel";
-export * from "./GraspingFlames";
+export * from "./Brushfire";
 export * from "./BurningTreants";
 export * from "./Harvester";
 export * from "./DryadGrove";
