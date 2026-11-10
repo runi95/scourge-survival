@@ -12621,67 +12621,67 @@ Lurkers
 }
 
 STRING 2572
-// Items: I09E (Den), Tip (Tooltip - Basic)
+// Items: I09E (Quilbeasts), Tip (Tooltip - Basic)
 {
-Purchase Den
+Purchase Quilbeasts
 }
 
 STRING 2573
-// Items: I09E (Den), Description (Description)
+// Items: I09E (Quilbeasts), Description (Description)
 {
-2 Spirit Wolves run with your hero. While your hero stands still, the pack gathers around it: another wolf joins every few seconds, up to 5. Once your hero moves on, the extra wolves slip away.
+2 Quilbeasts fight by your side, throwing quills at enemies from afar. The longer a Quilbeast holds its ground, the faster it throws.
 }
 
 STRING 2574
-// Items: I09E (Den), Ubertip (Tooltip - Extended)
+// Items: I09E (Quilbeasts), Ubertip (Tooltip - Extended)
 {
-2 Spirit Wolves run with your hero. While your hero stands still, the pack gathers around it: another wolf joins every few seconds, up to 5. Once your hero moves on, the extra wolves slip away.
+2 Quilbeasts fight by your side, throwing quills at enemies from afar. The longer a Quilbeast holds its ground, the faster it throws.
 }
 
 STRING 2575
-// Items: I09E (Den), Name (Name)
+// Items: I09E (Quilbeasts), Name (Name)
 {
-Den
+Quilbeasts
 }
 
 STRING 2576
-// Items: I09F (Den), Tip (Tooltip - Basic)
+// Items: I09F (Quilbeasts), Tip (Tooltip - Basic)
 {
-Purchase Den
+Purchase Quilbeasts
 }
 
 STRING 2577
-// Items: I09F (Den), Ubertip (Tooltip - Extended)
+// Items: I09F (Quilbeasts), Ubertip (Tooltip - Extended)
 {
-2 Spirit Wolves fight by your side for as long as you hold this, and a fallen one comes back 10 seconds later. While your hero stands still, the pack gathers around it: another Spirit Wolf joins every 3 seconds, up to 5 wolves. While your hero moves, the extra wolves slip away again, one every 2 seconds.
+2 Quilbeasts fight by your side for as long as you hold this, throwing quills at enemies from afar. A fallen one comes back 10 seconds later. Like a burrow, a Quilbeast throws faster the longer it holds its ground, and slows down again as soon as it has to move.
 
-Damage: |cffffcc0046 - 47|r
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Wolves: |cffffcc002|r, up to |cffffcc005|r while standing still
-Cooldown: |cffffcc003s|r (another wolf), |cffffcc0010s|r (a fallen one back)
-Health: |cffffcc00300|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r
+Damage: |cffffcc0022 - 32|r
+Attack cooldown: |cffffcc001/0.5/0.25s|r
+Range: |cffffcc00550|r
+Health: |cffffcc00500|r
+Cooldown: |cffffcc0010s|r (a fallen one back)
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2578
-// Items: I09F (Den), Description (Description)
+// Items: I09F (Quilbeasts), Description (Description)
 {
-2 Spirit Wolves fight by your side for as long as you hold this, and a fallen one comes back 10 seconds later. While your hero stands still, the pack gathers around it: another Spirit Wolf joins every 3 seconds, up to 5 wolves. While your hero moves, the extra wolves slip away again, one every 2 seconds.
+2 Quilbeasts fight by your side for as long as you hold this, throwing quills at enemies from afar. A fallen one comes back 10 seconds later. Like a burrow, a Quilbeast throws faster the longer it holds its ground, and slows down again as soon as it has to move.
 
-Damage: |cffffcc0046 - 47|r
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Wolves: |cffffcc002|r, up to |cffffcc005|r while standing still
-Cooldown: |cffffcc003s|r (another wolf), |cffffcc0010s|r (a fallen one back)
-Health: |cffffcc00300|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r
+Damage: |cffffcc0022 - 32|r
+Attack cooldown: |cffffcc001/0.5/0.25s|r
+Range: |cffffcc00550|r
+Health: |cffffcc00500|r
+Cooldown: |cffffcc0010s|r (a fallen one back)
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2579
-// Items: I09F (Den), Name (Name)
+// Items: I09F (Quilbeasts), Name (Name)
 {
-Den
+Quilbeasts
 }
 
 STRING 2580
@@ -20286,5 +20286,11 @@ STRING 3667
 // Abilities: A060 (Ethereal Wolf), Name (Name)
 {
 Ethereal Wolf
+}
+
+STRING 3668
+// Units: n025 (Quilbeast), Name (Name)
+{
+Quilbeast
 }
 

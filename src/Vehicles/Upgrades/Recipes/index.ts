@@ -142,7 +142,7 @@ export * from "./Roundup";
 export * from "./SpiritPack";
 export * from "./Unleashed";
 export * from "./Lurkers";
-export * from "./Den";
+export * from "./Quilbeasts";
 export * from "./Encircle";
 export * from "./Tunneler";
 export * from "./SkyNet";
