@@ -18223,42 +18223,43 @@ Bushwhack
 }
 
 STRING 3291
-// Items: I0E8 (Nightshade), Tip (Tooltip - Basic)
+// Items: I0E8 (Rootbound), Tip (Tooltip - Basic)
 {
-Purchase Nightshade
+Purchase Rootbound
 }
 
 STRING 3292
-// Items: I0E8 (Nightshade), Description (Description)
+// Items: I0E8 (Rootbound), Description (Description)
 {
-Vines from the shadows drag the enemy that last struck your hero under the ground, then throw it back out with a poisoned dagger in it.
+Roots seize enemies after a dagger from the shadows, and join them underground: whatever hurts one of the rooted enemies hurts the others too.
 }
 
 STRING 3293
-// Items: I0E8 (Nightshade), Ubertip (Tooltip - Extended)
+// Items: I0E8 (Rootbound), Ubertip (Tooltip - Extended)
 {
-Vines from the shadows drag the enemy that last struck your hero under the ground, then throw it back out with a poisoned dagger in it.
+Roots seize enemies after a dagger from the shadows, and join them underground: whatever hurts one of the rooted enemies hurts the others too.
 }
 
 STRING 3294
-// Items: I0E8 (Nightshade), Name (Name)
+// Items: I0E8 (Rootbound), Name (Name)
 {
-Nightshade
+Rootbound
 }
 
 STRING 3295
-// Items: I0E9 (Nightshade), Tip (Tooltip - Basic)
+// Items: I0E9 (Rootbound), Tip (Tooltip - Basic)
 {
-Purchase Nightshade
+Purchase Rootbound
 }
 
 STRING 3296
-// Items: I0E9 (Nightshade), Ubertip (Tooltip - Extended)
+// Items: I0E9 (Rootbound), Ubertip (Tooltip - Extended)
 {
-Every 2 seconds vines reach out of the shadows and drag the enemy ground unit that last struck your hero (or the nearest one) under the ground. For 3 seconds it is out of the fight and strangled. Then the vines throw it back out where it was, and a poisoned dagger strikes it: the poison keeps hurting and slowing it.
+Every 2 seconds a dagger from the shadows strikes a random enemy ground unit and roots seize it, holding it in place and hurting it every second. All the enemies held are joined by one root under the ground: whenever one of them is hurt, by any weapon, part of that damage goes to each of the others.
 
-Damage: |cffffcc0070|r per second (under the ground), |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r (dagger)
-Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
+Damage: |cffffcc0075|r (dagger), |cffffcc0030|r per second (roots)
+Joined: |cffffcc0030%|r of the damage one takes goes to each of the others
+Root duration: |cffffcc006s|r (3 enemies at a time)
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00600|r
 Targets: |cffffcc00ground only!|r
@@ -18266,12 +18267,13 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 3297
-// Items: I0E9 (Nightshade), Description (Description)
+// Items: I0E9 (Rootbound), Description (Description)
 {
-Every 2 seconds vines reach out of the shadows and drag the enemy ground unit that last struck your hero (or the nearest one) under the ground. For 3 seconds it is out of the fight and strangled. Then the vines throw it back out where it was, and a poisoned dagger strikes it: the poison keeps hurting and slowing it.
+Every 2 seconds a dagger from the shadows strikes a random enemy ground unit and roots seize it, holding it in place and hurting it every second. All the enemies held are joined by one root under the ground: whenever one of them is hurt, by any weapon, part of that damage goes to each of the others.
 
-Damage: |cffffcc0070|r per second (under the ground), |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r (dagger)
-Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
+Damage: |cffffcc0075|r (dagger), |cffffcc0030|r per second (roots)
+Joined: |cffffcc0030%|r of the damage one takes goes to each of the others
+Root duration: |cffffcc006s|r (3 enemies at a time)
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00600|r
 Targets: |cffffcc00ground only!|r
@@ -18279,9 +18281,9 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 3298
-// Items: I0E9 (Nightshade), Name (Name)
+// Items: I0E9 (Rootbound), Name (Name)
 {
-Nightshade
+Rootbound
 }
 
 STRING 3299
@@ -20292,5 +20294,11 @@ STRING 3670
 // Abilities: A061 (Wind Walk Speed), Name (Name)
 {
 Wind Walk Speed
+}
+
+STRING 3671
+// Abilities: A062 (Rootbound), Name (Name)
+{
+Rootbound
 }
 
