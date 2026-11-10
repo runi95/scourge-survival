@@ -146,7 +146,7 @@ export * from "./Quilbeasts";
 export * from "./Encircle";
 export * from "./Tunneler";
 export * from "./SkyNet";
-export * from "./Tangle";
+export * from "./BallAndChain";
 export * from "./Stakeout";
 export * from "./NetVolley";
 export * from "./SpearVolley";

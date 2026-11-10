@@ -12881,75 +12881,75 @@ Sky Net
 }
 
 STRING 2604
-// Items: I09M (Tangle), Tip (Tooltip - Basic)
+// Items: I09M (Ball and Chain), Tip (Tooltip - Basic)
 {
-Purchase Tangle
+Purchase Ball and Chain
 }
 
 STRING 2605
-// Items: I09M (Tangle), Description (Description)
+// Items: I09M (Ball and Chain), Description (Description)
 {
-Sets snares underneath your hero. The net that springs out keeps spreading from enemy to enemy, catching a whole crowd.
+Leaves stakes underneath your hero that chain the enemies around them to the spot. They can't follow your hero, and straining at the chain hurts them.
 }
 
 STRING 2606
-// Items: I09M (Tangle), Ubertip (Tooltip - Extended)
+// Items: I09M (Ball and Chain), Ubertip (Tooltip - Extended)
 {
-Sets snares underneath your hero. The net that springs out keeps spreading from enemy to enemy, catching a whole crowd.
+Leaves stakes underneath your hero that chain the enemies around them to the spot. They can't follow your hero, and straining at the chain hurts them.
 }
 
 STRING 2607
-// Units: n01B (Snare), Name (Name)
+// Units: n01B (stake), Name (Name)
 {
-Snare
+Chain Stake
 }
 
 STRING 2608
-// Items: I09N (Tangle), Tip (Tooltip - Basic)
+// Items: I09N (Ball and Chain), Tip (Tooltip - Basic)
 {
-Purchase Tangle
+Purchase Ball and Chain
 }
 
 STRING 2609
-// Items: I09N (Tangle), Ubertip (Tooltip - Extended)
+// Items: I09N (Ball and Chain), Ubertip (Tooltip - Extended)
 {
-Sets a snare underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed snare, a net springs out and catches it, then keeps spreading to the enemy unit nearest one it holds, up to 6 enemies. Every enemy caught is hurt and held in place.
+Drives a stake into the ground underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed stake, it and the enemy ground units around it are hurt and chained to the stake, up to 6 enemies. A chained enemy can't get farther from its stake than the chain is long, and keeps taking damage while it strains at the end of it. Lead them away from the stake.
 
-Damage: |cffffcc00120|r per enemy caught
-Enemies caught: up to |cffffcc006|r
-Hold duration: |cffffcc003s|r
+Damage: |cffffcc00120|r (chained), |cffffcc0060|r per second (straining)
+Enemies chained: up to |cffffcc006|r
+Chain: |cffffcc00300|r long, |cffffcc006s|r
 Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (spread)
-Snare activation delay: |cffffcc002s|r
-Targets: |cffffcc00air & ground|r (spread), |cffffcc00ground only!|r (trigger)
+Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (chains)
+Stake activation delay: |cffffcc002s|r
+Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2610
-// Items: I09N (Tangle), Description (Description)
+// Items: I09N (Ball and Chain), Description (Description)
 {
-Sets a snare underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed snare, a net springs out and catches it, then keeps spreading to the enemy unit nearest one it holds, up to 6 enemies. Every enemy caught is hurt and held in place.
+Drives a stake into the ground underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed stake, it and the enemy ground units around it are hurt and chained to the stake, up to 6 enemies. A chained enemy can't get farther from its stake than the chain is long, and keeps taking damage while it strains at the end of it. Lead them away from the stake.
 
-Damage: |cffffcc00120|r per enemy caught
-Enemies caught: up to |cffffcc006|r
-Hold duration: |cffffcc003s|r
+Damage: |cffffcc00120|r (chained), |cffffcc0060|r per second (straining)
+Enemies chained: up to |cffffcc006|r
+Chain: |cffffcc00300|r long, |cffffcc006s|r
 Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (spread)
-Snare activation delay: |cffffcc002s|r
-Targets: |cffffcc00air & ground|r (spread), |cffffcc00ground only!|r (trigger)
+Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (chains)
+Stake activation delay: |cffffcc002s|r
+Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2611
-// Items: I09M (Tangle), Name (Name)
+// Items: I09M (Ball and Chain), Name (Name)
 {
-Tangle
+Ball and Chain
 }
 
 STRING 2612
-// Items: I09N (Tangle), Name (Name)
+// Items: I09N (Ball and Chain), Name (Name)
 {
-Tangle
+Ball and Chain
 }
 
 STRING 2613

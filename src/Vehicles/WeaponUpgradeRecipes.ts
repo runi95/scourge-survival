@@ -151,7 +151,7 @@ export const weaponRecipes = [
   new Recipes.Encircle(),
   new Recipes.Tunneler(),
   new Recipes.SkyNet(),
-  new Recipes.Tangle(),
+  new Recipes.BallAndChain(),
   new Recipes.Stakeout(),
   new Recipes.NetVolley(),
   new Recipes.SpearVolley(),
