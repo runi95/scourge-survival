@@ -101,7 +101,7 @@ export * from "./MoltenHammer";
 export * from "./ThunderRifle";
 export * from "./StunningShot";
 export * from "./ThunderRockets";
-export * from "./Pinwheel";
+export * from "./Barrage";
 export * from "./Avatar";
 export * from "./MountainKing";
 export * from "./SkyHammer";

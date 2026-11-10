@@ -9991,67 +9991,67 @@ Thunder Rockets
 }
 
 STRING 2237
-// Items: I074 (Pinwheel), Tip (Tooltip - Basic)
+// Items: I074 (Barrage), Tip (Tooltip - Basic)
 {
-Purchase Pinwheel
+Purchase Barrage
 }
 
 STRING 2238
-// Items: I074 (Pinwheel), Description (Description)
+// Items: I074 (Barrage), Description (Description)
 {
-Throws a storm hammer with goblin rockets strapped to its head into the largest enemy group. The rockets spin it round like a pinwheel, knocking down every enemy it strikes and spraying sparks, until they burn out and the hammer comes crashing down.
+Fires a salvo of rockets at everything in the sky. Flying enemies are knocked out of it and crash down onto the enemies below, stunned.
 }
 
 STRING 2239
-// Items: I074 (Pinwheel), Ubertip (Tooltip - Extended)
+// Items: I074 (Barrage), Ubertip (Tooltip - Extended)
 {
-Throws a storm hammer with goblin rockets strapped to its head into the largest enemy group. The rockets spin it round like a pinwheel, knocking down every enemy it strikes and spraying sparks, until they burn out and the hammer comes crashing down.
+Fires a salvo of rockets at everything in the sky. Flying enemies are knocked out of it and crash down onto the enemies below, stunned.
 }
 
 STRING 2240
-// Items: I074 (Pinwheel), Name (Name)
+// Items: I074 (Barrage), Name (Name)
 {
-Pinwheel
+Barrage
 }
 
 STRING 2241
-// Items: I075 (Pinwheel), Tip (Tooltip - Basic)
+// Items: I075 (Barrage), Tip (Tooltip - Basic)
 {
-Purchase Pinwheel
+Purchase Barrage
 }
 
 STRING 2242
-// Items: I075 (Pinwheel), Ubertip (Tooltip - Extended)
+// Items: I075 (Barrage), Ubertip (Tooltip - Extended)
 {
-Every 4 seconds throws a storm hammer with goblin rockets strapped to it into the largest group of enemy units within 700. For 4 seconds the rockets spin it round in a circle there, striking and stunning every enemy unit it hits, at most once a second each, and spraying sparks at enemy units within 400 of it. Then the rockets burn out and the hammer crashes down, hurting every enemy unit around it.
+Every 2 seconds your hero fires a salvo of 4 rockets, shared out between the flying enemy units within range. A flying enemy that is hit is knocked out of the sky: it crashes down, hurting itself and every enemy ground unit under it, and lies stunned before it takes off again. With nothing in the sky, the whole salvo hits the nearest enemy ground unit and stuns it.
 
-Damage: |cffffcc0025|r (strike), |cffffcc0015|r (spark), |cffffcc0060|r (crash)
-Stun duration: |cffffcc000.5s|r (strike)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00220|r (spinning), |cffffcc00200|r (crash)
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Damage: |cffffcc0080|r per rocket, |cffffcc00100|r (crash)
+Stun: |cffffcc002s|r (shot down), |cffffcc001s|r (ground unit)
+Area of effect: |cffffcc00200|r (crash)
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00900|r
+Targets: |cffffcc00air first|r, then ground
+Damage type: |cffffcc00siege|r
 }
 
 STRING 2243
-// Items: I075 (Pinwheel), Description (Description)
+// Items: I075 (Barrage), Description (Description)
 {
-Every 4 seconds throws a storm hammer with goblin rockets strapped to it into the largest group of enemy units within 700. For 4 seconds the rockets spin it round in a circle there, striking and stunning every enemy unit it hits, at most once a second each, and spraying sparks at enemy units within 400 of it. Then the rockets burn out and the hammer crashes down, hurting every enemy unit around it.
+Every 2 seconds your hero fires a salvo of 4 rockets, shared out between the flying enemy units within range. A flying enemy that is hit is knocked out of the sky: it crashes down, hurting itself and every enemy ground unit under it, and lies stunned before it takes off again. With nothing in the sky, the whole salvo hits the nearest enemy ground unit and stuns it.
 
-Damage: |cffffcc0025|r (strike), |cffffcc0015|r (spark), |cffffcc0060|r (crash)
-Stun duration: |cffffcc000.5s|r (strike)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00220|r (spinning), |cffffcc00200|r (crash)
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Damage: |cffffcc0080|r per rocket, |cffffcc00100|r (crash)
+Stun: |cffffcc002s|r (shot down), |cffffcc001s|r (ground unit)
+Area of effect: |cffffcc00200|r (crash)
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00900|r
+Targets: |cffffcc00air first|r, then ground
+Damage type: |cffffcc00siege|r
 }
 
 STRING 2244
-// Items: I075 (Pinwheel), Name (Name)
+// Items: I075 (Barrage), Name (Name)
 {
-Pinwheel
+Barrage
 }
 
 STRING 2245

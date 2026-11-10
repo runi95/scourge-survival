@@ -106,7 +106,7 @@ export const weaponRecipes = [
   new Recipes.ThunderRifle(),
   new Recipes.StunningShot(),
   new Recipes.ThunderRockets(),
-  new Recipes.Pinwheel(),
+  new Recipes.Barrage(),
   new Recipes.Avatar(),
   new Recipes.MountainKing(),
   new Recipes.SkyHammer(),
