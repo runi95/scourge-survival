@@ -32,7 +32,6 @@ import { ForwardOutpostDamageEvent } from "./DamageEvents/ForwardOutpostDamageEv
 import { BoobyTrapDamageEvent } from "./DamageEvents/BoobyTrapDamageEvent";
 import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
 import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEvent";
-import { BloodScentDamageEvent } from "./DamageEvents/BloodScentDamageEvent";
 import { DischargeDamageEvent } from "./DamageEvents/DischargeDamageEvent";
 import { ThunderFangsDamageEvent } from "./DamageEvents/ThunderFangsDamageEvent";
 
@@ -75,10 +74,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new ScattergunDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
-      new BloodScentDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(

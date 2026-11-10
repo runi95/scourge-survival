@@ -130,7 +130,7 @@ export const weaponRecipes = [
   new Recipes.TwinCatapults(),
   new Recipes.BallLightning(),
   new Recipes.Landslide(),
-  new Recipes.BloodScent(),
+  new Recipes.Hellhounds(),
   new Recipes.Payload(),
   new Recipes.KillZone(),
   new Recipes.Counterweight(),

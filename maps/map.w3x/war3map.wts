@@ -11525,71 +11525,63 @@ Landslide
 }
 
 STRING 2433
-// Items: I08G (Blood Scent), Tip (Tooltip - Basic)
+// Items: I08G (Hellhounds), Tip (Tooltip - Basic)
 {
-Purchase Blood Scent
+Purchase Hellhounds
 }
 
 STRING 2434
-// Items: I08G (Blood Scent), Description (Description)
+// Items: I08G (Hellhounds), Description (Description)
 {
-Lobs flaming boulders that leave every enemy they crush bleeding. Two Spirit Wolves follow the scent: they always hunt the nearest bleeding enemy, and bite it twice as hard.
+Two burning Spirit Wolves race from enemy to enemy without ever stopping to fight. The ground they run over is left in flames.
 }
 
 STRING 2435
-// Items: I08G (Blood Scent), Ubertip (Tooltip - Extended)
+// Items: I08G (Hellhounds), Ubertip (Tooltip - Extended)
 {
-Lobs flaming boulders that leave every enemy they crush bleeding. Two Spirit Wolves follow the scent: they always hunt the nearest bleeding enemy, and bite it twice as hard.
+Two burning Spirit Wolves race from enemy to enemy without ever stopping to fight. The ground they run over is left in flames.
 }
 
 STRING 2436
-// Items: I08G (Blood Scent), Name (Name)
+// Items: I08G (Hellhounds), Name (Name)
 {
-Blood Scent
+Hellhounds
 }
 
 STRING 2437
-// Items: I08H (Blood Scent), Tip (Tooltip - Basic)
+// Items: I08H (Hellhounds), Tip (Tooltip - Basic)
 {
-Purchase Blood Scent
+Purchase Hellhounds
 }
 
 STRING 2438
-// Items: I08H (Blood Scent), Ubertip (Tooltip - Extended)
+// Items: I08H (Hellhounds), Ubertip (Tooltip - Extended)
 {
-Every 2.5 seconds lobs a flaming boulder at a random enemy ground unit within range, crushing everything it lands on. Every enemy it crushes bleeds for 5 seconds. Every 30 seconds 2 Spirit Wolves come to fight by your side. They follow the scent of blood: they always go for the nearest bleeding enemy, and their bites on a bleeding enemy deal double damage.
+Two burning Spirit Wolves soaked in the Demolisher's oil race from one enemy ground unit to the next, straight through them, without ever stopping to fight. The ground they run over is left in flames that burn every enemy ground unit standing in them. The wolves cannot be attacked.
 
-Damage: |cffffcc0058 - 60|r (boulder), |cffffcc0046 - 47|r (bite), x2 on bleeding enemies
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Bleeding: |cffffcc005s|r
-Cooldown: |cffffcc002.5s|r (boulder), |cffffcc0030s|r (wolves)
-Area of effect: |cffffcc00150|r
-Range: |cffffcc00800|r
-Wolves: |cffffcc00300|r health, |cffffcc0025s|r
+Damage: |cffffcc0040|r per second (in the flames)
+Flames last: |cffffcc003s|r
+Range: |cffffcc00700|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00siege|r (boulder), |cffffcc00normal|r (bite)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 2439
-// Items: I08H (Blood Scent), Description (Description)
+// Items: I08H (Hellhounds), Description (Description)
 {
-Every 2.5 seconds lobs a flaming boulder at a random enemy ground unit within range, crushing everything it lands on. Every enemy it crushes bleeds for 5 seconds. Every 30 seconds 2 Spirit Wolves come to fight by your side. They follow the scent of blood: they always go for the nearest bleeding enemy, and their bites on a bleeding enemy deal double damage.
+Two burning Spirit Wolves soaked in the Demolisher's oil race from one enemy ground unit to the next, straight through them, without ever stopping to fight. The ground they run over is left in flames that burn every enemy ground unit standing in them. The wolves cannot be attacked.
 
-Damage: |cffffcc0058 - 60|r (boulder), |cffffcc0046 - 47|r (bite), x2 on bleeding enemies
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Bleeding: |cffffcc005s|r
-Cooldown: |cffffcc002.5s|r (boulder), |cffffcc0030s|r (wolves)
-Area of effect: |cffffcc00150|r
-Range: |cffffcc00800|r
-Wolves: |cffffcc00300|r health, |cffffcc0025s|r
+Damage: |cffffcc0040|r per second (in the flames)
+Flames last: |cffffcc003s|r
+Range: |cffffcc00700|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00siege|r (boulder), |cffffcc00normal|r (bite)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 2440
-// Items: I08H (Blood Scent), Name (Name)
+// Items: I08H (Hellhounds), Name (Name)
 {
-Blood Scent
+Hellhounds
 }
 
 STRING 2441
@@ -20274,5 +20266,11 @@ STRING 3663
 // Abilities: A05Z (Dragnet Shockwave), Name (Name)
 {
 Dragnet Shockwave
+}
+
+STRING 3664
+// Units: o00C (Hellhound), Name (Name)
+{
+Hellhound
 }
 

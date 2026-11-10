@@ -125,7 +125,7 @@ export * from "./PressGang";
 export * from "./TwinCatapults";
 export * from "./BallLightning";
 export * from "./Landslide";
-export * from "./BloodScent";
+export * from "./Hellhounds";
 export * from "./Payload";
 export * from "./KillZone";
 export * from "./Counterweight";
