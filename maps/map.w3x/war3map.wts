@@ -12561,63 +12561,59 @@ Unleashed
 }
 
 STRING 2563
-// Items: I09C (Lurkers), Tip (Tooltip - Basic)
+// Items: I09C (Twin Spirits), Tip (Tooltip - Basic)
 {
-Purchase Lurkers
+Purchase Twin Spirits
 }
 
 STRING 2564
-// Items: I09C (Lurkers), Description (Description)
+// Items: I09C (Twin Spirits), Description (Description)
 {
-Two Spirit Wolves lie buried in the ground near your hero. When enemies come close one bursts out, fights, and buries itself again where it stands. A wolf that falls becomes an ethereal wolf for a while instead of dying.
+2 Spirit Wolves fight by your side. A wolf that falls becomes an ethereal wolf for a while instead of dying.
 }
 
 STRING 2565
-// Items: I09C (Lurkers), Ubertip (Tooltip - Extended)
+// Items: I09C (Twin Spirits), Ubertip (Tooltip - Extended)
 {
-Two Spirit Wolves lie buried in the ground near your hero. When enemies come close one bursts out, fights, and buries itself again where it stands. A wolf that falls becomes an ethereal wolf for a while instead of dying.
+2 Spirit Wolves fight by your side. A wolf that falls becomes an ethereal wolf for a while instead of dying.
 }
 
 STRING 2567
-// Items: I09D (Lurkers), Tip (Tooltip - Basic)
+// Items: I09D (Twin Spirits), Tip (Tooltip - Basic)
 {
-Purchase Lurkers
+Purchase Twin Spirits
 }
 
 STRING 2568
-// Items: I09D (Lurkers), Ubertip (Tooltip - Extended)
+// Items: I09D (Twin Spirits), Ubertip (Tooltip - Extended)
 {
-Two Spirit Wolves lie buried in the ground near your hero. When an enemy ground unit comes near one, it bursts out of the ground, hurting and stunning every enemy ground unit around it, and fights by your side for 6 seconds. Then it burrows back into the ground right where it stands and waits for the next enemy. A wolf that falls doesn't die: it turns into an ethereal wolf that cannot attack, but that you can move around, and 10 seconds later it is a Spirit Wolf again.
+2 Spirit Wolves fight by your side. A wolf that falls doesn't die: it turns into an ethereal wolf that cannot attack, but that you can move around, and 10 seconds later it is a Spirit Wolf again.
 
-Damage: |cffffcc00180|r (bursting out) + |cffffcc0046 - 47|r (wolf)
-Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage (wolf)
-Stun duration: |cffffcc001s|r
-Area of effect: |cffffcc00250|r
+Damage: |cffffcc0046 - 47|r
+Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
 Wolves: |cffffcc00300|r health
 Ethereal: |cffffcc0010s|r (after it falls)
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (bursting out) + |cffffcc00normal|r (wolf)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2569
-// Items: I09D (Lurkers), Description (Description)
+// Items: I09D (Twin Spirits), Description (Description)
 {
-Two Spirit Wolves lie buried in the ground near your hero. When an enemy ground unit comes near one, it bursts out of the ground, hurting and stunning every enemy ground unit around it, and fights by your side for 6 seconds. Then it burrows back into the ground right where it stands and waits for the next enemy. A wolf that falls doesn't die: it turns into an ethereal wolf that cannot attack, but that you can move around, and 10 seconds later it is a Spirit Wolf again.
+2 Spirit Wolves fight by your side. A wolf that falls doesn't die: it turns into an ethereal wolf that cannot attack, but that you can move around, and 10 seconds later it is a Spirit Wolf again.
 
-Damage: |cffffcc00180|r (bursting out) + |cffffcc0046 - 47|r (wolf)
-Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage (wolf)
-Stun duration: |cffffcc001s|r
-Area of effect: |cffffcc00250|r
+Damage: |cffffcc0046 - 47|r
+Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
 Wolves: |cffffcc00300|r health
 Ethereal: |cffffcc0010s|r (after it falls)
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (bursting out) + |cffffcc00normal|r (wolf)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2570
-// Items: I09C (Lurkers), Name (Name)
+// Items: I09C (Twin Spirits), Name (Name)
 {
-Lurkers
+Twin Spirits
 }
 
 STRING 2572
@@ -20085,9 +20081,9 @@ Fetching Wolf
 }
 
 STRING 3632
-// Items: I09D (Lurkers), Name (Name)
+// Items: I09D (Twin Spirits), Name (Name)
 {
-Lurkers
+Twin Spirits
 }
 
 STRING 3633
@@ -20259,9 +20255,9 @@ Hellhound
 }
 
 STRING 3665
-// Units: o00D (Lurking Spirit Wolf), Name (Name)
+// Units: o00D (Spirit Wolf), Name (Name)
 {
-Lurking Spirit Wolf
+Spirit Wolf
 }
 
 STRING 3666

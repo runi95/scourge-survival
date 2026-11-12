@@ -141,7 +141,7 @@ export * from "./Palisade";
 export * from "./Roundup";
 export * from "./SpiritPack";
 export * from "./Unleashed";
-export * from "./Lurkers";
+export * from "./TwinSpirits";
 export * from "./Quilbeasts";
 export * from "./Encircle";
 export * from "./Tunneler";
