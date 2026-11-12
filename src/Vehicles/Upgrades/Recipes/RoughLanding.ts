@@ -14,7 +14,7 @@ import { Globals } from "../../../Utility/Globals";
 // within 250, and the Treant (e003: 41 - 43) is left there with half of its
 // 300 life, for 15 s
 export class RoughLanding extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I0EM");
   public readonly merchantItemTypeId = FourCC("I0EN");
   public readonly recipe: number[] = [FourCC("I05N"), FourCC("I00N")];
@@ -78,7 +78,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
     const steps = Math.max(1, Math.ceil(distance / 50));
 
     const rocket = Effect.create(
-      "Abilities/Spells/Other/TinkerRocket/TinkerRocketMissile.mdl",
+      "war3mapImported/SteadyRocketMissile.mdx",
       sx,
       sy,
     );
@@ -128,7 +128,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
 
         hero.damageTarget(
           u.handle,
-          180,
+          90,
           false,
           false,
           ATTACK_TYPE_NORMAL,
