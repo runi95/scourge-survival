@@ -1031,7 +1031,7 @@ Purchase Storm Hammers
 }
 
 STRING 642
-// Items: I00M (Water Elemental), Name (Name)
+// Units: h00I (Water Elemental), Name (Name)
 {
 Water Elemental
 }
@@ -12895,7 +12895,7 @@ Leaves stakes underneath your hero that chain the enemies around them to the spo
 }
 
 STRING 2607
-// Units: n01B (stake), Name (Name)
+// Units: n01B (Chain Stake), Name (Name)
 {
 Chain Stake
 }
@@ -16247,13 +16247,13 @@ Purchase Firewheel
 STRING 3035
 // Items: I0CI (Firewheel), Description (Description)
 {
-Three burning spokes of knives wheel round your hero, cutting every enemy they sweep over and setting it alight.
+Three spokes of fire wheel round your hero, scorching every enemy they sweep over and setting it alight.
 }
 
 STRING 3036
 // Items: I0CI (Firewheel), Ubertip (Tooltip - Extended)
 {
-Three burning spokes of knives wheel round your hero, cutting every enemy they sweep over and setting it alight.
+Three spokes of fire wheel round your hero, scorching every enemy they sweep over and setting it alight.
 }
 
 STRING 3037
@@ -16271,9 +16271,9 @@ Purchase Firewheel
 STRING 3039
 // Items: I0CJ (Firewheel), Ubertip (Tooltip - Extended)
 {
-Three burning spokes of knives wheel round your hero, a turn every 3 seconds. Every enemy unit a spoke sweeps over is cut and set alight.
+Three spokes of fire wheel round your hero, a turn every 3 seconds. Every enemy unit a spoke sweeps over is scorched and set alight.
 
-Damage: |cffffcc0040|r (cut), |cffffcc0020|r per second for |cffffcc002s|r (burning)
+Damage: |cffffcc0040|r (scorch), |cffffcc0020|r per second for |cffffcc002s|r (burning)
 Spokes: |cffffcc003|r, one passes every |cffffcc001s|r
 Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
@@ -16283,9 +16283,9 @@ Damage type: |cffffcc00spell|r
 STRING 3040
 // Items: I0CJ (Firewheel), Description (Description)
 {
-Three burning spokes of knives wheel round your hero, a turn every 3 seconds. Every enemy unit a spoke sweeps over is cut and set alight.
+Three spokes of fire wheel round your hero, a turn every 3 seconds. Every enemy unit a spoke sweeps over is scorched and set alight.
 
-Damage: |cffffcc0040|r (cut), |cffffcc0020|r per second for |cffffcc002s|r (burning)
+Damage: |cffffcc0040|r (scorch), |cffffcc0020|r per second for |cffffcc002s|r (burning)
 Spokes: |cffffcc003|r, one passes every |cffffcc001s|r
 Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
@@ -16361,7 +16361,7 @@ Brushfire
 }
 
 STRING 3050
-// Abilities: A04M (roots), Name (Name)
+// Abilities: A04M (Brushfire), Name (Name)
 {
 Brushfire
 }
@@ -16455,7 +16455,7 @@ Goblins set up a wood chipper next to your hero. Its vines drag enemies in one a
 }
 
 STRING 3063
-// Items: I0CO (Wood Chipper), Name (Name)
+// Units: n026 (Wood Chipper), Name (Name)
 {
 Wood Chipper
 }
@@ -16495,7 +16495,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 3067
-// Items: I0CP (Wood Chipper), Name (Name)
+// Items: I0CO (Wood Chipper), Name (Name)
 {
 Wood Chipper
 }
@@ -20231,7 +20231,7 @@ Great Water Elemental
 }
 
 STRING 3661
-// Units: h00I (Water Elemental), Name (Name)
+// Items: I00M (Water Elemental), Name (Name)
 {
 Water Elemental
 }
@@ -20279,7 +20279,7 @@ Quilbeast
 }
 
 STRING 3669
-// Units: n026 (Wood Chipper), Name (Name)
+// Items: I0CP (Wood Chipper), Name (Name)
 {
 Wood Chipper
 }
@@ -20294,5 +20294,11 @@ STRING 3671
 // Abilities: A062 (Rootbound), Name (Name)
 {
 Rootbound
+}
+
+STRING 3672
+// Abilities: A063 (Black Arrow (Dark Minion)), Name (Name)
+{
+Black Arrow (Dark Minion)
 }
 

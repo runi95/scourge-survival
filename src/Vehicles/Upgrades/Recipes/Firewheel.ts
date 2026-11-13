@@ -7,21 +7,22 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 interface Wheel {
-  // 3 spokes of 5 effects each: knives and fire in turn, 80 - 400 out
+  // 3 spokes of 5 fireballs each, 80 - 400 out
   spokes: Effect[][];
   // Where the first spoke points, in degrees
   angle: number;
-  // When each spoke last cut an enemy, and how long each enemy still burns
-  cut: Map<Unit, number>[];
+  // When each spoke last scorched an enemy, and how long each enemy still
+  // burns
+  scorched: Map<Unit, number>[];
   burning: Map<Unit, number>;
   time: number;
   timer: Timer;
 }
 
-// 3 burning spokes of knives, 400 long and 120 degrees apart, wheel round the
-// hero, a turn every 3 seconds. An enemy a spoke sweeps over (within 400 of
-// the hero) is cut for 40 and set alight: 10 twice a second for 2 s, started
-// again by the next spoke
+// 3 spokes of fire, 400 long and 120 degrees apart, wheel round the hero, a
+// turn every 3 seconds. An enemy a spoke sweeps over (within 400 of the hero)
+// is scorched for 40 and set alight: 10 twice a second for 2 s, started again
+// by the next spoke
 export class Firewheel extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0CI");
@@ -40,7 +41,7 @@ export class Firewheel extends WeaponUpgradeRecipe {
     const wheel: Wheel = {
       spokes: [],
       angle: 0,
-      cut: [new Map<Unit, number>(), new Map(), new Map()],
+      scorched: [new Map<Unit, number>(), new Map(), new Map()],
       burning: new Map<Unit, number>(),
       time: 0,
       timer: TimerUtils.newTimer(),
@@ -49,15 +50,13 @@ export class Firewheel extends WeaponUpgradeRecipe {
     for (let i = 0; i < 3; i++) {
       const spoke: Effect[] = [];
       for (let j = 0; j < 5; j++) {
-        const part = Effect.create(
-          j % 2 == 0
-            ? "Abilities/Spells/NightElf/FanOfKnives/FanOfKnivesMissile.mdl"
-            : "Abilities/Weapons/FireBallMissile/FireBallMissile.mdl",
-          vehicle.unit.x,
-          vehicle.unit.y,
+        spoke.push(
+          Effect.create(
+            "Abilities/Weapons/FireBallMissile/FireBallMissile.mdl",
+            vehicle.unit.x,
+            vehicle.unit.y,
+          ),
         );
-        if (j % 2 == 0) part.setColor(255, 140, 60);
-        spoke.push(part);
       }
       wheel.spokes.push(spoke);
     }
@@ -87,10 +86,10 @@ export class Firewheel extends WeaponUpgradeRecipe {
           // How far the spoke is past the enemy, 0 - 360
           const past = (((wheel.angle + 120 * i - at) % 360) + 360) % 360;
           if (past > 12) continue;
-          const last = wheel.cut[i].get(u);
+          const last = wheel.scorched[i].get(u);
           if (last != null && wheel.time - last < 1) continue;
 
-          wheel.cut[i].set(u, wheel.time);
+          wheel.scorched[i].set(u, wheel.time);
           wheel.burning.set(u, 2);
           Effect.createAttachment(
             "Abilities/Spells/Other/ImmolationRed/ImmolationRedDamage.mdl",
@@ -117,7 +116,7 @@ export class Firewheel extends WeaponUpgradeRecipe {
       for (const [u, seconds] of wheel.burning) {
         if (seconds <= 0 || !u.isAlive()) {
           wheel.burning.delete(u);
-          for (const cut of wheel.cut) cut.delete(u);
+          for (const scorched of wheel.scorched) scorched.delete(u);
           continue;
         }
         wheel.burning.set(u, seconds - 0.5);

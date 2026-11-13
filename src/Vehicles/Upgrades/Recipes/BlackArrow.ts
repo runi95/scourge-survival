@@ -1,51 +1,23 @@
-import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
-import { BlackArrowDamageEvent } from "../../../Utility/DamageEngine/DamageEvents/BlackArrowDamageEvent";
 
+// Every 2 seconds a black arrow (u02A) is shot at the weakest enemy within
+// 600. The arrow unit has Black Arrow (A063, ACbk: no mana cost, autocast on
+// by default), so an enemy that dies within 5 seconds of being hit rises as a
+// Dark Minion (u02B) for 20 seconds
 export class BlackArrow extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I0AG");
   public readonly merchantItemTypeId = FourCC("I0AH");
   public readonly recipe: number[] = [FourCC("I05J"), FourCC("I05K")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly arrowUnitTypeId: number = FourCC("u02A");
-  private readonly minionUnitTypeId: number = FourCC("u02B");
-
-  public onInitialize(): void {
-    const trig = Trigger.create();
-    trig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_DEATH);
-    trig.addAction(() => {
-      const dying = Unit.fromEvent();
-      const owner = BlackArrowDamageEvent.MARKED.get(dying.id);
-      if (owner == null) return;
-      BlackArrowDamageEvent.MARKED.delete(dying.id);
-      if (dying.isUnitType(UNIT_TYPE_FLYING)) return;
-      if (dying.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      const { x, y } = dying;
-      Effect.create(
-        "Abilities/Spells/Undead/AnimateDead/AnimateDeadTarget.mdl",
-        x,
-        y,
-      ).destroy();
-      const minion = Unit.create(
-        owner,
-        this.minionUnitTypeId,
-        x,
-        y,
-        dying.facing,
-      );
-      minion.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
-      minion.setAnimation("birth");
-      minion.queueAnimation("stand");
-    });
-  }
 
   public onAcquire(
     vehicle: Vehicle,

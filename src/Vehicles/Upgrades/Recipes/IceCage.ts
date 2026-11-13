@@ -9,7 +9,7 @@ import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
 export class IceCage extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0B6");
   public readonly merchantItemTypeId = FourCC("I0B7");
   public readonly recipe: number[] = [FourCC("I001"), FourCC("I041")];
