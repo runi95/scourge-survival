@@ -1,3 +1,4 @@
+import { Race } from "../../../../Game/Race";
 import { ThornsDamageEvent } from "../../../../Utility/DamageEngine/DamageEvents/ThornsDamageEvent";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgrade } from "../../../VehicleUpgrade";
@@ -8,6 +9,7 @@ export class Thorns extends VehicleUpgrade {
   public readonly rarity = VehicleUpgradeRarity.RARE;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNThorns.blp";
   public readonly cost = 300;
+  public readonly race?: Race = Race.NIGHT_ELF;
   public readonly description = (level: number) =>
     `Deal ${levelUpStr(
       level,
