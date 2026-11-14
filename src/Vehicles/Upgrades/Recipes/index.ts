@@ -89,7 +89,7 @@ export * from "./KnightStables";
 export * from "./GryphonRoost";
 export * from "./IceElemental";
 export * from "./Riptide";
-export * from "./HammerAndAnvil";
+export * from "./Breaker";
 export * from "./Permafrost";
 export * from "./RainOfFire";
 export * from "./Frostbite";
