@@ -13,7 +13,7 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I020");
   public readonly merchantItemTypeId = FourCC("I021");
-  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I002")];
+  public readonly recipe: number[] = [FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
 

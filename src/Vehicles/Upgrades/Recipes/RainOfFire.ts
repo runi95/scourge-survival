@@ -14,7 +14,7 @@ export class RainOfFire extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I06K");
   public readonly merchantItemTypeId = FourCC("I06L");
-  public readonly recipe: number[] = [FourCC("I05E"), FourCC("I00V")];
+  public readonly recipe: number[] = [FourCC("I05E")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

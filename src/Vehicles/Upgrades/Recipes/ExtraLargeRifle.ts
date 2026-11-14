@@ -11,7 +11,7 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I02F");
   public readonly merchantItemTypeId = FourCC("I02E");
-  public readonly recipe: number[] = [FourCC("I000"), FourCC("I00Y")];
+  public readonly recipe: number[] = [FourCC("I00Y")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly extraLargeRifleUnitTypeId: number = FourCC("u00U");

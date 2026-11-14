@@ -12,7 +12,7 @@ export class RiflemanBarracks extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I033");
   public readonly merchantItemTypeId = FourCC("I034");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I00Y")];
+  public readonly recipe: number[] = [FourCC("I00Y")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemIterations = new Map<number, number>();

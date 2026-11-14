@@ -30,7 +30,7 @@ export class Crucible extends WeaponUpgradeRecipe {
   public readonly cooldown = 26;
   public readonly itemTypeId = FourCC("I031");
   public readonly merchantItemTypeId = FourCC("I032");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I00V")];
+  public readonly recipe: number[] = [FourCC("I00V")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly crucibleUnitId: number = FourCC("n00Q");

@@ -28,7 +28,7 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I06W");
   public readonly merchantItemTypeId = FourCC("I06X");
-  public readonly recipe: number[] = [FourCC("I00V"), FourCC("I05D")];
+  public readonly recipe: number[] = [FourCC("I05D")];
 
   private readonly hammers = new Map<number, Hammer>();
 

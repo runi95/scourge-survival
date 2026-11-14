@@ -11,7 +11,7 @@ export class IceHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I06S");
   public readonly merchantItemTypeId = FourCC("I06T");
-  public readonly recipe: number[] = [FourCC("I05E"), FourCC("I05D")];
+  public readonly recipe: number[] = [FourCC("I05D")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

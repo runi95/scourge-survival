@@ -12,7 +12,7 @@ export class HeadhunterHut extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I07Q");
   public readonly merchantItemTypeId = FourCC("I07R");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I02L")];
+  public readonly recipe: number[] = [FourCC("I00O")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("o008");

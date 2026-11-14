@@ -12,7 +12,7 @@ export class GargoyleSpire extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0BA");
   public readonly merchantItemTypeId = FourCC("I0BB");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05M")];
+  public readonly recipe: number[] = [FourCC("I05M")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u024");

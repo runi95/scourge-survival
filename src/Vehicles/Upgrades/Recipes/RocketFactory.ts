@@ -10,7 +10,7 @@ export class RocketFactory extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.5;
   public readonly itemTypeId = FourCC("I029");
   public readonly merchantItemTypeId = FourCC("I028");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u00T");

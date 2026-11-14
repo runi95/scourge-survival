@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Timer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
@@ -12,7 +12,7 @@ export class OverloadedClusterRockets extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I02B");
   public readonly merchantItemTypeId = FourCC("I02A");
-  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

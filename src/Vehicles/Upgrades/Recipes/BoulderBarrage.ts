@@ -11,7 +11,7 @@ export class BoulderBarrage extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I01I");
   public readonly merchantItemTypeId = FourCC("I01J");
-  public readonly recipe: number[] = [FourCC("I000"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u00P");

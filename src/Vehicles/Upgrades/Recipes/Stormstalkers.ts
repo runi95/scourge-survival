@@ -37,7 +37,7 @@ export class Stormstalkers extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I08S");
   public readonly merchantItemTypeId = FourCC("I08T");
-  public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I05I")];
+  public readonly recipe: number[] = [FourCC("I05I")];
 
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitId: number = FourCC("o006");

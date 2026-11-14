@@ -15,7 +15,7 @@ export class Payload extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I08I");
   public readonly merchantItemTypeId = FourCC("I08J");
-  public readonly recipe: number[] = [FourCC("I05F"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I05F")];
 
   private readonly timers = new Map<number, Timer>();
 

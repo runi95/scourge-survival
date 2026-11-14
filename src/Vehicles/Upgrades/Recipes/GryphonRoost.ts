@@ -12,7 +12,7 @@ export class GryphonRoost extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I06A");
   public readonly merchantItemTypeId = FourCC("I06B");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05D")];
+  public readonly recipe: number[] = [FourCC("I00O")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("h00G");

@@ -12,7 +12,7 @@ export class Tremor extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I03F");
   public readonly merchantItemTypeId = FourCC("I03G");
-  public readonly recipe: number[] = [FourCC("I002"), FourCC("I02L")];
+  public readonly recipe: number[] = [FourCC("I002")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitPositions = new Map<number, [number, number]>();

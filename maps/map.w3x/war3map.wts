@@ -1656,70 +1656,6 @@ STRING 764
 Leaves a trail of fire that burns enemies behind you whenever your hero moves around.
 }
 
-STRING 765
-// Units: h004 (Flying Behemoth), Name (Name)
-{
-Flying Behemoth
-}
-
-STRING 766
-// Items: I01D (Flying Behemoth), Tip (Tooltip - Basic)
-{
-Purchase Liquid Fire
-}
-
-STRING 769
-// Items: I01C (Flying Behemoth), Name (Name)
-{
-Flying Behemoth
-}
-
-STRING 771
-// Items: I01C (Flying Behemoth), Tip (Tooltip - Basic)
-{
-Purchase Flying Behemoth
-}
-
-STRING 772
-// Items: I01C (Flying Behemoth), Ubertip (Tooltip - Extended)
-{
-Summons a large flying behemoth to attack enemies from above.
-
-Damage: |cffffcc00150|r
-Cooldown: |cffffcc002s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r
-}
-
-STRING 773
-// Items: I01C (Flying Behemoth), Description (Description)
-{
-Summons a large flying behemoth to attack enemies from above.
-
-Damage: |cffffcc00150|r
-Cooldown: |cffffcc002s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r
-}
-
-STRING 774
-// Items: I01D (Flying Behemoth), Name (Name)
-{
-Flying Behemoth
-}
-
-STRING 775
-// Items: I01D (Flying Behemoth), Description (Description)
-{
-Summons a large flying behemoth to attack enemies from above.
-}
-
-STRING 776
-// Items: I01D (Flying Behemoth), Ubertip (Tooltip - Extended)
-{
-Summons a large flying behemoth to attack enemies from above.
-}
-
 STRING 777
 // Units: h005 (Phoenix), Name (Name)
 {
@@ -4026,72 +3962,6 @@ STRING 1269
 Kamikaze Gyros
 }
 
-STRING 1270
-// Items: I02T (Gryphon Aviary), Tip (Tooltip - Basic)
-{
-Purchase Gryphon Aviary
-}
-
-STRING 1271
-// Items: I02T (Gryphon Aviary), Description (Description)
-{
-Summons 2 Gryphon Riders that follow your hero around, their storm hammers hitting enemies behind the target.
-}
-
-STRING 1272
-// Items: I02T (Gryphon Aviary), Ubertip (Tooltip - Extended)
-{
-Summons 2 Gryphon Riders that follow your hero around, their storm hammers hitting enemies behind the target.
-}
-
-STRING 1273
-// Items: I02T (Gryphon Aviary), Name (Name)
-{
-Gryphon Aviary
-}
-
-STRING 1274
-// Items: I02U (Gryphon Aviary), Tip (Tooltip - Basic)
-{
-Purchase Gryphon Aviary
-}
-
-STRING 1275
-// Items: I02U (Gryphon Aviary), Ubertip (Tooltip - Extended)
-{
-Summons 2 Gryphon Riders that follow your hero around. Their storm hammers pass through the target and hit an enemy behind it.
-
-Damage: |cffffcc002 x 60|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00450|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00magic|r
-}
-
-STRING 1276
-// Items: I02U (Gryphon Aviary), Description (Description)
-{
-Summons 2 Gryphon Riders that follow your hero around. Their storm hammers pass through the target and hit an enemy behind it.
-
-Damage: |cffffcc002 x 60|r
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00450|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00magic|r
-}
-
-STRING 1277
-// Items: I02U (Gryphon Aviary), Name (Name)
-{
-Gryphon Aviary
-}
-
-STRING 1278
-// Units: h00C (Gryphon Rider), Name (Name)
-{
-Gryphon Rider
-}
-
 STRING 1279
 // Items: I02V (Marksman), Tip (Tooltip - Basic)
 {
@@ -4498,60 +4368,6 @@ STRING 1342
 // Abilities: A02V (Flame Strike), Name (Name)
 {
 Flame Strike
-}
-
-STRING 1343
-// Items: I037 (Dragonbreath Shot), Tip (Tooltip - Basic)
-{
-Purchase Dragonbreath Shot
-}
-
-STRING 1344
-// Items: I037 (Dragonbreath Shot), Description (Description)
-{
-The drunken dwarf may now set units on fire when attacking them.
-}
-
-STRING 1345
-// Items: I037 (Dragonbreath Shot), Ubertip (Tooltip - Extended)
-{
-The drunken dwarf may now set units on fire when attacking them.
-}
-
-STRING 1346
-// Units: u010 (Dragonbreath Shot), Name (Name)
-{
-Dragonbreath Shot
-}
-
-STRING 1347
-// Items: I038 (Dragonbreath Shot), Tip (Tooltip - Basic)
-{
-Purchase Dragonbreath Shot
-}
-
-STRING 1350
-// Items: I037 (Dragonbreath Shot), Name (Name)
-{
-Dragonbreath Shot
-}
-
-STRING 1351
-// Abilities: A02W (Dragonbreath Shot Drunken Haze), Name (Name)
-{
-Dragonbreath Shot Drunken Haze
-}
-
-STRING 1352
-// Abilities: A02X (Dragonbreath Shot Breath of Fire), Name (Name)
-{
-Dragonbreath Shot Breath of Fire
-}
-
-STRING 1353
-// Items: I038 (Dragonbreath Shot), Name (Name)
-{
-Dragonbreath Shot
 }
 
 STRING 1354
@@ -6398,32 +6214,6 @@ STRING 1612
 // Units: n010 (Dragon Whelp Forge), EditorSuffix (Name - Editor Suffix)
 {
 (Pocket Factory)
-}
-
-STRING 1615
-// Items: I038 (Dragonbreath Shot), Ubertip (Tooltip - Extended)
-{
-That drunken dwarf now sets units on fire when attacking them.
-
-Damage: |cffffcc00150 (shot) + 25 per second (fire)|r
-Cooldown: |cffffcc005s|r
-Range: |cffffcc001500|r
-Duration (fire): |cffffcc004s|r
-Targets: |cffffcc00air & ground (shot), ground only! (fire)|r
-Damage type: |cffffcc00piercing (shot) + magic (fire)|r
-}
-
-STRING 1616
-// Items: I038 (Dragonbreath Shot), Description (Description)
-{
-That drunken dwarf now sets units on fire when attacking them.
-
-Damage: |cffffcc00150 (shot) + 25 per second (fire)|r
-Cooldown: |cffffcc005s|r
-Range: |cffffcc001500|r
-Duration (fire): |cffffcc004s|r
-Targets: |cffffcc00air & ground (shot), ground only! (fire)|r
-Damage type: |cffffcc00piercing (shot) + magic (fire)|r
 }
 
 STRING 1617
@@ -8402,68 +8192,6 @@ STRING 2032
 Fan of Knives
 }
 
-STRING 2033
-// Items: I05S (Cloud Seeders), Tip (Tooltip - Basic)
-{
-Purchase Cloud Seeders
-}
-
-STRING 2034
-// Items: I05S (Cloud Seeders), Description (Description)
-{
-3 Flying Machines fly over the enemies around your hero, seeding the sky wherever they go. A moment later the seeded clouds come down as freezing ice shards along their whole flight path.
-}
-
-STRING 2035
-// Items: I05S (Cloud Seeders), Ubertip (Tooltip - Extended)
-{
-3 Flying Machines fly over the enemies around your hero, seeding the sky wherever they go. A moment later the seeded clouds come down as freezing ice shards along their whole flight path.
-}
-
-STRING 2036
-// Items: I05S (Cloud Seeders), Name (Name)
-{
-Cloud Seeders
-}
-
-STRING 2037
-// Items: I05T (Cloud Seeders), Tip (Tooltip - Basic)
-{
-Purchase Cloud Seeders
-}
-
-STRING 2038
-// Items: I05T (Cloud Seeders), Ubertip (Tooltip - Extended)
-{
-3 Flying Machines fly over the enemy units within 450 of your hero, or around your hero when there are none. Every second each one seeds a cloud where it flies, and 2 seconds later the cloud comes down as a shower of ice shards, hurting every enemy unit under it. Wherever the machines and your hero lead, the snow follows.
-
-Damage: |cffffcc0040|r (ice shards)
-Area of effect: |cffffcc00150|r
-Cooldown: |cffffcc001s|r (each machine)
-Delay: |cffffcc002s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2039
-// Items: I05T (Cloud Seeders), Description (Description)
-{
-3 Flying Machines fly over the enemy units within 450 of your hero, or around your hero when there are none. Every second each one seeds a cloud where it flies, and 2 seconds later the cloud comes down as a shower of ice shards, hurting every enemy unit under it. Wherever the machines and your hero lead, the snow follows.
-
-Damage: |cffffcc0040|r (ice shards)
-Area of effect: |cffffcc00150|r
-Cooldown: |cffffcc001s|r (each machine)
-Delay: |cffffcc002s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2040
-// Items: I05T (Cloud Seeders), Name (Name)
-{
-Cloud Seeders
-}
-
 STRING 2041
 // Items: I05U (Thunder Bombs), Tip (Tooltip - Basic)
 {
@@ -8664,70 +8392,6 @@ STRING 2066
 // Abilities: A049 (Frost Cannon Slow), Name (Name)
 {
 Frost Cannon Slow
-}
-
-STRING 2067
-// Items: I060 (Concussion Shells), Tip (Tooltip - Basic)
-{
-Purchase Concussion Shells
-}
-
-STRING 2068
-// Items: I060 (Concussion Shells), Description (Description)
-{
-Fires a cannonball at a random enemy unit within range. It lands with a thunderclap, hurting and slowing every enemy around it.
-}
-
-STRING 2069
-// Items: I060 (Concussion Shells), Ubertip (Tooltip - Extended)
-{
-Fires a cannonball at a random enemy unit within range. It lands with a thunderclap, hurting and slowing every enemy around it.
-}
-
-STRING 2070
-// Items: I060 (Concussion Shells), Name (Name)
-{
-Concussion Shells
-}
-
-STRING 2071
-// Items: I061 (Concussion Shells), Tip (Tooltip - Basic)
-{
-Purchase Concussion Shells
-}
-
-STRING 2072
-// Items: I061 (Concussion Shells), Ubertip (Tooltip - Extended)
-{
-Fires a cannonball at a random enemy unit within range. It lands with a thunderclap, hurting and slowing every enemy around it.
-
-Damage: |cffffcc0025 + 60 (thunderclap)|r
-Slow: |cffffcc00-50% movement and attack speed for 3s|r
-Cooldown: |cffffcc001.5s|r
-Range: |cffffcc00600|r
-Area of effect: |cffffcc00300|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00siege + spell|r
-}
-
-STRING 2073
-// Items: I061 (Concussion Shells), Description (Description)
-{
-Fires a cannonball at a random enemy unit within range. It lands with a thunderclap, hurting and slowing every enemy around it.
-
-Damage: |cffffcc0025 + 60 (thunderclap)|r
-Slow: |cffffcc00-50% movement and attack speed for 3s|r
-Cooldown: |cffffcc001.5s|r
-Range: |cffffcc00600|r
-Area of effect: |cffffcc00300|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00siege + spell|r
-}
-
-STRING 2074
-// Items: I061 (Concussion Shells), Name (Name)
-{
-Concussion Shells
 }
 
 STRING 2075
@@ -9962,70 +9626,6 @@ STRING 2236
 // Items: I073 (Thunder Rockets), Name (Name)
 {
 Thunder Rockets
-}
-
-STRING 2237
-// Items: I074 (Barrage), Tip (Tooltip - Basic)
-{
-Purchase Barrage
-}
-
-STRING 2238
-// Items: I074 (Barrage), Description (Description)
-{
-Fires a salvo of rockets at everything in the sky. Flying enemies are knocked out of it and crash down onto the enemies below, stunned.
-}
-
-STRING 2239
-// Items: I074 (Barrage), Ubertip (Tooltip - Extended)
-{
-Fires a salvo of rockets at everything in the sky. Flying enemies are knocked out of it and crash down onto the enemies below, stunned.
-}
-
-STRING 2240
-// Items: I074 (Barrage), Name (Name)
-{
-Barrage
-}
-
-STRING 2241
-// Items: I075 (Barrage), Tip (Tooltip - Basic)
-{
-Purchase Barrage
-}
-
-STRING 2242
-// Items: I075 (Barrage), Ubertip (Tooltip - Extended)
-{
-Every 2 seconds your hero fires a salvo of 4 rockets, shared out between the flying enemy units within range. A flying enemy that is hit is knocked out of the sky: it crashes down, hurting itself and every enemy ground unit under it, and lies stunned before it takes off again. With nothing in the sky, the whole salvo hits the nearest enemy ground unit and stuns it.
-
-Damage: |cffffcc0080|r per rocket, |cffffcc00100|r (crash)
-Stun: |cffffcc002s|r (shot down), |cffffcc001s|r (ground unit)
-Area of effect: |cffffcc00200|r (crash)
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00900|r
-Targets: |cffffcc00air first|r, then ground
-Damage type: |cffffcc00siege|r
-}
-
-STRING 2243
-// Items: I075 (Barrage), Description (Description)
-{
-Every 2 seconds your hero fires a salvo of 4 rockets, shared out between the flying enemy units within range. A flying enemy that is hit is knocked out of the sky: it crashes down, hurting itself and every enemy ground unit under it, and lies stunned before it takes off again. With nothing in the sky, the whole salvo hits the nearest enemy ground unit and stuns it.
-
-Damage: |cffffcc0080|r per rocket, |cffffcc00100|r (crash)
-Stun: |cffffcc002s|r (shot down), |cffffcc001s|r (ground unit)
-Area of effect: |cffffcc00200|r (crash)
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00900|r
-Targets: |cffffcc00air first|r, then ground
-Damage type: |cffffcc00siege|r
-}
-
-STRING 2244
-// Items: I075 (Barrage), Name (Name)
-{
-Barrage
 }
 
 STRING 2245
@@ -16274,74 +15874,6 @@ STRING 3041
 Firewheel
 }
 
-STRING 3042
-// Items: I0CK (Brushfire), Tip (Tooltip - Basic)
-{
-Purchase Brushfire
-}
-
-STRING 3043
-// Items: I0CK (Brushfire), Description (Description)
-{
-Brush grows around your hero and entangles the enemies that wade into it. Then it all goes up in flames, hotter for every enemy it caught.
-}
-
-STRING 3044
-// Items: I0CK (Brushfire), Ubertip (Tooltip - Extended)
-{
-Brush grows around your hero and entangles the enemies that wade into it. Then it all goes up in flames, hotter for every enemy it caught.
-}
-
-STRING 3045
-// Items: I0CK (Brushfire), Name (Name)
-{
-Brushfire
-}
-
-STRING 3046
-// Items: I0CL (Brushfire), Tip (Tooltip - Basic)
-{
-Purchase Brushfire
-}
-
-STRING 3047
-// Items: I0CL (Brushfire), Ubertip (Tooltip - Extended)
-{
-A weapon that works in 7 second rounds. For 4 seconds brush grows where your hero stands, and the first 4 enemy ground units to wade into it are entangled. Then the brush catches fire and burns every enemy in it for 3 seconds, hotter for every enemy it had entangled. The next brush grows wherever your hero stands by then.
-
-Damage: |cffffcc0040|r per second (entangled), |cffffcc0050|r per second (fire), |cffffcc00+5|r per enemy entangled
-Entangled: |cffffcc002s|r, up to |cffffcc004|r enemies
-Area of effect: |cffffcc00350|r
-Cooldown: |cffffcc007s|r
-Targets: |cffffcc00air & ground|r (fire), |cffffcc00ground only!|r (entangling)
-Damage type: |cffffcc00spell|r
-}
-
-STRING 3048
-// Items: I0CL (Brushfire), Description (Description)
-{
-A weapon that works in 7 second rounds. For 4 seconds brush grows where your hero stands, and the first 4 enemy ground units to wade into it are entangled. Then the brush catches fire and burns every enemy in it for 3 seconds, hotter for every enemy it had entangled. The next brush grows wherever your hero stands by then.
-
-Damage: |cffffcc0040|r per second (entangled), |cffffcc0050|r per second (fire), |cffffcc00+5|r per enemy entangled
-Entangled: |cffffcc002s|r, up to |cffffcc004|r enemies
-Area of effect: |cffffcc00350|r
-Cooldown: |cffffcc007s|r
-Targets: |cffffcc00air & ground|r (fire), |cffffcc00ground only!|r (entangling)
-Damage type: |cffffcc00spell|r
-}
-
-STRING 3049
-// Items: I0CL (Brushfire), Name (Name)
-{
-Brushfire
-}
-
-STRING 3050
-// Abilities: A04M (Brushfire), Name (Name)
-{
-Brushfire
-}
-
 STRING 3051
 // Items: I0CM (Burning Treants), Tip (Tooltip - Basic)
 {
@@ -19896,12 +19428,6 @@ STRING 3605
 // Units: u02Q (Heat-Seeking Rocket), Name (Name)
 {
 Heat-Seeking Rocket
-}
-
-STRING 3606
-// Units: h00E (Cloud Seeder), Name (Name)
-{
-Cloud Seeder
 }
 
 STRING 3608

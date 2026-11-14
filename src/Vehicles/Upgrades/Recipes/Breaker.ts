@@ -31,7 +31,7 @@ export class Breaker extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I06G");
   public readonly merchantItemTypeId = FourCC("I06H");
-  public readonly recipe: number[] = [FourCC("I00M"), FourCC("I05D")];
+  public readonly recipe: number[] = [FourCC("I00M")];
 
   private readonly tides = new Map<number, Tide>();
   private readonly elementalUnitId: number = FourCC("h002");

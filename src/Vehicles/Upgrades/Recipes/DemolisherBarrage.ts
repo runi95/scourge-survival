@@ -30,7 +30,7 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I08M");
   public readonly merchantItemTypeId = FourCC("I08N");
-  public readonly recipe: number[] = [FourCC("I05F"), FourCC("I02L")];
+  public readonly recipe: number[] = [FourCC("I05F"), FourCC("I00O")];
 
   private readonly barrages = new Map<number, Barrage>();
 

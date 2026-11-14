@@ -17,7 +17,7 @@ export class Dragnet extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I080");
   public readonly merchantItemTypeId = FourCC("I081");
-  public readonly recipe: number[] = [FourCC("I002"), FourCC("I05G")];
+  public readonly recipe: number[] = [FourCC("I05G")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

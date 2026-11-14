@@ -12,7 +12,7 @@ export class KnightStables extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I068");
   public readonly merchantItemTypeId = FourCC("I069");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05C")];
+  public readonly recipe: number[] = [FourCC("I00O")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("h00B");

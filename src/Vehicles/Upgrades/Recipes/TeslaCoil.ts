@@ -13,7 +13,7 @@ export class TeslaCoil extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I01Q");
   public readonly merchantItemTypeId = FourCC("I01R");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I00Q")];
+  public readonly recipe: number[] = [FourCC("I00Q")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly teslaCoilUnitTypeId: number = FourCC("n009");

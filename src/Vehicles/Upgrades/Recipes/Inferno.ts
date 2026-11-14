@@ -16,7 +16,7 @@ export class Inferno extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I06U");
   public readonly merchantItemTypeId = FourCC("I06V");
-  public readonly recipe: number[] = [FourCC("I00V"), FourCC("I05C")];
+  public readonly recipe: number[] = [FourCC("I00V")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

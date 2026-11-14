@@ -9,7 +9,7 @@ export class TrojanMine extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I02D");
   public readonly merchantItemTypeId = FourCC("I02C");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I003")];
 
   private readonly timers = new Map<number, Timer>();
   private trojanMineTrigger: Trigger;

@@ -27,7 +27,7 @@ export class Riptide extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I06E");
   public readonly merchantItemTypeId = FourCC("I06F");
-  public readonly recipe: number[] = [FourCC("I00M"), FourCC("I05C")];
+  public readonly recipe: number[] = [FourCC("I00M")];
 
   private readonly tides = new Map<number, Tide>();
   private readonly elementalUnitId: number = FourCC("h002");
