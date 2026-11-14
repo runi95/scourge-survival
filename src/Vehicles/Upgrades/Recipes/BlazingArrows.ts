@@ -66,7 +66,7 @@ export class BlazingArrows extends WeaponUpgradeRecipe {
               if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
               vehicle.unit.damageTarget(
                 u.handle,
-                25,
+                35,
                 false,
                 false,
                 ATTACK_TYPE_NORMAL,

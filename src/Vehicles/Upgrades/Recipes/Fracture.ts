@@ -12,7 +12,7 @@ const MULT = Math.PI / 180;
 // 40 degrees to either side, 3 times: cracks spreading out like in a frozen
 // lake. Every enemy ground unit a crack runs through is tossed and chilled
 export class Fracture extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I0B8");
   public readonly merchantItemTypeId = FourCC("I0B9");
   public readonly recipe: number[] = [FourCC("I05M"), FourCC("I001")];

@@ -8,17 +8,17 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// Every 5 seconds a rocket on a vine, tied to the tree nearest the enemy unit
-// within 800 of the hero with the most enemies within 250 of it (within 1600
-// of that enemy; without a tree there is no maypole). The rocket flies out
-// from the tree and whirls around it for 3 s, the vine as long as the tree
-// is from that enemy: 3 turns up to 400, 2 up to 800, 1 beyond, the last one
-// ending on that enemy. Every enemy unit within 110 of the rocket takes 60
-// (at most once a turn) and is wrapped in the vine. Then every wrapped enemy
-// ground unit takes 130 and is rooted (A046, Entangling Roots: 2.5 s, 50 a
-// second)
+// Every 10 seconds a rocket on a vine, tied to the tree nearest the enemy
+// unit within 800 of the hero with the most enemies within 250 of it, or
+// nearest the hero when no enemy is that close (within 1600 of that spot;
+// without a tree there is no maypole). The rocket flies out from the tree and
+// whirls around it for 6 s, the vine as long as the tree is from that spot:
+// 6 turns up to 400, 4 up to 800, 2 beyond, the last one ending on that spot.
+// Every enemy unit within 110 of the rocket takes 60 (at most once a turn)
+// and is wrapped in the vine. Then every wrapped enemy ground unit takes 130
+// and is rooted (A046, Entangling Roots: 2.5 s, 50 a second)
 export class Maypole extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0DO");
   public readonly merchantItemTypeId = FourCC("I0DP");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05P")];
@@ -52,9 +52,9 @@ export class Maypole extends WeaponUpgradeRecipe {
         enemies.push(u);
       });
       grp.destroy();
-      if (enemies.length === 0) return;
 
-      let anchor = enemies[0];
+      // Without enemies close by it whirls around the hero instead
+      let anchor = hero;
       let most = 0;
       for (const u of enemies) {
         let around = 0;
@@ -130,7 +130,7 @@ export class Maypole extends WeaponUpgradeRecipe {
       150,
       Math.sqrt((ax - tx) * (ax - tx) + (ay - ty) * (ay - ty)),
     );
-    const turns = length <= 400 ? 3 : length <= 800 ? 2 : 1;
+    const turns = length <= 400 ? 6 : length <= 800 ? 4 : 2;
     // Its last turn ends on the anchor
     const end = Atan2(ay - ty, ax - tx) / MULT;
     const pole = Effect.create(
@@ -154,10 +154,10 @@ export class Maypole extends WeaponUpgradeRecipe {
     const t = TimerUtils.newTimer();
     t.start(0.03, true, () => {
       step++;
-      const f = step / 100;
+      const f = step / 200;
       const degrees = end - 360 * turns * (1 - f);
-      // Out from the tree over the first fifth of its flight
-      const radius = length * Math.min(1, f * 5);
+      // Out from the tree over the first tenth of its flight
+      const radius = length * Math.min(1, f * 10);
       const x = tx + radius * Math.cos(degrees * MULT);
       const y = ty + radius * Math.sin(degrees * MULT);
       rocket.x = x;
@@ -191,7 +191,7 @@ export class Maypole extends WeaponUpgradeRecipe {
         );
       });
       grp.destroy();
-      if (step < 100) return;
+      if (step < 200) return;
 
       TimerUtils.releaseTimer(t);
       DestroyLightning(vine);

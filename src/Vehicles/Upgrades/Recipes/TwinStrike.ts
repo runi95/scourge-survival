@@ -15,7 +15,9 @@ export class TwinStrike extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
-  private readonly abilityId: number = FourCC("A047");
+  private readonly abilityId: number = FourCC("A01D");
+  // Every Shadow Strike ability (all AEsh based) applies this buff.
+  private readonly poisonBuffId: number = FourCC("BEsh");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -30,7 +32,11 @@ export class TwinStrike extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const enemies: Unit[] = [];
+      // Enemies already poisoned by any Shadow Strike weapon are only struck
+      // when there are not enough unpoisoned ones, since a new strike would
+      // just restart their poison.
+      const unpoisoned: Unit[] = [];
+      const poisoned: Unit[] = [];
       const grp = Group.fromRange(700, vehicle.unit.point);
       grp.for((u) => {
         if (!u.isAlive()) return;
@@ -38,18 +44,21 @@ export class TwinStrike extends WeaponUpgradeRecipe {
         if (!u.isEnemy(owner)) return;
         if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
 
-        enemies.push(u);
+        if (u.getAbilityLevel(this.poisonBuffId) > 0) poisoned.push(u);
+        else unpoisoned.push(u);
       });
       grp.destroy();
 
-      if (enemies.length === 0) return;
-
       const hx = vehicle.unit.x;
       const hy = vehicle.unit.y;
-      for (let i = 0; i < 2 && enemies.length > 0; i++) {
-        const index = RandomNumberGenerator.random(0, enemies.length - 1);
-        const target = enemies[index];
-        enemies.splice(index, 1);
+      for (let i = 0; i < 2; i++) {
+        const pool = unpoisoned.length > 0 ? unpoisoned : poisoned;
+        if (pool.length === 0) break;
+
+        const index = RandomNumberGenerator.random(0, pool.length - 1);
+        const target = pool[index];
+        pool[index] = pool[pool.length - 1];
+        pool.pop();
         {
           const dummy = Unit.create(owner, this.dummyUnitId, hx, hy);
           dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 11);

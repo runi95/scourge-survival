@@ -11035,10 +11035,10 @@ Purchase Dragnet
 STRING 2373
 // Items: I081 (Dragnet), Ubertip (Tooltip - Extended)
 {
-A slow weapon that works in 12 second rounds. After 10 seconds nets are thrown over every enemy unit close to your hero, hurting them and holding them in place. 2 seconds later, with the catch still held, your hero fires 12 shockwaves in all directions.
+A slow weapon that works in 12 second rounds. After 10 seconds nets are thrown over every enemy unit close to your hero, hurting and stunning them. 2 seconds later, with the catch still held, your hero fires 12 shockwaves in all directions.
 
 Damage: |cffffcc0060|r (net), |cffffcc0080|r (each shockwave)
-Net duration: |cffffcc003s|r
+Stun duration: |cffffcc003s|r
 Area of effect: |cffffcc00400|r (nets)
 Shockwave distance: |cffffcc00800|r
 Cooldown: |cffffcc0012s|r
@@ -11049,10 +11049,10 @@ Damage type: |cffffcc00spell|r
 STRING 2374
 // Items: I081 (Dragnet), Description (Description)
 {
-A slow weapon that works in 12 second rounds. After 10 seconds nets are thrown over every enemy unit close to your hero, hurting them and holding them in place. 2 seconds later, with the catch still held, your hero fires 12 shockwaves in all directions.
+A slow weapon that works in 12 second rounds. After 10 seconds nets are thrown over every enemy unit close to your hero, hurting and stunning them. 2 seconds later, with the catch still held, your hero fires 12 shockwaves in all directions.
 
 Damage: |cffffcc0060|r (net), |cffffcc0080|r (each shockwave)
-Net duration: |cffffcc003s|r
+Stun duration: |cffffcc003s|r
 Area of effect: |cffffcc00400|r (nets)
 Shockwave distance: |cffffcc00800|r
 Cooldown: |cffffcc0012s|r
@@ -17599,12 +17599,13 @@ Purchase Maypole
 STRING 3213
 // Items: I0DP (Maypole), Ubertip (Tooltip - Extended)
 {
-Every 5 seconds a goblin rocket on a vine is tied to the tree nearest the largest group of enemy units within range. The rocket flies out from the tree and whirls around it through that group, striking every enemy unit it passes and wrapping it in the vine: 3 turns around a tree close by, 1 around one far away. Then every enemy ground unit it wrapped is tangled up: hurt, rooted in place and hurt every second.
+Every 10 seconds a goblin rocket on a vine is tied to the tree nearest the largest group of enemy units within range, or nearest the hero when there are none. The rocket flies out from the tree and whirls around it for 6 seconds, striking every enemy unit it passes and wrapping it in the vine: 6 turns around a tree close by, 2 around one far away. Then every enemy ground unit it wrapped is tangled up: hurt, rooted in place and hurt every second.
 
 Damage: |cffffcc0060|r (rocket, every turn), |cffffcc00130|r + |cffffcc0050|r per second (tangled)
+Whirl duration: |cffffcc006s|r
 Root duration: |cffffcc002.5s|r
-Cooldown: |cffffcc005s|r
-Range: |cffffcc00800|r, a tree within |cffffcc001600|r of the enemies
+Cooldown: |cffffcc0010s|r
+Range: |cffffcc00800|r, a tree within |cffffcc001600|r of the enemies (or the hero)
 Targets: |cffffcc00air & ground|r (rocket), |cffffcc00ground only!|r (tangle)
 Damage type: |cffffcc00spell|r
 }
@@ -17612,12 +17613,13 @@ Damage type: |cffffcc00spell|r
 STRING 3214
 // Items: I0DP (Maypole), Description (Description)
 {
-Every 5 seconds a goblin rocket on a vine is tied to the tree nearest the largest group of enemy units within range. The rocket flies out from the tree and whirls around it through that group, striking every enemy unit it passes and wrapping it in the vine: 3 turns around a tree close by, 1 around one far away. Then every enemy ground unit it wrapped is tangled up: hurt, rooted in place and hurt every second.
+Every 10 seconds a goblin rocket on a vine is tied to the tree nearest the largest group of enemy units within range, or nearest the hero when there are none. The rocket flies out from the tree and whirls around it for 6 seconds, striking every enemy unit it passes and wrapping it in the vine: 6 turns around a tree close by, 2 around one far away. Then every enemy ground unit it wrapped is tangled up: hurt, rooted in place and hurt every second.
 
 Damage: |cffffcc0060|r (rocket, every turn), |cffffcc00130|r + |cffffcc0050|r per second (tangled)
+Whirl duration: |cffffcc006s|r
 Root duration: |cffffcc002.5s|r
-Cooldown: |cffffcc005s|r
-Range: |cffffcc00800|r, a tree within |cffffcc001600|r of the enemies
+Cooldown: |cffffcc0010s|r
+Range: |cffffcc00800|r, a tree within |cffffcc001600|r of the enemies (or the hero)
 Targets: |cffffcc00air & ground|r (rocket), |cffffcc00ground only!|r (tangle)
 Damage type: |cffffcc00spell|r
 }
@@ -19780,12 +19782,6 @@ STRING 3568
 Haunting Spirit
 }
 
-STRING 3569
-// Abilities: A053 (Mountain Giant Taunt), Name (Name)
-{
-Mountain Giant Taunt
-}
-
 STRING 3570
 // Items: I0C9 (Mountain Giant), Name (Name)
 {
@@ -20224,12 +20220,6 @@ STRING 3662
 Lesser Water Elemental
 }
 
-STRING 3663
-// Abilities: A05Z (Dragnet Shockwave), Name (Name)
-{
-Dragnet Shockwave
-}
-
 STRING 3664
 // Units: o00C (Hellhound), Name (Name)
 {
@@ -20282,5 +20272,23 @@ STRING 3672
 // Abilities: A063 (Black Arrow (Dark Minion)), Name (Name)
 {
 Black Arrow (Dark Minion)
+}
+
+STRING 3673
+// Abilities: A01D (Shadow Strike), Name (Name)
+{
+Shadow Strike
+}
+
+STRING 3674
+// Abilities: A01D (Shadow Strike), EditorSuffix (Editor Suffix)
+{
+(Twin Strike)
+}
+
+STRING 3675
+// Abilities: A05Z (Shockwave), EditorSuffix (Editor Suffix)
+{
+(Dragnet)
 }
 
