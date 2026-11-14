@@ -14,7 +14,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0AI");
   public readonly merchantItemTypeId = FourCC("I0AJ");
-  public readonly recipe: number[] = [FourCC("I05M"), FourCC("I041")];
+  public readonly recipe: number[] = [FourCC("I041")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

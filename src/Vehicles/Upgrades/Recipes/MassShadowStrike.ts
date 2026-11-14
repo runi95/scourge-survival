@@ -13,7 +13,7 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0EU");
   public readonly merchantItemTypeId = FourCC("I0EV");
-  public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I05Q")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

@@ -20,7 +20,7 @@ export class Chimaera extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0DW");
   public readonly merchantItemTypeId = FourCC("I0DX");
-  public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05Q")];
+  public readonly recipe: number[] = [FourCC("I05Q")];
 
   private readonly beasts = new Map<number, Beast>();
   private readonly chimaeraUnitId: number = FourCC("e009");

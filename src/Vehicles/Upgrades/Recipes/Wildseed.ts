@@ -21,7 +21,7 @@ export class Wildseed extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0DS");
   public readonly merchantItemTypeId = FourCC("I0DT");
-  public readonly recipe: number[] = [FourCC("I05N"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I003")];
 
   private readonly placeTimers = new Map<number, Timer>();
   private readonly growTimers = new Map<number, Timer>();

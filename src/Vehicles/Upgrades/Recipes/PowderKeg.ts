@@ -16,7 +16,7 @@ export class PowderKeg extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0DU");
   public readonly merchantItemTypeId = FourCC("I0DV");
-  public readonly recipe: number[] = [FourCC("I04P"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I003"), FourCC("I05D")];
 
   private readonly timers = new Map<number, Timer[]>();
   private readonly itemKegs = new Map<number, Unit[]>();

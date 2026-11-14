@@ -12,7 +12,7 @@ export class GhoulPit extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0BC");
   public readonly merchantItemTypeId = FourCC("I0BD");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05K")];
+  public readonly recipe: number[] = [FourCC("I05K")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u023");

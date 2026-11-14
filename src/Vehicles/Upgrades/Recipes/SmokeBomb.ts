@@ -27,7 +27,7 @@ export class SmokeBomb extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I0E4");
   public readonly merchantItemTypeId = FourCC("I0E5");
-  public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I05Q")];
 
   private readonly timers = new Map<number, Timer[]>();
   private readonly itemClouds = new Map<number, Cloud[]>();

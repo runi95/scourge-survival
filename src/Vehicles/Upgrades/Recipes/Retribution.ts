@@ -26,7 +26,7 @@ export class Retribution extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0C4");
   public readonly merchantItemTypeId = FourCC("I0C5");
-  public readonly recipe: number[] = [FourCC("I02K"), FourCC("I05L")];
+  public readonly recipe: number[] = [FourCC("I05L")];
 
   private readonly wraths = new Map<number, Wrath>();
   private readonly dummyUnitId: number = FourCC("u000");

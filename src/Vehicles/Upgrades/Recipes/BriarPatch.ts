@@ -16,7 +16,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0EC");
   public readonly merchantItemTypeId = FourCC("I0ED");
-  public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05P")];
+  public readonly recipe: number[] = [FourCC("I05P")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

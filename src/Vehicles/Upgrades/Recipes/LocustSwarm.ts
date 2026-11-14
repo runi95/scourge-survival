@@ -9,7 +9,7 @@ export class LocustSwarm extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I01Y");
   public readonly merchantItemTypeId = FourCC("I01Z");
-  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I001")];
+  public readonly recipe: number[] = [FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitTypeId: number = FourCC("u000");

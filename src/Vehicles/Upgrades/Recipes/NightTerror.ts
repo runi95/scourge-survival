@@ -11,7 +11,7 @@ export class NightTerror extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I09U");
   public readonly merchantItemTypeId = FourCC("I09V");
-  public readonly recipe: number[] = [FourCC("I05J"), FourCC("I05L")];
+  public readonly recipe: number[] = [FourCC("I05L")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

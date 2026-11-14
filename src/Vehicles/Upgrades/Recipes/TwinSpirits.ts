@@ -26,7 +26,7 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I09C");
   public readonly merchantItemTypeId = FourCC("I09D");
-  public readonly recipe: number[] = [FourCC("I05I")];
+  public readonly recipe: number[] = [FourCC("I05I"), FourCC("I05I")];
 
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitTypeId: number = FourCC("o00D");

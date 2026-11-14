@@ -15,7 +15,7 @@ export class DeathRay extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0BQ");
   public readonly merchantItemTypeId = FourCC("I0BR");
-  public readonly recipe: number[] = [FourCC("I05J"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

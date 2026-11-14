@@ -16,7 +16,7 @@ export class Landslide extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I08E");
   public readonly merchantItemTypeId = FourCC("I08F");
-  public readonly recipe: number[] = [FourCC("I05H")];
+  public readonly recipe: number[] = [FourCC("I05H"), FourCC("I05H")];
 
   private readonly timers = new Map<number, Timer>();
 

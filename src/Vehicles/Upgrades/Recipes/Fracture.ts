@@ -15,7 +15,7 @@ export class Fracture extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I0B8");
   public readonly merchantItemTypeId = FourCC("I0B9");
-  public readonly recipe: number[] = [FourCC("I05M"), FourCC("I001")];
+  public readonly recipe: number[] = [FourCC("I001")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

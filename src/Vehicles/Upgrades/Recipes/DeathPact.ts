@@ -18,7 +18,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0BE");
   public readonly merchantItemTypeId = FourCC("I0BF");
-  public readonly recipe: number[] = [FourCC("I05K"), FourCC("I04O")];
+  public readonly recipe: number[] = [FourCC("I05K")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemSkeletons = new Map<

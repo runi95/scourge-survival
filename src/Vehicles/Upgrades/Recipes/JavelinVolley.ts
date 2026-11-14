@@ -10,7 +10,7 @@ export class JavelinVolley extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I03L");
   public readonly merchantItemTypeId = FourCC("I03M");
-  public readonly recipe: number[] = [FourCC("I02M")];
+  public readonly recipe: number[] = [FourCC("I02M"), FourCC("I02M")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u013");

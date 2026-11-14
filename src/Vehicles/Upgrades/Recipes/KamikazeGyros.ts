@@ -10,7 +10,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I02R");
   public readonly merchantItemTypeId = FourCC("I02S");
-  public readonly recipe: number[] = [FourCC("I006"), FourCC("I000")];
+  public readonly recipe: number[] = [FourCC("I006"), FourCC("I006")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly flyingMachineUnitTypeId: number = FourCC("h000");

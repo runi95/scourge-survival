@@ -27,7 +27,7 @@ export class Kettledrums extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I07E");
   public readonly merchantItemTypeId = FourCC("I07F");
-  public readonly recipe: number[] = [FourCC("I003"), FourCC("I05C")];
+  public readonly recipe: number[] = [FourCC("I003")];
 
   private readonly bands = new Map<number, Band>();
   private readonly drumUnitId: number = FourCC("n017");

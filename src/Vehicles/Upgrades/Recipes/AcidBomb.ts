@@ -14,7 +14,7 @@ export class AcidBomb extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0DI");
   public readonly merchantItemTypeId = FourCC("I0DJ");
-  public readonly recipe: number[] = [FourCC("I05O"), FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I00N")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

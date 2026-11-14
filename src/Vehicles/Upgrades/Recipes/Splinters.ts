@@ -15,7 +15,7 @@ export class Splinters extends WeaponUpgradeRecipe {
   public readonly cooldown = 20;
   public readonly itemTypeId = FourCC("I0EE");
   public readonly merchantItemTypeId = FourCC("I0EF");
-  public readonly recipe: number[] = [FourCC("I05N"), FourCC("I05R")];
+  public readonly recipe: number[] = [FourCC("I05R"), FourCC("I05R")];
 
   private readonly timers = new Map<number, Timer>();
   // The players holding one, by item

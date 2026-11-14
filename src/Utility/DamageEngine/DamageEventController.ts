@@ -16,19 +16,13 @@ import { ScattergunDamageEvent } from "./DamageEvents/ScattergunDamageEvent";
 import { ScourgeBoneChimesDamageEvent } from "./DamageEvents/ScourgeBoneChimesDamageEvent";
 import { StrengthInNumbersDamageEvent } from "./DamageEvents/StrengthInNumbersDamageEvent";
 import { ThornsDamageEvent } from "./DamageEvents/ThornsDamageEvent";
-import { ThunderSpearsDamageEvent } from "./DamageEvents/ThunderSpearsDamageEvent";
 import { WarDrumsDamageEvent } from "./DamageEvents/WarDrumsDamageEvent";
 import { ElunesVeilDamageEvent } from "./DamageEvents/ElunesVeilDamageEvent";
 import { IronhideDamageEvent } from "./DamageEvents/IronhideDamageEvent";
-import { BlackIceDamageEvent } from "./DamageEvents/BlackIceDamageEvent";
 import { RavenousWyrmDamageEvent } from "./DamageEvents/RavenousWyrmDamageEvent";
-import { ClingingSwarmDamageEvent } from "./DamageEvents/ClingingSwarmDamageEvent";
 import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
-import { ForwardOutpostDamageEvent } from "./DamageEvents/ForwardOutpostDamageEvent";
 import { BoobyTrapDamageEvent } from "./DamageEvents/BoobyTrapDamageEvent";
 import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
-import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEvent";
-import { DischargeDamageEvent } from "./DamageEvents/DischargeDamageEvent";
 import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
@@ -121,10 +115,6 @@ export class DamageEventController {
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(
-      new BlackIceDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new IncinerateDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
@@ -151,15 +141,7 @@ export class DamageEventController {
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(
-      new ThunderSpearsDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new RavenousWyrmDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
-      new ClingingSwarmDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(
@@ -167,19 +149,7 @@ export class DamageEventController {
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(
-      new ForwardOutpostDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new BoobyTrapDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
-      new BallLightningDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
-      new DischargeDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(

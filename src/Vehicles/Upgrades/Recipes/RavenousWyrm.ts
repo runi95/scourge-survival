@@ -12,7 +12,7 @@ export class RavenousWyrm extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0B0");
   public readonly merchantItemTypeId = FourCC("I0B1");
-  public readonly recipe: number[] = [FourCC("I05M"), FourCC("I04O")];
+  public readonly recipe: number[] = [FourCC("I05M")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemWyrms = new Map<number, Unit>();

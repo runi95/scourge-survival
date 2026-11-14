@@ -12,7 +12,7 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I04G");
   public readonly merchantItemTypeId = FourCC("I04H");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I00X")];
+  public readonly recipe: number[] = [FourCC("I00X")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemIterations = new Map<number, number>();

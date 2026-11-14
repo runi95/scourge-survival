@@ -15,7 +15,7 @@ export class BitterCold extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.5;
   public readonly itemTypeId = FourCC("I0B2");
   public readonly merchantItemTypeId = FourCC("I0B3");
-  public readonly recipe: number[] = [FourCC("I04O"), FourCC("I041")];
+  public readonly recipe: number[] = [FourCC("I041")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

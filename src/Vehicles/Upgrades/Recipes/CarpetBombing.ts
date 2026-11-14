@@ -19,7 +19,7 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
   public readonly cooldown = 14;
   public readonly itemTypeId = FourCC("I02X");
   public readonly merchantItemTypeId = FourCC("I02Y");
-  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05D")];
+  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05C")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly flyingMachineUnitTypeId: number = FourCC("h000");

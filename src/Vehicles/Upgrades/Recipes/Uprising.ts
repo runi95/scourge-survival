@@ -23,7 +23,7 @@ export class Uprising extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0A4");
   public readonly merchantItemTypeId = FourCC("I0A5");
-  public readonly recipe: number[] = [FourCC("I05K"), FourCC("I001")];
+  public readonly recipe: number[] = [FourCC("I05K"), FourCC("I00O")];
 
   private readonly graves = new Map<number, Grave>();
   private readonly skeletonUnitTypeId: number = FourCC("u02T");

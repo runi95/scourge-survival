@@ -13,7 +13,7 @@ export class FrostArmor extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0B4");
   public readonly merchantItemTypeId = FourCC("I0B5");
-  public readonly recipe: number[] = [FourCC("I05K"), FourCC("I041")];
+  public readonly recipe: number[] = [FourCC("I041")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemSkeletons = new Map<number, Unit[]>();

@@ -11,7 +11,7 @@ export class Watchers extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0D4");
   public readonly merchantItemTypeId = FourCC("I0D5");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05Q")];
+  public readonly recipe: number[] = [FourCC("I05Q")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

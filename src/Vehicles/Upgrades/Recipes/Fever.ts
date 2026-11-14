@@ -18,7 +18,7 @@ export class Fever extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0DY");
   public readonly merchantItemTypeId = FourCC("I0DZ");
-  public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I005")];
+  public readonly recipe: number[] = [FourCC("I005")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly flames = new Map<number, Effect>();

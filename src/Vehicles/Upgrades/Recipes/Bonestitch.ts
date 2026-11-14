@@ -12,7 +12,7 @@ export class Bonestitch extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0BS");
   public readonly merchantItemTypeId = FourCC("I0BT");
-  public readonly recipe: number[] = [FourCC("I05J"), FourCC("I001")];
+  public readonly recipe: number[] = [FourCC("I001")];
 
   private readonly timers = new Map<number, Timer[]>();
   private readonly boltUnitTypeId: number = FourCC("u02I");

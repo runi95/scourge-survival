@@ -30,7 +30,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I056");
   public readonly merchantItemTypeId = FourCC("I057");
-  public readonly recipe: number[] = [FourCC("I00O"), FourCC("I005")];
+  public readonly recipe: number[] = [FourCC("I005"), FourCC("I05P")];
 
   private readonly pits = new Map<number, Pit>();
   // The flame of each lit stage: the same fire in red (ours), orange and blue

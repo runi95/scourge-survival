@@ -16,7 +16,7 @@ export class ImpalingRing extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0A6");
   public readonly merchantItemTypeId = FourCC("I0A7");
-  public readonly recipe: number[] = [FourCC("I001"), FourCC("I05L")];
+  public readonly recipe: number[] = [FourCC("I001")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

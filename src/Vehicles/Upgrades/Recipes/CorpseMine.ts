@@ -13,7 +13,7 @@ export class CorpseMine extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0A8");
   public readonly merchantItemTypeId = FourCC("I0A9");
-  public readonly recipe: number[] = [FourCC("I05K"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I003")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u01A");

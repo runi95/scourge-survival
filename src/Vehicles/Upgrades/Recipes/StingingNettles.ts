@@ -26,7 +26,7 @@ export class StingingNettles extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0E8");
   public readonly merchantItemTypeId = FourCC("I0E9");
-  public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I05P")];
+  public readonly recipe: number[] = [FourCC("I05P")];
 
   private readonly patches = new Map<number, Patch>();
 

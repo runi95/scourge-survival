@@ -26,7 +26,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0D6");
   public readonly merchantItemTypeId = FourCC("I0D7");
-  public readonly recipe: number[] = [FourCC("I05R"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I05R")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly fields = new Map<number, Field[]>();

@@ -15,7 +15,7 @@ export class StoppingPower extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I070");
   public readonly merchantItemTypeId = FourCC("I071");
-  public readonly recipe: number[] = [FourCC("I00Y"), FourCC("I05D")];
+  public readonly recipe: number[] = [FourCC("I05D")];
 
   private readonly timers = new Map<number, Timer>();
 

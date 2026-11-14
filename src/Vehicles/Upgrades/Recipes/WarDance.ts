@@ -17,7 +17,7 @@ export class WarDance extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I08Y");
   public readonly merchantItemTypeId = FourCC("I08Z");
-  public readonly recipe: number[] = [FourCC("I05H"), FourCC("I05I")];
+  public readonly recipe: number[] = [FourCC("I05I")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly wolfUnitId: number = FourCC("o004");

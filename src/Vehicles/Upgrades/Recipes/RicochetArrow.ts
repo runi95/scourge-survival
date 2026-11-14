@@ -12,7 +12,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I0CU");
   public readonly merchantItemTypeId = FourCC("I0CV");
-  public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05R")];
+  public readonly recipe: number[] = [FourCC("I04P")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
