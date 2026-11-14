@@ -17177,67 +17177,67 @@ Returning Blades
 }
 
 STRING 3158
-// Items: I0DC (Hurricane), Tip (Tooltip - Basic)
+// Items: I0DC (Gathering Storm), Tip (Tooltip - Basic)
 {
-Purchase Hurricane
+Purchase Gathering Storm
 }
 
 STRING 3159
-// Items: I0DC (Hurricane), Description (Description)
+// Items: I0DC (Gathering Storm), Description (Description)
 {
-A hurricane that has torn up 3 Treants drifts after the enemies, battering everything around it, and hurls its Treants at them one by one.
+A storm rides with your warband and grows with every unit fighting for you. Summons 2 Treants every 20 seconds.
 }
 
 STRING 3160
-// Items: I0DC (Hurricane), Ubertip (Tooltip - Extended)
+// Items: I0DC (Gathering Storm), Ubertip (Tooltip - Extended)
 {
-A hurricane that has torn up 3 Treants drifts after the enemies, battering everything around it, and hurls its Treants at them one by one.
+A storm rides with your warband and grows with every unit fighting for you. Summons 2 Treants every 20 seconds.
 }
 
 STRING 3161
-// Items: I0DC (Hurricane), Name (Name)
+// Items: I0DC (Gathering Storm), Name (Name)
 {
-Hurricane
+Gathering Storm
 }
 
 STRING 3162
-// Items: I0DD (Hurricane), Tip (Tooltip - Basic)
+// Items: I0DD (Gathering Storm), Tip (Tooltip - Basic)
 {
-Purchase Hurricane
+Purchase Gathering Storm
 }
 
 STRING 3163
-// Items: I0DD (Hurricane), Ubertip (Tooltip - Extended)
+// Items: I0DD (Gathering Storm), Ubertip (Tooltip - Extended)
 {
-Every 15 seconds a hurricane that has torn up 3 Treants forms on your hero and blows for 12 seconds. It drifts after the nearest enemy and batters every enemy unit around it. Every 3 seconds it hurls one of its Treants at a random enemy ground unit: the Treant crashes down, hurting and stunning every enemy ground unit around it, and fights on there for 12 seconds.
+Summons 2 Treants every 20 seconds that fight by your side for 15 seconds. A storm rides with your warband for as long as you hold this, drifting to the middle of your hero and every unit fighting for you. Every unit fighting for you feeds the storm: it grows wider and batters every enemy unit inside it harder.
 
-Damage: |cffffcc0060|r per second (hurricane), |cffffcc00150|r (crash), |cffffcc0041 - 43|r (Treant)
-Stun duration: |cffffcc001s|r
-Area of Effect: |cffffcc00300|r (hurricane), |cffffcc00200|r (crash)
-Treants: |cffffcc00300|r health, |cffffcc0012s|r
-Cooldown: |cffffcc0015s|r
-Targets: |cffffcc00air & ground|r (hurricane), |cffffcc00ground only!|r (Treants)
-Damage type: |cffffcc00spell|r (hurricane, crash), |cffffcc00normal|r (Treant)
+Damage: |cffffcc0030|r per second, |cffffcc00+8|r for every unit fighting for you (storm), |cffffcc0041 - 43|r (Treant)
+Area of effect: |cffffcc00225|r, |cffffcc00+25|r for every unit fighting for you
+Storm: grows with up to |cffffcc008|r units within |cffffcc001200|r of your hero
+Treants: |cffffcc00300|r health, |cffffcc0015s|r
+Cooldown: |cffffcc0020s|r (Treants)
+Targets: |cffffcc00air & ground|r (storm), |cffffcc00ground only!|r (Treants)
+Damage type: |cffffcc00spell|r (storm), |cffffcc00normal|r (Treant)
 }
 
 STRING 3164
-// Items: I0DD (Hurricane), Description (Description)
+// Items: I0DD (Gathering Storm), Description (Description)
 {
-Every 15 seconds a hurricane that has torn up 3 Treants forms on your hero and blows for 12 seconds. It drifts after the nearest enemy and batters every enemy unit around it. Every 3 seconds it hurls one of its Treants at a random enemy ground unit: the Treant crashes down, hurting and stunning every enemy ground unit around it, and fights on there for 12 seconds.
+Summons 2 Treants every 20 seconds that fight by your side for 15 seconds. A storm rides with your warband for as long as you hold this, drifting to the middle of your hero and every unit fighting for you. Every unit fighting for you feeds the storm: it grows wider and batters every enemy unit inside it harder.
 
-Damage: |cffffcc0060|r per second (hurricane), |cffffcc00150|r (crash), |cffffcc0041 - 43|r (Treant)
-Stun duration: |cffffcc001s|r
-Area of Effect: |cffffcc00300|r (hurricane), |cffffcc00200|r (crash)
-Treants: |cffffcc00300|r health, |cffffcc0012s|r
-Cooldown: |cffffcc0015s|r
-Targets: |cffffcc00air & ground|r (hurricane), |cffffcc00ground only!|r (Treants)
-Damage type: |cffffcc00spell|r (hurricane, crash), |cffffcc00normal|r (Treant)
+Damage: |cffffcc0030|r per second, |cffffcc00+8|r for every unit fighting for you (storm), |cffffcc0041 - 43|r (Treant)
+Area of effect: |cffffcc00225|r, |cffffcc00+25|r for every unit fighting for you
+Storm: grows with up to |cffffcc008|r units within |cffffcc001200|r of your hero
+Treants: |cffffcc00300|r health, |cffffcc0015s|r
+Cooldown: |cffffcc0020s|r (Treants)
+Targets: |cffffcc00air & ground|r (storm), |cffffcc00ground only!|r (Treants)
+Damage type: |cffffcc00spell|r (storm), |cffffcc00normal|r (Treant)
 }
 
 STRING 3165
-// Items: I0DD (Hurricane), Name (Name)
+// Items: I0DD (Gathering Storm), Name (Name)
 {
-Hurricane
+Gathering Storm
 }
 
 STRING 3166

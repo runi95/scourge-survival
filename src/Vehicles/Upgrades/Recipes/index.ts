@@ -213,7 +213,7 @@ export * from "./Watchers";
 export * from "./Caltrops";
 export * from "./Buzzsaw";
 export * from "./ReturningBlades";
-export * from "./Hurricane";
+export * from "./GatheringStorm";
 export * from "./Overgrowth";
 export * from "./Tripwires";
 export * from "./AcidBomb";

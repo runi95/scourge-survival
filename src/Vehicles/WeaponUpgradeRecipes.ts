@@ -218,7 +218,7 @@ export const weaponRecipes = [
   new Recipes.Caltrops(),
   new Recipes.Buzzsaw(),
   new Recipes.ReturningBlades(),
-  new Recipes.Hurricane(),
+  new Recipes.GatheringStorm(),
   new Recipes.Overgrowth(),
   new Recipes.Tripwires(),
   new Recipes.AcidBomb(),
