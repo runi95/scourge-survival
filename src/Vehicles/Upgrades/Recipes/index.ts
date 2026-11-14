@@ -131,7 +131,7 @@ export * from "./KillZone";
 export * from "./Counterweight";
 export * from "./ChainShot";
 export * from "./Discharge";
-export * from "./ThunderFangs";
+export * from "./Stormstalkers";
 export * from "./LiveWire";
 export * from "./SeismicStomp";
 export * from "./CallOfTheWild";

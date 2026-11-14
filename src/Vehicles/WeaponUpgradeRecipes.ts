@@ -136,7 +136,7 @@ export const weaponRecipes = [
   new Recipes.Counterweight(),
   new Recipes.ChainShot(),
   new Recipes.Discharge(),
-  new Recipes.ThunderFangs(),
+  new Recipes.Stormstalkers(),
   new Recipes.LiveWire(),
   new Recipes.SeismicStomp(),
   new Recipes.CallOfTheWild(),

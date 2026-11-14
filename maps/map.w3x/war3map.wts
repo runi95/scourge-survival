@@ -11889,67 +11889,67 @@ Discharge
 }
 
 STRING 2481
-// Items: I08S (Thunder Fangs), Tip (Tooltip - Basic)
+// Items: I08S (Stormstalkers), Tip (Tooltip - Basic)
 {
-Purchase Thunder Fangs
+Purchase Stormstalkers
 }
 
 STRING 2482
-// Items: I08S (Thunder Fangs), Description (Description)
+// Items: I08S (Stormstalkers), Description (Description)
 {
-Summons 2 storm-charged Spirit Wolves every 30 seconds. Every second bite of a wolf releases a chain lightning from the enemy it bit.
+Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy in a flash of chain lightning.
 }
 
 STRING 2483
-// Items: I08S (Thunder Fangs), Ubertip (Tooltip - Extended)
+// Items: I08S (Stormstalkers), Ubertip (Tooltip - Extended)
 {
-Summons 2 storm-charged Spirit Wolves every 30 seconds. Every second bite of a wolf releases a chain lightning from the enemy it bit.
+Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy in a flash of chain lightning.
 }
 
 STRING 2484
-// Items: I08S (Thunder Fangs), Name (Name)
+// Items: I08S (Stormstalkers), Name (Name)
 {
-Thunder Fangs
+Stormstalkers
 }
 
 STRING 2485
-// Items: I08T (Thunder Fangs), Tip (Tooltip - Basic)
+// Items: I08T (Stormstalkers), Tip (Tooltip - Basic)
 {
-Purchase Thunder Fangs
+Purchase Stormstalkers
 }
 
 STRING 2486
-// Items: I08T (Thunder Fangs), Ubertip (Tooltip - Extended)
+// Items: I08T (Stormstalkers), Ubertip (Tooltip - Extended)
 {
-Summons 2 storm-charged Spirit Wolves every 30 seconds that fight by your side, leaping at flying units too. Every second bite of a wolf releases a chain lightning from the enemy it bit, jumping on to the enemies around it.
+A storm-charged Spirit Wolf fights by your side for as long as you hold this, joined by a second one once it has lived 10 seconds. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it with a chain lightning that jumps on to the enemies around it.
 
-Damage: |cffffcc0046 - 47|r (bite), |cffffcc00125|r (chain lightning, |cffffcc00-15%|r per jump)
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Cooldown: |cffffcc0030s|r
-Health: |cffffcc00500|r
-Duration: |cffffcc0030s|r
+Damage: |cffffcc0046 - 47|r (bite), |cffffcc00125|r (chain lightning, |cffffcc004|r targets, |cffffcc00-15%|r per jump)
+Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
+Wolves: |cffffcc002|r, |cffffcc00500|r health, a new one |cffffcc0010s|r after the last one joined or fell
+Cooldown: |cffffcc002.5s|r (pounce)
+Range: |cffffcc00600|r (pounce)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00normal|r (bite), |cffffcc00spell|r (chain lightning)
 }
 
 STRING 2487
-// Items: I08T (Thunder Fangs), Description (Description)
+// Items: I08T (Stormstalkers), Description (Description)
 {
-Summons 2 storm-charged Spirit Wolves every 30 seconds that fight by your side, leaping at flying units too. Every second bite of a wolf releases a chain lightning from the enemy it bit, jumping on to the enemies around it.
+A storm-charged Spirit Wolf fights by your side for as long as you hold this, joined by a second one once it has lived 10 seconds. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it with a chain lightning that jumps on to the enemies around it.
 
-Damage: |cffffcc0046 - 47|r (bite), |cffffcc00125|r (chain lightning, |cffffcc00-15%|r per jump)
-Critical strike: |cffffcc0015% chance for x2 damage|r
-Cooldown: |cffffcc0030s|r
-Health: |cffffcc00500|r
-Duration: |cffffcc0030s|r
+Damage: |cffffcc0046 - 47|r (bite), |cffffcc00125|r (chain lightning, |cffffcc004|r targets, |cffffcc00-15%|r per jump)
+Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
+Wolves: |cffffcc002|r, |cffffcc00500|r health, a new one |cffffcc0010s|r after the last one joined or fell
+Cooldown: |cffffcc002.5s|r (pounce)
+Range: |cffffcc00600|r (pounce)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00normal|r (bite), |cffffcc00spell|r (chain lightning)
 }
 
 STRING 2488
-// Items: I08T (Thunder Fangs), Name (Name)
+// Items: I08T (Stormstalkers), Name (Name)
 {
-Thunder Fangs
+Stormstalkers
 }
 
 STRING 2489
