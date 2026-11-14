@@ -213,7 +213,7 @@ export const weaponRecipes = [
   new Recipes.Firestorm(),
   new Recipes.Firestreak(),
   new Recipes.BurningSap(),
-  new Recipes.Bandsaw(),
+  new Recipes.SawTrap(),
   new Recipes.Watchers(),
   new Recipes.Caltrops(),
   new Recipes.Buzzsaw(),

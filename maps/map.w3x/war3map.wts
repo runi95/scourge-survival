@@ -16863,65 +16863,63 @@ Burning Sap
 }
 
 STRING 3117
-// Items: I0D2 (Bandsaw), Tip (Tooltip - Basic)
+// Items: I0D2 (Saw Trap), Tip (Tooltip - Basic)
 {
-Purchase Bandsaw
+Purchase Saw Trap
 }
 
 STRING 3118
-// Items: I0D2 (Bandsaw), Description (Description)
+// Items: I0D2 (Saw Trap), Description (Description)
 {
-A belt of knives runs through your hero to a goblin factory set up behind the enemies, cutting everything it touches. Walk to swing it around.
+Goblins set a huge spinning saw blade into the ground under your hero. The longer an enemy stays in the saw, the harder it cuts.
 }
 
 STRING 3119
-// Items: I0D2 (Bandsaw), Ubertip (Tooltip - Extended)
+// Items: I0D2 (Saw Trap), Ubertip (Tooltip - Extended)
 {
-A belt of knives runs through your hero to a goblin factory set up behind the enemies, cutting everything it touches. Walk to swing it around.
+Goblins set a huge spinning saw blade into the ground under your hero. The longer an enemy stays in the saw, the harder it cuts.
 }
 
 STRING 3120
-// Items: I0D2 (Bandsaw), Name (Name)
+// Items: I0D2 (Saw Trap), Name (Name)
 {
-Bandsaw
+Saw Trap
 }
 
 STRING 3121
-// Items: I0D3 (Bandsaw), Tip (Tooltip - Basic)
+// Items: I0D3 (Saw Trap), Tip (Tooltip - Basic)
 {
-Purchase Bandsaw
+Purchase Saw Trap
 }
 
 STRING 3122
-// Items: I0D3 (Bandsaw), Ubertip (Tooltip - Extended)
+// Items: I0D3 (Saw Trap), Ubertip (Tooltip - Extended)
 {
-Every 20 seconds goblins set up a Pocket Factory behind the largest group of enemy units near your hero and string a belt of knives from it through your hero and on. The belt runs for as long as your hero stays within 1200 of the factory, cutting every enemy unit touching it four times a second. Walk around to swing it through the enemies.
+Goblins set a huge spinning saw blade into the ground under your hero, and roll it back to your hero every 30 seconds. Every enemy ground unit in the saw is cut four times a second, harder for every cut in a row it has taken. An enemy that steps out of the saw starts over.
 
-Damage: |cffffcc0030|r per cut
-Cooldown: |cffffcc0020s|r
-Area of effect: |cffffcc00150|r wide
-Targets: |cffffcc00air & ground|r
+Damage: |cffffcc002|r per cut, |cffffcc00+2|r for every cut in a row, up to |cffffcc0024|r from the |cffffcc0012th|r cut on
+Cooldown: |cffffcc0030s|r (rolling back)
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
-Health: |cffffcc00500|r (factory)
 }
 
 STRING 3123
-// Items: I0D3 (Bandsaw), Description (Description)
+// Items: I0D3 (Saw Trap), Description (Description)
 {
-Every 20 seconds goblins set up a Pocket Factory behind the largest group of enemy units near your hero and string a belt of knives from it through your hero and on. The belt runs for as long as your hero stays within 1200 of the factory, cutting every enemy unit touching it four times a second. Walk around to swing it through the enemies.
+Goblins set a huge spinning saw blade into the ground under your hero, and roll it back to your hero every 30 seconds. Every enemy ground unit in the saw is cut four times a second, harder for every cut in a row it has taken. An enemy that steps out of the saw starts over.
 
-Damage: |cffffcc0030|r per cut
-Cooldown: |cffffcc0020s|r
-Area of effect: |cffffcc00150|r wide
-Targets: |cffffcc00air & ground|r
+Damage: |cffffcc002|r per cut, |cffffcc00+2|r for every cut in a row, up to |cffffcc0024|r from the |cffffcc0012th|r cut on
+Cooldown: |cffffcc0030s|r (rolling back)
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
-Health: |cffffcc00500|r (factory)
 }
 
 STRING 3124
-// Items: I0D3 (Bandsaw), Name (Name)
+// Items: I0D3 (Saw Trap), Name (Name)
 {
-Bandsaw
+Saw Trap
 }
 
 STRING 3125
