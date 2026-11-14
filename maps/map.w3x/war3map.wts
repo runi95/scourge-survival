@@ -18195,67 +18195,63 @@ Bushwhack
 }
 
 STRING 3291
-// Items: I0E8 (Rootbound), Tip (Tooltip - Basic)
+// Items: I0E8 (Stinging Nettles), Tip (Tooltip - Basic)
 {
-Purchase Rootbound
+Purchase Stinging Nettles
 }
 
 STRING 3292
-// Items: I0E8 (Rootbound), Description (Description)
+// Items: I0E8 (Stinging Nettles), Description (Description)
 {
-Roots seize enemies after a dagger from the shadows, and join them underground: whatever hurts one of the rooted enemies hurts the others too.
+A ring of poisonous nettles springs up around your hero every 10 seconds. Enemies are stung for every step they take through it.
 }
 
 STRING 3293
-// Items: I0E8 (Rootbound), Ubertip (Tooltip - Extended)
+// Items: I0E8 (Stinging Nettles), Ubertip (Tooltip - Extended)
 {
-Roots seize enemies after a dagger from the shadows, and join them underground: whatever hurts one of the rooted enemies hurts the others too.
+A ring of poisonous nettles springs up around your hero every 10 seconds. Enemies are stung for every step they take through it.
 }
 
 STRING 3294
-// Items: I0E8 (Rootbound), Name (Name)
+// Items: I0E8 (Stinging Nettles), Name (Name)
 {
-Rootbound
+Stinging Nettles
 }
 
 STRING 3295
-// Items: I0E9 (Rootbound), Tip (Tooltip - Basic)
+// Items: I0E9 (Stinging Nettles), Tip (Tooltip - Basic)
 {
-Purchase Rootbound
+Purchase Stinging Nettles
 }
 
 STRING 3296
-// Items: I0E9 (Rootbound), Ubertip (Tooltip - Extended)
+// Items: I0E9 (Stinging Nettles), Ubertip (Tooltip - Extended)
 {
-Every 2 seconds a dagger from the shadows strikes a random enemy ground unit and roots seize it, holding it in place and hurting it every second. All the enemies held are joined by one root under the ground: whenever one of them is hurt, by any weapon, part of that damage goes to each of the others.
+Every 10 seconds a ring of poisonous nettles springs up around your hero, and the last one withers. Standing in the nettles does no harm, but every enemy ground unit walking through them is stung, harder the farther it walks.
 
-Damage: |cffffcc0075|r (dagger), |cffffcc0030|r per second (roots)
-Joined: |cffffcc0030%|r of the damage one takes goes to each of the others
-Root duration: |cffffcc006s|r (3 enemies at a time)
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00600|r
+Damage: |cffffcc00100|r for every |cffffcc00100|r walked
+Cooldown: |cffffcc0010s|r
+Area of effect: a ring |cffffcc00250 - 550|r from where your hero stood
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3297
-// Items: I0E9 (Rootbound), Description (Description)
+// Items: I0E9 (Stinging Nettles), Description (Description)
 {
-Every 2 seconds a dagger from the shadows strikes a random enemy ground unit and roots seize it, holding it in place and hurting it every second. All the enemies held are joined by one root under the ground: whenever one of them is hurt, by any weapon, part of that damage goes to each of the others.
+Every 10 seconds a ring of poisonous nettles springs up around your hero, and the last one withers. Standing in the nettles does no harm, but every enemy ground unit walking through them is stung, harder the farther it walks.
 
-Damage: |cffffcc0075|r (dagger), |cffffcc0030|r per second (roots)
-Joined: |cffffcc0030%|r of the damage one takes goes to each of the others
-Root duration: |cffffcc006s|r (3 enemies at a time)
-Cooldown: |cffffcc002s|r
-Range: |cffffcc00600|r
+Damage: |cffffcc00100|r for every |cffffcc00100|r walked
+Cooldown: |cffffcc0010s|r
+Area of effect: a ring |cffffcc00250 - 550|r from where your hero stood
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3298
-// Items: I0E9 (Rootbound), Name (Name)
+// Items: I0E9 (Stinging Nettles), Name (Name)
 {
-Rootbound
+Stinging Nettles
 }
 
 STRING 3299
@@ -20252,12 +20248,6 @@ STRING 3670
 // Abilities: A061 (Wind Walk Speed), Name (Name)
 {
 Wind Walk Speed
-}
-
-STRING 3671
-// Abilities: A062 (Rootbound), Name (Name)
-{
-Rootbound
 }
 
 STRING 3672
