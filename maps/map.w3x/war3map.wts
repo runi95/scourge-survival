@@ -16865,13 +16865,13 @@ Purchase Saw Trap
 STRING 3118
 // Items: I0D2 (Saw Trap), Description (Description)
 {
-Goblins set a huge spinning saw blade into the ground under your hero. The longer an enemy stays in the saw, the harder it cuts.
+Goblins set a huge spinning saw blade into the ground under your hero. The longer an enemy stays against the blade, the harder it cuts.
 }
 
 STRING 3119
 // Items: I0D2 (Saw Trap), Ubertip (Tooltip - Extended)
 {
-Goblins set a huge spinning saw blade into the ground under your hero. The longer an enemy stays in the saw, the harder it cuts.
+Goblins set a huge spinning saw blade into the ground under your hero. The longer an enemy stays against the blade, the harder it cuts.
 }
 
 STRING 3120
@@ -16889,11 +16889,11 @@ Purchase Saw Trap
 STRING 3122
 // Items: I0D3 (Saw Trap), Ubertip (Tooltip - Extended)
 {
-Goblins set a huge spinning saw blade into the ground under your hero, and roll it back to your hero every 30 seconds. Every enemy ground unit in the saw is cut four times a second, harder for every cut in a row it has taken. An enemy that steps out of the saw starts over.
+Goblins set a huge spinning saw blade into the ground under your hero, and move it under your hero again every 30 seconds. Every enemy ground unit touching the blade is cut four times a second, harder for every cut in a row it has taken. An enemy that steps away from the blade starts over.
 
 Damage: |cffffcc002|r per cut, |cffffcc00+2|r for every cut in a row, up to |cffffcc0024|r from the |cffffcc0012th|r cut on
-Cooldown: |cffffcc0030s|r (rolling back)
-Area of effect: |cffffcc00200|r
+Cooldown: |cffffcc0030s|r (moving)
+Area of effect: |cffffcc00480|r long (the blade)
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
 }
@@ -16901,11 +16901,11 @@ Damage type: |cffffcc00normal|r
 STRING 3123
 // Items: I0D3 (Saw Trap), Description (Description)
 {
-Goblins set a huge spinning saw blade into the ground under your hero, and roll it back to your hero every 30 seconds. Every enemy ground unit in the saw is cut four times a second, harder for every cut in a row it has taken. An enemy that steps out of the saw starts over.
+Goblins set a huge spinning saw blade into the ground under your hero, and move it under your hero again every 30 seconds. Every enemy ground unit touching the blade is cut four times a second, harder for every cut in a row it has taken. An enemy that steps away from the blade starts over.
 
 Damage: |cffffcc002|r per cut, |cffffcc00+2|r for every cut in a row, up to |cffffcc0024|r from the |cffffcc0012th|r cut on
-Cooldown: |cffffcc0030s|r (rolling back)
-Area of effect: |cffffcc00200|r
+Cooldown: |cffffcc0030s|r (moving)
+Area of effect: |cffffcc00480|r long (the blade)
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
 }
