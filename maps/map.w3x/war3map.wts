@@ -11689,37 +11689,37 @@ Kill Zone
 }
 
 STRING 2457
-// Items: I08M (Creeping Barrage), Tip (Tooltip - Basic)
+// Items: I08M (Demolisher Barrage), Tip (Tooltip - Basic)
 {
-Purchase Creeping Barrage
+Purchase Demolisher Barrage
 }
 
 STRING 2458
-// Items: I08M (Creeping Barrage), Description (Description)
+// Items: I08M (Demolisher Barrage), Description (Description)
 {
 While your hero holds its ground, the catapult shells a ring around it that creeps closer lap by lap.
 }
 
 STRING 2459
-// Items: I08M (Creeping Barrage), Ubertip (Tooltip - Extended)
+// Items: I08M (Demolisher Barrage), Ubertip (Tooltip - Extended)
 {
 While your hero holds its ground, the catapult shells a ring around it that creeps closer lap by lap.
 }
 
 STRING 2460
-// Items: I08M (Creeping Barrage), Name (Name)
+// Items: I08M (Demolisher Barrage), Name (Name)
 {
-Creeping Barrage
+Demolisher Barrage
 }
 
 STRING 2461
-// Items: I08N (Creeping Barrage), Tip (Tooltip - Basic)
+// Items: I08N (Demolisher Barrage), Tip (Tooltip - Basic)
 {
-Purchase Creeping Barrage
+Purchase Demolisher Barrage
 }
 
 STRING 2462
-// Items: I08N (Creeping Barrage), Ubertip (Tooltip - Extended)
+// Items: I08N (Demolisher Barrage), Ubertip (Tooltip - Extended)
 {
 Once your hero has stood still for a second, the catapult starts a barrage around it: flaming boulders come down on a ring around your hero one after another, crushing every enemy ground unit they land on. After every lap the ring creeps closer, until the boulders land right around your hero, and then it starts over far out. Moving stops the barrage and starts it over.
 
@@ -11732,7 +11732,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 2463
-// Items: I08N (Creeping Barrage), Description (Description)
+// Items: I08N (Demolisher Barrage), Description (Description)
 {
 Once your hero has stood still for a second, the catapult starts a barrage around it: flaming boulders come down on a ring around your hero one after another, crushing every enemy ground unit they land on. After every lap the ring creeps closer, until the boulders land right around your hero, and then it starts over far out. Moving stops the barrage and starts it over.
 
@@ -11745,9 +11745,9 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 2464
-// Items: I08N (Creeping Barrage), Name (Name)
+// Items: I08N (Demolisher Barrage), Name (Name)
 {
-Creeping Barrage
+Demolisher Barrage
 }
 
 STRING 2465
@@ -16953,7 +16953,7 @@ Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy uni
 
 Damage: |cffffcc00100|r (stab) + |cffffcc00100 + 30 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc004s|r (2 Watchers)
+Cooldown: |cffffcc004.5s|r (2 Watchers)
 Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -16966,7 +16966,7 @@ Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy uni
 
 Damage: |cffffcc00100|r (stab) + |cffffcc00100 + 30 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc004s|r (2 Watchers)
+Cooldown: |cffffcc004.5s|r (2 Watchers)
 Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -17803,13 +17803,13 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 3240
-// Items: I0DU (Powder Keg), Name (Name)
+// Units: n027 (Powder Keg), Name (Name)
 {
 Powder Keg
 }
 
 STRING 3241
-// Items: I0DV (Powder Keg), Name (Name)
+// Items: I0DU (Powder Keg), Name (Name)
 {
 Powder Keg
 }
@@ -18015,7 +18015,7 @@ A tornado hunts down the enemy with the most life and stays on it. The longer it
 }
 
 STRING 3269
-// Items: I0E2 (Death Spiral), Name (Name)
+// Units: n028 (Death Spiral), Name (Name)
 {
 Death Spiral
 }
@@ -18053,7 +18053,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 3273
-// Items: I0E3 (Death Spiral), Name (Name)
+// Items: I0E2 (Death Spiral), Name (Name)
 {
 Death Spiral
 }
@@ -18387,13 +18387,13 @@ Purchase Splinters
 STRING 3316
 // Items: I0EE (Splinters), Description (Description)
 {
-Every unit fighting for you bursts into a fan of splinters when it falls or its time runs out. Summons 2 Treants every 10 seconds.
+Every unit you summon bursts into a fan of splinters when it falls or its time runs out. Summons a Treant every 20 seconds.
 }
 
 STRING 3317
 // Items: I0EE (Splinters), Ubertip (Tooltip - Extended)
 {
-Every unit fighting for you bursts into a fan of splinters when it falls or its time runs out. Summons 2 Treants every 10 seconds.
+Every unit you summon bursts into a fan of splinters when it falls or its time runs out. Summons a Treant every 20 seconds.
 }
 
 STRING 3318
@@ -18411,26 +18411,26 @@ Purchase Splinters
 STRING 3320
 // Items: I0EF (Splinters), Ubertip (Tooltip - Extended)
 {
-Summons 2 Treants every 10 seconds that fight by your side for 10 seconds. Every unit fighting for you, Treant or not, bursts into a fan of razor-sharp splinters when it dies, whether it falls in battle or its time runs out, cutting every enemy unit around it.
+Summons a Treant every 20 seconds that fights by your side for 10 seconds. Every unit you summon, Treant or not, bursts into a fan of razor-sharp splinters when it dies, whether it falls in battle or its time runs out, cutting every enemy unit around it.
 
 Damage: |cffffcc00240|r (splinters), |cffffcc0041 - 43|r (Treant)
 Area of effect: |cffffcc00300|r
-Treants: |cffffcc00300|r health, |cffffcc0010s|r
-Cooldown: |cffffcc0010s|r (Treants)
-Targets: |cffffcc00air & ground|r (splinters), |cffffcc00ground only!|r (Treants)
+Treant: |cffffcc00300|r health, |cffffcc0010s|r
+Cooldown: |cffffcc0020s|r (Treant)
+Targets: |cffffcc00air & ground|r (splinters), |cffffcc00ground only!|r (Treant)
 Damage type: |cffffcc00spell|r (splinters), |cffffcc00normal|r (Treant)
 }
 
 STRING 3321
 // Items: I0EF (Splinters), Description (Description)
 {
-Summons 2 Treants every 10 seconds that fight by your side for 10 seconds. Every unit fighting for you, Treant or not, bursts into a fan of razor-sharp splinters when it dies, whether it falls in battle or its time runs out, cutting every enemy unit around it.
+Summons a Treant every 20 seconds that fights by your side for 10 seconds. Every unit you summon, Treant or not, bursts into a fan of razor-sharp splinters when it dies, whether it falls in battle or its time runs out, cutting every enemy unit around it.
 
 Damage: |cffffcc00240|r (splinters), |cffffcc0041 - 43|r (Treant)
 Area of effect: |cffffcc00300|r
-Treants: |cffffcc00300|r health, |cffffcc0010s|r
-Cooldown: |cffffcc0010s|r (Treants)
-Targets: |cffffcc00air & ground|r (splinters), |cffffcc00ground only!|r (Treants)
+Treant: |cffffcc00300|r health, |cffffcc0010s|r
+Cooldown: |cffffcc0020s|r (Treant)
+Targets: |cffffcc00air & ground|r (splinters), |cffffcc00ground only!|r (Treant)
 Damage type: |cffffcc00spell|r (splinters), |cffffcc00normal|r (Treant)
 }
 
@@ -18981,11 +18981,11 @@ Purchase Coup de Grace
 STRING 3394
 // Items: I0EX (Coup de Grace), Ubertip (Tooltip - Extended)
 {
-Throws quick poisoned spears at enemy units that aren't poisoned yet, slowing them. Every 2 seconds a poisoned dagger strikes the spear-poisoned enemy with the least of its life left. It hits for triple damage if that leaves the enemy below 40% of its life.
+Throws quick poisoned spears at enemy units that aren't poisoned yet, slowing them. Every 2.5 seconds a poisoned dagger strikes the spear-poisoned enemy with the least of its life left. It hits for triple damage if that leaves the enemy below 40% of its life.
 
 Damage: |cffffcc0015|r (spear), |cffffcc00100 + 30 every 3s for 9s|r (dagger), |cffffcc00+200|r (below 40%)
 Slow: |cffffcc00-25%|r movement speed for 2s (spear), |cffffcc00-50%|r for 9s (dagger)
-Cooldown: |cffffcc000.75s|r (spears), |cffffcc002s|r (dagger)
+Cooldown: |cffffcc000.75s|r (spears), |cffffcc002.5s|r (dagger)
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (dagger)
@@ -18994,11 +18994,11 @@ Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (dagger)
 STRING 3395
 // Items: I0EX (Coup de Grace), Description (Description)
 {
-Throws quick poisoned spears at enemy units that aren't poisoned yet, slowing them. Every 2 seconds a poisoned dagger strikes the spear-poisoned enemy with the least of its life left. It hits for triple damage if that leaves the enemy below 40% of its life.
+Throws quick poisoned spears at enemy units that aren't poisoned yet, slowing them. Every 2.5 seconds a poisoned dagger strikes the spear-poisoned enemy with the least of its life left. It hits for triple damage if that leaves the enemy below 40% of its life.
 
 Damage: |cffffcc0015|r (spear), |cffffcc00100 + 30 every 3s for 9s|r (dagger), |cffffcc00+200|r (below 40%)
 Slow: |cffffcc00-25%|r movement speed for 2s (spear), |cffffcc00-50%|r for 9s (dagger)
-Cooldown: |cffffcc000.75s|r (spears), |cffffcc002s|r (dagger)
+Cooldown: |cffffcc000.75s|r (spears), |cffffcc002.5s|r (dagger)
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (dagger)
@@ -20253,7 +20253,7 @@ Impaling Ring
 }
 
 STRING 3677
-// Units: n027 (Powder Keg), Name (Name)
+// Items: I0DV (Powder Keg), Name (Name)
 {
 Powder Keg
 }
@@ -20271,8 +20271,14 @@ Pitfall Poison
 }
 
 STRING 3680
-// Units: n028 (Death Spiral), Name (Name)
+// Items: I0E3 (Death Spiral), Name (Name)
 {
 Death Spiral
+}
+
+STRING 3681
+// Abilities: A066 (Pitfall Poison), EditorSuffix (Editor Suffix)
+{
+(Slow)
 }
 

@@ -133,7 +133,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
       dummy.issueTargetOrder(OrderId.Cripple, u);
       dummy.damageTarget(
         u.handle,
-        90,
+        45,
         false,
         false,
         ATTACK_TYPE_NORMAL,

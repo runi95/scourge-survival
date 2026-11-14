@@ -128,7 +128,7 @@ export * from "./Landslide";
 export * from "./Hellhounds";
 export * from "./Payload";
 export * from "./KillZone";
-export * from "./CreepingBarrage";
+export * from "./DemolisherBarrage";
 export * from "./ChainShot";
 export * from "./Discharge";
 export * from "./Stormstalkers";

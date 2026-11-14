@@ -26,7 +26,7 @@ interface Barrage {
 // then out at 750 again. A boulder lands 0.4 s after it is lobbed and crushes
 // every enemy ground unit within 175 for 80 (siege). Moving stops the
 // barrage and starts it over at 750
-export class CreepingBarrage extends WeaponUpgradeRecipe {
+export class DemolisherBarrage extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I08M");
   public readonly merchantItemTypeId = FourCC("I08N");

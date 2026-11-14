@@ -8,7 +8,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
 export class Watchers extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0D4");
   public readonly merchantItemTypeId = FourCC("I0D5");
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05Q")];

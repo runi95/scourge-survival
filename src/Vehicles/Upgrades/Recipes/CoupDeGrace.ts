@@ -14,7 +14,7 @@ interface Hunt {
 }
 
 export class CoupDeGrace extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I0EW");
   public readonly merchantItemTypeId = FourCC("I0EX");
   public readonly recipe: number[] = [FourCC("I05O"), FourCC("I05Q")];
