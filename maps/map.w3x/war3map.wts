@@ -16413,67 +16413,67 @@ Burning Treant
 }
 
 STRING 3060
-// Items: I0CO (Wood Chipper), Tip (Tooltip - Basic)
+// Items: I0CO (Grapplers), Tip (Tooltip - Basic)
 {
-Purchase Wood Chipper
+Purchase Grapplers
 }
 
 STRING 3061
-// Items: I0CO (Wood Chipper), Description (Description)
+// Items: I0CO (Grapplers), Description (Description)
 {
-Goblins set up a wood chipper next to your hero. Its vines drag enemies in one after another and feed them to the blades.
+Goblins set up a factory next to your hero that sends out Clockwork Goblins on vines. Each one swings onto an enemy, roots it in place and blows up in its arms.
 }
 
 STRING 3062
-// Items: I0CO (Wood Chipper), Ubertip (Tooltip - Extended)
+// Items: I0CO (Grapplers), Ubertip (Tooltip - Extended)
 {
-Goblins set up a wood chipper next to your hero. Its vines drag enemies in one after another and feed them to the blades.
+Goblins set up a factory next to your hero that sends out Clockwork Goblins on vines. Each one swings onto an enemy, roots it in place and blows up in its arms.
 }
 
 STRING 3063
-// Units: n026 (Wood Chipper), Name (Name)
+// Units: n026 (Grappler Factory), Name (Name)
 {
-Wood Chipper
+Grappler Factory
 }
 
 STRING 3064
-// Items: I0CP (Wood Chipper), Tip (Tooltip - Basic)
+// Items: I0CP (Grapplers), Tip (Tooltip - Basic)
 {
-Purchase Wood Chipper
+Purchase Grapplers
 }
 
 STRING 3065
-// Items: I0CP (Wood Chipper), Ubertip (Tooltip - Extended)
+// Items: I0CP (Grapplers), Ubertip (Tooltip - Extended)
 {
-Every 20 seconds goblins set up a wood chipper next to your hero, replacing the last one. Its 2 vines each seize the nearest enemy ground unit, drag it into the chipper and hold it under the blades for up to 3 seconds. Then it is thrown back out and the vine seizes the next one.
+Every 25 seconds goblins set up a factory next to your hero, replacing the last one. Every 3 seconds it sends out a Clockwork Goblin at the nearest enemy ground unit no other goblin is after. Once it is close enough, the goblin lashes a vine onto the enemy, swings over and grabs it: the vines root both of them in place, hurting the enemy every second, and when the roots let go the goblin blows up, hurting every enemy unit around it.
 
-Damage: |cffffcc0080|r per second (under the blades)
-Vines: |cffffcc002|r
-Held: up to |cffffcc003s|r, then safe from the vines for |cffffcc003s|r
-Cooldown: |cffffcc0020s|r
-Range: |cffffcc00500|r from the chipper
-Targets: |cffffcc00ground only!|r
+Damage: |cffffcc0050|r per second (roots), |cffffcc0060|r + the goblin's own explosion (blast)
+Root duration: |cffffcc002.5s|r
+Cooldown: |cffffcc0025s|r (factory), |cffffcc003s|r (goblins)
+Range: |cffffcc00800|r from the factory, |cffffcc00600|r (vine)
+Area of effect: |cffffcc00200|r (blast)
+Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (blast)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3066
-// Items: I0CP (Wood Chipper), Description (Description)
+// Items: I0CP (Grapplers), Description (Description)
 {
-Every 20 seconds goblins set up a wood chipper next to your hero, replacing the last one. Its 2 vines each seize the nearest enemy ground unit, drag it into the chipper and hold it under the blades for up to 3 seconds. Then it is thrown back out and the vine seizes the next one.
+Every 25 seconds goblins set up a factory next to your hero, replacing the last one. Every 3 seconds it sends out a Clockwork Goblin at the nearest enemy ground unit no other goblin is after. Once it is close enough, the goblin lashes a vine onto the enemy, swings over and grabs it: the vines root both of them in place, hurting the enemy every second, and when the roots let go the goblin blows up, hurting every enemy unit around it.
 
-Damage: |cffffcc0080|r per second (under the blades)
-Vines: |cffffcc002|r
-Held: up to |cffffcc003s|r, then safe from the vines for |cffffcc003s|r
-Cooldown: |cffffcc0020s|r
-Range: |cffffcc00500|r from the chipper
-Targets: |cffffcc00ground only!|r
+Damage: |cffffcc0050|r per second (roots), |cffffcc0060|r + the goblin's own explosion (blast)
+Root duration: |cffffcc002.5s|r
+Cooldown: |cffffcc0025s|r (factory), |cffffcc003s|r (goblins)
+Range: |cffffcc00800|r from the factory, |cffffcc00600|r (vine)
+Area of effect: |cffffcc00200|r (blast)
+Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (blast)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3067
-// Items: I0CO (Wood Chipper), Name (Name)
+// Items: I0CO (Grapplers), Name (Name)
 {
-Wood Chipper
+Grapplers
 }
 
 STRING 3068
@@ -20215,9 +20215,9 @@ Quilbeast
 }
 
 STRING 3669
-// Items: I0CP (Wood Chipper), Name (Name)
+// Items: I0CP (Grapplers), Name (Name)
 {
-Wood Chipper
+Grapplers
 }
 
 STRING 3670

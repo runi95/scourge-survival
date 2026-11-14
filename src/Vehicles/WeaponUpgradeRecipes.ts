@@ -206,7 +206,7 @@ export const weaponRecipes = [
   new Recipes.Firewheel(),
   new Recipes.Brushfire(),
   new Recipes.BurningTreants(),
-  new Recipes.WoodChipper(),
+  new Recipes.Grapplers(),
   new Recipes.DryadGrove(),
   new Recipes.DryadVolley(),
   new Recipes.RicochetArrow(),
