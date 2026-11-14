@@ -93,7 +93,8 @@ export class StormRing extends WeaponUpgradeRecipe {
     this.rings.delete(itemId);
     if (ring == null) return;
     TimerUtils.releaseTimer(ring.timer);
-    for (const hammer of ring.hammers) hammer?.destroy();
+    // Not for...of: it becomes ipairs, which stops at a struck hammer's hole
+    for (let i = 0; i < 3; i++) ring.hammers[i]?.destroy();
   }
 
   // The enemy nearest the hammer that it touches
