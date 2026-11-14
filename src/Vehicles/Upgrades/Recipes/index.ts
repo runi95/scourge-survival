@@ -232,7 +232,7 @@ export * from "./Bushwhack";
 export * from "./StingingNettles";
 export * from "./StranglingWinds";
 export * from "./BriarPatch";
-export * from "./ThornsAura";
+export * from "./Splinters";
 export * from "./BrambleBurst";
 export * from "./Bloodroot";
 export * from "./Deadwood";

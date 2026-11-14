@@ -237,7 +237,7 @@ export const weaponRecipes = [
   new Recipes.StingingNettles(),
   new Recipes.StranglingWinds(),
   new Recipes.BriarPatch(),
-  new Recipes.ThornsAura(),
+  new Recipes.Splinters(),
   new Recipes.BrambleBurst(),
   new Recipes.Bloodroot(),
   new Recipes.Deadwood(),

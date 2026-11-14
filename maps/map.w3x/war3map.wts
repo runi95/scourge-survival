@@ -18387,65 +18387,65 @@ Briar Patch
 }
 
 STRING 3315
-// Items: I0EE (Thorns Aura), Tip (Tooltip - Basic)
+// Items: I0EE (Splinters), Tip (Tooltip - Basic)
 {
-Purchase Thorns Aura
+Purchase Splinters
 }
 
 STRING 3316
-// Items: I0EE (Thorns Aura), Description (Description)
+// Items: I0EE (Splinters), Description (Description)
 {
-Sheathes your hero and its Treants in thorns that cut back every enemy that attacks them.
+Every unit fighting for you bursts into a fan of splinters when it falls or its time runs out. Summons 2 Treants every 10 seconds.
 }
 
 STRING 3317
-// Items: I0EE (Thorns Aura), Ubertip (Tooltip - Extended)
+// Items: I0EE (Splinters), Ubertip (Tooltip - Extended)
 {
-Sheathes your hero and its Treants in thorns that cut back every enemy that attacks them.
+Every unit fighting for you bursts into a fan of splinters when it falls or its time runs out. Summons 2 Treants every 10 seconds.
 }
 
 STRING 3318
-// Items: I0EE (Thorns Aura), Name (Name)
+// Items: I0EE (Splinters), Name (Name)
 {
-Thorns Aura
+Splinters
 }
 
 STRING 3319
-// Items: I0EF (Thorns Aura), Tip (Tooltip - Basic)
+// Items: I0EF (Splinters), Tip (Tooltip - Basic)
 {
-Purchase Thorns Aura
+Purchase Splinters
 }
 
 STRING 3320
-// Items: I0EF (Thorns Aura), Ubertip (Tooltip - Extended)
+// Items: I0EF (Splinters), Ubertip (Tooltip - Extended)
 {
-Sheathes your hero in thorns, and every 20 seconds 2 thorned Treants grow beside it for 15 seconds. Every attack an enemy lands on your hero or one of its Treants cuts the attacker back, even from range.
+Summons 2 Treants every 10 seconds that fight by your side for 10 seconds. Every unit fighting for you, Treant or not, bursts into a fan of razor-sharp splinters when it dies, whether it falls in battle or its time runs out, cutting every enemy unit around it.
 
-Damage: |cffffcc0050|r per attack taken (thorns), |cffffcc0015 - 17|r (Treants)
-Cooldown: |cffffcc0020s|r (Treants)
-Health: |cffffcc00300|r (Treants)
-Duration: |cffffcc0015s|r (Treants)
-Targets: |cffffcc00air & ground|r (thorns), |cffffcc00ground only!|r (Treants)
-Damage type: |cffffcc00spell|r (thorns), |cffffcc00normal|r (Treants)
+Damage: |cffffcc00240|r (splinters), |cffffcc0041 - 43|r (Treant)
+Area of effect: |cffffcc00300|r
+Treants: |cffffcc00300|r health, |cffffcc0010s|r
+Cooldown: |cffffcc0010s|r (Treants)
+Targets: |cffffcc00air & ground|r (splinters), |cffffcc00ground only!|r (Treants)
+Damage type: |cffffcc00spell|r (splinters), |cffffcc00normal|r (Treant)
 }
 
 STRING 3321
-// Items: I0EF (Thorns Aura), Description (Description)
+// Items: I0EF (Splinters), Description (Description)
 {
-Sheathes your hero in thorns, and every 20 seconds 2 thorned Treants grow beside it for 15 seconds. Every attack an enemy lands on your hero or one of its Treants cuts the attacker back, even from range.
+Summons 2 Treants every 10 seconds that fight by your side for 10 seconds. Every unit fighting for you, Treant or not, bursts into a fan of razor-sharp splinters when it dies, whether it falls in battle or its time runs out, cutting every enemy unit around it.
 
-Damage: |cffffcc0050|r per attack taken (thorns), |cffffcc0015 - 17|r (Treants)
-Cooldown: |cffffcc0020s|r (Treants)
-Health: |cffffcc00300|r (Treants)
-Duration: |cffffcc0015s|r (Treants)
-Targets: |cffffcc00air & ground|r (thorns), |cffffcc00ground only!|r (Treants)
-Damage type: |cffffcc00spell|r (thorns), |cffffcc00normal|r (Treants)
+Damage: |cffffcc00240|r (splinters), |cffffcc0041 - 43|r (Treant)
+Area of effect: |cffffcc00300|r
+Treants: |cffffcc00300|r health, |cffffcc0010s|r
+Cooldown: |cffffcc0010s|r (Treants)
+Targets: |cffffcc00air & ground|r (splinters), |cffffcc00ground only!|r (Treants)
+Damage type: |cffffcc00spell|r (splinters), |cffffcc00normal|r (Treant)
 }
 
 STRING 3322
-// Items: I0EF (Thorns Aura), Name (Name)
+// Items: I0EF (Splinters), Name (Name)
 {
-Thorns Aura
+Splinters
 }
 
 STRING 3323
@@ -20286,5 +20286,11 @@ STRING 3677
 // Units: n027 (Powder Keg), Name (Name)
 {
 Powder Keg
+}
+
+STRING 3678
+// Abilities: A065 (Splinters), Name (Name)
+{
+Splinters
 }
 
