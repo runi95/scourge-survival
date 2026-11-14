@@ -17997,67 +17997,65 @@ Phoenix Arrow
 }
 
 STRING 3266
-// Items: I0E2 (Wind Walk), Tip (Tooltip - Basic)
+// Items: I0E2 (Death Spiral), Tip (Tooltip - Basic)
 {
-Purchase Wind Walk
+Purchase Death Spiral
 }
 
 STRING 3267
-// Items: I0E2 (Wind Walk), Description (Description)
+// Items: I0E2 (Death Spiral), Description (Description)
 {
-Every 10 seconds your hero turns into wind: unseen, faster, and blowing aside every enemy it runs through. When it reappears it strikes the strongest enemy near it from the shadows.
+A tornado hunts down the enemy with the most life and stays on it. The longer its prey is caught in the eye, the harder the poisoned winds cut it.
 }
 
 STRING 3268
-// Items: I0E2 (Wind Walk), Ubertip (Tooltip - Extended)
+// Items: I0E2 (Death Spiral), Ubertip (Tooltip - Extended)
 {
-Every 10 seconds your hero turns into wind: unseen, faster, and blowing aside every enemy it runs through. When it reappears it strikes the strongest enemy near it from the shadows.
+A tornado hunts down the enemy with the most life and stays on it. The longer its prey is caught in the eye, the harder the poisoned winds cut it.
 }
 
 STRING 3269
-// Items: I0E2 (Wind Walk), Name (Name)
+// Items: I0E2 (Death Spiral), Name (Name)
 {
-Wind Walk
+Death Spiral
 }
 
 STRING 3270
-// Items: I0E3 (Wind Walk), Tip (Tooltip - Basic)
+// Items: I0E3 (Death Spiral), Tip (Tooltip - Basic)
 {
-Purchase Wind Walk
+Purchase Death Spiral
 }
 
 STRING 3271
-// Items: I0E3 (Wind Walk), Ubertip (Tooltip - Extended)
+// Items: I0E3 (Death Spiral), Ubertip (Tooltip - Extended)
 {
-Every 10 seconds your hero turns into wind for 3 seconds. It cannot be seen, moves faster, and blows aside and batters every enemy unit it passes. When it reappears it strikes the enemy unit with the most life near it from the shadows, with a poisoned dagger to follow.
+A fierce tornado stays with you for as long as you hold this, and it hunts: it goes after the enemy unit with the most life near your hero and stays on top of it until it dies. Like any tornado it slows, tosses and batters every enemy around it, and its prey is cut by poisoned winds in its eye, harder every moment it stays there.
 
-Damage: |cffffcc00160|r per second (wind), |cffffcc00600|r (strike) + Shadow Strike
-Movement speed: |cffffcc00+150|r
-Area of Effect: |cffffcc00300|r (wind), |cffffcc00400|r (strike)
-Duration: |cffffcc003s|r
-Cooldown: |cffffcc0010s|r
+Damage: |cffffcc0025 - 180|r per second (tornado), |cffffcc0040|r per second on its prey, |cffffcc00+20|r every second it stays in the eye, up to |cffffcc00200|r
+Range: |cffffcc00900|r (prey)
+Area of Effect (damage): |cffffcc00650|r
+Area of Effect (cyclone): |cffffcc00275|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3272
-// Items: I0E3 (Wind Walk), Description (Description)
+// Items: I0E3 (Death Spiral), Description (Description)
 {
-Every 10 seconds your hero turns into wind for 3 seconds. It cannot be seen, moves faster, and blows aside and batters every enemy unit it passes. When it reappears it strikes the enemy unit with the most life near it from the shadows, with a poisoned dagger to follow.
+A fierce tornado stays with you for as long as you hold this, and it hunts: it goes after the enemy unit with the most life near your hero and stays on top of it until it dies. Like any tornado it slows, tosses and batters every enemy around it, and its prey is cut by poisoned winds in its eye, harder every moment it stays there.
 
-Damage: |cffffcc00160|r per second (wind), |cffffcc00600|r (strike) + Shadow Strike
-Movement speed: |cffffcc00+150|r
-Area of Effect: |cffffcc00300|r (wind), |cffffcc00400|r (strike)
-Duration: |cffffcc003s|r
-Cooldown: |cffffcc0010s|r
+Damage: |cffffcc0025 - 180|r per second (tornado), |cffffcc0040|r per second on its prey, |cffffcc00+20|r every second it stays in the eye, up to |cffffcc00200|r
+Range: |cffffcc00900|r (prey)
+Area of Effect (damage): |cffffcc00650|r
+Area of Effect (cyclone): |cffffcc00275|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 3273
-// Items: I0E3 (Wind Walk), Name (Name)
+// Items: I0E3 (Death Spiral), Name (Name)
 {
-Wind Walk
+Death Spiral
 }
 
 STRING 3274
@@ -20222,12 +20220,6 @@ STRING 3669
 Grapplers
 }
 
-STRING 3670
-// Abilities: A061 (Wind Walk Speed), Name (Name)
-{
-Wind Walk Speed
-}
-
 STRING 3672
 // Abilities: A063 (Black Arrow (Dark Minion)), Name (Name)
 {
@@ -20274,5 +20266,11 @@ STRING 3679
 // Abilities: A066 (Pitfall Poison), Name (Name)
 {
 Pitfall Poison
+}
+
+STRING 3680
+// Units: n028 (Death Spiral), Name (Name)
+{
+Death Spiral
 }
 

@@ -226,7 +226,7 @@ export * from "./PowderKeg";
 export * from "./Chimaera";
 export * from "./Fever";
 export * from "./PhoenixArrow";
-export * from "./WindWalk";
+export * from "./DeathSpiral";
 export * from "./SmokeBomb";
 export * from "./Bushwhack";
 export * from "./StingingNettles";

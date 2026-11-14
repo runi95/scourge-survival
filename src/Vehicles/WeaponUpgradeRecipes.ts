@@ -231,7 +231,7 @@ export const weaponRecipes = [
   new Recipes.Chimaera(),
   new Recipes.Fever(),
   new Recipes.PhoenixArrow(),
-  new Recipes.WindWalk(),
+  new Recipes.DeathSpiral(),
   new Recipes.SmokeBomb(),
   new Recipes.Bushwhack(),
   new Recipes.StingingNettles(),
