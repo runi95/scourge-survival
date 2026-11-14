@@ -133,7 +133,7 @@ export const weaponRecipes = [
   new Recipes.Hellhounds(),
   new Recipes.Payload(),
   new Recipes.KillZone(),
-  new Recipes.Counterweight(),
+  new Recipes.CreepingBarrage(),
   new Recipes.ChainShot(),
   new Recipes.Discharge(),
   new Recipes.Stormstalkers(),

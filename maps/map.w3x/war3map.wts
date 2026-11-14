@@ -11689,65 +11689,65 @@ Kill Zone
 }
 
 STRING 2457
-// Items: I08M (Counterweight), Tip (Tooltip - Basic)
+// Items: I08M (Creeping Barrage), Tip (Tooltip - Basic)
 {
-Purchase Counterweight
+Purchase Creeping Barrage
 }
 
 STRING 2458
-// Items: I08M (Counterweight), Description (Description)
+// Items: I08M (Creeping Barrage), Description (Description)
 {
-Throws spears faster and faster while your hero stands still. Every spear adds weight to the catapult's counterweight, and every 4 seconds it lobs a boulder that hits harder the more spears were thrown since the last one.
+While your hero holds its ground, the catapult shells a ring around it that creeps closer lap by lap.
 }
 
 STRING 2459
-// Items: I08M (Counterweight), Ubertip (Tooltip - Extended)
+// Items: I08M (Creeping Barrage), Ubertip (Tooltip - Extended)
 {
-Throws spears faster and faster while your hero stands still. Every spear adds weight to the catapult's counterweight, and every 4 seconds it lobs a boulder that hits harder the more spears were thrown since the last one.
+While your hero holds its ground, the catapult shells a ring around it that creeps closer lap by lap.
 }
 
 STRING 2460
-// Items: I08M (Counterweight), Name (Name)
+// Items: I08M (Creeping Barrage), Name (Name)
 {
-Counterweight
+Creeping Barrage
 }
 
 STRING 2461
-// Items: I08N (Counterweight), Tip (Tooltip - Basic)
+// Items: I08N (Creeping Barrage), Tip (Tooltip - Basic)
 {
-Purchase Counterweight
+Purchase Creeping Barrage
 }
 
 STRING 2462
-// Items: I08N (Counterweight), Ubertip (Tooltip - Extended)
+// Items: I08N (Creeping Barrage), Ubertip (Tooltip - Extended)
 {
-Throws spears at enemies, faster and faster while your hero stands still. Every spear thrown adds weight to the catapult's counterweight. Every 4 seconds the catapult lobs a boulder at the largest group of enemy ground units within range, crushing everything it lands on. The more spears were thrown since the last boulder, the harder it hits.
+Once your hero has stood still for a second, the catapult starts a barrage around it: flaming boulders come down on a ring around your hero one after another, crushing every enemy ground unit they land on. After every lap the ring creeps closer, until the boulders land right around your hero, and then it starts over far out. Moving stops the barrage and starts it over.
 
-Damage: |cffffcc0017|r (spear), |cffffcc0030 + 8|r per spear thrown since the last boulder (boulder)
-Cooldown: |cffffcc001/0.5/0.25s|r (spears), |cffffcc004s|r (boulder)
-Area of effect: |cffffcc00150|r (boulder)
-Range: |cffffcc00800|r
-Targets: |cffffcc00air & ground|r (spears), |cffffcc00ground|r (boulder)
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00siege|r (boulder)
+Damage: |cffffcc0080|r
+Boulders: one every |cffffcc000.3s|r, |cffffcc006|r a lap
+Ring: |cffffcc00750|r, |cffffcc00600|r, |cffffcc00450|r, |cffffcc00300|r, then |cffffcc00150|r from your hero
+Area of effect: |cffffcc00175|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00siege|r
 }
 
 STRING 2463
-// Items: I08N (Counterweight), Description (Description)
+// Items: I08N (Creeping Barrage), Description (Description)
 {
-Throws spears at enemies, faster and faster while your hero stands still. Every spear thrown adds weight to the catapult's counterweight. Every 4 seconds the catapult lobs a boulder at the largest group of enemy ground units within range, crushing everything it lands on. The more spears were thrown since the last boulder, the harder it hits.
+Once your hero has stood still for a second, the catapult starts a barrage around it: flaming boulders come down on a ring around your hero one after another, crushing every enemy ground unit they land on. After every lap the ring creeps closer, until the boulders land right around your hero, and then it starts over far out. Moving stops the barrage and starts it over.
 
-Damage: |cffffcc0017|r (spear), |cffffcc0030 + 8|r per spear thrown since the last boulder (boulder)
-Cooldown: |cffffcc001/0.5/0.25s|r (spears), |cffffcc004s|r (boulder)
-Area of effect: |cffffcc00150|r (boulder)
-Range: |cffffcc00800|r
-Targets: |cffffcc00air & ground|r (spears), |cffffcc00ground|r (boulder)
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00siege|r (boulder)
+Damage: |cffffcc0080|r
+Boulders: one every |cffffcc000.3s|r, |cffffcc006|r a lap
+Ring: |cffffcc00750|r, |cffffcc00600|r, |cffffcc00450|r, |cffffcc00300|r, then |cffffcc00150|r from your hero
+Area of effect: |cffffcc00175|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00siege|r
 }
 
 STRING 2464
-// Items: I08N (Counterweight), Name (Name)
+// Items: I08N (Creeping Barrage), Name (Name)
 {
-Counterweight
+Creeping Barrage
 }
 
 STRING 2465
