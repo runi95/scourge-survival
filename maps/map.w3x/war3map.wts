@@ -9845,65 +9845,67 @@ Thunder Rifle
 }
 
 STRING 2221
-// Items: I070 (Stunning Shot), Tip (Tooltip - Basic)
+// Items: I070 (Stopping Power), Tip (Tooltip - Basic)
 {
-Purchase Stunning Shot
+Purchase Stopping Power
 }
 
 STRING 2222
-// Items: I070 (Stunning Shot), Description (Description)
+// Items: I070 (Stopping Power), Description (Description)
 {
-Shoots a random enemy unit within range and follows up with a magical hammer that stuns it.
+Shoots the nearest enemy unit with a storm-charged bullet that knocks it back and stuns it. The farther away the enemy is, the harder the bullet hits.
 }
 
 STRING 2223
-// Items: I070 (Stunning Shot), Ubertip (Tooltip - Extended)
+// Items: I070 (Stopping Power), Ubertip (Tooltip - Extended)
 {
-Shoots a random enemy unit within range and follows up with a magical hammer that stuns it.
+Shoots the nearest enemy unit with a storm-charged bullet that knocks it back and stuns it. The farther away the enemy is, the harder the bullet hits.
 }
 
 STRING 2224
-// Items: I070 (Stunning Shot), Name (Name)
+// Items: I070 (Stopping Power), Name (Name)
 {
-Stunning Shot
+Stopping Power
 }
 
 STRING 2225
-// Items: I071 (Stunning Shot), Tip (Tooltip - Basic)
+// Items: I071 (Stopping Power), Tip (Tooltip - Basic)
 {
-Purchase Stunning Shot
+Purchase Stopping Power
 }
 
 STRING 2226
-// Items: I071 (Stunning Shot), Ubertip (Tooltip - Extended)
+// Items: I071 (Stopping Power), Ubertip (Tooltip - Extended)
 {
-Shoots a random enemy unit within range and follows up with a magical hammer that stuns it.
+Every 1.5 seconds your hero shoots the nearest enemy unit with a storm-charged bullet that stuns it and knocks it back. The farther away the enemy is when the shot is fired, the harder it hits, so an enemy that keeps coming back is shot from farther away every time.
 
-Damage: |cffffcc00750 (bullet) + 100 (hammer)|r
-Cooldown: |cffffcc004s|r
-Range: |cffffcc001200|r
+Damage: |cffffcc00150 - 450|r, the most at |cffffcc001000|r away
+Knockback: |cffffcc00300|r
 Stun duration: |cffffcc001s|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc001000|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing + spell|r
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2227
-// Items: I071 (Stunning Shot), Description (Description)
+// Items: I071 (Stopping Power), Description (Description)
 {
-Shoots a random enemy unit within range and follows up with a magical hammer that stuns it.
+Every 1.5 seconds your hero shoots the nearest enemy unit with a storm-charged bullet that stuns it and knocks it back. The farther away the enemy is when the shot is fired, the harder it hits, so an enemy that keeps coming back is shot from farther away every time.
 
-Damage: |cffffcc00750 (bullet) + 100 (hammer)|r
-Cooldown: |cffffcc004s|r
-Range: |cffffcc001200|r
+Damage: |cffffcc00150 - 450|r, the most at |cffffcc001000|r away
+Knockback: |cffffcc00300|r
 Stun duration: |cffffcc001s|r
+Cooldown: |cffffcc001.5s|r
+Range: |cffffcc001000|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing + spell|r
+Damage type: |cffffcc00piercing|r
 }
 
 STRING 2228
-// Items: I071 (Stunning Shot), Name (Name)
+// Items: I071 (Stopping Power), Name (Name)
 {
-Stunning Shot
+Stopping Power
 }
 
 STRING 2229

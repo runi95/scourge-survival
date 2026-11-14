@@ -99,7 +99,7 @@ export * from "./IceHammer";
 export * from "./Inferno";
 export * from "./MoltenHammer";
 export * from "./ThunderRifle";
-export * from "./StunningShot";
+export * from "./StoppingPower";
 export * from "./ThunderRockets";
 export * from "./Barrage";
 export * from "./Avatar";

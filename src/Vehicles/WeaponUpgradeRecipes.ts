@@ -104,7 +104,7 @@ export const weaponRecipes = [
   new Recipes.Inferno(),
   new Recipes.MoltenHammer(),
   new Recipes.ThunderRifle(),
-  new Recipes.StunningShot(),
+  new Recipes.StoppingPower(),
   new Recipes.ThunderRockets(),
   new Recipes.Barrage(),
   new Recipes.Avatar(),
