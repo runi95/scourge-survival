@@ -161,7 +161,7 @@ export const weaponRecipes = [
   new Recipes.ScatteringSwarm(),
   new Recipes.Nightfall(),
   new Recipes.Uprising(),
-  new Recipes.PlungingSwarm(),
+  new Recipes.ImpalingRing(),
   new Recipes.CorpseMine(),
   new Recipes.Possession(),
   new Recipes.BracketingFire(),

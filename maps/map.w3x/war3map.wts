@@ -13501,67 +13501,65 @@ Uprising
 }
 
 STRING 2686
-// Items: I0A6 (Plunging Swarm), Tip (Tooltip - Basic)
+// Items: I0A6 (Impaling Ring), Tip (Tooltip - Basic)
 {
-Purchase Plunging Swarm
+Purchase Impaling Ring
 }
 
 STRING 2687
-// Items: I0A6 (Plunging Swarm), Description (Description)
+// Items: I0A6 (Impaling Ring), Description (Description)
 {
-Bats gather over your hero while it moves. When it stops, they plunge into the ground and burst back up as a ring of spikes.
+Every 4 seconds a ring of spikes erupts from the ground around your hero, impaling every enemy ground unit in it.
 }
 
 STRING 2688
-// Items: I0A6 (Plunging Swarm), Ubertip (Tooltip - Extended)
+// Items: I0A6 (Impaling Ring), Ubertip (Tooltip - Extended)
 {
-Bats gather over your hero while it moves. When it stops, they plunge into the ground and burst back up as a ring of spikes.
+Every 4 seconds a ring of spikes erupts from the ground around your hero, impaling every enemy ground unit in it.
 }
 
 STRING 2689
-// Items: I0A6 (Plunging Swarm), Name (Name)
+// Items: I0A6 (Impaling Ring), Name (Name)
 {
-Plunging Swarm
+Impaling Ring
 }
 
 STRING 2690
-// Items: I0A7 (Plunging Swarm), Tip (Tooltip - Basic)
+// Items: I0A7 (Impaling Ring), Tip (Tooltip - Basic)
 {
-Purchase Plunging Swarm
+Purchase Impaling Ring
 }
 
 STRING 2691
-// Items: I0A7 (Plunging Swarm), Ubertip (Tooltip - Extended)
+// Items: I0A7 (Impaling Ring), Ubertip (Tooltip - Extended)
 {
-Bats gather over your hero, one for every 100 distance it moves and one every 0.7 seconds it stands still, up to 10. When your hero stops after moving with 3 or more bats, or the swarm is full, the bats plunge into the ground and burst back up as a ring of spikes around your hero, hurting and stunning every enemy ground unit in it. The more bats, the harder the spikes hit.
+Every 4 seconds a ring of spikes erupts from the ground around your hero. Every enemy ground unit in the ring is impaled: tossed into the air, hurt and stunned.
 
-Damage: |cffffcc0040|r per bat
-Cooldown: |cffffcc002s|r (at least, between plunges)
-Bats: |cffffcc0010|r (at most)
-Area of effect: |cffffcc00125 - 375|r (ring)
+Damage: |cffffcc00240|r
+Cooldown: |cffffcc004s|r
+Area of effect: a ring |cffffcc00125 - 325|r from your hero
 Stun duration: |cffffcc001s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2692
-// Items: I0A7 (Plunging Swarm), Description (Description)
+// Items: I0A7 (Impaling Ring), Description (Description)
 {
-Bats gather over your hero, one for every 100 distance it moves and one every 0.7 seconds it stands still, up to 10. When your hero stops after moving with 3 or more bats, or the swarm is full, the bats plunge into the ground and burst back up as a ring of spikes around your hero, hurting and stunning every enemy ground unit in it. The more bats, the harder the spikes hit.
+Every 4 seconds a ring of spikes erupts from the ground around your hero. Every enemy ground unit in the ring is impaled: tossed into the air, hurt and stunned.
 
-Damage: |cffffcc0040|r per bat
-Cooldown: |cffffcc002s|r (at least, between plunges)
-Bats: |cffffcc0010|r (at most)
-Area of effect: |cffffcc00125 - 375|r (ring)
+Damage: |cffffcc00240|r
+Cooldown: |cffffcc004s|r
+Area of effect: a ring |cffffcc00125 - 325|r from your hero
 Stun duration: |cffffcc001s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
 }
 
 STRING 2693
-// Items: I0A7 (Plunging Swarm), Name (Name)
+// Items: I0A7 (Impaling Ring), Name (Name)
 {
-Plunging Swarm
+Impaling Ring
 }
 
 STRING 2694
@@ -20290,5 +20288,11 @@ STRING 3675
 // Abilities: A05Z (Shockwave), EditorSuffix (Editor Suffix)
 {
 (Dragnet)
+}
+
+STRING 3676
+// Abilities: A064 (Impaling Ring), Name (Name)
+{
+Impaling Ring
 }
 

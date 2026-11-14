@@ -156,7 +156,7 @@ export * from "./Belfry";
 export * from "./ScatteringSwarm";
 export * from "./Nightfall";
 export * from "./Uprising";
-export * from "./PlungingSwarm";
+export * from "./ImpalingRing";
 export * from "./CorpseMine";
 export * from "./Possession";
 export * from "./BracketingFire";
