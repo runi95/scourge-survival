@@ -10,7 +10,7 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 export class FlameStrike extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I035");
   public readonly merchantItemTypeId = FourCC("I036");
   public readonly recipe: number[] = [FourCC("I00V"), FourCC("I00V")];
