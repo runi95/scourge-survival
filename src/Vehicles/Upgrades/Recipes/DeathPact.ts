@@ -10,15 +10,21 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
+// A Skeleton Warrior (u01A: 26 - 42, 200 life) next to the hero every 4
+// seconds, for 20 seconds. 0.25 s before its time runs out it is sacrificed:
+// a cripple (A03P: 3 s) and 90 for every enemy unit within 250 of it, and the
+// hero is healed for half the life it had left
 export class DeathPact extends WeaponUpgradeRecipe {
-  public readonly cooldown = 6;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0BE");
   public readonly merchantItemTypeId = FourCC("I0BF");
   public readonly recipe: number[] = [FourCC("I05K"), FourCC("I04O")];
 
-  private readonly raiseTimers = new Map<number, Timer>();
-  private readonly pactTimers = new Map<number, Timer>();
-  private readonly itemSkeletons = new Map<number, Unit[]>();
+  private readonly timers = new Map<number, Timer>();
+  private readonly itemSkeletons = new Map<
+    number,
+    { unit: Unit; age: number }[]
+  >();
   private readonly skeletonUnitTypeId: number = FourCC("u01A");
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly crippleAbilityId: number = FourCC("A03P");
@@ -30,11 +36,15 @@ export class DeathPact extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
+    const skeletons: { unit: Unit; age: number }[] = [];
+    this.itemSkeletons.set(itemId, skeletons);
+
     const raise = () => {
-      const { x, y } = vehicle.unit;
-      const skeletons = (this.itemSkeletons.get(itemId) ?? []).filter((s) =>
-        s.isAlive(),
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
       );
+      const { x, y } = vehicle.unit;
       const radians = RandomNumberGenerator.random(0, 359) * MULT;
       const sx = x + 150 * Math.cos(radians);
       const sy = y + 150 * Math.sin(radians);
@@ -47,28 +57,30 @@ export class DeathPact extends WeaponUpgradeRecipe {
       skeleton.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
       skeleton.setAnimation("birth");
       skeleton.queueAnimation("stand");
-      skeletons.push(skeleton);
-      this.itemSkeletons.set(itemId, skeletons);
+      skeletons.push({ unit: skeleton, age: 0 });
     };
-    const raises: Timer = TimerUtils.newTimer();
-    this.raiseTimers.set(itemId, raises);
-    raises.start(4, true, raise);
     raise();
 
-    const pacts: Timer = TimerUtils.newTimer();
-    this.pactTimers.set(itemId, pacts);
-    pacts.start(this.cooldown, true, () => {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        this.cooldown,
-      );
+    let elapsed = 0;
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(0.25, true, () => {
+      elapsed += 0.25;
+      if (elapsed >= this.cooldown) {
+        elapsed = 0;
+        raise();
+      }
 
-      const skeletons = (this.itemSkeletons.get(itemId) ?? []).filter((s) =>
-        s.isAlive(),
-      );
-      this.itemSkeletons.set(itemId, skeletons);
-      const oldest = skeletons.shift();
-      if (oldest != null) this.sacrifice(vehicle.unit, owner, oldest);
+      for (let i = skeletons.length - 1; i >= 0; i--) {
+        const skeleton = skeletons[i];
+        skeleton.age += 0.25;
+        if (!skeleton.unit.isAlive()) {
+          skeletons.splice(i, 1);
+        } else if (skeleton.age >= 19.75) {
+          skeletons.splice(i, 1);
+          this.sacrifice(vehicle.unit, owner, skeleton.unit);
+        }
+      }
     });
   }
 
@@ -79,19 +91,16 @@ export class DeathPact extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    TimerUtils.releaseTimer(this.raiseTimers.get(itemId));
-    this.raiseTimers.delete(itemId);
-    TimerUtils.releaseTimer(this.pactTimers.get(itemId));
-    this.pactTimers.delete(itemId);
+    TimerUtils.releaseTimer(this.timers.get(itemId));
+    this.timers.delete(itemId);
 
     const skeletons = this.itemSkeletons.get(itemId);
     this.itemSkeletons.delete(itemId);
     if (skeletons == null) return;
     for (const skeleton of skeletons) {
-      if (skeleton.isAlive()) skeleton.kill();
+      if (skeleton.unit.isAlive()) skeleton.unit.kill();
     }
   }
-
   private sacrifice(hero: Unit, owner: MapPlayer, skeleton: Unit): void {
     const { x, y } = skeleton;
     const life = skeleton.life;
@@ -110,7 +119,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
       x,
       y,
     ).destroy();
-    hero.life = hero.life + life;
+    hero.life = hero.life + life / 2;
 
     const grp = Group.fromRange(250, skeleton.point);
     grp.for((u) => {

@@ -14959,13 +14959,13 @@ Purchase Death Pact
 STRING 2870
 // Items: I0BE (Death Pact), Description (Description)
 {
-Raises Skeleton Warriors and sacrifices the oldest of them every 6 seconds. Its death cripples every enemy around it, and its remaining life goes to your hero.
+Raises Skeleton Warriors that are sacrificed right before their time runs out. Their death cripples every enemy around them, and half their remaining life goes to your hero.
 }
 
 STRING 2871
 // Items: I0BE (Death Pact), Ubertip (Tooltip - Extended)
 {
-Raises Skeleton Warriors and sacrifices the oldest of them every 6 seconds. Its death cripples every enemy around it, and its remaining life goes to your hero.
+Raises Skeleton Warriors that are sacrificed right before their time runs out. Their death cripples every enemy around them, and half their remaining life goes to your hero.
 }
 
 STRING 2872
@@ -14983,31 +14983,33 @@ Purchase Death Pact
 STRING 2874
 // Items: I0BF (Death Pact), Ubertip (Tooltip - Extended)
 {
-Raises a Skeleton Warrior next to your hero every 4 seconds. Every 6 seconds the oldest one is sacrificed: its death cripples and hurts every enemy unit around it, and your hero is healed for the life it had left.
+Raises a Skeleton Warrior next to your hero every 4 seconds that fights by your side for 20 seconds. Right before its time runs out, the skeleton is sacrificed: its death cripples and hurts every enemy unit around it, and your hero is healed for half the life it had left.
 
-Damage: |cffffcc0026 - 42|r (attack) + |cffffcc00150|r (sacrifice)
-Cooldown: |cffffcc004s|r (raise) + |cffffcc006s|r (sacrifice)
+Damage: |cffffcc0026 - 42|r (attack), |cffffcc0090|r (sacrifice)
+Heal: |cffffcc0050%|r of the skeleton's remaining life
+Cooldown: |cffffcc004s|r
 Area of effect: |cffffcc00250|r
 Cripple duration: |cffffcc003s|r
 Health: |cffffcc00200|r
 Duration: |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (sacrifice)
-Damage type: |cffffcc00normal|r (attack) + |cffffcc00spell|r (sacrifice)
+Damage type: |cffffcc00normal|r (attack), |cffffcc00spell|r (sacrifice)
 }
 
 STRING 2875
 // Items: I0BF (Death Pact), Description (Description)
 {
-Raises a Skeleton Warrior next to your hero every 4 seconds. Every 6 seconds the oldest one is sacrificed: its death cripples and hurts every enemy unit around it, and your hero is healed for the life it had left.
+Raises a Skeleton Warrior next to your hero every 4 seconds that fights by your side for 20 seconds. Right before its time runs out, the skeleton is sacrificed: its death cripples and hurts every enemy unit around it, and your hero is healed for half the life it had left.
 
-Damage: |cffffcc0026 - 42|r (attack) + |cffffcc00150|r (sacrifice)
-Cooldown: |cffffcc004s|r (raise) + |cffffcc006s|r (sacrifice)
+Damage: |cffffcc0026 - 42|r (attack), |cffffcc0090|r (sacrifice)
+Heal: |cffffcc0050%|r of the skeleton's remaining life
+Cooldown: |cffffcc004s|r
 Area of effect: |cffffcc00250|r
 Cripple duration: |cffffcc003s|r
 Health: |cffffcc00200|r
 Duration: |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (sacrifice)
-Damage type: |cffffcc00normal|r (attack) + |cffffcc00spell|r (sacrifice)
+Damage type: |cffffcc00normal|r (attack), |cffffcc00spell|r (sacrifice)
 }
 
 STRING 2876
