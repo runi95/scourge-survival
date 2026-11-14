@@ -838,28 +838,10 @@ STRING 596
 Liquid Fire
 }
 
-STRING 597
-// Buffs/Effects: B005 (), Bufftip (Tooltip)
-{
-Howl of Terror
-}
-
-STRING 598
-// Abilities: A01P (Slow Aura), EditorSuffix (Editor Suffix)
-{
- (Howl of Terror)
-}
-
-STRING 599
-// Buffs/Effects: B005 (), Buffubertip (Tooltip - Extended)
-{
-This unit has heard the Howl of Terror; its movement speed has been increased, but it takes damage if it doesn't keep moving.
-}
-
 STRING 600
 // Abilities: A01Q (Exhume Corpses), EditorSuffix (Editor Suffix)
 {
-(Howl of Terror)
+(Rockfall)
 }
 
 STRING 614

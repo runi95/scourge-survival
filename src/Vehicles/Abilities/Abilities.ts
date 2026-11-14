@@ -5,7 +5,7 @@ import { GlyphAbility } from "./GlyphAbility";
 import { MagicSentry } from "./MagicSentry";
 import { ManaLeech } from "./ManaLeech";
 import { Runes } from "./Runes";
-import { HowlOfTerror } from "./HowlOfTerror";
+import { Rockfall } from "./Rockfall";
 import { UnholyFrenzy } from "./UnholyFrenzy";
 import { Overdrive } from "./Overdrive";
 import { BansheeShell } from "./BansheeShell";
@@ -35,7 +35,7 @@ export class Abilities {
     this.abilities.push(new Blizzard());
     this.abilities.push(new AdeptTraining());
     this.abilities.push(new AntiMagicShell());
-    this.abilities.push(new HowlOfTerror());
+    this.abilities.push(new Rockfall());
     this.abilities.push(new UnholyFrenzy());
     this.abilities.push(new FaerieFire());
 
