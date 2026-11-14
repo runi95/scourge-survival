@@ -36,7 +36,7 @@ export const weaponRecipes = [
   new Recipes.MassRifles(),
   new Recipes.ElementalTwins(),
   new Recipes.MachineGunner(),
-  new Recipes.Airfield(),
+  new Recipes.SupplyDrop(),
   new Recipes.KamikazeGyros(),
   new Recipes.GryphonAviary(),
   new Recipes.Marksman(),
