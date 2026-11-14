@@ -239,7 +239,7 @@ export const weaponRecipes = [
   new Recipes.BriarPatch(),
   new Recipes.Splinters(),
   new Recipes.BrambleBurst(),
-  new Recipes.Bloodroot(),
+  new Recipes.Hedgerow(),
   new Recipes.Deadwood(),
   new Recipes.RoughLanding(),
   new Recipes.TreantGrove(),

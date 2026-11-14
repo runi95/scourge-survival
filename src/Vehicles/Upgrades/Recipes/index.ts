@@ -234,7 +234,7 @@ export * from "./StranglingWinds";
 export * from "./BriarPatch";
 export * from "./Splinters";
 export * from "./BrambleBurst";
-export * from "./Bloodroot";
+export * from "./Hedgerow";
 export * from "./Deadwood";
 export * from "./RoughLanding";
 export * from "./TreantGrove";

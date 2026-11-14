@@ -18505,67 +18505,69 @@ Bramble Burst
 }
 
 STRING 3331
-// Items: I0EI (Bloodroot), Tip (Tooltip - Basic)
+// Items: I0EI (Hedgerow), Tip (Tooltip - Basic)
 {
-Purchase Bloodroot
+Purchase Hedgerow
 }
 
 STRING 3332
-// Items: I0EI (Bloodroot), Description (Description)
+// Items: I0EI (Hedgerow), Description (Description)
 {
-Throws poisoned spears in quick succession at the nearest enemy that isn't rooted. Each spear leaves a seed in its poison, and the third seed takes root: the enemy is held on the spot by roots that keep hurting it.
+A thorny hedge grows across the way of the nearest enemies. Its roots hold every enemy that walks into it, and poisoned spears fly over it at what it holds.
 }
 
 STRING 3333
-// Items: I0EI (Bloodroot), Ubertip (Tooltip - Extended)
+// Items: I0EI (Hedgerow), Ubertip (Tooltip - Extended)
 {
-Throws poisoned spears in quick succession at the nearest enemy that isn't rooted. Each spear leaves a seed in its poison, and the third seed takes root: the enemy is held on the spot by roots that keep hurting it.
+A thorny hedge grows across the way of the nearest enemies. Its roots hold every enemy that walks into it, and poisoned spears fly over it at what it holds.
 }
 
 STRING 3334
-// Items: I0EI (Bloodroot), Name (Name)
+// Items: I0EI (Hedgerow), Name (Name)
 {
-Bloodroot
+Hedgerow
 }
 
 STRING 3335
-// Items: I0EJ (Bloodroot), Tip (Tooltip - Basic)
+// Items: I0EJ (Hedgerow), Tip (Tooltip - Basic)
 {
-Purchase Bloodroot
+Purchase Hedgerow
 }
 
 STRING 3336
-// Items: I0EJ (Bloodroot), Ubertip (Tooltip - Extended)
+// Items: I0EJ (Hedgerow), Ubertip (Tooltip - Extended)
 {
-Throws poisoned spears in quick succession at the nearest enemy unit that isn't rooted, slowing it. Every spear leaves a seed in the poison, and the third seed in one enemy ground unit sprouts in its blood: it is rooted on the spot, unable to attack, and the roots keep hurting it. Rooted enemies are passed over, so the spears plant the front of the charge one after another.
+Every 6 seconds a thorny hedge grows straight across the way of the nearest enemy ground unit, right where it stands, and stays for 5 seconds. Roots seize every enemy ground unit that walks into the hedge and hold it there, hurting it every second. Twice a second a poisoned spear flies over the hedge at an enemy it holds, slowing it, or at the nearest enemy when it holds none.
 
-Damage: |cffffcc0015|r (spear) + |cffffcc0050|r per second (roots)
-Slow: |cffffcc00-25%|r movement speed for 2s
-Roots: on the |cffffcc003rd|r spear in one enemy (each within |cffffcc005s|r of the last), for |cffffcc002.5s|r
-Cooldown: |cffffcc000.6s|r
-Range: |cffffcc00600|r
-Targets: |cffffcc00air & ground|r (spears), |cffffcc00ground only!|r (roots)
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (roots)
+Damage: |cffffcc0050|r per second (roots), |cffffcc0015|r (spear)
+Root duration: |cffffcc002.5s|r
+Slow: |cffffcc00-25%|r movement speed for |cffffcc002s|r
+Hedge: |cffffcc00500|r long, |cffffcc005s|r
+Cooldown: |cffffcc006s|r (hedge), |cffffcc000.5s|r (spears)
+Range: |cffffcc00800|r (hedge), |cffffcc00600|r (spears)
+Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (spears)
+Damage type: |cffffcc00spell|r (roots), |cffffcc00piercing|r (spear)
 }
 
 STRING 3337
-// Items: I0EJ (Bloodroot), Description (Description)
+// Items: I0EJ (Hedgerow), Description (Description)
 {
-Throws poisoned spears in quick succession at the nearest enemy unit that isn't rooted, slowing it. Every spear leaves a seed in the poison, and the third seed in one enemy ground unit sprouts in its blood: it is rooted on the spot, unable to attack, and the roots keep hurting it. Rooted enemies are passed over, so the spears plant the front of the charge one after another.
+Every 6 seconds a thorny hedge grows straight across the way of the nearest enemy ground unit, right where it stands, and stays for 5 seconds. Roots seize every enemy ground unit that walks into the hedge and hold it there, hurting it every second. Twice a second a poisoned spear flies over the hedge at an enemy it holds, slowing it, or at the nearest enemy when it holds none.
 
-Damage: |cffffcc0015|r (spear) + |cffffcc0050|r per second (roots)
-Slow: |cffffcc00-25%|r movement speed for 2s
-Roots: on the |cffffcc003rd|r spear in one enemy (each within |cffffcc005s|r of the last), for |cffffcc002.5s|r
-Cooldown: |cffffcc000.6s|r
-Range: |cffffcc00600|r
-Targets: |cffffcc00air & ground|r (spears), |cffffcc00ground only!|r (roots)
-Damage type: |cffffcc00piercing|r (spear), |cffffcc00spell|r (roots)
+Damage: |cffffcc0050|r per second (roots), |cffffcc0015|r (spear)
+Root duration: |cffffcc002.5s|r
+Slow: |cffffcc00-25%|r movement speed for |cffffcc002s|r
+Hedge: |cffffcc00500|r long, |cffffcc005s|r
+Cooldown: |cffffcc006s|r (hedge), |cffffcc000.5s|r (spears)
+Range: |cffffcc00800|r (hedge), |cffffcc00600|r (spears)
+Targets: |cffffcc00ground only!|r (roots), |cffffcc00air & ground|r (spears)
+Damage type: |cffffcc00spell|r (roots), |cffffcc00piercing|r (spear)
 }
 
 STRING 3338
-// Items: I0EJ (Bloodroot), Name (Name)
+// Items: I0EJ (Hedgerow), Name (Name)
 {
-Bloodroot
+Hedgerow
 }
 
 STRING 3339
