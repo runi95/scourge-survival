@@ -220,7 +220,7 @@ export const weaponRecipes = [
   new Recipes.ReturningBlades(),
   new Recipes.GatheringStorm(),
   new Recipes.Overgrowth(),
-  new Recipes.Tripwires(),
+  new Recipes.Pitfall(),
   new Recipes.AcidBomb(),
   new Recipes.LonePrey(),
   new Recipes.RootMine(),

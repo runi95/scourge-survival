@@ -17295,65 +17295,67 @@ Overgrowth
 }
 
 STRING 3174
-// Items: I0DG (Tripwires), Tip (Tooltip - Basic)
+// Items: I0DG (Pitfall), Tip (Tooltip - Basic)
 {
-Purchase Tripwires
+Purchase Pitfall
 }
 
 STRING 3175
-// Items: I0DG (Tripwires), Description (Description)
+// Items: I0DG (Pitfall), Description (Description)
 {
-Throws poisoned spears that stay stuck in the ground, and strings tripwires between them. An enemy that touches a wire sets off a poison dart trap.
+Digs hidden pits lined with poisoned stakes underneath your hero. Enemies that walk onto one fall in and are out of the fight for a while.
 }
 
 STRING 3176
-// Items: I0DG (Tripwires), Ubertip (Tooltip - Extended)
+// Items: I0DG (Pitfall), Ubertip (Tooltip - Extended)
 {
-Throws poisoned spears that stay stuck in the ground, and strings tripwires between them. An enemy that touches a wire sets off a poison dart trap.
+Digs hidden pits lined with poisoned stakes underneath your hero. Enemies that walk onto one fall in and are out of the fight for a while.
 }
 
 STRING 3178
-// Items: I0DH (Tripwires), Tip (Tooltip - Basic)
+// Items: I0DH (Pitfall), Tip (Tooltip - Basic)
 {
-Purchase Tripwires
+Purchase Pitfall
 }
 
 STRING 3179
-// Items: I0DH (Tripwires), Ubertip (Tooltip - Extended)
+// Items: I0DH (Pitfall), Ubertip (Tooltip - Extended)
 {
-Throws a poisoned spear at a random enemy ground unit every 1.5 seconds. The spear stays stuck in the ground where the enemy stood, and a tripwire is strung between the last 4 spears. Every enemy ground unit that touches a wire sets off a trap that hurts it and hits it with another poisoned spear.
+Digs a hidden pit lined with poisoned stakes underneath your hero every 3.5 seconds, up to 4. When an enemy ground unit comes near a pit, the ground caves in and up to 3 enemy ground units fall in: each is hurt by the fall, stuck at the bottom out of the fight for 2.5 seconds while the stakes keep hurting it, and climbs out poisoned and slowed.
 
-Damage: |cffffcc0015|r (spear), |cffffcc0030|r + |cffffcc0015|r (wire)
-Poison: |cffffcc0010|r per second for |cffffcc002s|r, |cffffcc00-25%|r movement speed
-Cooldown: |cffffcc001.5s|r (spears), |cffffcc001s|r (each enemy on a wire)
-Range: |cffffcc00600|r
+Damage: |cffffcc00120|r (fall), |cffffcc0030|r per second (stakes)
+Out of the fight: |cffffcc002.5s|r
+Poison: |cffffcc0050%|r slower for |cffffcc003s|r
+Cooldown: |cffffcc003.5s|r
+Pits: up to |cffffcc004|r, armed after |cffffcc001s|r, |cffffcc00175|r around each, up to |cffffcc003|r enemies each
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (wire), |cffffcc00piercing|r (spears)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3180
-// Items: I0DH (Tripwires), Description (Description)
+// Items: I0DH (Pitfall), Description (Description)
 {
-Throws a poisoned spear at a random enemy ground unit every 1.5 seconds. The spear stays stuck in the ground where the enemy stood, and a tripwire is strung between the last 4 spears. Every enemy ground unit that touches a wire sets off a trap that hurts it and hits it with another poisoned spear.
+Digs a hidden pit lined with poisoned stakes underneath your hero every 3.5 seconds, up to 4. When an enemy ground unit comes near a pit, the ground caves in and up to 3 enemy ground units fall in: each is hurt by the fall, stuck at the bottom out of the fight for 2.5 seconds while the stakes keep hurting it, and climbs out poisoned and slowed.
 
-Damage: |cffffcc0015|r (spear), |cffffcc0030|r + |cffffcc0015|r (wire)
-Poison: |cffffcc0010|r per second for |cffffcc002s|r, |cffffcc00-25%|r movement speed
-Cooldown: |cffffcc001.5s|r (spears), |cffffcc001s|r (each enemy on a wire)
-Range: |cffffcc00600|r
+Damage: |cffffcc00120|r (fall), |cffffcc0030|r per second (stakes)
+Out of the fight: |cffffcc002.5s|r
+Poison: |cffffcc0050%|r slower for |cffffcc003s|r
+Cooldown: |cffffcc003.5s|r
+Pits: up to |cffffcc004|r, armed after |cffffcc001s|r, |cffffcc00175|r around each, up to |cffffcc003|r enemies each
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (wire), |cffffcc00piercing|r (spears)
+Damage type: |cffffcc00spell|r
 }
 
 STRING 3181
-// Items: I0DG (Tripwires), Name (Name)
+// Items: I0DG (Pitfall), Name (Name)
 {
-Tripwires
+Pitfall
 }
 
 STRING 3182
-// Items: I0DH (Tripwires), Name (Name)
+// Items: I0DH (Pitfall), Name (Name)
 {
-Tripwires
+Pitfall
 }
 
 STRING 3183
@@ -20266,5 +20268,11 @@ STRING 3678
 // Abilities: A065 (Splinters), Name (Name)
 {
 Splinters
+}
+
+STRING 3679
+// Abilities: A066 (Pitfall Poison), Name (Name)
+{
+Pitfall Poison
 }
 
