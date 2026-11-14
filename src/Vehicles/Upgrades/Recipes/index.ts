@@ -134,7 +134,7 @@ export * from "./Discharge";
 export * from "./Stormstalkers";
 export * from "./LiveWire";
 export * from "./SeismicStomp";
-export * from "./CallOfTheWild";
+export * from "./WarDance";
 export * from "./SeismicCharges";
 export * from "./TremorMine";
 export * from "./Palisade";

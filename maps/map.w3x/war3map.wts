@@ -12085,67 +12085,69 @@ Seismic Stomp
 }
 
 STRING 2506
-// Items: I08Y (Call of the Wild), Tip (Tooltip - Basic)
+// Items: I08Y (War Dance), Tip (Tooltip - Basic)
 {
-Purchase Call of the Wild
+Purchase War Dance
 }
 
 STRING 2507
-// Items: I08Y (Call of the Wild), Description (Description)
+// Items: I08Y (War Dance), Description (Description)
 {
-Enemies that die stunned by your hero's stomp rise as Spirit Wolves, and every wolf in the pack makes the stomp wider and stronger.
+Your hero stomps the ground every 4 seconds, and every unit fighting for you stomps with it. The bigger your warband, the more the ground shakes.
 }
 
 STRING 2508
-// Items: I08Y (Call of the Wild), Ubertip (Tooltip - Extended)
+// Items: I08Y (War Dance), Ubertip (Tooltip - Extended)
 {
-Enemies that die stunned by your hero's stomp rise as Spirit Wolves, and every wolf in the pack makes the stomp wider and stronger.
+Your hero stomps the ground every 4 seconds, and every unit fighting for you stomps with it. The bigger your warband, the more the ground shakes.
 }
 
 STRING 2509
-// Items: I08Y (Call of the Wild), Name (Name)
+// Items: I08Y (War Dance), Name (Name)
 {
-Call of the Wild
+War Dance
 }
 
 STRING 2510
-// Items: I08Z (Call of the Wild), Tip (Tooltip - Basic)
+// Items: I08Z (War Dance), Tip (Tooltip - Basic)
 {
-Purchase Call of the Wild
+Purchase War Dance
 }
 
 STRING 2511
-// Items: I08Z (Call of the Wild), Ubertip (Tooltip - Extended)
+// Items: I08Z (War Dance), Ubertip (Tooltip - Extended)
 {
-Your hero stomps the ground every 4 seconds, hurting and stunning every enemy ground unit around it. An enemy that dies while stunned by the stomp rises as a Spirit Wolf that fights by your side, up to 4 wolves. Every wolf in the pack makes the stomp wider and stronger. With fewer than 2 wolves in the pack, a stomp calls one.
+Your hero stomps the ground every 4 seconds, hurting and stunning every enemy ground unit around it. Every unit fighting for you nearby stomps at the same time, hurting and stunning the enemy ground units around itself, so every summoned unit you have is one more stomp. While fewer than 2 units fight for you, every stomp also calls a Spirit Wolf to your side.
 
-Damage: |cffffcc0080|r (stomp), |cffffcc00+10|r per wolf
-Area of effect: |cffffcc00300|r, |cffffcc00+25|r per wolf
-Stun duration: |cffffcc001.5s|r
+Damage: |cffffcc0090|r (your hero), |cffffcc0080|r (every other stomp)
+Area of effect: |cffffcc00300|r (your hero), |cffffcc00250|r (every other stomp)
+Stun duration: |cffffcc001.5s|r (your hero), |cffffcc001s|r (every other stomp)
 Cooldown: |cffffcc004s|r
+Range: |cffffcc001000|r (units stomping with your hero, up to |cffffcc0012|r)
 Wolves: |cffffcc0046 - 47|r damage, |cffffcc0015%|r chance for |cffffcc00x2|r, |cffffcc00300|r health, |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (stomp), |cffffcc00normal|r (wolves)
+Damage type: |cffffcc00spell|r (stomps), |cffffcc00normal|r (wolves)
 }
 
 STRING 2512
-// Items: I08Z (Call of the Wild), Description (Description)
+// Items: I08Z (War Dance), Description (Description)
 {
-Your hero stomps the ground every 4 seconds, hurting and stunning every enemy ground unit around it. An enemy that dies while stunned by the stomp rises as a Spirit Wolf that fights by your side, up to 4 wolves. Every wolf in the pack makes the stomp wider and stronger. With fewer than 2 wolves in the pack, a stomp calls one.
+Your hero stomps the ground every 4 seconds, hurting and stunning every enemy ground unit around it. Every unit fighting for you nearby stomps at the same time, hurting and stunning the enemy ground units around itself, so every summoned unit you have is one more stomp. While fewer than 2 units fight for you, every stomp also calls a Spirit Wolf to your side.
 
-Damage: |cffffcc0080|r (stomp), |cffffcc00+10|r per wolf
-Area of effect: |cffffcc00300|r, |cffffcc00+25|r per wolf
-Stun duration: |cffffcc001.5s|r
+Damage: |cffffcc0090|r (your hero), |cffffcc0080|r (every other stomp)
+Area of effect: |cffffcc00300|r (your hero), |cffffcc00250|r (every other stomp)
+Stun duration: |cffffcc001.5s|r (your hero), |cffffcc001s|r (every other stomp)
 Cooldown: |cffffcc004s|r
+Range: |cffffcc001000|r (units stomping with your hero, up to |cffffcc0012|r)
 Wolves: |cffffcc0046 - 47|r damage, |cffffcc0015%|r chance for |cffffcc00x2|r, |cffffcc00300|r health, |cffffcc0020s|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (stomp), |cffffcc00normal|r (wolves)
+Damage type: |cffffcc00spell|r (stomps), |cffffcc00normal|r (wolves)
 }
 
 STRING 2513
-// Items: I08Z (Call of the Wild), Name (Name)
+// Items: I08Z (War Dance), Name (Name)
 {
-Call of the Wild
+War Dance
 }
 
 STRING 2514

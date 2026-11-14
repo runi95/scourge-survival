@@ -139,7 +139,7 @@ export const weaponRecipes = [
   new Recipes.Stormstalkers(),
   new Recipes.LiveWire(),
   new Recipes.SeismicStomp(),
-  new Recipes.CallOfTheWild(),
+  new Recipes.WarDance(),
   new Recipes.SeismicCharges(),
   new Recipes.TremorMine(),
   new Recipes.Palisade(),
