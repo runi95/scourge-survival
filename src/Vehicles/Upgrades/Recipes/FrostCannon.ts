@@ -11,7 +11,7 @@ export class FrostCannon extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I05Y");
   public readonly merchantItemTypeId = FourCC("I05Z");
-  public readonly recipe: number[] = [FourCC("I000"), FourCC("I05E")];
+  public readonly recipe: number[] = [FourCC("I05E")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u01T");

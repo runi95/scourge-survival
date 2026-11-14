@@ -12,7 +12,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.5;
   public readonly itemTypeId = FourCC("I01K");
   public readonly merchantItemTypeId = FourCC("I01L");
-  public readonly recipe: number[] = [FourCC("I000"), FourCC("I00V")];
+  public readonly recipe: number[] = [FourCC("I00V")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly targets = new Map<number, Unit>();

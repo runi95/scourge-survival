@@ -9,7 +9,7 @@ export class Phoenix extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I01E");
   public readonly merchantItemTypeId = FourCC("I01F");
-  public readonly recipe: number[] = [FourCC("I006"), FourCC("I00V")];
+  public readonly recipe: number[] = [FourCC("I00Y"), FourCC("I00V")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly phoenixUnitTypeId: number = FourCC("h005");
