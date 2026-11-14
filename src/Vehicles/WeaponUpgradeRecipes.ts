@@ -196,7 +196,7 @@ export const weaponRecipes = [
   new Recipes.MeatWagon(),
   new Recipes.Slaughterhouse(),
   new Recipes.RestlessSpirits(),
-  new Recipes.Haunting(),
+  new Recipes.Retribution(),
   new Recipes.IceCrystal(),
   new Recipes.MountainGiant(),
   new Recipes.ArcherBarracks(),

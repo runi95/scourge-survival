@@ -191,7 +191,7 @@ export * from "./ShadowVolley";
 export * from "./MeatWagon";
 export * from "./Slaughterhouse";
 export * from "./RestlessSpirits";
-export * from "./Haunting";
+export * from "./Retribution";
 export * from "./IceCrystal";
 export * from "./MountainGiant";
 export * from "./ArcherBarracks";

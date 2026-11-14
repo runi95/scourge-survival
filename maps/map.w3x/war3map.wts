@@ -15769,67 +15769,67 @@ Slaughterhouse
 }
 
 STRING 2975
-// Items: I0C4 (Haunting), Tip (Tooltip - Basic)
+// Items: I0C4 (Retribution), Tip (Tooltip - Basic)
 {
-Purchase Haunting
+Purchase Retribution
 }
 
 STRING 2976
-// Items: I0C4 (Haunting), Description (Description)
+// Items: I0C4 (Retribution), Description (Description)
 {
-A haunted flock of bats flies out to the largest enemy group and hovers over it, dropping spirits onto the enemies below.
+Every blow your hero takes tears a vengeful spirit loose. Every 3 seconds they all fly at the enemy that struck last as one swarm, harder the more there are.
 }
 
 STRING 2977
-// Items: I0C4 (Haunting), Ubertip (Tooltip - Extended)
+// Items: I0C4 (Retribution), Ubertip (Tooltip - Extended)
 {
-A haunted flock of bats flies out to the largest enemy group and hovers over it, dropping spirits onto the enemies below.
+Every blow your hero takes tears a vengeful spirit loose. Every 3 seconds they all fly at the enemy that struck last as one swarm, harder the more there are.
 }
 
 STRING 2978
-// Items: I0C4 (Haunting), Name (Name)
+// Items: I0C4 (Retribution), Name (Name)
 {
-Haunting
+Retribution
 }
 
 STRING 2979
-// Items: I0C5 (Haunting), Tip (Tooltip - Basic)
+// Items: I0C5 (Retribution), Tip (Tooltip - Basic)
 {
-Purchase Haunting
+Purchase Retribution
 }
 
 STRING 2980
-// Items: I0C5 (Haunting), Ubertip (Tooltip - Extended)
+// Items: I0C5 (Retribution), Ubertip (Tooltip - Extended)
 {
-Every 5 seconds a haunted flock of bats flies out to the largest enemy group within range and hovers over it for 4 seconds, following it around. Spirits drop out of the flock onto a random enemy unit below it 5 times a second.
+Every attack an enemy lands on your hero tears a vengeful spirit loose to circle your hero, up to 10. Every 3 seconds all of them fly out together as one swarm at the enemy that struck your hero last, hurting every enemy unit in their way, harder for every spirit in the swarm. Without spirits it is a plain swarm of bats.
 
-Damage: |cffffcc0046 - 50|r (per spirit)
-Cooldown: |cffffcc005s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00250|r
-Duration: |cffffcc004s|r
+Damage: |cffffcc0090|r, |cffffcc00+8|r for every spirit (up to |cffffcc00170|r)
+Spirits: one for every attack your hero takes, up to |cffffcc0010|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00900|r (the enemy that struck last), |cffffcc00700|r (the nearest one)
+Area of effect: a line |cffffcc00800|r long, |cffffcc00100 - 300|r wide
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r
+Damage type: |cffffcc00spell|r
 }
 
 STRING 2981
-// Items: I0C5 (Haunting), Description (Description)
+// Items: I0C5 (Retribution), Description (Description)
 {
-Every 5 seconds a haunted flock of bats flies out to the largest enemy group within range and hovers over it for 4 seconds, following it around. Spirits drop out of the flock onto a random enemy unit below it 5 times a second.
+Every attack an enemy lands on your hero tears a vengeful spirit loose to circle your hero, up to 10. Every 3 seconds all of them fly out together as one swarm at the enemy that struck your hero last, hurting every enemy unit in their way, harder for every spirit in the swarm. Without spirits it is a plain swarm of bats.
 
-Damage: |cffffcc0046 - 50|r (per spirit)
-Cooldown: |cffffcc005s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00250|r
-Duration: |cffffcc004s|r
+Damage: |cffffcc0090|r, |cffffcc00+8|r for every spirit (up to |cffffcc00170|r)
+Spirits: one for every attack your hero takes, up to |cffffcc0010|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00900|r (the enemy that struck last), |cffffcc00700|r (the nearest one)
+Area of effect: a line |cffffcc00800|r long, |cffffcc00100 - 300|r wide
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r
+Damage type: |cffffcc00spell|r
 }
 
 STRING 2982
-// Items: I0C5 (Haunting), Name (Name)
+// Items: I0C5 (Retribution), Name (Name)
 {
-Haunting
+Retribution
 }
 
 STRING 2983
@@ -19750,18 +19750,6 @@ STRING 3565
 // Units: u02I (Death Knell Bolt), Name (Name)
 {
 Death Knell Bolt
-}
-
-STRING 3567
-// Units: u02K (Haunted Flock), Name (Name)
-{
-Haunted Flock
-}
-
-STRING 3568
-// Units: u02L (Haunting Spirit), Name (Name)
-{
-Haunting Spirit
 }
 
 STRING 3570

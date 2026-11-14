@@ -30,6 +30,7 @@ import { BoobyTrapDamageEvent } from "./DamageEvents/BoobyTrapDamageEvent";
 import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
 import { BallLightningDamageEvent } from "./DamageEvents/BallLightningDamageEvent";
 import { DischargeDamageEvent } from "./DamageEvents/DischargeDamageEvent";
+import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -184,6 +185,10 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new DischargeDamageEvent(),
+      DamageEventType.AfterDamageEvent,
+    );
+    DamageEngine.register(
+      new RetributionDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
   }
