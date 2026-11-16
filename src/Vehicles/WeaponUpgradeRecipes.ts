@@ -73,7 +73,6 @@ export const weaponRecipes = [
   new Recipes.SkippingShot(),
   new Recipes.Cascade(),
   new Recipes.KnightStables(),
-  new Recipes.GryphonRoost(),
   new Recipes.Riptide(),
   new Recipes.Breaker(),
   new Recipes.Permafrost(),

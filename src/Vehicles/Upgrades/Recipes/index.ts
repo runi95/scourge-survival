@@ -68,7 +68,6 @@ export * from "./FrostCannon";
 export * from "./SkippingShot";
 export * from "./Cascade";
 export * from "./KnightStables";
-export * from "./GryphonRoost";
 export * from "./Riptide";
 export * from "./Breaker";
 export * from "./Permafrost";
