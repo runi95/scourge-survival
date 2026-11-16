@@ -162,7 +162,6 @@ export * from "./LonePrey";
 export * from "./RootMine";
 export * from "./Maypole";
 export * from "./Wildseed";
-export * from "./PowderKeg";
 export * from "./Chimaera";
 export * from "./Fever";
 export * from "./PhoenixArrow";

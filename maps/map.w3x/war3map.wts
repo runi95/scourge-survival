@@ -13706,68 +13706,6 @@ STRING 3232
 Wildseed
 }
 
-STRING 3233
-// Items: I0DU (Powder Keg), Tip (Tooltip - Basic)
-{
-Purchase Powder Keg
-}
-
-STRING 3234
-// Items: I0DU (Powder Keg), Description (Description)
-{
-Leaves powder kegs underneath your hero. A keg blows up when its time runs out or when anyone destroys it, setting off the kegs around it.
-}
-
-STRING 3235
-// Items: I0DU (Powder Keg), Ubertip (Tooltip - Extended)
-{
-Leaves powder kegs underneath your hero. A keg blows up when its time runs out or when anyone destroys it, setting off the kegs around it.
-}
-
-STRING 3237
-// Items: I0DV (Powder Keg), Tip (Tooltip - Basic)
-{
-Purchase Powder Keg
-}
-
-STRING 3238
-// Items: I0DV (Powder Keg), Ubertip (Tooltip - Extended)
-{
-Leaves a powder keg underneath your hero every 3 seconds. Like a land mine it does nothing by itself, but enemies passing by can attack it. A keg blows up when it is destroyed or when its time runs out, hurting every enemy unit around it, air included, and setting off every other keg in the blast.
-
-Damage: |cffffcc00120|r
-Cooldown: |cffffcc003s|r
-Kegs: |cffffcc0080|r health, last |cffffcc0015s|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 3239
-// Items: I0DV (Powder Keg), Description (Description)
-{
-Leaves a powder keg underneath your hero every 3 seconds. Like a land mine it does nothing by itself, but enemies passing by can attack it. A keg blows up when it is destroyed or when its time runs out, hurting every enemy unit around it, air included, and setting off every other keg in the blast.
-
-Damage: |cffffcc00120|r
-Cooldown: |cffffcc003s|r
-Kegs: |cffffcc0080|r health, last |cffffcc0015s|r
-Area of effect: |cffffcc00250|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 3240
-// Units: n027 (Powder Keg), Name (Name)
-{
-Powder Keg
-}
-
-STRING 3241
-// Items: I0DU (Powder Keg), Name (Name)
-{
-Powder Keg
-}
-
 STRING 3242
 // Items: I0DW (Chimaera), Tip (Tooltip - Basic)
 {
@@ -15846,12 +15784,6 @@ STRING 3676
 // Abilities: A064 (Impaling Ring), Name (Name)
 {
 Impaling Ring
-}
-
-STRING 3677
-// Items: I0DV (Powder Keg), Name (Name)
-{
-Powder Keg
 }
 
 STRING 3678

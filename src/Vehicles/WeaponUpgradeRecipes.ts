@@ -167,7 +167,6 @@ export const weaponRecipes = [
   new Recipes.RootMine(),
   new Recipes.Maypole(),
   new Recipes.Wildseed(),
-  new Recipes.PowderKeg(),
   new Recipes.Chimaera(),
   new Recipes.Fever(),
   new Recipes.PhoenixArrow(),
