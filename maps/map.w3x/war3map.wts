@@ -3773,13 +3773,13 @@ Purchase Supply Drop
 STRING 1255
 // Items: I02P (Supply Drop), Description (Description)
 {
-5 Flying Machines follow your hero. Goblins drop supply crates around your hero: drive over one and they build another Flying Machine out of it.
+A small Gryphon Rider fights for you while you hold this. At the start of every wave a supply plane drops a crate on your island: stay next to it to open it and upgrade your summons.
 }
 
 STRING 1256
 // Items: I02P (Supply Drop), Ubertip (Tooltip - Extended)
 {
-5 Flying Machines follow your hero. Goblins drop supply crates around your hero: drive over one and they build another Flying Machine out of it.
+A small Gryphon Rider fights for you while you hold this. At the start of every wave a supply plane drops a crate on your island: stay next to it to open it and upgrade your summons.
 }
 
 STRING 1257
@@ -3797,25 +3797,29 @@ Purchase Supply Drop
 STRING 1259
 // Items: I02Q (Supply Drop), Ubertip (Tooltip - Extended)
 {
-5 Flying Machines follow your hero around for as long as you hold this and bomb nearby enemy units. Every 8 seconds goblins drop a supply crate somewhere near your hero. Drive your hero over a crate and the goblins unpack it into another Flying Machine that joins the squadron for 30 seconds. A crate nobody picks up is gone after 20 seconds.
+A small Gryphon Rider follows your hero and fights for you for as long as you hold this; a fallen one is back after 10 seconds. At the start of every wave a supply plane flies over your island and drops a crate in a circle of blue runes, marked on your minimap. While your hero stays near the crate, the runes turn green one by one. Once they are all green the crate opens and your summons get a random upgrade.
 
-Damage: |cffffcc0030 - 36|r every |cffffcc002s|r (each Flying Machine)
-Flying Machines: |cffffcc005|r, up to |cffffcc005|r more from crates, |cffffcc0030s|r each
-Crates: one every |cffffcc008s|r, |cffffcc00200 - 350|r from your hero, up to |cffffcc002|r at a time
+Damage: |cffffcc0091 - 101|r (ground), |cffffcc0023 - 33|r (air)
+Health: |cffffcc00500|r
+Respawn: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00siege|r
+Damage type: |cffffcc00magic|r
+Opening a crate: |cffffcc006s|r within |cffffcc00200|r of it
+Upgrades (5 levels each): |cffffcc00+10%|r damage, |cffffcc00+2|r armor, |cffffcc00+10%|r health or |cffffcc00+10%|r attack speed
 }
 
 STRING 1260
 // Items: I02Q (Supply Drop), Description (Description)
 {
-5 Flying Machines follow your hero around for as long as you hold this and bomb nearby enemy units. Every 8 seconds goblins drop a supply crate somewhere near your hero. Drive your hero over a crate and the goblins unpack it into another Flying Machine that joins the squadron for 30 seconds. A crate nobody picks up is gone after 20 seconds.
+A small Gryphon Rider follows your hero and fights for you for as long as you hold this; a fallen one is back after 10 seconds. At the start of every wave a supply plane flies over your island and drops a crate in a circle of blue runes, marked on your minimap. While your hero stays near the crate, the runes turn green one by one. Once they are all green the crate opens and your summons get a random upgrade.
 
-Damage: |cffffcc0030 - 36|r every |cffffcc002s|r (each Flying Machine)
-Flying Machines: |cffffcc005|r, up to |cffffcc005|r more from crates, |cffffcc0030s|r each
-Crates: one every |cffffcc008s|r, |cffffcc00200 - 350|r from your hero, up to |cffffcc002|r at a time
+Damage: |cffffcc0091 - 101|r (ground), |cffffcc0023 - 33|r (air)
+Health: |cffffcc00500|r
+Respawn: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00siege|r
+Damage type: |cffffcc00magic|r
+Opening a crate: |cffffcc006s|r within |cffffcc00200|r of it
+Upgrades (5 levels each): |cffffcc00+10%|r damage, |cffffcc00+2|r armor, |cffffcc00+10%|r health or |cffffcc00+10%|r attack speed
 }
 
 STRING 1262
@@ -15922,5 +15926,161 @@ STRING 3678
 // Abilities: A065 (Splinters), Name (Name)
 {
 Splinters
+}
+
+STRING 3679
+// Upgrades: R00A (Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords), Name (Name)
+{
+Supply Drop: +10% Damage
+}
+
+STRING 3680
+// Upgrades: R00A (Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords), Name (Name)
+{
+Supply Drop: +20% Damage
+}
+
+STRING 3681
+// Upgrades: R00A (Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords), Name (Name)
+{
+Supply Drop: +30% Damage
+}
+
+STRING 3682
+// Upgrades: R00A (Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords), Name (Name)
+{
+Supply Drop: +40% Damage
+}
+
+STRING 3683
+// Upgrades: R00A (Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords), Name (Name)
+{
+Supply Drop: +50% Damage
+}
+
+STRING 3684
+// Upgrades: R00B (Iron Plating,Steel Plating,Mithril Plating), Name (Name)
+{
+Supply Drop: +2 Armor
+}
+
+STRING 3685
+// Upgrades: R00B (Iron Plating,Steel Plating,Mithril Plating), Name (Name)
+{
+Supply Drop: +4 Armor
+}
+
+STRING 3686
+// Upgrades: R00B (Iron Plating,Steel Plating,Mithril Plating), Name (Name)
+{
+Supply Drop: +6 Armor
+}
+
+STRING 3687
+// Upgrades: R00B (Iron Plating,Steel Plating,Mithril Plating), Name (Name)
+{
+Supply Drop: +8 Armor
+}
+
+STRING 3688
+// Upgrades: R00B (Iron Plating,Steel Plating,Mithril Plating), Name (Name)
+{
+Supply Drop: +10 Armor
+}
+
+STRING 3689
+// Upgrades: R00C (Animal War Training), Name (Name)
+{
+Supply Drop: +10% Health
+}
+
+STRING 3690
+// Upgrades: R00C (Animal War Training), Name (Name)
+{
+Supply Drop: +20% Health
+}
+
+STRING 3691
+// Upgrades: R00C (Animal War Training), Name (Name)
+{
+Supply Drop: +30% Health
+}
+
+STRING 3692
+// Upgrades: R00C (Animal War Training), Name (Name)
+{
+Supply Drop: +40% Health
+}
+
+STRING 3693
+// Upgrades: R00C (Animal War Training), Name (Name)
+{
+Supply Drop: +50% Health
+}
+
+STRING 3694
+// Upgrades: R00D (Animal War Training), Name (Name)
+{
+Supply Drop: +10% Attack Speed
+}
+
+STRING 3695
+// Upgrades: R00D (Animal War Training), Name (Name)
+{
+Supply Drop: +20% Attack Speed
+}
+
+STRING 3696
+// Upgrades: R00D (Animal War Training), Name (Name)
+{
+Supply Drop: +30% Attack Speed
+}
+
+STRING 3697
+// Upgrades: R00D (Animal War Training), Name (Name)
+{
+Supply Drop: +40% Attack Speed
+}
+
+STRING 3698
+// Upgrades: R00D (Animal War Training), Name (Name)
+{
+Supply Drop: +50% Attack Speed
+}
+
+STRING 3699
+// Units: h00K (Gryphon Rider), Name (Name)
+{
+Gryphon Rider
+}
+
+STRING 3700
+// Units: h00L (Supply Plane), Name (Name)
+{
+Supply Plane
+}
+
+STRING 3701
+// Units: h00K (Gryphon Rider), EditorSuffix (Name - Editor Suffix)
+{
+(Supply Drop)
+}
+
+STRING 3702
+// Upgrades: R00A (Iron Forged Swords,Steel Forged Swords,Mithril Forged Swords), effect1 (Effect 1)
+{
+ratt
+}
+
+STRING 3703
+// Upgrades: R00C (Animal War Training), effect1 (Effect 1)
+{
+rhpo
+}
+
+STRING 3704
+// Upgrades: R00D (Animal War Training), effect1 (Effect 1)
+{
+rats
 }
 
