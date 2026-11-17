@@ -59,8 +59,11 @@ export class SeismicBoulder extends WeaponUpgradeRecipe {
       }
       {
         const at = { x: target.x, y: target.y };
+        // The boulder (u01P's attack, 900 a second) lands distance / 900
+        // seconds after the throw
+        const flight = Math.sqrt((at.x - hx) ** 2 + (at.y - hy) ** 2) / 900;
         const later: Timer = TimerUtils.newTimer();
-        later.start(0.8, false, () => {
+        later.start(flight, false, () => {
           TimerUtils.releaseTimer(later);
           const startAngle = RandomNumberGenerator.random(0, 359);
           for (const angle of [0, 180]) {

@@ -15,7 +15,7 @@ export class NetTrap extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I03R");
   public readonly merchantItemTypeId = FourCC("I03S");
-  public readonly recipe: number[] = [FourCC("I02L"), FourCC("I003")];
+  public readonly recipe: number[] = [FourCC("I05G"), FourCC("I003")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemTraps = new Map<number, Trap[]>();

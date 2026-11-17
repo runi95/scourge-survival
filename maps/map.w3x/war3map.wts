@@ -6260,70 +6260,6 @@ STRING 1864
 Shatter
 }
 
-STRING 1865
-// Items: I04U (Contagion), Tip (Tooltip - Basic)
-{
-Purchase Contagion
-}
-
-STRING 1866
-// Items: I04U (Contagion), Description (Description)
-{
-Cripples the nearest enemy unit with a curse that leaps from enemy to enemy, growing stronger with every host.
-}
-
-STRING 1867
-// Items: I04U (Contagion), Ubertip (Tooltip - Extended)
-{
-Cripples the nearest enemy unit with a curse that leaps from enemy to enemy, growing stronger with every host.
-}
-
-STRING 1868
-// Items: I04U (Contagion), Name (Name)
-{
-Contagion
-}
-
-STRING 1869
-// Items: I04V (Contagion), Tip (Tooltip - Basic)
-{
-Purchase Contagion
-}
-
-STRING 1870
-// Items: I04V (Contagion), Ubertip (Tooltip - Extended)
-{
-Cripples the enemy unit nearest your hero with a wasting curse. The curse leaps on to the nearest enemy unit it has not had yet, 5 times, and hurts every new host more than the last. When its host dies, it leaps at once.
-
-Damage: |cffffcc00120|r (|cffffcc00+25|r per leap)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00600|r (leap |cffffcc00400|r)
-Leaps: |cffffcc005|r
-Cripple duration: |cffffcc003s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 1871
-// Items: I04V (Contagion), Description (Description)
-{
-Cripples the enemy unit nearest your hero with a wasting curse. The curse leaps on to the nearest enemy unit it has not had yet, 5 times, and hurts every new host more than the last. When its host dies, it leaps at once.
-
-Damage: |cffffcc00120|r (|cffffcc00+25|r per leap)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00600|r (leap |cffffcc00400|r)
-Leaps: |cffffcc005|r
-Cripple duration: |cffffcc003s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 1872
-// Items: I04V (Contagion), Name (Name)
-{
-Contagion
-}
-
 STRING 1882
 // Items: I04Y (Nerubian Ambush), Tip (Tooltip - Basic)
 {
@@ -9854,142 +9790,6 @@ STRING 2595
 Tunneler
 }
 
-STRING 2596
-// Items: I09K (Sky Net), Tip (Tooltip - Basic)
-{
-Purchase Sky Net
-}
-
-STRING 2597
-// Items: I09K (Sky Net), Description (Description)
-{
-A goblin rocket carries a net over the largest group of enemies and hoists everything it catches up into the air. Then the rocket cuts out, and the whole catch comes crashing down.
-}
-
-STRING 2598
-// Items: I09K (Sky Net), Ubertip (Tooltip - Extended)
-{
-A goblin rocket carries a net over the largest group of enemies and hoists everything it catches up into the air. Then the rocket cuts out, and the whole catch comes crashing down.
-}
-
-STRING 2599
-// Items: I09K (Sky Net), Name (Name)
-{
-Sky Net
-}
-
-STRING 2600
-// Items: I09L (Sky Net), Tip (Tooltip - Basic)
-{
-Purchase Sky Net
-}
-
-STRING 2601
-// Items: I09L (Sky Net), Ubertip (Tooltip - Extended)
-{
-Every 4 seconds fires a goblin rocket that carries a net over the largest group of enemy units within range. Every enemy unit under the net is caught and hoisted up into the air, helpless, for 1.5 seconds; flying units are caught too. Then the rocket cuts out and the catch comes crashing down: every enemy caught is hurt, and so is every enemy unit it lands near.
-
-Damage: |cffffcc0080|r (each enemy caught), |cffffcc0040|r (around each one it lands near)
-Helpless: |cffffcc001.5s|r
-Area of effect: |cffffcc00200|r (net), |cffffcc00150|r (around each one landing)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00800|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2602
-// Items: I09L (Sky Net), Description (Description)
-{
-Every 4 seconds fires a goblin rocket that carries a net over the largest group of enemy units within range. Every enemy unit under the net is caught and hoisted up into the air, helpless, for 1.5 seconds; flying units are caught too. Then the rocket cuts out and the catch comes crashing down: every enemy caught is hurt, and so is every enemy unit it lands near.
-
-Damage: |cffffcc0080|r (each enemy caught), |cffffcc0040|r (around each one it lands near)
-Helpless: |cffffcc001.5s|r
-Area of effect: |cffffcc00200|r (net), |cffffcc00150|r (around each one landing)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00800|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2603
-// Items: I09L (Sky Net), Name (Name)
-{
-Sky Net
-}
-
-STRING 2604
-// Items: I09M (Ball and Chain), Tip (Tooltip - Basic)
-{
-Purchase Ball and Chain
-}
-
-STRING 2605
-// Items: I09M (Ball and Chain), Description (Description)
-{
-Leaves stakes underneath your hero that chain the enemies around them to the spot. They can't follow your hero, and straining at the chain hurts them.
-}
-
-STRING 2606
-// Items: I09M (Ball and Chain), Ubertip (Tooltip - Extended)
-{
-Leaves stakes underneath your hero that chain the enemies around them to the spot. They can't follow your hero, and straining at the chain hurts them.
-}
-
-STRING 2607
-// Units: n01B (Chain Stake), Name (Name)
-{
-Chain Stake
-}
-
-STRING 2608
-// Items: I09N (Ball and Chain), Tip (Tooltip - Basic)
-{
-Purchase Ball and Chain
-}
-
-STRING 2609
-// Items: I09N (Ball and Chain), Ubertip (Tooltip - Extended)
-{
-Drives a stake into the ground underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed stake, it and the enemy ground units around it are hurt and chained to the stake, up to 6 enemies. A chained enemy can't get farther from its stake than the chain is long, and keeps taking damage while it strains at the end of it. Lead them away from the stake.
-
-Damage: |cffffcc00120|r (chained), |cffffcc0060|r per second (straining)
-Enemies chained: up to |cffffcc006|r
-Chain: |cffffcc00300|r long, |cffffcc006s|r
-Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (chains)
-Stake activation delay: |cffffcc002s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2610
-// Items: I09N (Ball and Chain), Description (Description)
-{
-Drives a stake into the ground underneath your hero every 3 seconds, up to 4 at a time. When an enemy ground unit steps near an armed stake, it and the enemy ground units around it are hurt and chained to the stake, up to 6 enemies. A chained enemy can't get farther from its stake than the chain is long, and keeps taking damage while it strains at the end of it. Lead them away from the stake.
-
-Damage: |cffffcc00120|r (chained), |cffffcc0060|r per second (straining)
-Enemies chained: up to |cffffcc006|r
-Chain: |cffffcc00300|r long, |cffffcc006s|r
-Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00175|r (trigger), |cffffcc00250|r (chains)
-Stake activation delay: |cffffcc002s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2611
-// Items: I09M (Ball and Chain), Name (Name)
-{
-Ball and Chain
-}
-
-STRING 2612
-// Items: I09N (Ball and Chain), Name (Name)
-{
-Ball and Chain
-}
-
 STRING 2613
 // Items: I09O (Stakeout), Tip (Tooltip - Basic)
 {
@@ -10234,80 +10034,6 @@ STRING 2644
 // Items: I09V (Night Terror), Name (Name)
 {
 Night Terror
-}
-
-STRING 2653
-// Items: I09Y (Belfry), Tip (Tooltip - Basic)
-{
-Purchase Belfry
-}
-
-STRING 2654
-// Items: I09Y (Belfry), Description (Description)
-{
-Bat roosts settle around your hero. When an enemy steps under one, every roost sends its bats at that enemy.
-}
-
-STRING 2655
-// Items: I09Y (Belfry), Ubertip (Tooltip - Extended)
-{
-Bat roosts settle around your hero. When an enemy steps under one, every roost sends its bats at that enemy.
-}
-
-STRING 2656
-// Units: n01C (Bat Roost), Name (Name)
-{
-Bat Roost
-}
-
-STRING 2657
-// Items: I09Z (Belfry), Tip (Tooltip - Basic)
-{
-Purchase Belfry
-}
-
-STRING 2658
-// Items: I09Z (Belfry), Ubertip (Tooltip - Extended)
-{
-A bat roost settles near your hero every 2 seconds, on the side the enemies come from, up to 5 at a time. Once the bats have settled in, an enemy ground unit that steps under a roost stirs them all: every roost sends its horde of bats at that enemy at once, damaging every enemy unit in their path, and the roosts are left empty.
-
-Damage: |cffffcc0075|r (per horde)
-Cooldown: |cffffcc002s|r (per roost)
-Roosts: |cffffcc005|r
-Settling time: |cffffcc003s|r
-Distance: |cffffcc00800|r
-Area of effect: |cffffcc00100 - 300|r
-Duration: |cffffcc0030s|r (roost)
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2659
-// Items: I09Z (Belfry), Description (Description)
-{
-A bat roost settles near your hero every 2 seconds, on the side the enemies come from, up to 5 at a time. Once the bats have settled in, an enemy ground unit that steps under a roost stirs them all: every roost sends its horde of bats at that enemy at once, damaging every enemy unit in their path, and the roosts are left empty.
-
-Damage: |cffffcc0075|r (per horde)
-Cooldown: |cffffcc002s|r (per roost)
-Roosts: |cffffcc005|r
-Settling time: |cffffcc003s|r
-Distance: |cffffcc00800|r
-Area of effect: |cffffcc00100 - 300|r
-Duration: |cffffcc0030s|r (roost)
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2660
-// Items: I09Y (Belfry), Name (Name)
-{
-Belfry
-}
-
-STRING 2661
-// Items: I09Z (Belfry), Name (Name)
-{
-Belfry
 }
 
 STRING 2662
@@ -11163,15 +10889,15 @@ Purchase Ravenous Wyrm
 }
 
 STRING 2814
-// Items: I0B0 (Ravenous Wyrm), Description (Description)
+// Items: I0B0 (weapon), Description (Description)
 {
-Summons a ravenous Frost Wyrm whose breath cripples. Every enemy it kills makes it bigger and stronger.
+A ravenous Frost Wyrm fights by your side, and its breath cripples. Every enemy it kills makes it bigger and stronger, but if it goes hungry for too long it shrinks back.
 }
 
 STRING 2815
-// Items: I0B0 (Ravenous Wyrm), Ubertip (Tooltip - Extended)
+// Items: I0B0 (weapon), Ubertip (Tooltip - Extended)
 {
-Summons a ravenous Frost Wyrm whose breath cripples. Every enemy it kills makes it bigger and stronger.
+A ravenous Frost Wyrm fights by your side, and its breath cripples. Every enemy it kills makes it bigger and stronger, but if it goes hungry for too long it shrinks back.
 }
 
 STRING 2816
@@ -11187,31 +10913,31 @@ Purchase Ravenous Wyrm
 }
 
 STRING 2818
-// Items: I0B1 (Ravenous Wyrm), Ubertip (Tooltip - Extended)
+// Items: I0B1 (merchant), Ubertip (Tooltip - Extended)
 {
-Summons a ravenous Frost Wyrm every 60 seconds that fights by your side. Its breath cripples every enemy it hits instead of slowing them, and every enemy it kills makes it 10% bigger and stronger, up to 10 times.
+A ravenous Frost Wyrm fights by your side for as long as you hold this and never strays far from your hero; a fallen wyrm is back 30 seconds later. Its breath cripples every enemy it hits instead of slowing them, and every enemy it kills makes it 10% bigger and stronger, up to 10 times (shown as charges). If it goes 20 seconds without a kill, it shrinks back to its normal size and strength.
 
 Damage: |cffffcc00320 - 340|r (+10% per kill, up to +100%) + |cffffcc00100|r (cripple)
-Cooldown: |cffffcc0060s|r
+Cooldown: |cffffcc0030s|r (after it falls)
 Area of effect: |cffffcc00200|r
 Cripple duration: |cffffcc003s|r
 Health: |cffffcc001350|r
-Duration: |cffffcc0045s|r
+Hunger: |cffffcc0020s|r without a kill
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00magic|r
 }
 
 STRING 2819
-// Items: I0B1 (Ravenous Wyrm), Description (Description)
+// Items: I0B1 (merchant), Description (Description)
 {
-Summons a ravenous Frost Wyrm every 60 seconds that fights by your side. Its breath cripples every enemy it hits instead of slowing them, and every enemy it kills makes it 10% bigger and stronger, up to 10 times.
+A ravenous Frost Wyrm fights by your side for as long as you hold this and never strays far from your hero; a fallen wyrm is back 30 seconds later. Its breath cripples every enemy it hits instead of slowing them, and every enemy it kills makes it 10% bigger and stronger, up to 10 times (shown as charges). If it goes 20 seconds without a kill, it shrinks back to its normal size and strength.
 
 Damage: |cffffcc00320 - 340|r (+10% per kill, up to +100%) + |cffffcc00100|r (cripple)
-Cooldown: |cffffcc0060s|r
+Cooldown: |cffffcc0030s|r (after it falls)
 Area of effect: |cffffcc00200|r
 Cripple duration: |cffffcc003s|r
 Health: |cffffcc001350|r
-Duration: |cffffcc0045s|r
+Hunger: |cffffcc0020s|r without a kill
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00magic|r
 }
@@ -15946,5 +15672,67 @@ STRING 3718
 // Items: I012 (Intense Blizzard), Ubertip (Tooltip - Extended)
 {
 Calls down waves of freezing ice shards on a random enemy unit and everything around it.
+}
+
+STRING 3719
+// Items: I0F4 (Mass Cripple), Tip (Tooltip - Basic)
+{
+Purchase Mass Cripple
+}
+
+STRING 3720
+// Items: I0F4 (Mass Cripple), Description (Description)
+{
+Cripples 3 nearby enemy units at once.
+}
+
+STRING 3721
+// Items: I0F4 (Mass Cripple), Ubertip (Tooltip - Extended)
+{
+Cripples 3 nearby enemy units at once.
+}
+
+STRING 3722
+// Items: I0F4 (Mass Cripple), Name (Name)
+{
+Mass Cripple
+}
+
+STRING 3723
+// Items: I0F5 (Mass Cripple), Tip (Tooltip - Basic)
+{
+Purchase Mass Cripple
+}
+
+STRING 3724
+// Items: I0F5 (Mass Cripple), Ubertip (Tooltip - Extended)
+{
+Every 2 seconds cripples 3 different enemy units within range, or as many as there are.
+
+Damage: |cffffcc003 x 150|r
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00600|r
+Duration: |cffffcc003s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3725
+// Items: I0F5 (Mass Cripple), Description (Description)
+{
+Every 2 seconds cripples 3 different enemy units within range, or as many as there are.
+
+Damage: |cffffcc003 x 150|r
+Cooldown: |cffffcc002s|r
+Range: |cffffcc00600|r
+Duration: |cffffcc003s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3726
+// Items: I0F5 (Mass Cripple), Name (Name)
+{
+Mass Cripple
 }
 

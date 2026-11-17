@@ -12,7 +12,7 @@ export class OverloadedClusterRockets extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I02B");
   public readonly merchantItemTypeId = FourCC("I02A");
-  public readonly recipe: number[] = [FourCC("I00N")];
+  public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05G")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

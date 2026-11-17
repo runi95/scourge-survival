@@ -12,7 +12,7 @@ export class FrostBrood extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0AO");
   public readonly merchantItemTypeId = FourCC("I0AP");
-  public readonly recipe: number[] = [FourCC("I05M"), FourCC("I05M")];
+  public readonly recipe: number[] = [FourCC("I05M")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u01R");

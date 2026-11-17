@@ -22,6 +22,10 @@ export class Nightfall extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
+    vehicle.unit.startAbilityCooldown(
+      weaponDummyAbilityIds[weaponIndex],
+      this.cooldown,
+    );
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, () => {

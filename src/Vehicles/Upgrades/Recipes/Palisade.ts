@@ -36,7 +36,7 @@ export class Palisade extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I094");
   public readonly merchantItemTypeId = FourCC("I095");
-  public readonly recipe: number[] = [FourCC("I02L")];
+  public readonly recipe: number[] = [FourCC("I02L"), FourCC("I003")];
 
   private readonly forts = new Map<number, Fort>();
   private readonly dummyUnitId: number = FourCC("u000");
