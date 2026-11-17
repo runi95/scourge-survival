@@ -6,91 +6,49 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-interface Sky {
-  // Seconds gathered, up to 6
-  gathered: number;
-  // Enemies within 600 of the hero at the last check
-  near: Set<Unit>;
-  falling: boolean;
-  timer: Timer;
-}
-
-// A hammer gathers for up to 6 s over the hero (checked every 0.25 s). After
-// at least 1 s it falls on an enemy that came within 600 of the hero since
-// the last check, or on the nearest one within 600 once it has gathered 6 s.
-// It drops from 600 up in 0.3 s: 70 for every second gathered and a 0.3 s
-// stun for every second, and half the damage and the stun to every other
-// enemy within 100 + 25 for every second
+// 10 charges, shown as the item's charges. While any are left a hammer falls
+// every second on the nearest enemy within 600 of the hero and uses up one.
+// It hits as hard as the charges it had: 60 and a 0.2 s stun for every
+// charge, and half the damage and the stun to every other enemy within
+// 100 + 15 for every charge. The last charge starts a 30 second cooldown,
+// after which the hammer is back at 10
 export class SkyHammer extends WeaponUpgradeRecipe {
-  public readonly cooldown = 6;
+  public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I07A");
   public readonly merchantItemTypeId = FourCC("I07B");
   public readonly recipe: number[] = [FourCC("I05D"), FourCC("I05D")];
 
-  private readonly skies = new Map<number, Sky>();
+  private readonly skies = new Map<number, Timer[]>();
 
   public onAcquire(
     vehicle: Vehicle,
     owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
     weaponIndex: number,
   ): void {
-    const sky: Sky = {
-      gathered: 0,
-      near: new Set(),
-      falling: false,
-      timer: TimerUtils.newTimer(),
-    };
-    this.skies.set(itemId, sky);
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
-
-    sky.timer.start(0.25, true, () => {
+    item.charges = 10;
+    const gather = TimerUtils.newTimer();
+    const hammers = TimerUtils.newTimer();
+    hammers.start(1, true, () => {
+      const charges = item.charges;
+      if (charges < 1) return;
       const hero = vehicle.unit;
-      if (sky.falling) return;
-      sky.gathered = Math.min(6, sky.gathered + 0.25);
-
-      const near = new Set<Unit>();
-      let newcomer: Unit | undefined;
-      let nearest: Unit | undefined;
-      let nearestDist = 0;
-      const grp = Group.fromRange(600, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        near.add(u);
-        if (!sky.near.has(u)) newcomer = u;
-        const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
-        if (nearest == null || d < nearestDist) {
-          nearest = u;
-          nearestDist = d;
-        }
-      });
-      grp.destroy();
-      sky.near = near;
-
-      let target: Unit | undefined;
-      if (sky.gathered >= 1 && newcomer != null) target = newcomer;
-      else if (sky.gathered >= 6) target = nearest;
+      const target = this.nearest(hero, owner);
       if (target == null) return;
+      this.fall(hero, owner, target, charges);
+      item.charges = charges - 1;
+      if (charges > 1) return;
 
-      const gathered = sky.gathered;
-      sky.gathered = 0;
-      sky.falling = true;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.fall(hero, owner, target, gathered, () => {
-        sky.falling = false;
+      gather.start(this.cooldown, false, () => {
+        item.charges = 10;
       });
     });
+    this.skies.set(itemId, [hammers, gather]);
   }
 
   public onDrop(
@@ -100,25 +58,40 @@ export class SkyHammer extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const sky = this.skies.get(itemId);
+    const timers = this.skies.get(itemId);
     this.skies.delete(itemId);
-    if (sky == null) return;
-    TimerUtils.releaseTimer(sky.timer);
+    if (timers == null) return;
+    for (const t of timers) TimerUtils.releaseTimer(t);
   }
 
-  private fall(
-    hero: Unit,
-    owner: MapPlayer,
-    target: Unit,
-    gathered: number,
-    landed: (this: void) => void,
-  ) {
+  private nearest(hero: Unit, owner: MapPlayer): Unit | undefined {
+    let target: Unit | undefined;
+    let nearest = 0;
+    const grp = Group.fromRange(600, hero.point);
+    grp.for((u) => {
+      if (!u.isAlive()) return;
+      if (!u.isVisible(owner)) return;
+      if (!u.isEnemy(owner)) return;
+      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+
+      const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
+      if (target == null || d < nearest) {
+        target = u;
+        nearest = d;
+      }
+    });
+    grp.destroy();
+    return target;
+  }
+
+  // Drops from 600 up onto the target in 0.3 s
+  private fall(hero: Unit, owner: MapPlayer, target: Unit, charges: number) {
     const hammer = Effect.create(
       "Abilities/Spells/Human/StormBolt/StormBoltMissile.mdl",
       target.x,
       target.y,
     );
-    hammer.scale = 1 + gathered / 3;
+    hammer.scale = 1 + charges / 5;
     hammer.setPitch(-Math.PI / 2);
     let step = 0;
 
@@ -132,7 +105,6 @@ export class SkyHammer extends WeaponUpgradeRecipe {
 
       TimerUtils.releaseTimer(t);
       hammer.destroy();
-      landed();
       const x = target.x;
       const y = target.y;
       Effect.create(
@@ -147,7 +119,7 @@ export class SkyHammer extends WeaponUpgradeRecipe {
       ).destroy();
 
       const at = Point.create(x, y);
-      const grp = Group.fromRange(100 + 25 * gathered, at);
+      const grp = Group.fromRange(100 + 15 * charges, at);
       grp.for((u) => {
         if (!u.isAlive()) return;
         if (!u.isEnemy(owner)) return;
@@ -155,14 +127,14 @@ export class SkyHammer extends WeaponUpgradeRecipe {
 
         hero.damageTarget(
           u.handle,
-          u === target ? 70 * gathered : 35 * gathered,
+          u === target ? 60 * charges : 30 * charges,
           false,
           false,
           ATTACK_TYPE_NORMAL,
           DAMAGE_TYPE_MAGIC,
           WEAPON_TYPE_WHOKNOWS,
         );
-        if (u.isAlive()) StunUtils.stunUnit(u.handle, 0.3 * gathered);
+        if (u.isAlive()) StunUtils.stunUnit(u.handle, 0.2 * charges);
       });
       grp.destroy();
       at.destroy();
