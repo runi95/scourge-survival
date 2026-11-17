@@ -75,7 +75,6 @@ export const weaponRecipes = [
   new Recipes.KnightStables(),
   new Recipes.Riptide(),
   new Recipes.Breaker(),
-  new Recipes.Permafrost(),
   new Recipes.RainOfFire(),
   new Recipes.IceHammer(),
   new Recipes.Inferno(),
@@ -184,4 +183,5 @@ export const weaponRecipes = [
   new Recipes.CoupDeGrace(),
   new Recipes.Warden(),
   new Recipes.Ranger(),
+  new Recipes.IntenseBlizzard(),
 ];

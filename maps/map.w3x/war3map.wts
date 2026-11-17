@@ -2154,22 +2154,10 @@ STRING 868
 Frozen
 }
 
-STRING 869
-// Items: I06I (Permafrost), Name (Name)
-{
-Permafrost
-}
-
 STRING 870
 // Buffs/Effects: B006 (), Buffubertip (Tooltip - Extended)
 {
 This unit is slowed; its movement speed is reduced.
-}
-
-STRING 871
-// Items: I06J (Permafrost), Name (Name)
-{
-Permafrost
 }
 
 STRING 872
@@ -7800,64 +7788,10 @@ STRING 2144
 Breaker
 }
 
-STRING 2146
-// Items: I06I (Permafrost), Tip (Tooltip - Basic)
-{
-Purchase Permafrost
-}
-
-STRING 2147
-// Items: I06I (Permafrost), Description (Description)
-{
-Calls Blizzards down on the largest enemy groups, and every Blizzard leaves the ground frozen behind it. Enemies on frozen ground are slowed, and a Blizzard that falls on frozen ground hits twice as hard and spreads the frost wider.
-}
-
-STRING 2148
-// Items: I06I (Permafrost), Ubertip (Tooltip - Extended)
-{
-Calls Blizzards down on the largest enemy groups, and every Blizzard leaves the ground frozen behind it. Enemies on frozen ground are slowed, and a Blizzard that falls on frozen ground hits twice as hard and spreads the frost wider.
-}
-
 STRING 2149
 // Abilities: A02C (Permafrost), Name (Name)
 {
 Permafrost
-}
-
-STRING 2150
-// Items: I06J (Permafrost), Tip (Tooltip - Basic)
-{
-Purchase Permafrost
-}
-
-STRING 2151
-// Items: I06J (Permafrost), Ubertip (Tooltip - Extended)
-{
-Every 3 seconds calls down a Blizzard on the largest group of enemy units within 800: 6 waves of ice shards, one every 0.5 seconds, hurting every enemy unit under it. It leaves the ground frozen for 20 seconds, and every enemy unit on frozen ground is slowed. A Blizzard that falls on frozen ground hits twice as hard, and the frost there spreads wider and lasts another 20 seconds, up to twice as wide.
-
-Damage: |cffffcc006 x 40|r, |cffffcc006 x 80|r on frozen ground
-Slow: |cffffcc00-50% movement speed|r on frozen ground
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00200|r (Blizzard), |cffffcc00200 - 400|r (frozen ground)
-Duration: |cffffcc0020s|r (frozen ground)
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 2152
-// Items: I06J (Permafrost), Description (Description)
-{
-Every 3 seconds calls down a Blizzard on the largest group of enemy units within 800: 6 waves of ice shards, one every 0.5 seconds, hurting every enemy unit under it. It leaves the ground frozen for 20 seconds, and every enemy unit on frozen ground is slowed. A Blizzard that falls on frozen ground hits twice as hard, and the frost there spreads wider and lasts another 20 seconds, up to twice as wide.
-
-Damage: |cffffcc006 x 40|r, |cffffcc006 x 80|r on frozen ground
-Slow: |cffffcc00-50% movement speed|r on frozen ground
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00800|r
-Area of effect: |cffffcc00200|r (Blizzard), |cffffcc00200 - 400|r (frozen ground)
-Duration: |cffffcc0020s|r (frozen ground)
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
 }
 
 STRING 2153
@@ -8331,13 +8265,13 @@ Purchase Sky Hammer
 }
 
 STRING 2262
-// Items: I07A (item), Description (Description)
+// Items: I07A (Sky Hammer), Description (Description)
 {
 A storm hammer hangs high above your hero with 10 charges of thunder. Every second it crashes down on the nearest enemy and spends a charge, hitting hardest when full, then gathers thunder again for 30 seconds.
 }
 
 STRING 2263
-// Items: I07A (item), Ubertip (Tooltip - Extended)
+// Items: I07A (Sky Hammer), Ubertip (Tooltip - Extended)
 {
 A storm hammer hangs high above your hero with 10 charges of thunder. Every second it crashes down on the nearest enemy and spends a charge, hitting hardest when full, then gathers thunder again for 30 seconds.
 }
@@ -8355,7 +8289,7 @@ Purchase Sky Hammer
 }
 
 STRING 2266
-// Items: I07B (merchant), Ubertip (Tooltip - Extended)
+// Items: I07B (Sky Hammer), Ubertip (Tooltip - Extended)
 {
 A storm hammer hangs over your hero with 10 charges of thunder. While it has charges it crashes down on the nearest enemy unit within 600 of your hero every second, using up a charge. The more charges it has left, the harder it hits, the longer it stuns and the wider it shakes the ground, and every other enemy unit around it takes half as much. Once the last charge is spent it gathers thunder for 30 seconds and comes back with 10.
 
@@ -8370,7 +8304,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2267
-// Items: I07B (merchant), Description (Description)
+// Items: I07B (Sky Hammer), Description (Description)
 {
 A storm hammer hangs over your hero with 10 charges of thunder. While it has charges it crashes down on the nearest enemy unit within 600 of your hero every second, using up a charge. The more charges it has left, the harder it hits, the longer it stuns and the wider it shakes the ground, and every other enemy unit around it takes half as much. Once the last charge is spent it gathers thunder for 30 seconds and comes back with 10.
 
@@ -15490,12 +15424,6 @@ STRING 3610
 Riptide Slow
 }
 
-STRING 3611
-// Abilities: A05M (Permafrost Slow), Name (Name)
-{
-Permafrost Slow
-}
-
 STRING 3612
 // Abilities: A05N (Avatar Slam), Name (Name)
 {
@@ -15510,12 +15438,6 @@ STRING 3614
 
 STRING 3615
 // Abilities: A05L (Riptide Slow), EditorSuffix (Editor Suffix)
-{
-(Slow)
-}
-
-STRING 3616
-// Abilities: A05M (Permafrost Slow), EditorSuffix (Editor Suffix)
 {
 (Slow)
 }
@@ -15950,5 +15872,79 @@ STRING 3704
 // Upgrades: R00D (Animal War Training), effect1 (Effect 1)
 {
 rats
+}
+
+STRING 3705
+// Abilities: A01I (Blizzard), Name (Name)
+{
+Blizzard
+}
+
+STRING 3706
+// Abilities: A01I (Blizzard), EditorSuffix (Editor Suffix)
+{
+(Intense Blizzard)
+}
+
+STRING 3707
+// Items: I011 (Intense Blizzard), Tip (Tooltip - Basic)
+{
+Purchase Intense Blizzard
+}
+
+STRING 3710
+// Items: I011 (Intense Blizzard), Name (Name)
+{
+Intense Blizzard
+}
+
+STRING 3711
+// Items: I012 (Intense Blizzard), Name (Name)
+{
+Intense Blizzard
+}
+
+STRING 3712
+// Items: I012 (Intense Blizzard), Tip (Tooltip - Basic)
+{
+Purchase Intense Blizzard
+}
+
+STRING 3715
+// Items: I011 (Intense Blizzard), Ubertip (Tooltip - Extended)
+{
+Calls down waves of freezing ice shards on a random enemy unit and everything around it.
+
+Damage: |cffffcc006 x 50|r
+Cooldown: |cffffcc008s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3716
+// Items: I011 (Intense Blizzard), Description (Description)
+{
+Calls down waves of freezing ice shards on a random enemy unit and everything around it.
+
+Damage: |cffffcc006 x 50|r
+Cooldown: |cffffcc008s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3717
+// Items: I012 (Intense Blizzard), Description (Description)
+{
+Calls down waves of freezing ice shards on a random enemy unit and everything around it.
+}
+
+STRING 3718
+// Items: I012 (Intense Blizzard), Ubertip (Tooltip - Extended)
+{
+Calls down waves of freezing ice shards on a random enemy unit and everything around it.
 }
 
