@@ -21,6 +21,8 @@ Attacks cannot be reduced below 2 damage.`;
     if (hardenedSkinLevel === 1) {
       vehicle.unit.addAbility(this.hardenedSkinAbilityId);
       vehicle.unit.hideAbility(this.hardenedSkinAbilityId, true);
+      // Kept through a morph (Metamorphosis)
+      vehicle.unit.makeAbilityPermanent(true, this.hardenedSkinAbilityId);
     } else {
       vehicle.unit.setAbilityLevel(
         this.hardenedSkinAbilityId,

@@ -1602,44 +1602,6 @@ STRING 781
 Summons a phoenix to fight by your side.
 }
 
-STRING 782
-// Items: I01F (Phoenix), Name (Name)
-{
-Phoenix
-}
-
-STRING 783
-// Items: I01F (Phoenix), Tip (Tooltip - Basic)
-{
-Purchase Dual Cannons
-}
-
-STRING 784
-// Items: I01F (Phoenix), Ubertip (Tooltip - Extended)
-{
-Summons a phoenix to fight by your side.
-
-Damage: |cffffcc0061 - 75|r
-Cooldown: |cffffcc001.4s|r
-Damage (phoenix fire): |cffffcc0040|r
-Cooldown (phoenix fire): |cffffcc000.5s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00magic|r
-}
-
-STRING 785
-// Items: I01F (Phoenix), Description (Description)
-{
-Summons a phoenix to fight by your side.
-
-Damage: |cffffcc0061 - 75|r
-Cooldown: |cffffcc001.4s|r
-Damage (phoenix fire): |cffffcc0040|r
-Cooldown (phoenix fire): |cffffcc000.5s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00magic|r
-}
-
 STRING 793
 // Abilities: A01G (Kaboom!), EditorSuffix (Editor Suffix)
 {
@@ -2332,48 +2294,6 @@ Releases a swarm of locusts that feed on nearby enemies and heal your hero.
 
 STRING 894
 // Items: I01Y (Locust Swarm), Name (Name)
-{
-Locust Swarm
-}
-
-STRING 895
-// Items: I01Z (Locust Swarm), Tip (Tooltip - Basic)
-{
-Purchase Locust Swarm
-}
-
-STRING 896
-// Items: I01Z (Locust Swarm), Ubertip (Tooltip - Extended)
-{
-Releases a swarm of 12 locusts every 10 seconds that seek out enemy units within 800 of your hero for 6 seconds. Every bite heals your hero for 50% of the damage dealt.
-
-Damage: |cffffcc0015 per bite|r
-Healing: |cffffcc0050% of damage dealt|r
-Locusts: |cffffcc0012|r
-Cooldown: |cffffcc0010s (swarm) + 1s (bite)|r
-Area of Effect: |cffffcc00800|r
-Duration: |cffffcc006s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 897
-// Items: I01Z (Locust Swarm), Description (Description)
-{
-Releases a swarm of 12 locusts every 10 seconds that seek out enemy units within 800 of your hero for 6 seconds. Every bite heals your hero for 50% of the damage dealt.
-
-Damage: |cffffcc0015 per bite|r
-Healing: |cffffcc0050% of damage dealt|r
-Locusts: |cffffcc0012|r
-Cooldown: |cffffcc0010s (swarm) + 1s (bite)|r
-Area of Effect: |cffffcc00800|r
-Duration: |cffffcc006s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 898
-// Items: I01Z (Locust Swarm), Name (Name)
 {
 Locust Swarm
 }
@@ -4228,46 +4148,6 @@ Calls down pillars of fire on the largest groups of enemy ground units, leaving 
 
 STRING 1337
 // Items: I035 (Flame Strike), Name (Name)
-{
-Flame Strike
-}
-
-STRING 1338
-// Items: I036 (Flame Strike), Tip (Tooltip - Basic)
-{
-Purchase Flame Strike
-}
-
-STRING 1339
-// Items: I036 (Flame Strike), Ubertip (Tooltip - Extended)
-{
-Calls down a pillar of fire on the largest group of enemy ground units within range. The ground keeps burning for a few seconds.
-
-Damage: |cffffcc00120 (strike) + 30 per second (burn)|r
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00200|r
-Duration (burn): |cffffcc004s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00magic|r
-}
-
-STRING 1340
-// Items: I036 (Flame Strike), Description (Description)
-{
-Calls down a pillar of fire on the largest group of enemy ground units within range. The ground keeps burning for a few seconds.
-
-Damage: |cffffcc00120 (strike) + 30 per second (burn)|r
-Cooldown: |cffffcc004s|r
-Range: |cffffcc00700|r
-Area of effect: |cffffcc00200|r
-Duration (burn): |cffffcc004s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00magic|r
-}
-
-STRING 1341
-// Items: I036 (Flame Strike), Name (Name)
 {
 Flame Strike
 }
@@ -7894,48 +7774,6 @@ STRING 2199
 Inferno
 }
 
-STRING 2200
-// Items: I06V (Inferno), Tip (Tooltip - Basic)
-{
-Purchase Inferno
-}
-
-STRING 2201
-// Items: I06V (Inferno), Ubertip (Tooltip - Extended)
-{
-Every 30 seconds an Infernal crashes down from the sky onto the largest group of enemy ground units within range, hurting and stunning every enemy ground unit where it lands. Then it fights by your side for 45 seconds, burning every enemy unit around it. Keep it alive and two Infernals fight side by side until the first one burns out.
-
-Damage: |cffffcc00150|r (impact), |cffffcc0049 - 60|r (Infernal), |cffffcc0040|r per second (flames)
-Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc0030s|r
-Range: |cffffcc00900|r
-Area of effect: |cffffcc00250|r (impact), |cffffcc00220|r (flames)
-Infernal: |cffffcc001000|r health, |cffffcc0045s|r
-Targets: |cffffcc00ground only!|r (impact), |cffffcc00air & ground|r (flames)
-Damage type: |cffffcc00spell|r (impact, flames), |cffffcc00chaos|r (Infernal)
-}
-
-STRING 2202
-// Items: I06V (Inferno), Description (Description)
-{
-Every 30 seconds an Infernal crashes down from the sky onto the largest group of enemy ground units within range, hurting and stunning every enemy ground unit where it lands. Then it fights by your side for 45 seconds, burning every enemy unit around it. Keep it alive and two Infernals fight side by side until the first one burns out.
-
-Damage: |cffffcc00150|r (impact), |cffffcc0049 - 60|r (Infernal), |cffffcc0040|r per second (flames)
-Stun duration: |cffffcc001s|r
-Cooldown: |cffffcc0030s|r
-Range: |cffffcc00900|r
-Area of effect: |cffffcc00250|r (impact), |cffffcc00220|r (flames)
-Infernal: |cffffcc001000|r health, |cffffcc0045s|r
-Targets: |cffffcc00ground only!|r (impact), |cffffcc00air & ground|r (flames)
-Damage type: |cffffcc00spell|r (impact, flames), |cffffcc00chaos|r (Infernal)
-}
-
-STRING 2203
-// Items: I06V (Inferno), Name (Name)
-{
-Inferno
-}
-
 STRING 2204
 // Items: I06W (Molten Hammer), Tip (Tooltip - Basic)
 {
@@ -10889,13 +10727,13 @@ Purchase Ravenous Wyrm
 }
 
 STRING 2814
-// Items: I0B0 (weapon), Description (Description)
+// Items: I0B0 (Ravenous Wyrm), Description (Description)
 {
 A ravenous Frost Wyrm fights by your side, and its breath cripples. Every enemy it kills makes it bigger and stronger, but if it goes hungry for too long it shrinks back.
 }
 
 STRING 2815
-// Items: I0B0 (weapon), Ubertip (Tooltip - Extended)
+// Items: I0B0 (Ravenous Wyrm), Ubertip (Tooltip - Extended)
 {
 A ravenous Frost Wyrm fights by your side, and its breath cripples. Every enemy it kills makes it bigger and stronger, but if it goes hungry for too long it shrinks back.
 }
@@ -10913,7 +10751,7 @@ Purchase Ravenous Wyrm
 }
 
 STRING 2818
-// Items: I0B1 (merchant), Ubertip (Tooltip - Extended)
+// Items: I0B1 (Ravenous Wyrm), Ubertip (Tooltip - Extended)
 {
 A ravenous Frost Wyrm fights by your side for as long as you hold this and never strays far from your hero; a fallen wyrm is back 30 seconds later. Its breath cripples every enemy it hits instead of slowing them, and every enemy it kills makes it 10% bigger and stronger, up to 10 times (shown as charges). If it goes 20 seconds without a kill, it shrinks back to its normal size and strength.
 
@@ -10928,7 +10766,7 @@ Damage type: |cffffcc00magic|r
 }
 
 STRING 2819
-// Items: I0B1 (merchant), Description (Description)
+// Items: I0B1 (Ravenous Wyrm), Description (Description)
 {
 A ravenous Frost Wyrm fights by your side for as long as you hold this and never strays far from your hero; a fallen wyrm is back 30 seconds later. Its breath cripples every enemy it hits instead of slowing them, and every enemy it kills makes it 10% bigger and stronger, up to 10 times (shown as charges). If it goes 20 seconds without a kill, it shrinks back to its normal size and strength.
 
@@ -15734,5 +15572,287 @@ STRING 3726
 // Items: I0F5 (Mass Cripple), Name (Name)
 {
 Mass Cripple
+}
+
+STRING 3727
+// Abilities: A066 (Orb of Lightning Purge), Name (Name)
+{
+Orb of Lightning Purge
+}
+
+STRING 3728
+// Units: u02U (Orb of Lightning), Name (Name)
+{
+Orb of Lightning
+}
+
+STRING 3729
+// Items: I0F6 (Orb of Lightning), Name (Name)
+{
+Orb of Lightning
+}
+
+STRING 3730
+// Abilities: A067 (Orb of Lightning), Name (Name)
+{
+Orb of Lightning
+}
+
+STRING 3731
+// Items: I0F6 (Orb of Lightning), Tip (Tooltip - Basic)
+{
+Purchase Orb of Lightning
+}
+
+STRING 3732
+// Items: I0F6 (Orb of Lightning), Description (Description)
+{
+Hurls a ball of lightning that purges a random nearby enemy.
+}
+
+STRING 3733
+// Items: I0F6 (Orb of Lightning), Ubertip (Tooltip - Extended)
+{
+Hurls a ball of lightning that purges a random nearby enemy.
+}
+
+STRING 3734
+// Units: u02V (Orb of Corruption), Name (Name)
+{
+Orb of Corruption
+}
+
+STRING 3735
+// Items: I0F7 (Orb of Corruption), Name (Name)
+{
+Orb of Corruption
+}
+
+STRING 3736
+// Abilities: A068 (Orb of Corruption), Name (Name)
+{
+Orb of Corruption
+}
+
+STRING 3737
+// Items: I0F7 (Orb of Corruption), Tip (Tooltip - Basic)
+{
+Purchase Orb of Corruption
+}
+
+STRING 3738
+// Items: I0F7 (Orb of Corruption), Description (Description)
+{
+Fires an orb that lowers a random nearby enemy's armor.
+}
+
+STRING 3739
+// Items: I0F7 (Orb of Corruption), Ubertip (Tooltip - Extended)
+{
+Fires an orb that lowers a random nearby enemy's armor.
+}
+
+STRING 3740
+// Units: u02W (Orb of Venom), Name (Name)
+{
+Orb of Venom
+}
+
+STRING 3741
+// Items: I0F8 (Orb of Venom), Name (Name)
+{
+Orb of Venom
+}
+
+STRING 3742
+// Items: I0F8 (Orb of Venom), Tip (Tooltip - Basic)
+{
+Purchase Orb of Venom
+}
+
+STRING 3743
+// Items: I0F8 (Orb of Venom), Description (Description)
+{
+Fires an orb that poisons a random nearby enemy.
+}
+
+STRING 3744
+// Items: I0F8 (Orb of Venom), Ubertip (Tooltip - Extended)
+{
+Fires an orb that poisons a random nearby enemy.
+}
+
+STRING 3745
+// Abilities: A069 (Orb of Venom Inventory), Name (Name)
+{
+Orb of Venom Inventory
+}
+
+STRING 3746
+// Abilities: A06A (Orb of Venom Poison), Name (Name)
+{
+Orb of Venom Poison
+}
+
+STRING 3747
+// Abilities: A06B (Orb of Venom), Name (Name)
+{
+Orb of Venom
+}
+
+STRING 3748
+// Items: I0F9 (Orb of Venom (dummy)), Name (Name)
+{
+Orb of Venom (dummy)
+}
+
+STRING 3749
+// Items: I0FA (Bladestorm), Name (Name)
+{
+Bladestorm
+}
+
+STRING 3750
+// Items: I0FA (Bladestorm), Tip (Tooltip - Basic)
+{
+Purchase Bladestorm
+}
+
+STRING 3751
+// Items: I0FA (Bladestorm), Description (Description)
+{
+Your hero becomes a whirling storm of blades, immune to magic, cutting down every enemy around it.
+}
+
+STRING 3752
+// Items: I0FA (Bladestorm), Ubertip (Tooltip - Extended)
+{
+Your hero becomes a whirling storm of blades, immune to magic, cutting down every enemy around it.
+}
+
+STRING 3753
+// Items: I0FB (Earthquake), Name (Name)
+{
+Earthquake
+}
+
+STRING 3754
+// Items: I0FB (Earthquake), Tip (Tooltip - Basic)
+{
+Purchase Earthquake
+}
+
+STRING 3755
+// Items: I0FB (Earthquake), Description (Description)
+{
+Splits the ground under the largest group of enemies, slowing them and shaking them apart.
+}
+
+STRING 3756
+// Items: I0FB (Earthquake), Ubertip (Tooltip - Extended)
+{
+Splits the ground under the largest group of enemies, slowing them and shaking them apart.
+}
+
+STRING 3757
+// Items: I0FC (Tranquility), Name (Name)
+{
+Tranquility
+}
+
+STRING 3758
+// Items: I0FC (Tranquility), Tip (Tooltip - Basic)
+{
+Purchase Tranquility
+}
+
+STRING 3759
+// Items: I0FC (Tranquility), Description (Description)
+{
+A rain of light falls around your hero, healing it and burning the undead.
+}
+
+STRING 3760
+// Items: I0FC (Tranquility), Ubertip (Tooltip - Extended)
+{
+A rain of light falls around your hero, healing it and burning the undead.
+}
+
+STRING 3761
+// Items: I0FD (Metamorphosis), Name (Name)
+{
+Metamorphosis
+}
+
+STRING 3762
+// Items: I0FD (Metamorphosis), Tip (Tooltip - Basic)
+{
+Purchase Metamorphosis
+}
+
+STRING 3763
+// Items: I0FD (Metamorphosis), Description (Description)
+{
+Your hero turns into a demon for a while, hurling chaos and burning everything around it.
+}
+
+STRING 3764
+// Items: I0FD (Metamorphosis), Ubertip (Tooltip - Extended)
+{
+Your hero turns into a demon for a while, hurling chaos and burning everything around it.
+}
+
+STRING 3765
+// Abilities: A06C (Bladestorm (weapon)), Name (Name)
+{
+Bladestorm (weapon)
+}
+
+STRING 3766
+// Abilities: A06D (Earthquake (weapon)), Name (Name)
+{
+Earthquake (weapon)
+}
+
+STRING 3767
+// Abilities: A06E (Tranquility (weapon)), Name (Name)
+{
+Tranquility (weapon)
+}
+
+STRING 3768
+// Units: E001 (Demon Huntress), Name (Name)
+{
+Demon Huntress
+}
+
+STRING 3769
+// Units: E001 (Demon Huntress), Propernames (Proper Names)
+{
+Nightblade,Moonshadow,Silverleaf,Whisperwind,Starglaive,Shadowmoon
+}
+
+STRING 3770
+// Units: E001 (Demon Huntress), Awakentip (Tooltip - Awaken)
+{
+Revive Huntress
+}
+
+STRING 3771
+// Units: E001 (Demon Huntress), Tip (Tooltip - Basic)
+{
+Summon Huntress
+}
+
+STRING 3772
+// Units: E001 (Demon Huntress), Tip (Tooltip - Revive)
+{
+Revive Huntress
+}
+
+STRING 3773
+// Abilities: A06F (Metamorphosis (weapon)), Name (Name)
+{
+Metamorphosis (weapon)
 }
 

@@ -35,6 +35,14 @@ import {
   Tornado,
   Blizzard,
   FrostWyrm,
+  Inferno,
+  LocustSwarm,
+  Bladestorm,
+  Earthquake,
+  Tranquility,
+  Metamorphosis,
+  FlameStrike,
+  Phoenix,
 } from "./Upgrades/Weapons/Legendary/index";
 import {
   CriticalStrike,
@@ -51,6 +59,9 @@ import {
   FeralSpirit,
   ShadowStrike,
   FanOfKnives,
+  OrbOfLightning,
+  OrbOfCorruption,
+  OrbOfVenom,
 } from "./Upgrades/Weapons/Rare/index";
 import {
   ManaLeech,
@@ -127,6 +138,9 @@ export const rareUpgrades: VehicleUpgrade[] = [
   new FeralSpirit(),
   new ShadowStrike(),
   new FanOfKnives(),
+  new OrbOfLightning(),
+  new OrbOfCorruption(),
+  new OrbOfVenom(),
 ];
 
 export const legendaryUpgrades: VehicleUpgrade[] = [
@@ -138,6 +152,14 @@ export const legendaryUpgrades: VehicleUpgrade[] = [
   new Tornado(),
   new Blizzard(),
   new FrostWyrm(),
+  new Inferno(),
+  new LocustSwarm(),
+  new Bladestorm(),
+  new Earthquake(),
+  new Tranquility(),
+  new Metamorphosis(),
+  new FlameStrike(),
+  new Phoenix(),
 ];
 
 export const vehicleUpgrades: VehicleUpgrade[] = [

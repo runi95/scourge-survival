@@ -6,3 +6,6 @@ export * from "./WarStomp";
 export * from "./FeralSpirit";
 export * from "./ShadowStrike";
 export * from "./FanOfKnives";
+export * from "./OrbOfLightning";
+export * from "./OrbOfCorruption";
+export * from "./OrbOfVenom";

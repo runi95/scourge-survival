@@ -1,19 +1,41 @@
 import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
-import { Globals } from "../../../Utility/Globals";
-import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
-import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { Vehicle } from "../../../Vehicle";
+import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
+import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { WeaponUpgrade } from "../../../WeaponUpgrade";
+import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
+import { Globals } from "../../../../Utility/Globals";
+import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
+import { Group } from "../../../../Utility/Group";
+import { Race } from "../../../../Game/Race";
 
 const MULT = Math.PI / 180;
 
-export class FlameStrike extends WeaponUpgradeRecipe {
+// On purchase and every 10 seconds a dummy at the hero casts Flame Strike
+// (A02V) on the enemy ground unit within 700 with the most enemy ground
+// units within 200 of it, or a random spot within 700 when there is none:
+// 55 every 0.33 s for 2.67 s (at most 200 a pulse, shared by everything in
+// it), then 30 a second till 4 s, to enemy ground units within 200
+export class FlameStrike extends WeaponUpgrade {
+  public readonly name = "Flame Strike";
+  public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
+  public readonly race = Race.HUMAN;
+  public readonly icon = "ReplaceableTextures/CommandButtons/BTNWallOfFire.blp";
+  public readonly cost = 500;
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I035");
-  public readonly merchantItemTypeId = FourCC("I036");
-  public readonly recipe: number[] = [FourCC("I00V"), FourCC("I00V")];
+  public readonly description = (
+    _level: number,
+  ) => `Calls down a pillar of fire every 10 seconds on the largest group of enemy ground units near your hero. The ground keeps burning for a moment after.
+
+Damage: |cffffcc0055 every 0.33s for 2.67s, then 30 per second|r
+Maximum damage: |cffffcc00200 every 0.33s, shared by the enemies in it|r
+Cooldown: |cffffcc0010s|r
+Range: |cffffcc00700|r
+Area of effect: |cffffcc00200|r
+Duration: |cffffcc004s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitTypeId: number = FourCC("u000");
@@ -26,9 +48,7 @@ export class FlameStrike extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const strike = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -52,7 +72,12 @@ export class FlameStrike extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
       dummy.addAbility(this.flameStrikeAbilityId);
       dummy.issueOrderAt("flamestrike", targetX, targetY);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, strike);
+    strike();
   }
 
   public onDrop(

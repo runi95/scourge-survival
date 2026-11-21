@@ -1,15 +1,38 @@
 import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
-import { Vehicle } from "../../Vehicle";
-import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
-import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { Vehicle } from "../../../Vehicle";
+import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
+import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { WeaponUpgrade } from "../../../WeaponUpgrade";
+import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
+import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
+import { Race } from "../../../../Game/Race";
 
-export class Phoenix extends WeaponUpgradeRecipe {
+// 2 s after purchase and every 60 s after, a Phoenix (h005: invulnerable,
+// 61 - 75 magic splash every 1.4 s, range 600, Phoenix Fire A01U: 50 and 5 a
+// second for 10 s every 0.5 s) appears within 250 of the hero. Every 2 s it
+// attack-moves to a spot within 250 of the hero (moves there when it is
+// 1000 or more away); it is killed after 46 s
+export class Phoenix extends WeaponUpgrade {
+  public readonly name = "Phoenix";
+  public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
+  public readonly race = Race.HUMAN;
+  public readonly icon = "ReplaceableTextures/CommandButtons/BTNMarkOfFire.blp";
+  public readonly cost = 500;
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I01E");
-  public readonly merchantItemTypeId = FourCC("I01F");
-  public readonly recipe: number[] = [FourCC("I00Y"), FourCC("I00V")];
+  public readonly description = (
+    _level: number,
+  ) => `Summons a phoenix every 60 seconds that fights by your side for 46 seconds. Its fiery attack splashes around its target, and it sets nearby enemies on fire.
+
+Damage (attack): |cffffcc0061 - 75|r
+Cooldown (attack): |cffffcc001.4s|r
+Damage (phoenix fire): |cffffcc0050 + 5 per second for 10s|r
+Cooldown (phoenix fire): |cffffcc000.5s|r
+Cooldown (summon): |cffffcc0060s|r
+Range: |cffffcc00600|r
+Duration: |cffffcc0046s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly phoenixUnitTypeId: number = FourCC("h005");

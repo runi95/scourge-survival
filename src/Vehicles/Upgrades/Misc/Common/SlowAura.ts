@@ -22,6 +22,8 @@ export class SlowAura extends VehicleUpgrade {
     if (slowAuraLevel === 1) {
       vehicle.unit.addAbility(this.slowAuraAilityId);
       vehicle.unit.hideAbility(this.slowAuraAilityId, true);
+      // Kept through a morph (Metamorphosis)
+      vehicle.unit.makeAbilityPermanent(true, this.slowAuraAilityId);
     } else {
       vehicle.unit.setAbilityLevel(this.slowAuraAilityId, slowAuraLevel);
     }
