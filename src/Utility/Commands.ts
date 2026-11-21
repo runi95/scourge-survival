@@ -1,10 +1,11 @@
-import { Trigger, Unit } from "w3ts";
+import { Effect, Trigger, Unit } from "w3ts";
 import { GameMap } from "../Game/GameMap";
 import type { MapPlayer } from "w3ts";
 import { Log, LogLevel } from "../lib/Serilog/Serilog";
 import { StringSink } from "../lib/Serilog/Sinks/StringSink";
 import { GameOptions } from "../Game/GameOptions";
 import { Globals } from "./Globals";
+import { TimerUtils } from "./TimerUtils";
 import type { Spawner } from "../Game/Spawner";
 import { parseRace, Race } from "../Game/Race";
 import { Difficulty, parseDifficulty } from "../Game/Difficulty";
@@ -225,6 +226,37 @@ export class Commands {
           tmp.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 5);
 
           print(`${x}, ${y} => ${tmp.x}, ${tmp.y}`);
+        })();
+        break;
+      case "effect":
+        (() => {
+          const [path, scaleArg] = args.filter((arg) => arg !== "");
+          if (path == null) {
+            print("Usage: -effect <model path> [scale]");
+            return;
+          }
+
+          const vehicle = GameMap.PLAYER_VEHICLES[this.player.id];
+          if (vehicle.unit == null) return;
+
+          // In front of the hero, so the hero's own model doesn't hide it
+          const facing = vehicle.unit.facing * bj_DEGTORAD;
+          const x = vehicle.unit.x + 250 * Math.cos(facing);
+          const y = vehicle.unit.y + 250 * Math.sin(facing);
+          const effect = Effect.create(path, x, y);
+          if (effect == null) return;
+
+          const scale = scaleArg != null ? Number(scaleArg) : 1;
+          effect.scale = scale > 0 ? scale : 1;
+          // Facing the camera
+          effect.setYaw(270 * bj_DEGTORAD);
+          print(`Effect ${path} for 5 seconds`);
+
+          const t = TimerUtils.newTimer();
+          t.start(5, false, () => {
+            TimerUtils.releaseTimer(t);
+            effect.destroy();
+          });
         })();
         break;
       case "debug":
