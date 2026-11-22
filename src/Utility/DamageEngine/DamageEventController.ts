@@ -20,6 +20,7 @@ import { WarDrumsDamageEvent } from "./DamageEvents/WarDrumsDamageEvent";
 import { ElunesVeilDamageEvent } from "./DamageEvents/ElunesVeilDamageEvent";
 import { IronhideDamageEvent } from "./DamageEvents/IronhideDamageEvent";
 import { RavenousWyrmDamageEvent } from "./DamageEvents/RavenousWyrmDamageEvent";
+import { InfernalWyrmDamageEvent } from "./DamageEvents/InfernalWyrmDamageEvent";
 import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
 import { BoobyTrapDamageEvent } from "./DamageEvents/BoobyTrapDamageEvent";
 import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
@@ -142,6 +143,10 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new RavenousWyrmDamageEvent(),
+      DamageEventType.AfterDamageEvent,
+    );
+    DamageEngine.register(
+      new InfernalWyrmDamageEvent(),
       DamageEventType.AfterDamageEvent,
     );
     DamageEngine.register(

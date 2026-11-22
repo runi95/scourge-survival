@@ -177,4 +177,10 @@ export const weaponRecipes = [
   new Recipes.Ranger(),
   new Recipes.IntenseBlizzard(),
   new Recipes.MassCripple(),
+  new Recipes.InfernalWyrm(),
+  new Recipes.Hellspawn(),
+  new Recipes.PhantomWyrms(),
+  new Recipes.DevouringSwarm(),
+  new Recipes.SummoningRitual(),
+  new Recipes.Volcano(),
 ];

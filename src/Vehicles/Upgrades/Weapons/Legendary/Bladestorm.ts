@@ -1,18 +1,22 @@
-import { Effect, Item, MapPlayer, Timer } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
+import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
-// On purchase and every 60 seconds the hero itself casts Bladestorm (A06C,
-// AOww, its button hidden but for the order): for 8 s it deals 300 a second to every enemy
-// ground unit within 300, is immune to magic and can't cast its other spells.
-// Bladestorm is an instant spell, so the hero keeps its order. A cast that is
-// refused (the hero stunned, silenced or already spinning for another copy)
-// is tried again every 0.25 s, so copies spin one after the other
+interface Show {
+  unit: Unit;
+  // The hero he came to help: he spins through the enemies around it
+  hero: Unit;
+  timer: Timer;
+  // Tenths of a second since he appeared
+  tick: number;
+}
+
 export class Bladestorm extends WeaponUpgrade {
   public readonly name = "Bladestorm";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -23,19 +27,19 @@ export class Bladestorm extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0FA");
   public readonly description = (
     _level: number,
-  ) => `Every 60 seconds your hero becomes a whirling storm of blades for 8 seconds, cutting every enemy ground unit around it. While it spins it is immune to magic, but it can't cast its other spells.
+  ) => `Every 60 seconds a Blademaster appears among the largest group of enemy ground units near your hero. He slams his sword into the ground, hurting every enemy ground unit around him, and becomes a whirling storm of blades for 8 seconds, cutting through every enemy ground unit around him as he goes.
 
-Damage: |cffffcc00300 per second|r
+Damage: |cffffcc00300|r (slam) + |cffffcc00300 per second|r (Bladestorm)
 Cooldown: |cffffcc0060s|r
+Range: |cffffcc00900|r
 Area of effect: |cffffcc00300|r
 Duration: |cffffcc008s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();
-  // Owner id => copies held: the ability is the hero's while it has one
-  private readonly copies = new Map<number, number>();
-  private readonly bladestormAbilityId: number = FourCC("A06C");
+  private readonly shows = new Map<number, Show[]>();
+  private readonly blademasterUnitTypeId: number = FourCC("o00F");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -44,58 +48,41 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const copies = this.copies.get(owner.id) ?? 0;
-    this.copies.set(owner.id, copies + 1);
-    if (copies === 0) {
-      vehicle.unit.addAbility(this.bladestormAbilityId);
-      vehicle.unit.hideAbility(this.bladestormAbilityId, true);
-    }
+    const shows: Show[] = [];
+    this.shows.set(itemId, shows);
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    const spin = () => {
+    // Seconds until the next Blademaster may come
+    let wait = 0;
+    const tick = () => {
+      if (wait > 0) {
+        wait -= 1;
+        return;
+      }
+
       const hero = vehicle.unit;
-      if (!hero.isAlive()) {
-        t.start(0.25, false, spin);
-        return;
-      }
-
-      // A hidden ability takes no order from a script in game: shown for the
-      // order alone, in the same instant, so its button is never drawn
-      hero.hideAbility(this.bladestormAbilityId, false);
-      const cast = hero.issueImmediateOrder(OrderId.Whirlwind);
-      hero.hideAbility(this.bladestormAbilityId, true);
-      if (!cast) {
-        t.start(0.25, false, spin);
-        return;
-      }
+      const target = this.largestGroup(hero.x, hero.y, 900, owner);
+      if (target == null) return;
 
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      const whirl = Effect.createAttachment(
-        "Abilities/Spells/Other/Tornado/TornadoElementalSmall.mdl",
-        hero,
-        "origin",
-      );
-      const end = TimerUtils.newTimer();
-      end.start(8, false, () => {
-        TimerUtils.releaseTimer(end);
-        // Without the tornado's death sound
-        whirl.setAlpha(0);
-        whirl.setTimeScale(0);
-        whirl.destroy();
-      });
-      t.start(this.cooldown, false, spin);
+      wait = this.cooldown - 1;
+      this.appear(owner, hero, target, shows);
     };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
     // Not inside the pickup event
-    t.start(0, false, spin);
+    t.start(0, false, () => {
+      tick();
+      t.start(1, true, tick);
+    });
   }
 
   public onDrop(
-    vehicle: Vehicle,
-    owner: MapPlayer,
+    _vehicle: Vehicle,
+    _owner: MapPlayer,
     _item: Item,
     itemId: number,
     _weaponIndex: number,
@@ -104,8 +91,134 @@ Damage type: |cffffcc00spell|r`;
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
 
-    const copies = (this.copies.get(owner.id) ?? 1) - 1;
-    this.copies.set(owner.id, copies);
-    if (copies === 0) vehicle.unit.removeAbility(this.bladestormAbilityId);
+    const shows = this.shows.get(itemId);
+    this.shows.delete(itemId);
+    if (shows == null) return;
+    for (const show of [...shows]) this.end(show, shows);
+  }
+
+  private appear(owner: MapPlayer, hero: Unit, target: Unit, shows: Show[]) {
+    const { x, y } = target;
+    // Facing the hero he came to help
+    const facing = Math.atan2(hero.y - y, hero.x - x) * bj_RADTODEG;
+    Effect.create(
+      "Abilities/Spells/Orc/MirrorImage/MirrorImageCaster.mdl",
+      x,
+      y,
+    ).destroy();
+    const unit = Unit.create(owner, this.blademasterUnitTypeId, x, y, facing);
+    unit.acquireRange = 0;
+    unit.setVertexColor(255, 255, 255, 0);
+
+    const show: Show = { unit, hero, timer: TimerUtils.newTimer(), tick: 0 };
+    shows.push(show);
+    show.timer.start(0.1, true, () => this.step(show, owner, shows));
+  }
+
+  private step(show: Show, owner: MapPlayer, shows: Show[]) {
+    show.tick++;
+    const { unit, tick } = show;
+
+    if (tick <= 5) {
+      unit.setVertexColor(255, 255, 255, Math.floor((255 * tick) / 5));
+    }
+    if (tick === 5) {
+      unit.setAnimation("attack slam");
+      unit.queueAnimation("stand ready");
+    }
+    if (tick === 10) {
+      Effect.create(
+        "Abilities/Spells/Orc/WarStomp/WarStompCaster.mdl",
+        unit.x,
+        unit.y,
+      ).destroy();
+      for (const u of this.enemies(unit.x, unit.y, 300, owner)) {
+        unit.damageTarget(
+          u.handle,
+          300,
+          false,
+          false,
+          ATTACK_TYPE_NORMAL,
+          DAMAGE_TYPE_MAGIC,
+          WEAPON_TYPE_WHOKNOWS,
+        );
+      }
+    }
+    if (tick === 16) {
+      unit.issueImmediateOrder(OrderId.Whirlwind);
+    }
+    if (tick > 16 && tick < 96 && (tick - 16) % 10 === 0) {
+      const next = this.largestGroup(show.hero.x, show.hero.y, 900, owner);
+      if (next != null) unit.issueOrderAt(OrderId.Move, next.x, next.y);
+    }
+    if (tick === 97) {
+      unit.issueImmediateOrder(OrderId.Stop);
+      unit.setAnimation("stand victory");
+      unit.queueAnimation("stand");
+    }
+    if (tick === 117) {
+      unit.setAnimation("dissipate");
+    }
+    if (tick > 117) {
+      unit.setVertexColor(
+        255,
+        255,
+        255,
+        Math.max(0, Math.floor((255 * (127 - tick)) / 10)),
+      );
+    }
+    if (tick >= 127) this.end(show, shows);
+  }
+
+  private end(show: Show, shows: Show[]) {
+    TimerUtils.releaseTimer(show.timer);
+    show.unit.destroy();
+    const i = shows.indexOf(show);
+    if (i >= 0) shows.splice(i, 1);
+  }
+
+  // The enemy ground unit within range of (x, y) with the most enemy ground
+  // units within 300 of it, or undefined when there is none
+  private largestGroup(
+    x: number,
+    y: number,
+    range: number,
+    owner: MapPlayer,
+  ): Unit | undefined {
+    const enemies = this.enemies(x, y, range, owner);
+    let best: Unit | undefined;
+    let most = 0;
+    for (const u of enemies) {
+      let around = 0;
+      for (const v of enemies) {
+        const dx = v.x - u.x;
+        const dy = v.y - u.y;
+        if (dx * dx + dy * dy <= 300 * 300) around++;
+      }
+      if (around > most) {
+        best = u;
+        most = around;
+      }
+    }
+    return best;
+  }
+
+  // The visible enemy ground units within range of (x, y)
+  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
+    const enemies: Unit[] = [];
+    const at = Point.create(x, y);
+    const grp = Group.fromRange(range, at);
+    grp.for((u) => {
+      if (!u.isAlive()) return;
+      if (!u.isVisible(owner)) return;
+      if (!u.isEnemy(owner)) return;
+      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+
+      enemies.push(u);
+    });
+    grp.destroy();
+    at.destroy();
+    return enemies;
   }
 }

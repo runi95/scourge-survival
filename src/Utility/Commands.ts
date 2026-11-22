@@ -1,4 +1,4 @@
-import { Effect, Trigger, Unit } from "w3ts";
+import { Effect, Point, Trigger, Unit } from "w3ts";
 import { GameMap } from "../Game/GameMap";
 import type { MapPlayer } from "w3ts";
 import { Log, LogLevel } from "../lib/Serilog/Serilog";
@@ -230,9 +230,11 @@ export class Commands {
         break;
       case "effect":
         (() => {
-          const [path, scaleArg] = args.filter((arg) => arg !== "");
+          const [path, scaleArg, heightArg, secondsArg] = args.filter(
+            (arg) => arg !== "",
+          );
           if (path == null) {
-            print("Usage: -effect <model path> [scale]");
+            print("Usage: -effect <model path> [scale] [height] [seconds]");
             return;
           }
 
@@ -248,12 +250,22 @@ export class Commands {
 
           const scale = scaleArg != null ? Number(scaleArg) : 1;
           effect.scale = scale > 0 ? scale : 1;
+          // Above the ground, for flying models (one setPosition: setting
+          // x or y afterwards would drop it back to the ground)
+          const height = heightArg != null ? Number(heightArg) : 0;
+          if (height > 0) {
+            const ground = Point.create(x, y);
+            effect.setPosition(x, y, ground.z + height);
+            ground.destroy();
+          }
           // Facing the camera
           effect.setYaw(270 * bj_DEGTORAD);
-          print(`Effect ${path} for 5 seconds`);
+          const given = secondsArg != null ? Number(secondsArg) : 5;
+          const seconds = given > 0 ? given : 5;
+          print(`Effect ${path} for ${seconds} seconds`);
 
           const t = TimerUtils.newTimer();
-          t.start(5, false, () => {
+          t.start(seconds, false, () => {
             TimerUtils.releaseTimer(t);
             effect.destroy();
           });

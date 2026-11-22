@@ -15719,15 +15719,15 @@ Purchase Bladestorm
 }
 
 STRING 3751
-// Items: I0FA (Bladestorm), Description (Description)
+// Items: I0FA (item), Description (Description)
 {
-Your hero becomes a whirling storm of blades, immune to magic, cutting down every enemy around it.
+A Blademaster appears among the enemies near your hero and becomes a whirling storm of blades.
 }
 
 STRING 3752
-// Items: I0FA (Bladestorm), Ubertip (Tooltip - Extended)
+// Items: I0FA (item), Ubertip (Tooltip - Extended)
 {
-Your hero becomes a whirling storm of blades, immune to magic, cutting down every enemy around it.
+A Blademaster appears among the enemies near your hero and becomes a whirling storm of blades.
 }
 
 STRING 3753
@@ -15791,15 +15791,15 @@ Purchase Metamorphosis
 }
 
 STRING 3763
-// Items: I0FD (Metamorphosis), Description (Description)
+// Items: I0FD (item), Description (Description)
 {
-Your hero turns into a demon for a while, hurling chaos and burning everything around it.
+Illidan comes to fight among the enemies near your hero, wreathed in flames, and turns into a demon for a while.
 }
 
 STRING 3764
-// Items: I0FD (Metamorphosis), Ubertip (Tooltip - Extended)
+// Items: I0FD (item), Ubertip (Tooltip - Extended)
 {
-Your hero turns into a demon for a while, hurling chaos and burning everything around it.
+Illidan comes to fight among the enemies near your hero, wreathed in flames, and turns into a demon for a while.
 }
 
 STRING 3765
@@ -15854,5 +15854,479 @@ STRING 3773
 // Abilities: A06F (Metamorphosis (weapon)), Name (Name)
 {
 Metamorphosis (weapon)
+}
+
+STRING 3774
+// Items: I0FE (Infernal Wyrm), Tip (Tooltip - Basic)
+{
+Purchase Infernal Wyrm
+}
+
+STRING 3775
+// Items: I0FE (Infernal Wyrm), Description (Description)
+{
+Two Infernal Wyrms fight by your side. Their fiery breath sets enemies on fire, and the fire burns hotter with every hit.
+}
+
+STRING 3776
+// Items: I0FE (Infernal Wyrm), Ubertip (Tooltip - Extended)
+{
+Two Infernal Wyrms fight by your side. Their fiery breath sets enemies on fire, and the fire burns hotter with every hit.
+}
+
+STRING 3777
+// Items: I0FE (Infernal Wyrm), Name (Name)
+{
+Infernal Wyrm
+}
+
+STRING 3778
+// Items: I0FF (Infernal Wyrm), Tip (Tooltip - Basic)
+{
+Purchase Infernal Wyrm
+}
+
+STRING 3779
+// Items: I0FF (Infernal Wyrm), Ubertip (Tooltip - Extended)
+{
+Summons an Infernal Wyrm every 30 seconds that fights by your side for 60 seconds, so two fight at once. Its fiery breath hits every enemy around its target and sets them on fire. Every hit makes the fire burn hotter, up to 10 times, and keeps it burning, so an enemy the wyrms keep attacking takes more and more damage.
+
+Damage: |cffffcc00252 - 272|r (breath), |cffffcc0084 - 94|r against air + |cffffcc0020|r per second for every hit (burn, up to |cffffcc00200|r per second)
+Burn duration: |cffffcc005s|r after the last hit
+Cooldown: |cffffcc0030s|r
+Area of effect: |cffffcc00200|r
+Health: |cffffcc001350|r
+Duration: |cffffcc0060s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing (breath) + magic (burn)|r
+}
+
+STRING 3780
+// Items: I0FF (Infernal Wyrm), Description (Description)
+{
+Summons an Infernal Wyrm every 30 seconds that fights by your side for 60 seconds, so two fight at once. Its fiery breath hits every enemy around its target and sets them on fire. Every hit makes the fire burn hotter, up to 10 times, and keeps it burning, so an enemy the wyrms keep attacking takes more and more damage.
+
+Damage: |cffffcc00252 - 272|r (breath), |cffffcc0084 - 94|r against air + |cffffcc0020|r per second for every hit (burn, up to |cffffcc00200|r per second)
+Burn duration: |cffffcc005s|r after the last hit
+Cooldown: |cffffcc0030s|r
+Area of effect: |cffffcc00200|r
+Health: |cffffcc001350|r
+Duration: |cffffcc0060s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing (breath) + magic (burn)|r
+}
+
+STRING 3781
+// Items: I0FF (Infernal Wyrm), Name (Name)
+{
+Infernal Wyrm
+}
+
+STRING 3782
+// Units: u02X (Infernal Wyrm), Name (Name)
+{
+Infernal Wyrm
+}
+
+STRING 3783
+// Items: I0FG (Hellspawn), Tip (Tooltip - Basic)
+{
+Purchase Hellspawn
+}
+
+STRING 3784
+// Items: I0FG (Hellspawn), Description (Description)
+{
+Three small Infernals fight by your side and burn every enemy around them. A fallen one crashes back down after a while.
+}
+
+STRING 3785
+// Items: I0FG (Hellspawn), Ubertip (Tooltip - Extended)
+{
+Three small Infernals fight by your side and burn every enemy around them. A fallen one crashes back down after a while.
+}
+
+STRING 3786
+// Items: I0FG (Hellspawn), Name (Name)
+{
+Hellspawn
+}
+
+STRING 3787
+// Items: I0FH (Hellspawn), Tip (Tooltip - Basic)
+{
+Purchase Hellspawn
+}
+
+STRING 3788
+// Items: I0FH (Hellspawn), Ubertip (Tooltip - Extended)
+{
+Three small Infernals fight by your side for as long as you hold this, burning every enemy unit around them, and never stray far from your hero. A fallen one crashes back down from the sky 15 seconds later.
+
+Damage: |cffffcc0043 - 54|r (attack) + |cffffcc0030|r per second (burn)
+Cooldown (attack): |cffffcc001s|r
+Cooldown: |cffffcc0015s|r (after one falls)
+Area of effect: |cffffcc00200|r (burn)
+Health: |cffffcc00800|r
+Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00chaos|r (attack) + |cffffcc00magic|r (burn)
+}
+
+STRING 3789
+// Items: I0FH (Hellspawn), Description (Description)
+{
+Three small Infernals fight by your side for as long as you hold this, burning every enemy unit around them, and never stray far from your hero. A fallen one crashes back down from the sky 15 seconds later.
+
+Damage: |cffffcc0043 - 54|r (attack) + |cffffcc0030|r per second (burn)
+Cooldown (attack): |cffffcc001s|r
+Cooldown: |cffffcc0015s|r (after one falls)
+Area of effect: |cffffcc00200|r (burn)
+Health: |cffffcc00800|r
+Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00chaos|r (attack) + |cffffcc00magic|r (burn)
+}
+
+STRING 3790
+// Items: I0FH (Hellspawn), Name (Name)
+{
+Hellspawn
+}
+
+STRING 3791
+// Abilities: A06G (Hellspawn Immolation), Name (Name)
+{
+Hellspawn Immolation
+}
+
+STRING 3792
+// Units: n026 (Hellspawn), Name (Name)
+{
+Hellspawn
+}
+
+STRING 3793
+// Items: I0FI (Phantom Wyrms), Tip (Tooltip - Basic)
+{
+Purchase Phantom Wyrms
+}
+
+STRING 3794
+// Items: I0FI (Phantom Wyrms), Description (Description)
+{
+Two Frost Wyrms that can't be harmed follow your hero wherever it goes and breathe frost on the enemies around it.
+}
+
+STRING 3795
+// Items: I0FI (Phantom Wyrms), Ubertip (Tooltip - Extended)
+{
+Two Frost Wyrms that can't be harmed follow your hero wherever it goes and breathe frost on the enemies around it.
+}
+
+STRING 3796
+// Items: I0FI (Phantom Wyrms), Name (Name)
+{
+Phantom Wyrms
+}
+
+STRING 3797
+// Items: I0FJ (Phantom Wyrms), Tip (Tooltip - Basic)
+{
+Purchase Phantom Wyrms
+}
+
+STRING 3798
+// Items: I0FJ (Phantom Wyrms), Ubertip (Tooltip - Extended)
+{
+Two Frost Wyrms follow your hero wherever it goes for as long as you hold this, breathing frost on the enemy units around it. Like locusts, they can't be harmed or targeted. Their frozen breath hits every enemy around its target and slows them.
+
+Damage: |cffffcc00182 - 202|r, |cffffcc0084 - 94|r against air
+Slow: |cffffcc00-50% movement and attack speed for 10s|r
+Cooldown (attack): |cffffcc003s|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
+}
+
+STRING 3799
+// Items: I0FJ (Phantom Wyrms), Description (Description)
+{
+Two Frost Wyrms follow your hero wherever it goes for as long as you hold this, breathing frost on the enemy units around it. Like locusts, they can't be harmed or targeted. Their frozen breath hits every enemy around its target and slows them.
+
+Damage: |cffffcc00182 - 202|r, |cffffcc0084 - 94|r against air
+Slow: |cffffcc00-50% movement and attack speed for 10s|r
+Cooldown (attack): |cffffcc003s|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
+}
+
+STRING 3800
+// Items: I0FJ (Phantom Wyrms), Name (Name)
+{
+Phantom Wyrms
+}
+
+STRING 3801
+// Units: u02Y (wyrm), Name (Name)
+{
+Phantom Wyrm
+}
+
+STRING 3802
+// Items: I0FK (Devouring Swarm), Tip (Tooltip - Basic)
+{
+Purchase Devouring Swarm
+}
+
+STRING 3803
+// Items: I0FK (Devouring Swarm), Description (Description)
+{
+Releases a swarm of large locusts around your hero every 40 seconds. They bite harder than ordinary locusts, and every bite heals your hero.
+}
+
+STRING 3804
+// Items: I0FK (Devouring Swarm), Ubertip (Tooltip - Extended)
+{
+Releases a swarm of large locusts around your hero every 40 seconds. They bite harder than ordinary locusts, and every bite heals your hero.
+}
+
+STRING 3805
+// Items: I0FK (Devouring Swarm), Name (Name)
+{
+Devouring Swarm
+}
+
+STRING 3806
+// Items: I0FL (Devouring Swarm), Tip (Tooltip - Basic)
+{
+Purchase Devouring Swarm
+}
+
+STRING 3807
+// Items: I0FL (Devouring Swarm), Ubertip (Tooltip - Extended)
+{
+Releases a swarm of large locusts around your hero every 40 seconds. The locusts feed on enemy units, biting far harder than ordinary locusts, and every bite heals your hero for half the damage dealt.
+
+Damage: |cffffcc00137 per bite|r
+Healing: |cffffcc0050% of damage dealt|r
+Locusts: |cffffcc0020|r
+Cooldown: |cffffcc0040s|r
+Area of effect: |cffffcc00800|r
+Duration: |cffffcc0015s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3808
+// Items: I0FL (Devouring Swarm), Description (Description)
+{
+Releases a swarm of large locusts around your hero every 40 seconds. The locusts feed on enemy units, biting far harder than ordinary locusts, and every bite heals your hero for half the damage dealt.
+
+Damage: |cffffcc00137 per bite|r
+Healing: |cffffcc0050% of damage dealt|r
+Locusts: |cffffcc0020|r
+Cooldown: |cffffcc0040s|r
+Area of effect: |cffffcc00800|r
+Duration: |cffffcc0015s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3809
+// Items: I0FL (Devouring Swarm), Name (Name)
+{
+Devouring Swarm
+}
+
+STRING 3810
+// Units: u02Z (Devouring Locust), Name (Name)
+{
+Devouring Locust
+}
+
+STRING 3811
+// Abilities: A06H (Devouring Swarm), Name (Name)
+{
+Devouring Swarm
+}
+
+STRING 3812
+// Items: I0FM (Summoning Ritual), Tip (Tooltip - Basic)
+{
+Purchase Summoning Ritual
+}
+
+STRING 3813
+// Items: I0FM (Summoning Ritual), Description (Description)
+{
+Every 60 seconds a pentagram is drawn under the enemies near your hero. When it is complete, a Greater Infernal is summoned in its middle to fight by your side.
+}
+
+STRING 3814
+// Items: I0FM (Summoning Ritual), Ubertip (Tooltip - Extended)
+{
+Every 60 seconds a pentagram is drawn under the enemies near your hero. When it is complete, a Greater Infernal is summoned in its middle to fight by your side.
+}
+
+STRING 3815
+// Items: I0FM (Summoning Ritual), Name (Name)
+{
+Summoning Ritual
+}
+
+STRING 3816
+// Items: I0FN (Summoning Ritual), Tip (Tooltip - Basic)
+{
+Purchase Summoning Ritual
+}
+
+STRING 3817
+// Items: I0FN (Summoning Ritual), Ubertip (Tooltip - Extended)
+{
+Every 60 seconds a pentagram is drawn in fire under the largest group of enemy ground units near your hero. When it is complete, it lights up and a Greater Infernal rises from its middle, burning every enemy unit around it, and fights by your side for 60 seconds.
+
+Damage: |cffffcc00101 - 112|r (attack) + |cffffcc0045|r per second (burn)
+Cooldown: |cffffcc0060s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00350|r (burn)
+Health: |cffffcc004000|r
+Duration: |cffffcc0060s|r
+Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00chaos|r (attack) + |cffffcc00magic|r (burn)
+}
+
+STRING 3818
+// Items: I0FN (Summoning Ritual), Description (Description)
+{
+Every 60 seconds a pentagram is drawn in fire under the largest group of enemy ground units near your hero. When it is complete, it lights up and a Greater Infernal rises from its middle, burning every enemy unit around it, and fights by your side for 60 seconds.
+
+Damage: |cffffcc00101 - 112|r (attack) + |cffffcc0045|r per second (burn)
+Cooldown: |cffffcc0060s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00350|r (burn)
+Health: |cffffcc004000|r
+Duration: |cffffcc0060s|r
+Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00chaos|r (attack) + |cffffcc00magic|r (burn)
+}
+
+STRING 3819
+// Items: I0FN (Summoning Ritual), Name (Name)
+{
+Summoning Ritual
+}
+
+STRING 3820
+// Abilities: A06I (Greater Infernal Immolation), Name (Name)
+{
+Greater Infernal Immolation
+}
+
+STRING 3821
+// Units: n027 (Greater Infernal), Name (Name)
+{
+Greater Infernal
+}
+
+STRING 3822
+// Items: I0FO (Volcano), Tip (Tooltip - Basic)
+{
+Purchase Volcano
+}
+
+STRING 3823
+// Items: I0FO (Volcano), Description (Description)
+{
+Raises a volcano under the largest group of enemies near your hero. For 40 seconds it hurls burning rocks around it that hurt and stun enemy ground units.
+}
+
+STRING 3824
+// Items: I0FO (Volcano), Ubertip (Tooltip - Extended)
+{
+Raises a volcano under the largest group of enemies near your hero. For 40 seconds it hurls burning rocks around it that hurt and stun enemy ground units.
+}
+
+STRING 3825
+// Items: I0FO (Volcano), Name (Name)
+{
+Volcano
+}
+
+STRING 3826
+// Items: I0FP (Volcano), Tip (Tooltip - Basic)
+{
+Purchase Volcano
+}
+
+STRING 3827
+// Items: I0FP (Volcano), Ubertip (Tooltip - Extended)
+{
+Raises a volcano under the largest group of enemy ground units near your hero. For 40 seconds it erupts every 5 seconds, hurling burning rocks all around it that hurt and stun every enemy ground unit they land on. A new volcano rises when the last one has gone out.
+
+Damage: |cffffcc00300|r per rock (|cffffcc00150|r at the edge of where it lands)
+Stun: |cffffcc002s|r
+Cooldown: |cffffcc0040s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00650|r
+Duration: |cffffcc0040s|r (8 eruptions)
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00normal|r
+}
+
+STRING 3828
+// Items: I0FP (Volcano), Description (Description)
+{
+Raises a volcano under the largest group of enemy ground units near your hero. For 40 seconds it erupts every 5 seconds, hurling burning rocks all around it that hurt and stun every enemy ground unit they land on. A new volcano rises when the last one has gone out.
+
+Damage: |cffffcc00300|r per rock (|cffffcc00150|r at the edge of where it lands)
+Stun: |cffffcc002s|r
+Cooldown: |cffffcc0040s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00650|r
+Duration: |cffffcc0040s|r (8 eruptions)
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00normal|r
+}
+
+STRING 3829
+// Items: I0FP (Volcano), Name (Name)
+{
+Volcano
+}
+
+STRING 3830
+// Abilities: A06J (Volcano (weapon)), Name (Name)
+{
+Volcano (weapon)
+}
+
+STRING 3831
+// Units: o00F (Blademaster), Name (Name)
+{
+Blademaster
+}
+
+STRING 3832
+// Abilities: A06K (Illidan's Immolation), Name (Name)
+{
+Illidan's Immolation
+}
+
+STRING 3833
+// Abilities: A06L (Illidan's Metamorphosis), Name (Name)
+{
+Illidan's Metamorphosis
+}
+
+STRING 3834
+// Units: e00B (Illidan), Name (Name)
+{
+Illidan
+}
+
+STRING 3835
+// Units: e00C (Illidan (Demon Form)), Name (Name)
+{
+Illidan (Demon Form)
 }
 
