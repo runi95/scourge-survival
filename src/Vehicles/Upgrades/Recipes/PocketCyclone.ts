@@ -15,7 +15,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I022");
   public readonly merchantItemTypeId = FourCC("I023");
-  public readonly recipe: number[] = [FourCC("I00X")];
+  public readonly recipe: number[] = [FourCC("I00X"), FourCC("I0FD")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemIterations = new Map<number, number>();

@@ -183,4 +183,5 @@ export const weaponRecipes = [
   new Recipes.DevouringSwarm(),
   new Recipes.SummoningRitual(),
   new Recipes.Volcano(),
+  new Recipes.CorruptedTranquility(),
 ];

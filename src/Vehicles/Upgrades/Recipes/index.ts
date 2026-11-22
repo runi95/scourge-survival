@@ -178,3 +178,4 @@ export * from "./PhantomWyrms";
 export * from "./DevouringSwarm";
 export * from "./SummoningRitual";
 export * from "./Volcano";
+export * from "./CorruptedTranquility";

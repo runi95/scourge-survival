@@ -1,21 +1,28 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
 const MULT = Math.PI / 180;
 
+interface Ancient {
+  unit: Unit | undefined;
+  // Seconds until a fallen one is back
+  back: number;
+}
+
+// An uprooted Ancient of Wind (e000) that stays until it is killed and is
+// back 60 s later. It is called back when more than 600 from the hero
 export class AncientOfWind extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I04G");
   public readonly merchantItemTypeId = FourCC("I04H");
-  public readonly recipe: number[] = [FourCC("I00X")];
+  public readonly recipe: number[] = [FourCC("I0FC"), FourCC("I00X")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly itemIterations = new Map<number, number>();
+  private readonly ancients = new Map<number, Ancient>();
   private readonly ancientUnitTypeId: number = FourCC("e000");
 
   public onAcquire(
@@ -25,48 +32,48 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 12);
-    } else {
-      vehicle.unit.startAbilityCooldown(
+    const hero = vehicle.unit;
+    let ancient = this.ancients.get(itemId);
+    if (ancient == null) {
+      ancient = { unit: undefined, back: 0 };
+      this.ancients.set(itemId, ancient);
+    }
+    // One that fell before the item was dropped is still on its way back
+    if (ancient.back > 0) {
+      hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
-        5 * (12 - existingIterations),
+        ancient.back,
       );
     }
 
-    t.start(5, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+    const leash = () => {
+      const { unit } = ancient;
+      if (unit == null || !unit.isAlive()) {
+        if (unit != null) {
+          ancient.unit = undefined;
+          ancient.back = this.cooldown;
+          hero.startAbilityCooldown(
+            weaponDummyAbilityIds[weaponIndex],
+            this.cooldown,
+          );
+        }
+        ancient.back -= 0.5;
+        if (ancient.back <= 0) ancient.unit = this.summon(owner, hero);
         return;
       }
 
-      if (iterations < 11) {
-        this.itemIterations.set(itemId, iterations + 1);
-        return;
+      const dx = unit.x - hero.x;
+      const dy = unit.y - hero.y;
+      if (dx * dx + dy * dy > 600 * 600) {
+        unit.issueOrderAt("move", hero.x, hero.y);
+      } else if (unit.currentOrder === 0 && dx * dx + dy * dy > 300 * 300) {
+        unit.issueOrderAt("attack", hero.x, hero.y);
       }
-
-      this.itemIterations.set(itemId, 0);
-
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        this.cooldown,
-      );
-
-      const { x, y } = vehicle.unit;
-      const radians = RandomNumberGenerator.random(0, 359) * MULT;
-      const ancient = Unit.create(
-        owner,
-        this.ancientUnitTypeId,
-        x + 300 * Math.cos(radians),
-        y + 300 * Math.sin(radians),
-      );
-      ancient.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 45);
-    });
+    };
+    leash();
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(0.5, true, leash);
   }
 
   public onDrop(
@@ -79,5 +86,30 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    // A living ancient goes with the item and is back as soon as it is picked
+    // up again; one that just fell still takes its 60 s
+    const ancient = this.ancients.get(itemId);
+    if (ancient?.unit == null) return;
+    if (ancient.unit.isAlive()) {
+      ancient.unit.kill();
+    } else {
+      ancient.back = this.cooldown;
+    }
+    ancient.unit = undefined;
+  }
+
+  private summon(owner: MapPlayer, hero: Unit): Unit {
+    const radians = RandomNumberGenerator.random(0, 359) * MULT;
+    const x = hero.x + 300 * Math.cos(radians);
+    const y = hero.y + 300 * Math.sin(radians);
+    Effect.create(
+      "Abilities/Spells/NightElf/EntanglingRoots/EntanglingRootsTarget.mdl",
+      x,
+      y,
+    ).destroy();
+    const unit = Unit.create(owner, this.ancientUnitTypeId, x, y, hero.facing);
+    // The model's uprooted animations (walk, attack)
+    unit.addAnimationProps("alternate", true);
+    return unit;
   }
 }

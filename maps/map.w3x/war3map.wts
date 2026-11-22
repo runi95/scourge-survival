@@ -5039,13 +5039,13 @@ Purchase Ancient of Wind
 STRING 1571
 // Items: I04G (Ancient of Wind), Description (Description)
 {
-Uproots an Ancient of Wind next to your hero every 60 seconds that pounds enemies with slow, heavy blows.
+An uprooted Ancient of Wind follows your hero and pounds enemies with slow, heavy blows. If it falls, another is uprooted 60 seconds later.
 }
 
 STRING 1572
 // Items: I04G (Ancient of Wind), Ubertip (Tooltip - Extended)
 {
-Uproots an Ancient of Wind next to your hero every 60 seconds that pounds enemies with slow, heavy blows.
+An uprooted Ancient of Wind follows your hero and pounds enemies with slow, heavy blows. If it falls, another is uprooted 60 seconds later.
 }
 
 STRING 1573
@@ -5063,29 +5063,29 @@ Purchase Ancient of Wind
 STRING 1575
 // Items: I04H (Ancient of Wind), Ubertip (Tooltip - Extended)
 {
-Uproots an Ancient of Wind next to your hero every 60 seconds.
+An uprooted Ancient of Wind follows your hero and pounds enemy ground units with slow, heavy blows. It stays until it is killed, and never strays far from your hero. If it falls, another is uprooted next to your hero 60 seconds later.
 
-Damage: |cffffcc00120 - 160|r
-Cooldown: |cffffcc0060s|r
-Range: |cffffcc00600|r
-Health: |cffffcc001000|r
-Duration: |cffffcc0045s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00siege|r
+Damage: |cffffcc00750 - 758|r
+Cooldown (attack): |cffffcc002.5s|r
+Cooldown (after death): |cffffcc0060s|r
+Health: |cffffcc00900|r
+Leash: |cffffcc00600|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00normal|r
 }
 
 STRING 1576
 // Items: I04H (Ancient of Wind), Description (Description)
 {
-Uproots an Ancient of Wind next to your hero every 60 seconds.
+An uprooted Ancient of Wind follows your hero and pounds enemy ground units with slow, heavy blows. It stays until it is killed, and never strays far from your hero. If it falls, another is uprooted next to your hero 60 seconds later.
 
-Damage: |cffffcc00120 - 160|r
-Cooldown: |cffffcc0060s|r
-Range: |cffffcc00600|r
-Health: |cffffcc001000|r
-Duration: |cffffcc0045s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00siege|r
+Damage: |cffffcc00750 - 758|r
+Cooldown (attack): |cffffcc002.5s|r
+Cooldown (after death): |cffffcc0060s|r
+Health: |cffffcc00900|r
+Leash: |cffffcc00600|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00normal|r
 }
 
 STRING 1577
@@ -16328,5 +16328,69 @@ STRING 3835
 // Units: e00C (Illidan (Demon Form)), Name (Name)
 {
 Illidan (Demon Form)
+}
+
+STRING 3836
+// Items: I0FQ (Corrupted Tranquility), Tip (Tooltip - Basic)
+{
+Purchase Corrupted Tranquility
+}
+
+STRING 3837
+// Items: I0FQ (Corrupted Tranquility), Description (Description)
+{
+A corrupted rain falls around your hero, healing it and searing every enemy unit in it.
+}
+
+STRING 3838
+// Items: I0FQ (Corrupted Tranquility), Ubertip (Tooltip - Extended)
+{
+A corrupted rain falls around your hero, healing it and searing every enemy unit in it.
+}
+
+STRING 3839
+// Items: I0FQ (Corrupted Tranquility), Name (Name)
+{
+Corrupted Tranquility
+}
+
+STRING 3840
+// Items: I0FR (Corrupted Tranquility), Tip (Tooltip - Basic)
+{
+Purchase Corrupted Tranquility
+}
+
+STRING 3841
+// Items: I0FR (Corrupted Tranquility), Ubertip (Tooltip - Extended)
+{
+Every 40 seconds a corrupted rain falls around your hero for 12 seconds. It heals your hero and your other units in it, and sears every enemy unit in it.
+
+Damage: |cffffcc00120 per second|r
+Healing: |cffffcc0025 per second|r
+Cooldown: |cffffcc0040s|r
+Area of effect: |cffffcc00800|r
+Duration: |cffffcc0012s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3842
+// Items: I0FR (Corrupted Tranquility), Description (Description)
+{
+Every 40 seconds a corrupted rain falls around your hero for 12 seconds. It heals your hero and your other units in it, and sears every enemy unit in it.
+
+Damage: |cffffcc00120 per second|r
+Healing: |cffffcc0025 per second|r
+Cooldown: |cffffcc0040s|r
+Area of effect: |cffffcc00800|r
+Duration: |cffffcc0012s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3843
+// Items: I0FR (Corrupted Tranquility), Name (Name)
+{
+Corrupted Tranquility
 }
 
