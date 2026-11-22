@@ -11,12 +11,15 @@ const HERO_SPACING = 0.06;
 // Every player picks a hero of their race and a difficulty for their own
 // scourge when the game starts. Picking the difficulty sends the hero off and
 // starts their first wave. A difficulty unlocks once the one before it has
-// been completed, which is saved for the player's next games
+// been completed, which is saved for the player's next games. With the lobby's
+// "Random Hero" option on, the hero is rolled instead of picked
 export class GameSetupSystem {
   private readonly menu: Frame;
   private readonly heroIcons: Frame[] = [];
   private readonly heroNames: Frame[] = [];
   private readonly heroHighlight: Frame;
+  private readonly heroTitle: Frame;
+  private randomHeroes = false;
   private readonly buttons: Frame[] = [];
   private readonly descriptions: Frame[] = [];
   private readonly waiting = new Set<number>();
@@ -41,15 +44,21 @@ export class GameSetupSystem {
     this.menu.setSize(0.36, 0.36);
     this.menu.setAbsPoint(FRAMEPOINT_CENTER, 0.4, 0.36);
 
-    const heroTitle = Frame.createType(
+    this.heroTitle = Frame.createType(
       "heroTitleFrame",
       this.menu,
       0,
       "TEXT",
       "",
     );
-    heroTitle.setPoint(FRAMEPOINT_TOP, this.menu, FRAMEPOINT_TOP, 0, -0.03);
-    heroTitle.setText("|cffffcc00Choose your hero|r");
+    this.heroTitle.setPoint(
+      FRAMEPOINT_TOP,
+      this.menu,
+      FRAMEPOINT_TOP,
+      0,
+      -0.03,
+    );
+    this.heroTitle.setText("|cffffcc00Choose your hero|r");
 
     // As many slots as the race with the most heroes, filled in for the
     // local player's race
@@ -161,9 +170,16 @@ export class GameSetupSystem {
       if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshLocks();
     });
 
+    this.randomHeroes = IsMapFlagSet(MAP_RANDOM_HERO);
+    if (this.randomHeroes) {
+      this.heroTitle.setText("|cffffcc00Your random hero|r");
+    }
+
     for (const playerId of GameMap.ONLINE_PLAYER_ID_LIST) {
       this.waiting.add(playerId);
-      this.heroes[playerId] = 0;
+      this.heroes[playerId] = this.randomHeroes
+        ? GetRandomInt(0, this.heroSetups(playerId).length - 1)
+        : 0;
       BlzTriggerRegisterPlayerSyncEvent(
         syncTrig.handle,
         Player(playerId),
@@ -203,7 +219,7 @@ export class GameSetupSystem {
     print(
       `|c${GameMap.PLAYER_COLORS[playerId]}${GetPlayerName(
         Player(playerId),
-      )}|r chose the ${hero.name} on |c${setup.color}${difficulty}|r.`,
+      )}|r ${this.randomHeroes ? "got" : "chose"} the ${hero.name} on |c${setup.color}${difficulty}|r.`,
     );
     this.onChosen(playerId, this.heroes[playerId]);
   }
@@ -248,7 +264,7 @@ export class GameSetupSystem {
   }
 
   private pickHero(playerId: number, heroIndex: number): void {
-    if (!this.waiting.has(playerId)) return;
+    if (this.randomHeroes || !this.waiting.has(playerId)) return;
     if (heroIndex >= this.heroSetups(playerId).length) return;
 
     this.heroes[playerId] = heroIndex;
@@ -270,15 +286,17 @@ export class GameSetupSystem {
     for (let i = 0; i < MAX_HEROES; i++) {
       const icon = this.heroIcons[i];
       const setup = setups[i];
-      icon.visible = setup != null;
-      if (setup == null) continue;
+      // A rolled hero is the only one shown
+      const only = this.randomHeroes && i === this.heroes[localPlayerId];
+      icon.visible = setup != null && (!this.randomHeroes || only);
+      if (!icon.visible) continue;
 
       icon.clearPoints();
       icon.setPoint(
         FRAMEPOINT_TOP,
         this.menu,
         FRAMEPOINT_TOP,
-        (i - (setups.length - 1) / 2) * HERO_SPACING,
+        only ? 0 : (i - (setups.length - 1) / 2) * HERO_SPACING,
         -0.05,
       );
       icon.setTexture(setup.icon, 0, true);
