@@ -15779,27 +15779,27 @@ A rain of light falls around your hero, healing it and burning the undead.
 }
 
 STRING 3761
-// Items: I0FD (Metamorphosis), Name (Name)
+// Items: I0FD (item), Name (Name)
 {
-Metamorphosis
+Illidan
 }
 
 STRING 3762
-// Items: I0FD (Metamorphosis), Tip (Tooltip - Basic)
+// Items: I0FD (item), Tip (Tooltip - Basic)
 {
-Purchase Metamorphosis
+Purchase Illidan
 }
 
 STRING 3763
 // Items: I0FD (item), Description (Description)
 {
-Illidan comes to fight among the enemies near your hero, wreathed in flames, and turns into a demon for a while.
+Illidan comes to fight among the enemies near your hero, wreathed in flames.
 }
 
 STRING 3764
 // Items: I0FD (item), Ubertip (Tooltip - Extended)
 {
-Illidan comes to fight among the enemies near your hero, wreathed in flames, and turns into a demon for a while.
+Illidan comes to fight among the enemies near your hero, wreathed in flames.
 }
 
 STRING 3765
@@ -16488,5 +16488,77 @@ STRING 3856
 // Abilities: A06N (Sanctuary (mana)), Name (Name)
 {
 Sanctuary (mana)
+}
+
+STRING 3857
+// Items: I0FU (Metamorphosis), Tip (Tooltip - Basic)
+{
+Purchase Metamorphosis
+}
+
+STRING 3858
+// Items: I0FU (Metamorphosis), Description (Description)
+{
+Illidan comes to fight among the enemies near your hero, wreathed in flames, and turns into a demon for a while.
+}
+
+STRING 3859
+// Items: I0FU (Metamorphosis), Ubertip (Tooltip - Extended)
+{
+Illidan comes to fight among the enemies near your hero, wreathed in flames, and turns into a demon for a while.
+}
+
+STRING 3860
+// Items: I0FU (Metamorphosis), Name (Name)
+{
+Metamorphosis
+}
+
+STRING 3861
+// Items: I0FV (Metamorphosis), Tip (Tooltip - Basic)
+{
+Purchase Metamorphosis
+}
+
+STRING 3862
+// Items: I0FV (Metamorphosis), Ubertip (Tooltip - Extended)
+{
+Every 60 seconds Illidan comes to fight among the largest group of enemy units near your hero. Wreathed in flames that burn every enemy around him, he cuts into them with his warglaives for 10 seconds, then turns into a demon for 20 seconds: his flames burn hotter and wider, and he hurls chaos that splashes around its target.
+
+Damage (burn): |cffffcc0040 per second|r, |cffffcc0080 per second|r as a demon
+Damage (warglaives): |cffffcc0046 - 57|r
+Damage (demon): |cffffcc0061 - 72|r, splashes
+Cooldown: |cffffcc0060s|r
+Area of effect (burn): |cffffcc00250|r, |cffffcc00300|r as a demon
+Duration: |cffffcc0010s|r, then |cffffcc0020s|r as a demon
+Targets: |cffffcc00ground only!|r (warglaives), |cffffcc00air & ground|r (burn, demon)
+Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives), |cffffcc00chaos|r (demon)
+}
+
+STRING 3863
+// Items: I0FV (Metamorphosis), Description (Description)
+{
+Every 60 seconds Illidan comes to fight among the largest group of enemy units near your hero. Wreathed in flames that burn every enemy around him, he cuts into them with his warglaives for 10 seconds, then turns into a demon for 20 seconds: his flames burn hotter and wider, and he hurls chaos that splashes around its target.
+
+Damage (burn): |cffffcc0040 per second|r, |cffffcc0080 per second|r as a demon
+Damage (warglaives): |cffffcc0046 - 57|r
+Damage (demon): |cffffcc0061 - 72|r, splashes
+Cooldown: |cffffcc0060s|r
+Area of effect (burn): |cffffcc00250|r, |cffffcc00300|r as a demon
+Duration: |cffffcc0010s|r, then |cffffcc0020s|r as a demon
+Targets: |cffffcc00ground only!|r (warglaives), |cffffcc00air & ground|r (burn, demon)
+Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives), |cffffcc00chaos|r (demon)
+}
+
+STRING 3864
+// Items: I0FV (Metamorphosis), Name (Name)
+{
+Metamorphosis
+}
+
+STRING 3865
+// Abilities: A06O (Illidan's Immolation (demon)), Name (Name)
+{
+Illidan's Immolation (demon)
 }
 

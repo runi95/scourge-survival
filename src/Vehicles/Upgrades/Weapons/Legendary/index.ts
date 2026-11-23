@@ -7,6 +7,6 @@ export * from "./LocustSwarm";
 export * from "./Bladestorm";
 export * from "./Earthquake";
 export * from "./Tranquility";
-export * from "./Metamorphosis";
+export * from "./Illidan";
 export * from "./FlameStrike";
 export * from "./Phoenix";

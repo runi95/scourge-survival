@@ -185,4 +185,5 @@ export const weaponRecipes = [
   new Recipes.Volcano(),
   new Recipes.CorruptedTranquility(),
   new Recipes.Sanctuary(),
+  new Recipes.Metamorphosis(),
 ];

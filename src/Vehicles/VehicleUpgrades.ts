@@ -40,7 +40,7 @@ import {
   Bladestorm,
   Earthquake,
   Tranquility,
-  Metamorphosis,
+  Illidan,
   FlameStrike,
   Phoenix,
 } from "./Upgrades/Weapons/Legendary/index";
@@ -157,7 +157,7 @@ export const legendaryUpgrades: VehicleUpgrade[] = [
   new Bladestorm(),
   new Earthquake(),
   new Tranquility(),
-  new Metamorphosis(),
+  new Illidan(),
   new FlameStrike(),
   new Phoenix(),
 ];

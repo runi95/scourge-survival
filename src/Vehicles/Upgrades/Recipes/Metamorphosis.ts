@@ -1,12 +1,10 @@
 import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
-import { Vehicle } from "../../../Vehicle";
-import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
-import { WeaponUpgrade } from "../../../WeaponUpgrade";
-import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
-import { Group } from "../../../../Utility/Group";
-import { Race } from "../../../../Game/Race";
+import { Vehicle } from "../../Vehicle";
+import { TimerUtils } from "../../../Utility/TimerUtils";
+import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
+import { Group } from "../../../Utility/Group";
 
 interface Show {
   unit: Unit;
@@ -20,28 +18,30 @@ interface Show {
   leaving: number | undefined;
 }
 
-export class Metamorphosis extends WeaponUpgrade {
-  public readonly name = "Metamorphosis";
-  public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
-  public readonly race = Race.NIGHT_ELF;
-  public readonly icon =
-    "ReplaceableTextures/CommandButtons/BTNMetamorphosis.blp";
-  public readonly cost = 500;
+// Illidan + Illidan: on purchase and every 60 seconds Illidan (e00B, as the
+// base weapon's) comes to fight in the middle of the largest group of enemy
+// ground units near the hero: on the enemy ground unit within 900 with the
+// most enemy ground units within 300 of it. With none in range he waits,
+// looking again every second. His show, in tenths of a second:
+//   0 - 6    fades in through a fel portal (Dark Portal's art)
+//   6 - 18   channels (Spell Channel)
+//   18       turns Immolation on (A06K: 40 a second to every enemy unit
+//            within 250, draining no mana) and fights
+//   118      casts Metamorphosis (A06L): his demon form (e00C, the model's
+//            alternate animations: a chaos attack, 61 - 72, range 250 so he
+//            stays among the enemies, that splashes, and a hotter
+//            Immolation, A06O: 80 a second within 300) for 20 s, Immolation
+//            turned on again once he has morphed; then he turns back
+//   once he is back (or at 420 at the latest) he dissipates and fades out
+//   over 1 s, and is removed
+// While he fights he is sent, whenever he is idle, to attack the largest
+// group within 900 of the hero, and back to the hero when he is more than
+// 900 from it
+export class Metamorphosis extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
-  public readonly itemTypeId = FourCC("I0FD");
-  public readonly description = (
-    _level: number,
-  ) => `Every 60 seconds Illidan comes to fight among the largest group of enemy units near your hero. Wreathed in flames that burn every enemy around him, he cuts into them with his warglaives, then turns into a demon for 15 seconds, hurling chaos that splashes around its target.
-
-Damage (burn): |cffffcc0040 per second|r
-Damage (warglaives): |cffffcc0046 - 57|r
-Damage (demon): |cffffcc0061 - 72|r, splashes
-Range (demon): |cffffcc00600|r
-Cooldown: |cffffcc0060s|r
-Area of effect (burn): |cffffcc00250|r
-Duration: |cffffcc0010s|r, then |cffffcc0015s|r as a demon
-Targets: |cffffcc00ground only!|r (warglaives), |cffffcc00air & ground|r (burn, demon)
-Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives), |cffffcc00chaos|r (demon)`;
+  public readonly itemTypeId = FourCC("I0FU");
+  public readonly merchantItemTypeId = FourCC("I0FV");
+  public readonly recipe: number[] = [FourCC("I0FD"), FourCC("I0FD")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly shows = new Map<number, Show[]>();
@@ -159,7 +159,7 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives), |cffffcc
     if (!show.demon && type === this.demonUnitTypeId) {
       show.demon = true;
       unit.issueImmediateOrder(OrderId.Immolation);
-    } else if ((show.demon && type === this.illidanUnitTypeId) || tick >= 350) {
+    } else if ((show.demon && type === this.illidanUnitTypeId) || tick >= 420) {
       show.leaving = tick;
       unit.issueImmediateOrder(OrderId.Stop);
       unit.setAnimation("dissipate");
