@@ -14,7 +14,7 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I03X");
   public readonly merchantItemTypeId = FourCC("I03Y");
-  public readonly recipe: number[] = [FourCC("I00Q")];
+  public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I0FB")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
