@@ -179,3 +179,4 @@ export * from "./DevouringSwarm";
 export * from "./SummoningRitual";
 export * from "./Volcano";
 export * from "./CorruptedTranquility";
+export * from "./Sanctuary";

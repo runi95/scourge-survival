@@ -16394,3 +16394,99 @@ STRING 3843
 Corrupted Tranquility
 }
 
+STRING 3844
+// Items: I0FS (Sanctuary), Tip (Tooltip - Basic)
+{
+Purchase Sanctuary
+}
+
+STRING 3845
+// Items: I0FS (Sanctuary), Description (Description)
+{
+Every 40 seconds a great rain of light falls around your hero. It heals your units and burns your enemies, and in its middle your units regain mana much faster.
+}
+
+STRING 3846
+// Items: I0FS (Sanctuary), Ubertip (Tooltip - Extended)
+{
+Every 40 seconds a great rain of light falls around your hero. It heals your units and burns your enemies, and in its middle your units regain mana much faster.
+}
+
+STRING 3847
+// Items: I0FS (Sanctuary), Name (Name)
+{
+Sanctuary
+}
+
+STRING 3848
+// Items: I0FT (Sanctuary), Tip (Tooltip - Basic)
+{
+Purchase Sanctuary
+}
+
+STRING 3849
+// Items: I0FT (Sanctuary), Ubertip (Tooltip - Extended)
+{
+Every 40 seconds a great rain of light falls around your hero for 15 seconds. It heals your hero and your other units in it, and burns every enemy unit in it. In its middle, inside the blue rings, your hero and your other units regain mana much faster.
+
+Damage: |cffffcc00100 per second|r
+Healing: |cffffcc0050 per second|r
+Mana regeneration: |cffffcc00+5 per second|r (in the middle)
+Cooldown: |cffffcc0040s|r
+Area of effect: |cffffcc00900|r (|cffffcc00400|r for mana)
+Duration: |cffffcc0015s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3850
+// Items: I0FT (Sanctuary), Description (Description)
+{
+Every 40 seconds a great rain of light falls around your hero for 15 seconds. It heals your hero and your other units in it, and burns every enemy unit in it. In its middle, inside the blue rings, your hero and your other units regain mana much faster.
+
+Damage: |cffffcc00100 per second|r
+Healing: |cffffcc0050 per second|r
+Mana regeneration: |cffffcc00+5 per second|r (in the middle)
+Cooldown: |cffffcc0040s|r
+Area of effect: |cffffcc00900|r (|cffffcc00400|r for mana)
+Duration: |cffffcc0015s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3851
+// Items: I0FT (Sanctuary), Name (Name)
+{
+Sanctuary
+}
+
+STRING 3852
+// Abilities: A06M (Tranquility (Sanctuary)), Name (Name)
+{
+Tranquility (Sanctuary)
+}
+
+STRING 3853
+// Buffs: B00G (Sanctuary), Tip (Tooltip)
+{
+Sanctuary
+}
+
+STRING 3854
+// Buffs: B00G (Sanctuary), Ubertip (Tooltip - Extended)
+{
+This unit stands in the middle of a Sanctuary; it regains mana faster.
+}
+
+STRING 3855
+// Buffs: B00G (Sanctuary), Name (Name)
+{
+Sanctuary
+}
+
+STRING 3856
+// Abilities: A06N (Sanctuary (mana)), Name (Name)
+{
+Sanctuary (mana)
+}
+
