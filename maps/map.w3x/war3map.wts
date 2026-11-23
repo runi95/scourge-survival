@@ -15707,27 +15707,27 @@ Orb of Venom (dummy)
 }
 
 STRING 3749
-// Items: I0FA (Bladestorm), Name (Name)
+// Items: I0FA (item), Name (Name)
 {
-Bladestorm
+Blademaster
 }
 
 STRING 3750
-// Items: I0FA (Bladestorm), Tip (Tooltip - Basic)
+// Items: I0FA (item), Tip (Tooltip - Basic)
 {
-Purchase Bladestorm
+Purchase Blademaster
 }
 
 STRING 3751
 // Items: I0FA (item), Description (Description)
 {
-A Blademaster appears among the enemies near your hero and becomes a whirling storm of blades.
+A Blademaster appears among the enemies near your hero, slams the ground and cuts into them with critical strikes.
 }
 
 STRING 3752
 // Items: I0FA (item), Ubertip (Tooltip - Extended)
 {
-A Blademaster appears among the enemies near your hero and becomes a whirling storm of blades.
+A Blademaster appears among the enemies near your hero, slams the ground and cuts into them with critical strikes.
 }
 
 STRING 3753
@@ -16560,5 +16560,77 @@ STRING 3865
 // Abilities: A06O (Illidan's Immolation (demon)), Name (Name)
 {
 Illidan's Immolation (demon)
+}
+
+STRING 3866
+// Abilities: A06P (Blademaster's Critical Strike), Name (Name)
+{
+Blademaster's Critical Strike
+}
+
+STRING 3867
+// Items: I0FW (Bladestorm), Tip (Tooltip - Basic)
+{
+Purchase Bladestorm
+}
+
+STRING 3868
+// Items: I0FW (Bladestorm), Description (Description)
+{
+A Blademaster appears among the enemies near your hero, slams the ground and becomes a whirling storm of blades.
+}
+
+STRING 3869
+// Items: I0FW (Bladestorm), Ubertip (Tooltip - Extended)
+{
+A Blademaster appears among the enemies near your hero, slams the ground and becomes a whirling storm of blades.
+}
+
+STRING 3870
+// Items: I0FW (Bladestorm), Name (Name)
+{
+Bladestorm
+}
+
+STRING 3871
+// Items: I0FX (Bladestorm), Tip (Tooltip - Basic)
+{
+Purchase Bladestorm
+}
+
+STRING 3872
+// Items: I0FX (Bladestorm), Ubertip (Tooltip - Extended)
+{
+Every 60 seconds a Blademaster appears among the largest group of enemy ground units near your hero. He slams his sword into the ground, hurting every enemy ground unit around him, and becomes a whirling storm of blades for 8 seconds, cutting through every enemy ground unit around him as he goes. Then he fights on for 12 seconds, his blows sometimes striking for four times their damage.
+
+Damage: |cffffcc00300|r (slam) + |cffffcc00300 per second|r (Bladestorm) + |cffffcc0050 - 60|r (sword)
+Critical strike: |cffffcc0025%|r chance for |cffffcc004x|r damage
+Cooldown: |cffffcc0060s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00300|r
+Duration: |cffffcc008s|r (Bladestorm), then |cffffcc0012s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r (slam, Bladestorm), |cffffcc00normal|r (sword)
+}
+
+STRING 3873
+// Items: I0FX (Bladestorm), Description (Description)
+{
+Every 60 seconds a Blademaster appears among the largest group of enemy ground units near your hero. He slams his sword into the ground, hurting every enemy ground unit around him, and becomes a whirling storm of blades for 8 seconds, cutting through every enemy ground unit around him as he goes. Then he fights on for 12 seconds, his blows sometimes striking for four times their damage.
+
+Damage: |cffffcc00300|r (slam) + |cffffcc00300 per second|r (Bladestorm) + |cffffcc0050 - 60|r (sword)
+Critical strike: |cffffcc0025%|r chance for |cffffcc004x|r damage
+Cooldown: |cffffcc0060s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00300|r
+Duration: |cffffcc008s|r (Bladestorm), then |cffffcc0012s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r (slam, Bladestorm), |cffffcc00normal|r (sword)
+}
+
+STRING 3874
+// Items: I0FX (Bladestorm), Name (Name)
+{
+Bladestorm
 }
 

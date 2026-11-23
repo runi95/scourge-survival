@@ -186,4 +186,5 @@ export const weaponRecipes = [
   new Recipes.CorruptedTranquility(),
   new Recipes.Sanctuary(),
   new Recipes.Metamorphosis(),
+  new Recipes.Bladestorm(),
 ];

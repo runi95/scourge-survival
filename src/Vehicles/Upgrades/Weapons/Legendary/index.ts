@@ -4,7 +4,7 @@ export * from "./Blizzard";
 export * from "./FrostWyrm";
 export * from "./Inferno";
 export * from "./LocustSwarm";
-export * from "./Bladestorm";
+export * from "./Blademaster";
 export * from "./Earthquake";
 export * from "./Tranquility";
 export * from "./Illidan";

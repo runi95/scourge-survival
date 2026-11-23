@@ -181,3 +181,4 @@ export * from "./Volcano";
 export * from "./CorruptedTranquility";
 export * from "./Sanctuary";
 export * from "./Metamorphosis";
+export * from "./Bladestorm";
