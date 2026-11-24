@@ -16,7 +16,7 @@ export class CarrionBeetleNest extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I044");
   public readonly merchantItemTypeId = FourCC("I045");
-  public readonly recipe: number[] = [FourCC("I001")];
+  public readonly recipe: number[] = [FourCC("I04O"), FourCC("I0F7")];
 
   private readonly nests = new Map<number, Nest>();
   private readonly beetleUnitTypeId: number = FourCC("u017");

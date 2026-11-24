@@ -9127,13 +9127,13 @@ Purchase Stormstalkers
 STRING 2482
 // Items: I08S (Stormstalkers), Description (Description)
 {
-Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy in a flash of chain lightning.
+Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy, and its lightning bites purge what they hit.
 }
 
 STRING 2483
 // Items: I08S (Stormstalkers), Ubertip (Tooltip - Extended)
 {
-Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy in a flash of chain lightning.
+Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy, and its lightning bites purge what they hit.
 }
 
 STRING 2484
@@ -9151,29 +9151,31 @@ Purchase Stormstalkers
 STRING 2486
 // Items: I08T (Stormstalkers), Ubertip (Tooltip - Extended)
 {
-A storm-charged Spirit Wolf fights by your side for as long as you hold this, joined by a second one once it has lived 10 seconds. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it with a chain lightning that jumps on to the enemies around it.
+Two storm-charged Spirit Wolves fight by your side for as long as you hold this. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it and biting. Their bites crackle with lightning: every enemy they bite is purged, losing its buffs, stopped in its tracks, then slowly picking up speed again.
 
-Damage: |cffffcc0046 - 47|r (bite), |cffffcc00125|r (chain lightning, |cffffcc004|r targets, |cffffcc00-15%|r per jump)
+Damage: |cffffcc00116 - 117|r per bite
 Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
-Wolves: |cffffcc002|r, |cffffcc00500|r health, a new one |cffffcc0010s|r after the last one joined or fell
-Cooldown: |cffffcc002.5s|r (pounce)
-Range: |cffffcc00600|r (pounce)
+Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
+Pounce: |cffffcc00every 2.5s|r, range |cffffcc00600|r
+Health: |cffffcc001000|r
+Respawn: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00normal|r (bite), |cffffcc00spell|r (chain lightning)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2487
 // Items: I08T (Stormstalkers), Description (Description)
 {
-A storm-charged Spirit Wolf fights by your side for as long as you hold this, joined by a second one once it has lived 10 seconds. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it with a chain lightning that jumps on to the enemies around it.
+Two storm-charged Spirit Wolves fight by your side for as long as you hold this. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it and biting. Their bites crackle with lightning: every enemy they bite is purged, losing its buffs, stopped in its tracks, then slowly picking up speed again.
 
-Damage: |cffffcc0046 - 47|r (bite), |cffffcc00125|r (chain lightning, |cffffcc004|r targets, |cffffcc00-15%|r per jump)
+Damage: |cffffcc00116 - 117|r per bite
 Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
-Wolves: |cffffcc002|r, |cffffcc00500|r health, a new one |cffffcc0010s|r after the last one joined or fell
-Cooldown: |cffffcc002.5s|r (pounce)
-Range: |cffffcc00600|r (pounce)
+Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
+Pounce: |cffffcc00every 2.5s|r, range |cffffcc00600|r
+Health: |cffffcc001000|r
+Respawn: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00normal|r (bite), |cffffcc00spell|r (chain lightning)
+Damage type: |cffffcc00normal|r
 }
 
 STRING 2488
@@ -9259,13 +9261,13 @@ Purchase War Dance
 STRING 2507
 // Items: I08Y (War Dance), Description (Description)
 {
-Your hero stomps the ground every 4 seconds, and every unit fighting for you stomps with it. The bigger your warband, the more the ground shakes.
+Every 40 seconds a war totem is planted at your hero. Its dance heals your units around it and makes them hit harder, building up to its height.
 }
 
 STRING 2508
 // Items: I08Y (War Dance), Ubertip (Tooltip - Extended)
 {
-Your hero stomps the ground every 4 seconds, and every unit fighting for you stomps with it. The bigger your warband, the more the ground shakes.
+Every 40 seconds a war totem is planted at your hero. Its dance heals your units around it and makes them hit harder, building up to its height.
 }
 
 STRING 2509
@@ -9283,31 +9285,27 @@ Purchase War Dance
 STRING 2511
 // Items: I08Z (War Dance), Ubertip (Tooltip - Extended)
 {
-Your hero stomps the ground every 4 seconds, hurting and stunning every enemy ground unit around it. Every unit fighting for you nearby stomps at the same time, hurting and stunning the enemy ground units around itself, so every summoned unit you have is one more stomp. While fewer than 2 units fight for you, every stomp also calls a Spirit Wolf to your side.
+Every 40 seconds a war totem is planted at your hero, and the dance begins. For 30 seconds it heals your units around it and makes them hit harder. The dance starts off slow and builds with every beat, until it reaches its height 12 seconds in and stays there until the totem is gone.
 
-Damage: |cffffcc0090|r (your hero), |cffffcc0080|r (every other stomp)
-Area of effect: |cffffcc00300|r (your hero), |cffffcc00250|r (every other stomp)
-Stun duration: |cffffcc001.5s|r (your hero), |cffffcc001s|r (every other stomp)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc001000|r (units stomping with your hero, up to |cffffcc0012|r)
-Wolves: |cffffcc0046 - 47|r damage, |cffffcc0015%|r chance for |cffffcc00x2|r, |cffffcc00300|r health, |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (stomps), |cffffcc00normal|r (wolves)
+Damage bonus: |cffffcc00+6%|r, rising by |cffffcc006%|r every 3s to |cffffcc00+30%|r
+Healing: |cffffcc000.5%|r of maximum life per second, rising every 3s to |cffffcc003%|r
+Cooldown: |cffffcc0040s|r
+Duration: |cffffcc0030s|r (|cffffcc0018s|r at its height)
+Area of effect: |cffffcc00700|r
+Targets: |cffffcc00your units|r (the damage of your hero's weapons too)
 }
 
 STRING 2512
 // Items: I08Z (War Dance), Description (Description)
 {
-Your hero stomps the ground every 4 seconds, hurting and stunning every enemy ground unit around it. Every unit fighting for you nearby stomps at the same time, hurting and stunning the enemy ground units around itself, so every summoned unit you have is one more stomp. While fewer than 2 units fight for you, every stomp also calls a Spirit Wolf to your side.
+Every 40 seconds a war totem is planted at your hero, and the dance begins. For 30 seconds it heals your units around it and makes them hit harder. The dance starts off slow and builds with every beat, until it reaches its height 12 seconds in and stays there until the totem is gone.
 
-Damage: |cffffcc0090|r (your hero), |cffffcc0080|r (every other stomp)
-Area of effect: |cffffcc00300|r (your hero), |cffffcc00250|r (every other stomp)
-Stun duration: |cffffcc001.5s|r (your hero), |cffffcc001s|r (every other stomp)
-Cooldown: |cffffcc004s|r
-Range: |cffffcc001000|r (units stomping with your hero, up to |cffffcc0012|r)
-Wolves: |cffffcc0046 - 47|r damage, |cffffcc0015%|r chance for |cffffcc00x2|r, |cffffcc00300|r health, |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r (stomps), |cffffcc00normal|r (wolves)
+Damage bonus: |cffffcc00+6%|r, rising by |cffffcc006%|r every 3s to |cffffcc00+30%|r
+Healing: |cffffcc000.5%|r of maximum life per second, rising every 3s to |cffffcc003%|r
+Cooldown: |cffffcc0040s|r
+Duration: |cffffcc0030s|r (|cffffcc0018s|r at its height)
+Area of effect: |cffffcc00700|r
+Targets: |cffffcc00your units|r (the damage of your hero's weapons too)
 }
 
 STRING 2513
@@ -12699,13 +12697,13 @@ Purchase Watchers
 STRING 3126
 // Items: I0D4 (Watchers), Description (Description)
 {
-Two of Maiev's Watchers guard your hero's back, stabbing enemies that get behind it with poisoned daggers.
+Three of Maiev's Watchers guard your hero's back, stabbing enemies that get behind it with poisoned daggers.
 }
 
 STRING 3127
 // Items: I0D4 (Watchers), Ubertip (Tooltip - Extended)
 {
-Two of Maiev's Watchers guard your hero's back, stabbing enemies that get behind it with poisoned daggers.
+Three of Maiev's Watchers guard your hero's back, stabbing enemies that get behind it with poisoned daggers.
 }
 
 STRING 3128
@@ -12723,11 +12721,11 @@ Purchase Watchers
 STRING 3130
 // Items: I0D5 (Watchers), Ubertip (Tooltip - Extended)
 {
-Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
+Three of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it, and the Watchers go for enemies that aren't poisoned yet first. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
 
-Damage: |cffffcc00100|r (stab) + |cffffcc00100 + 30 every 3s for 9s|r (poison)
+Damage: |cffffcc00100|r (stab) + |cffffcc00110 + 40 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc004.5s|r (2 Watchers)
+Cooldown: |cffffcc004s|r (3 Watchers)
 Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -12736,11 +12734,11 @@ Damage type: |cffffcc00spell|r
 STRING 3131
 // Items: I0D5 (Watchers), Description (Description)
 {
-Two of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
+Three of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it, and the Watchers go for enemies that aren't poisoned yet first. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
 
-Damage: |cffffcc00100|r (stab) + |cffffcc00100 + 30 every 3s for 9s|r (poison)
+Damage: |cffffcc00100|r (stab) + |cffffcc00110 + 40 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc004.5s|r (2 Watchers)
+Cooldown: |cffffcc004s|r (3 Watchers)
 Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -14033,13 +14031,13 @@ Purchase Mass Shadow Strike
 STRING 3382
 // Items: I0EU (Mass Shadow Strike), Description (Description)
 {
-Throws a poisoned dagger at every enemy around your hero at once. The poison keeps hurting and slowing them.
+Throws a fan of poisoned daggers at the enemies around your hero at once. The poison keeps hurting and slowing them.
 }
 
 STRING 3383
 // Items: I0EU (Mass Shadow Strike), Ubertip (Tooltip - Extended)
 {
-Throws a poisoned dagger at every enemy around your hero at once. The poison keeps hurting and slowing them.
+Throws a fan of poisoned daggers at the enemies around your hero at once. The poison keeps hurting and slowing them.
 }
 
 STRING 3384
@@ -14057,12 +14055,13 @@ Purchase Mass Shadow Strike
 STRING 3386
 // Items: I0EV (Mass Shadow Strike), Ubertip (Tooltip - Extended)
 {
-Every 5 seconds throws a poisoned dagger at every enemy unit within range at once. The poison keeps hurting and slowing them.
+Every 3 seconds throws a fan of poisoned daggers at up to 6 enemy units within range at once, those not poisoned yet first, then the nearest. The poison keeps hurting and slowing them.
 
-Damage: |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r
+Damage: |cffffcc00150 + 30|r every |cffffcc003s|r for |cffffcc009s|r
 Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
-Cooldown: |cffffcc005s|r
-Range: |cffffcc00600|r
+Targets per throw: |cffffcc006|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -14070,12 +14069,13 @@ Damage type: |cffffcc00spell|r
 STRING 3387
 // Items: I0EV (Mass Shadow Strike), Description (Description)
 {
-Every 5 seconds throws a poisoned dagger at every enemy unit within range at once. The poison keeps hurting and slowing them.
+Every 3 seconds throws a fan of poisoned daggers at up to 6 enemy units within range at once, those not poisoned yet first, then the nearest. The poison keeps hurting and slowing them.
 
-Damage: |cffffcc0075 + 30|r every |cffffcc003s|r for |cffffcc009s|r
+Damage: |cffffcc00150 + 30|r every |cffffcc003s|r for |cffffcc009s|r
 Slow: |cffffcc00-50% movement speed|r, fading over |cffffcc009s|r
-Cooldown: |cffffcc005s|r
-Range: |cffffcc00600|r
+Targets per throw: |cffffcc006|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00700|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -17152,5 +17152,375 @@ STRING 3940
 // Items: I0GC (Healing Wave), Name (Name)
 {
 Healing Wave
+}
+
+STRING 3941
+// Abilities: A06S (Storm Wolf's Orb of Lightning), Name (Name)
+{
+Storm Wolf's Orb of Lightning
+}
+
+STRING 3942
+// Abilities: A06T (Holy Light (weapon)), Name (Name)
+{
+Holy Light (weapon)
+}
+
+STRING 3943
+// Items: I0GD (item), Name (Name)
+{
+Heal
+}
+
+STRING 3944
+// Items: I0GD (item), Tip (Tooltip - Basic)
+{
+Purchase Heal
+}
+
+STRING 3945
+// Items: I0GD (item), Description (Description)
+{
+Every 2 seconds heals the most hurt of your units near your hero.
+}
+
+STRING 3946
+// Items: I0GD (item), Ubertip (Tooltip - Extended)
+{
+Every 2 seconds heals the most hurt of your units near your hero.
+}
+
+STRING 3947
+// Abilities: A06U (Heal (weapon)), Name (Name)
+{
+Heal (weapon)
+}
+
+STRING 3948
+// Items: I0GE (Holy Light), Tip (Tooltip - Basic)
+{
+Purchase Holy Light
+}
+
+STRING 3949
+// Items: I0GE (Holy Light), Description (Description)
+{
+Every 4 seconds casts Holy Light on your most hurt unit near your hero, or burns an undead enemy with it when none of them is hurt.
+}
+
+STRING 3950
+// Items: I0GE (Holy Light), Ubertip (Tooltip - Extended)
+{
+Every 4 seconds casts Holy Light on your most hurt unit near your hero, or burns an undead enemy with it when none of them is hurt.
+}
+
+STRING 3951
+// Items: I0GE (Holy Light), Name (Name)
+{
+Holy Light
+}
+
+STRING 3952
+// Items: I0GF (Holy Light), Tip (Tooltip - Basic)
+{
+Purchase Holy Light
+}
+
+STRING 3953
+// Items: I0GF (Holy Light), Ubertip (Tooltip - Extended)
+{
+Every 4 seconds casts Holy Light on the most hurt of your units near your hero, your hero included. When none of them is hurt, the light burns the nearest undead enemy instead.
+
+Healing: |cffffcc00400|r
+Damage: |cffffcc00200|r (undead enemies)
+Cooldown: |cffffcc004s|r
+Range: |cffffcc00800|r
+Targets: |cffffcc00your units|r, else |cffffcc00undead enemies|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3954
+// Items: I0GF (Holy Light), Description (Description)
+{
+Every 4 seconds casts Holy Light on the most hurt of your units near your hero, your hero included. When none of them is hurt, the light burns the nearest undead enemy instead.
+
+Healing: |cffffcc00400|r
+Damage: |cffffcc00200|r (undead enemies)
+Cooldown: |cffffcc004s|r
+Range: |cffffcc00800|r
+Targets: |cffffcc00your units|r, else |cffffcc00undead enemies|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3955
+// Items: I0GF (Holy Light), Name (Name)
+{
+Holy Light
+}
+
+STRING 3956
+// Abilities: A06V (War Dance (healing)), Name (Name)
+{
+War Dance (healing)
+}
+
+STRING 3957
+// Buffs: B00H (War Dance), Tip (Tooltip)
+{
+War Dance
+}
+
+STRING 3958
+// Buffs: B00H (War Dance), Ubertip (Tooltip - Extended)
+{
+This unit dances to a war totem's drums; it deals more damage.
+}
+
+STRING 3959
+// Buffs: B00H (War Dance), Name (Name)
+{
+War Dance
+}
+
+STRING 3960
+// Abilities: A06W (War Dance (drums)), Name (Name)
+{
+War Dance (drums)
+}
+
+STRING 3961
+// Units: o00H (War Dance Totem), Name (Name)
+{
+War Dance Totem
+}
+
+STRING 3962
+// Items: I0GG (Inner Fire), Tip (Tooltip - Basic)
+{
+Purchase Inner Fire
+}
+
+STRING 3963
+// Items: I0GG (Inner Fire), Description (Description)
+{
+Every few seconds sets a fire burning in one of your units near your hero and heals it.
+}
+
+STRING 3964
+// Items: I0GG (Inner Fire), Ubertip (Tooltip - Extended)
+{
+Every few seconds sets a fire burning in one of your units near your hero and heals it.
+}
+
+STRING 3965
+// Items: I0GG (Inner Fire), Name (Name)
+{
+Inner Fire
+}
+
+STRING 3966
+// Items: I0GH (Inner Fire), Tip (Tooltip - Basic)
+{
+Purchase Inner Fire
+}
+
+STRING 3967
+// Items: I0GH (Inner Fire), Ubertip (Tooltip - Extended)
+{
+Every 3 seconds sets a fire burning in one of your units near your hero and heals it at the same time: a unit without Inner Fire first, the most hurt of them, else the most hurt, else your hero. Inner Fire makes it hit harder and harder to hurt.
+
+Damage bonus: |cffffcc00+25%|r attack damage for |cffffcc0030s|r
+Armor bonus: |cffffcc00+5|r for |cffffcc0030s|r
+Healing: |cffffcc00150|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00800|r
+Targets: |cffffcc00your units|r (not mechanical)
+}
+
+STRING 3968
+// Items: I0GH (Inner Fire), Description (Description)
+{
+Every 3 seconds sets a fire burning in one of your units near your hero and heals it at the same time: a unit without Inner Fire first, the most hurt of them, else the most hurt, else your hero. Inner Fire makes it hit harder and harder to hurt.
+
+Damage bonus: |cffffcc00+25%|r attack damage for |cffffcc0030s|r
+Armor bonus: |cffffcc00+5|r for |cffffcc0030s|r
+Healing: |cffffcc00150|r
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00800|r
+Targets: |cffffcc00your units|r (not mechanical)
+}
+
+STRING 3969
+// Items: I0GH (Inner Fire), Name (Name)
+{
+Inner Fire
+}
+
+STRING 3970
+// Abilities: A06X (Inner Fire (weapon)), Name (Name)
+{
+Inner Fire (weapon)
+}
+
+STRING 3971
+// Abilities: A06Y (Heal (Inner Fire)), Name (Name)
+{
+Heal (Inner Fire)
+}
+
+STRING 3972
+// Items: I0GI (Reinforcements), Tip (Tooltip - Basic)
+{
+Purchase Reinforcements
+}
+
+STRING 3973
+// Items: I0GI (Reinforcements), Description (Description)
+{
+Riflemen keep arriving to fight by your hero's side, and all your summoned units are tougher.
+}
+
+STRING 3974
+// Items: I0GI (Reinforcements), Ubertip (Tooltip - Extended)
+{
+Riflemen keep arriving to fight by your hero's side, and all your summoned units are tougher.
+}
+
+STRING 3975
+// Items: I0GI (Reinforcements), Name (Name)
+{
+Reinforcements
+}
+
+STRING 3976
+// Items: I0GJ (Reinforcements), Tip (Tooltip - Basic)
+{
+Purchase Reinforcements
+}
+
+STRING 3977
+// Items: I0GJ (Reinforcements), Ubertip (Tooltip - Extended)
+{
+Every 8 seconds a Rifleman blinks in beside your hero and fights by its side for 40 seconds, up to 5 at once. While you hold this, every summoned unit of yours is tougher: more health and more armor, these Riflemen too.
+
+Damage (Rifleman): |cffffcc0024 - 30|r
+Cooldown (Rifleman attack): |cffffcc001.4s|r
+Range (Rifleman): |cffffcc00700|r
+Riflemen: |cffffcc00one every 8s|r, |cffffcc0040s|r each, at most |cffffcc005|r
+Summoned units: |cffffcc00+50% health|r and |cffffcc00+5 armor|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
+}
+
+STRING 3978
+// Items: I0GJ (Reinforcements), Description (Description)
+{
+Every 8 seconds a Rifleman blinks in beside your hero and fights by its side for 40 seconds, up to 5 at once. While you hold this, every summoned unit of yours is tougher: more health and more armor, these Riflemen too.
+
+Damage (Rifleman): |cffffcc0024 - 30|r
+Cooldown (Rifleman attack): |cffffcc001.4s|r
+Range (Rifleman): |cffffcc00700|r
+Riflemen: |cffffcc00one every 8s|r, |cffffcc0040s|r each, at most |cffffcc005|r
+Summoned units: |cffffcc00+50% health|r and |cffffcc00+5 armor|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
+}
+
+STRING 3979
+// Items: I0GJ (Reinforcements), Name (Name)
+{
+Reinforcements
+}
+
+STRING 3980
+// Units: h00P (Rifleman), Name (Name)
+{
+Rifleman
+}
+
+STRING 3981
+// Items: I0GK (Healing Spirit), Tip (Tooltip - Basic)
+{
+Purchase Healing Spirit
+}
+
+STRING 3982
+// Items: I0GK (Healing Spirit), Description (Description)
+{
+A great spirit wolf runs at your hero's side for as long as you hold this, healing your units around it and binding them to your hero with a spirit link.
+}
+
+STRING 3983
+// Items: I0GK (Healing Spirit), Ubertip (Tooltip - Extended)
+{
+A great spirit wolf runs at your hero's side for as long as you hold this, healing your units around it and binding them to your hero with a spirit link.
+}
+
+STRING 3984
+// Items: I0GK (Healing Spirit), Name (Name)
+{
+Healing Spirit
+}
+
+STRING 3985
+// Items: I0GL (Healing Spirit), Tip (Tooltip - Basic)
+{
+Purchase Healing Spirit
+}
+
+STRING 3986
+// Items: I0GL (Healing Spirit), Ubertip (Tooltip - Extended)
+{
+A great spirit wolf runs at your hero's side for as long as you hold this, carrying the healing ward's spirit with it: your hero and your units around the wolf heal every second, wherever it goes. Every 15 seconds it binds your hero, itself and your units near them with a spirit link for 10 seconds, sharing out half of the damage any of them takes. A fallen wolf comes back 15 seconds later.
+
+Damage: |cffffcc0070 - 80|r
+Cooldown (attack): |cffffcc001.2s|r
+Healing: |cffffcc001.5% of maximum life per second|r around the wolf
+Spirit link: |cffffcc0050%|r of the damage shared, up to |cffffcc004|r units, for |cffffcc0010s|r every |cffffcc0015s|r
+Health: |cffffcc001500|r
+Respawn: |cffffcc0015s|r
+Area of effect: |cffffcc00500|r
+Targets: |cffffcc00ground only!|r (bites), |cffffcc00your units|r (healing, link)
+Damage type: |cffffcc00normal|r
+}
+
+STRING 3987
+// Items: I0GL (Healing Spirit), Description (Description)
+{
+A great spirit wolf runs at your hero's side for as long as you hold this, carrying the healing ward's spirit with it: your hero and your units around the wolf heal every second, wherever it goes. Every 15 seconds it binds your hero, itself and your units near them with a spirit link for 10 seconds, sharing out half of the damage any of them takes. A fallen wolf comes back 15 seconds later.
+
+Damage: |cffffcc0070 - 80|r
+Cooldown (attack): |cffffcc001.2s|r
+Healing: |cffffcc001.5% of maximum life per second|r around the wolf
+Spirit link: |cffffcc0050%|r of the damage shared, up to |cffffcc004|r units, for |cffffcc0010s|r every |cffffcc0015s|r
+Health: |cffffcc001500|r
+Respawn: |cffffcc0015s|r
+Area of effect: |cffffcc00500|r
+Targets: |cffffcc00ground only!|r (bites), |cffffcc00your units|r (healing, link)
+Damage type: |cffffcc00normal|r
+}
+
+STRING 3988
+// Items: I0GL (Healing Spirit), Name (Name)
+{
+Healing Spirit
+}
+
+STRING 3989
+// Abilities: A06Z (Healing Spirit (healing)), Name (Name)
+{
+Healing Spirit (healing)
+}
+
+STRING 3990
+// Abilities: A070 (Healing Spirit (spirit link)), Name (Name)
+{
+Healing Spirit (spirit link)
+}
+
+STRING 3991
+// Units: o00I (Healing Spirit), Name (Name)
+{
+Healing Spirit
 }
 

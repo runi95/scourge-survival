@@ -63,6 +63,7 @@ import {
   OrbOfCorruption,
   OrbOfVenom,
   HealingWard,
+  Heal,
 } from "./Upgrades/Weapons/Rare/index";
 import {
   ManaLeech,
@@ -143,6 +144,7 @@ export const rareUpgrades: VehicleUpgrade[] = [
   new OrbOfCorruption(),
   new OrbOfVenom(),
   new HealingWard(),
+  new Heal(),
 ];
 
 export const legendaryUpgrades: VehicleUpgrade[] = [

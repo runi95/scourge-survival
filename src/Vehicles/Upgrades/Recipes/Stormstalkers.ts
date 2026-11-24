@@ -1,7 +1,6 @@
 import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
@@ -25,24 +24,24 @@ interface Pack {
   timer: Timer;
 }
 
-// Storm Wolves (o006: 46 - 47, 15% x2 crit, 500 life, biting flyers too) for
-// as long as the item is held: 1 at first, and another 10 s after the last
+// Feral Spirit + Orb of Lightning: Storm Wolves (o006: 46 - 47, 15% x2 crit,
+// 1000 life, biting flyers too, and A06S: Orb of Lightning's orb on their
+// bites, 70 more damage each and Orb of Lightning's purge, A066: the bitten
+// loses its buffs, can't move for 1 s and gets its speed back over 3 s) for
+// as long as the item is held: 2 at first, and another 10 s after the last
 // one joined or fell while there are fewer than 2. Every 2.5 s each wolf
 // pounces on a random enemy unit within 600 of it (and 800 of the hero),
 // farther than 200 from it if it can: it vanishes, the Feral Spirit art marks
-// the spot, and 0.4 s later it lands beside the enemy with a chain lightning
-// (A000: 125, 4 targets, -15% a jump) at it. Wolves more than 900 from the
-// hero are sent back to it
+// the spot, and 0.4 s later it lands beside the enemy and bites it, the bite
+// purging it. Wolves more than 900 from the hero are sent back to it
 export class Stormstalkers extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I08S");
   public readonly merchantItemTypeId = FourCC("I08T");
-  public readonly recipe: number[] = [FourCC("I05I")];
+  public readonly recipe: number[] = [FourCC("I05I"), FourCC("I0F6")];
 
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitId: number = FourCC("o006");
-  private readonly dummyUnitId: number = FourCC("u000");
-  private readonly chainLightningAbilityId: number = FourCC("A000");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -53,6 +52,7 @@ export class Stormstalkers extends WeaponUpgradeRecipe {
   ): void {
     const pack: Pack = { wolves: [], clock: 10, timer: TimerUtils.newTimer() };
     this.packs.set(itemId, pack);
+    this.summon(vehicle.unit, owner, pack);
     this.summon(vehicle.unit, owner, pack);
     vehicle.unit.startAbilityCooldown(
       weaponDummyAbilityIds[weaponIndex],
@@ -182,11 +182,8 @@ export class Stormstalkers extends WeaponUpgradeRecipe {
       unit.show = true;
       if (!target.isAlive()) return;
 
+      // (its orb purges what it bites)
       unit.issueTargetOrder("attack", target);
-      const dummy = Unit.create(owner, this.dummyUnitId, unit.x, unit.y);
-      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 4);
-      dummy.addAbility(this.chainLightningAbilityId);
-      dummy.issueTargetOrder("chainlightning", target);
     });
     return true;
   }

@@ -20,7 +20,7 @@ export class Momentum extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I084");
   public readonly merchantItemTypeId = FourCC("I085");
-  public readonly recipe: number[] = [FourCC("I05H")];
+  public readonly recipe: number[] = [FourCC("I05H"), FourCC("I0F6")];
 
   private readonly runs = new Map<number, Run>();
 

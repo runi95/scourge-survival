@@ -16,7 +16,7 @@ export class Warden extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0EY");
   public readonly merchantItemTypeId = FourCC("I0EZ");
-  public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I05R")];
+  public readonly recipe: number[] = [FourCC("I0F8"), FourCC("I05R")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly wardens = new Map<number, Unit>();

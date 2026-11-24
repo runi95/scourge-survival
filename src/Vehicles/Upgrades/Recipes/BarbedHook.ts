@@ -11,7 +11,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0CE");
   public readonly merchantItemTypeId = FourCC("I0CF");
-  public readonly recipe: number[] = [FourCC("I05R")];
+  public readonly recipe: number[] = [FourCC("I0F8"), FourCC("I0F8")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

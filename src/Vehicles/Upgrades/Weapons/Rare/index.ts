@@ -10,3 +10,4 @@ export * from "./OrbOfLightning";
 export * from "./OrbOfCorruption";
 export * from "./OrbOfVenom";
 export * from "./HealingWard";
+export * from "./Heal";

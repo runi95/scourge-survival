@@ -194,4 +194,8 @@ export const weaponRecipes = [
   new Recipes.PhoenixDive(),
   new Recipes.TwinPhoenixes(),
   new Recipes.HealingWave(),
+  new Recipes.HolyLight(),
+  new Recipes.InnerFire(),
+  new Recipes.Reinforcements(),
+  new Recipes.HealingSpirit(),
 ];

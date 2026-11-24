@@ -7,11 +7,17 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
+// Shadow Strike + Orb of Venom: 3 Watchers, each able to strike every 4 s.
+// Every 0.25 s a ready one steps out of the shadows behind an enemy in the
+// player's area (the nearest behind or beside the hero, else the one at the
+// back of the crowd; enemies not poisoned yet first) and stabs it in the back
+// with a poisoned dagger: 100, and Shadow Strike (A047: 110, then 40 every 3
+// s for 9 s, a fading slow)
 export class Watchers extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0D4");
   public readonly merchantItemTypeId = FourCC("I0D5");
-  public readonly recipe: number[] = [FourCC("I05Q")];
+  public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I0F8")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
@@ -25,7 +31,7 @@ export class Watchers extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     // When each Watcher can strike again, and when each enemy's poison ends
-    const ready = [0, 0];
+    const ready = [0, 0, 0];
     const poisoned = new Map<number, number>();
     let elapsed = 0;
 
@@ -33,7 +39,7 @@ export class Watchers extends WeaponUpgradeRecipe {
     this.timers.set(itemId, t);
     t.start(0.25, true, () => {
       elapsed += 0.25;
-      const watcher = ready[0] <= elapsed ? 0 : ready[1] <= elapsed ? 1 : -1;
+      const watcher = ready.findIndex((at) => at <= elapsed);
       if (watcher < 0) return;
 
       const hero = vehicle.unit;
@@ -44,7 +50,7 @@ export class Watchers extends WeaponUpgradeRecipe {
       poisoned.set(target.id, elapsed + 9);
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
-        Math.min(ready[0], ready[1]) - elapsed,
+        Math.min(...ready) - elapsed,
       );
       this.strike(owner, hero, target);
     });
