@@ -16634,3 +16634,523 @@ STRING 3874
 Bladestorm
 }
 
+STRING 3875
+// Items: I0FY (Earthsplitter), Tip (Tooltip - Basic)
+{
+Purchase Earthsplitter
+}
+
+STRING 3876
+// Items: I0FY (Earthsplitter), Description (Description)
+{
+The ground splits under the enemies near your hero, and while it shakes a Blademaster leaps out of nowhere to strike them.
+}
+
+STRING 3877
+// Items: I0FY (Earthsplitter), Ubertip (Tooltip - Extended)
+{
+The ground splits under the enemies near your hero, and while it shakes a Blademaster leaps out of nowhere to strike them.
+}
+
+STRING 3878
+// Items: I0FY (Earthsplitter), Name (Name)
+{
+Earthsplitter
+}
+
+STRING 3879
+// Items: I0FZ (Earthsplitter), Tip (Tooltip - Basic)
+{
+Purchase Earthsplitter
+}
+
+STRING 3880
+// Items: I0FZ (Earthsplitter), Ubertip (Tooltip - Extended)
+{
+Every 20 seconds the ground splits under the largest group of enemy ground units near your hero. For 8 seconds it shakes, slowing every enemy ground unit on it and damaging them every second, and every second a Blademaster leaps out of nowhere at one of them, slamming his sword down on it and every enemy ground unit around it before he vanishes again.
+
+Damage: |cffffcc0060 per second|r (quake) + |cffffcc00300|r per strike
+Slow: |cffffcc00-75% movement speed|r
+Cooldown: |cffffcc0020s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00300|r (quake), |cffffcc00150|r (strike)
+Duration: |cffffcc008s|r (8 strikes)
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3881
+// Items: I0FZ (Earthsplitter), Description (Description)
+{
+Every 20 seconds the ground splits under the largest group of enemy ground units near your hero. For 8 seconds it shakes, slowing every enemy ground unit on it and damaging them every second, and every second a Blademaster leaps out of nowhere at one of them, slamming his sword down on it and every enemy ground unit around it before he vanishes again.
+
+Damage: |cffffcc0060 per second|r (quake) + |cffffcc00300|r per strike
+Slow: |cffffcc00-75% movement speed|r
+Cooldown: |cffffcc0020s|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00300|r (quake), |cffffcc00150|r (strike)
+Duration: |cffffcc008s|r (8 strikes)
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3882
+// Items: I0FZ (Earthsplitter), Name (Name)
+{
+Earthsplitter
+}
+
+STRING 3883
+// Items: I0G0 (Ice Phoenix), Tip (Tooltip - Basic)
+{
+Purchase Ice Phoenix
+}
+
+STRING 3884
+// Items: I0G0 (Ice Phoenix), Description (Description)
+{
+Summons an ice phoenix every 60 seconds that fights by your side. Its frozen attack and its frost bolts splash around their targets and slow them.
+}
+
+STRING 3885
+// Items: I0G0 (Ice Phoenix), Ubertip (Tooltip - Extended)
+{
+Summons an ice phoenix every 60 seconds that fights by your side. Its frozen attack and its frost bolts splash around their targets and slow them.
+}
+
+STRING 3886
+// Items: I0G0 (Ice Phoenix), Name (Name)
+{
+Ice Phoenix
+}
+
+STRING 3887
+// Items: I0G1 (Ice Phoenix), Tip (Tooltip - Basic)
+{
+Purchase Ice Phoenix
+}
+
+STRING 3888
+// Items: I0G1 (Ice Phoenix), Ubertip (Tooltip - Extended)
+{
+Summons an ice phoenix every 60 seconds that fights by your side for 46 seconds. Its frozen attack splashes around its target, and it rains frost bolts on nearby enemies that splash too; everything they hit is slowed.
+
+Damage (attack): |cffffcc00121 - 135|r
+Cooldown (attack): |cffffcc001.4s|r
+Damage (frost bolt): |cffffcc0045 - 55|r
+Cooldown (frost bolt): |cffffcc000.5s|r
+Slow: |cffffcc00-50% movement speed for 10s|r
+Cooldown (summon): |cffffcc0060s|r
+Range: |cffffcc00600|r
+Duration: |cffffcc0046s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r
+}
+
+STRING 3889
+// Items: I0G1 (Ice Phoenix), Description (Description)
+{
+Summons an ice phoenix every 60 seconds that fights by your side for 46 seconds. Its frozen attack splashes around its target, and it rains frost bolts on nearby enemies that splash too; everything they hit is slowed.
+
+Damage (attack): |cffffcc00121 - 135|r
+Cooldown (attack): |cffffcc001.4s|r
+Damage (frost bolt): |cffffcc0045 - 55|r
+Cooldown (frost bolt): |cffffcc000.5s|r
+Slow: |cffffcc00-50% movement speed for 10s|r
+Cooldown (summon): |cffffcc0060s|r
+Range: |cffffcc00600|r
+Duration: |cffffcc0046s|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r
+}
+
+STRING 3890
+// Items: I0G1 (Ice Phoenix), Name (Name)
+{
+Ice Phoenix
+}
+
+STRING 3891
+// Units: h00M (Ice Phoenix), Name (Name)
+{
+Ice Phoenix
+}
+
+STRING 3892
+// Units: h00N (Ice Phoenix (frost fire)), Name (Name)
+{
+Ice Phoenix (frost fire)
+}
+
+STRING 3893
+// Items: I0G2 (Blade Dance), Tip (Tooltip - Basic)
+{
+Purchase Blade Dance
+}
+
+STRING 3894
+// Items: I0G2 (Blade Dance), Description (Description)
+{
+A Blademaster flashes from enemy to enemy near your hero like lightning, striking each of them.
+}
+
+STRING 3895
+// Items: I0G2 (Blade Dance), Ubertip (Tooltip - Extended)
+{
+A Blademaster flashes from enemy to enemy near your hero like lightning, striking each of them.
+}
+
+STRING 3896
+// Items: I0G2 (Blade Dance), Name (Name)
+{
+Blade Dance
+}
+
+STRING 3897
+// Items: I0G3 (Blade Dance), Tip (Tooltip - Basic)
+{
+Purchase Blade Dance
+}
+
+STRING 3898
+// Items: I0G3 (Blade Dance), Ubertip (Tooltip - Extended)
+{
+Every 8 seconds a Blademaster flashes from enemy to enemy near your hero like a chain lightning. He appears out of nowhere in mid-leap, strikes one of them and vanishes, only to appear at the next one, or the same one again if it still stands: 10 strikes in a row, flying enemies too.
+
+Damage: |cffffcc00200|r per strike
+Strikes: |cffffcc0010|r, |cffffcc000.6s|r apart
+Cooldown: |cffffcc008s|r
+Range: |cffffcc00600|r (|cffffcc00500|r between strikes)
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3899
+// Items: I0G3 (Blade Dance), Description (Description)
+{
+Every 8 seconds a Blademaster flashes from enemy to enemy near your hero like a chain lightning. He appears out of nowhere in mid-leap, strikes one of them and vanishes, only to appear at the next one, or the same one again if it still stands: 10 strikes in a row, flying enemies too.
+
+Damage: |cffffcc00200|r per strike
+Strikes: |cffffcc0010|r, |cffffcc000.6s|r apart
+Cooldown: |cffffcc008s|r
+Range: |cffffcc00600|r (|cffffcc00500|r between strikes)
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3900
+// Items: I0G3 (Blade Dance), Name (Name)
+{
+Blade Dance
+}
+
+STRING 3901
+// Items: I0G4 (Bloodfire), Tip (Tooltip - Basic)
+{
+Purchase Bloodfire
+}
+
+STRING 3902
+// Items: I0G4 (Bloodfire), Description (Description)
+{
+Every 3 seconds calls down a pillar of blood-red fire on the enemies near your hero, paid for with your hero's own life. The more life your hero is missing, the hotter it burns.
+}
+
+STRING 3903
+// Items: I0G4 (Bloodfire), Ubertip (Tooltip - Extended)
+{
+Every 3 seconds calls down a pillar of blood-red fire on the enemies near your hero, paid for with your hero's own life. The more life your hero is missing, the hotter it burns.
+}
+
+STRING 3904
+// Items: I0G4 (Bloodfire), Name (Name)
+{
+Bloodfire
+}
+
+STRING 3905
+// Items: I0G5 (Bloodfire), Tip (Tooltip - Basic)
+{
+Purchase Bloodfire
+}
+
+STRING 3906
+// Items: I0G5 (Bloodfire), Ubertip (Tooltip - Extended)
+{
+Every 3 seconds calls down a pillar of blood-red fire on the largest group of enemy ground units near your hero, paid for with 3% of your hero's life. The more life your hero is missing, the hotter it burns, up to three times as hot. Nothing gives the life back: your hero has to heal some other way.
+
+Damage: |cffffcc00150, up to 450|r (pillar) + |cffffcc0030 per second for 4s|r (burning ground)
+Cost: |cffffcc003% of your hero's current life|r per pillar
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3907
+// Items: I0G5 (Bloodfire), Description (Description)
+{
+Every 3 seconds calls down a pillar of blood-red fire on the largest group of enemy ground units near your hero, paid for with 3% of your hero's life. The more life your hero is missing, the hotter it burns, up to three times as hot. Nothing gives the life back: your hero has to heal some other way.
+
+Damage: |cffffcc00150, up to 450|r (pillar) + |cffffcc0030 per second for 4s|r (burning ground)
+Cost: |cffffcc003% of your hero's current life|r per pillar
+Cooldown: |cffffcc003s|r
+Range: |cffffcc00800|r
+Area of effect: |cffffcc00200|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00spell|r
+}
+
+STRING 3908
+// Items: I0G5 (Bloodfire), Name (Name)
+{
+Bloodfire
+}
+
+STRING 3909
+// Items: I0G6 (Phoenix Dive), Tip (Tooltip - Basic)
+{
+Purchase Phoenix Dive
+}
+
+STRING 3910
+// Items: I0G6 (Phoenix Dive), Description (Description)
+{
+Summons a phoenix every 12 seconds that fights by your side for a short while, then climbs and dives into the largest group of enemies nearby in a pillar of fire.
+}
+
+STRING 3911
+// Items: I0G6 (Phoenix Dive), Ubertip (Tooltip - Extended)
+{
+Summons a phoenix every 12 seconds that fights by your side for a short while, then climbs and dives into the largest group of enemies nearby in a pillar of fire.
+}
+
+STRING 3912
+// Items: I0G6 (Phoenix Dive), Name (Name)
+{
+Phoenix Dive
+}
+
+STRING 3913
+// Items: I0G7 (Phoenix Dive), Tip (Tooltip - Basic)
+{
+Purchase Phoenix Dive
+}
+
+STRING 3914
+// Items: I0G7 (Phoenix Dive), Ubertip (Tooltip - Extended)
+{
+Summons a phoenix every 12 seconds that fights by your side for 9 seconds. Its fiery attack splashes around its target, and it sets nearby enemies on fire. When its time is up it climbs into the sky and dives into the largest group of enemy ground units nearby, crashing down in a pillar of fire.
+
+Damage (attack): |cffffcc0061 - 75|r
+Damage (phoenix fire): |cffffcc0050 + 5 per second for 10s|r
+Damage (crash): |cffffcc00450|r
+Damage (pillar of fire): |cffffcc0055 every 0.33s for 2.67s, then 30 per second|r
+Cooldown: |cffffcc0012s|r
+Range: |cffffcc00600|r (attack), |cffffcc00800|r (dive)
+Area of effect: |cffffcc00250|r (crash), |cffffcc00200|r (pillar)
+Duration: |cffffcc009s|r
+Targets: |cffffcc00air & ground|r (pillar: |cffffcc00ground only!|r)
+Damage type: |cffffcc00magic|r (phoenix), |cffffcc00spell|r (crash, pillar)
+}
+
+STRING 3915
+// Items: I0G7 (Phoenix Dive), Description (Description)
+{
+Summons a phoenix every 12 seconds that fights by your side for 9 seconds. Its fiery attack splashes around its target, and it sets nearby enemies on fire. When its time is up it climbs into the sky and dives into the largest group of enemy ground units nearby, crashing down in a pillar of fire.
+
+Damage (attack): |cffffcc0061 - 75|r
+Damage (phoenix fire): |cffffcc0050 + 5 per second for 10s|r
+Damage (crash): |cffffcc00450|r
+Damage (pillar of fire): |cffffcc0055 every 0.33s for 2.67s, then 30 per second|r
+Cooldown: |cffffcc0012s|r
+Range: |cffffcc00600|r (attack), |cffffcc00800|r (dive)
+Area of effect: |cffffcc00250|r (crash), |cffffcc00200|r (pillar)
+Duration: |cffffcc009s|r
+Targets: |cffffcc00air & ground|r (pillar: |cffffcc00ground only!|r)
+Damage type: |cffffcc00magic|r (phoenix), |cffffcc00spell|r (crash, pillar)
+}
+
+STRING 3916
+// Items: I0G7 (Phoenix Dive), Name (Name)
+{
+Phoenix Dive
+}
+
+STRING 3917
+// Items: I0G8 (Twin Phoenixes), Tip (Tooltip - Basic)
+{
+Purchase Twin Phoenixes
+}
+
+STRING 3918
+// Items: I0G8 (Twin Phoenixes), Description (Description)
+{
+Two phoenixes fight by your side for as long as you hold this. A fallen one is reborn from its egg 16 seconds later.
+}
+
+STRING 3919
+// Items: I0G8 (Twin Phoenixes), Ubertip (Tooltip - Extended)
+{
+Two phoenixes fight by your side for as long as you hold this. A fallen one is reborn from its egg 16 seconds later.
+}
+
+STRING 3920
+// Items: I0G8 (Twin Phoenixes), Name (Name)
+{
+Twin Phoenixes
+}
+
+STRING 3921
+// Items: I0G9 (Twin Phoenixes), Tip (Tooltip - Basic)
+{
+Purchase Twin Phoenixes
+}
+
+STRING 3922
+// Items: I0G9 (Twin Phoenixes), Ubertip (Tooltip - Extended)
+{
+Two phoenixes fight by your side for as long as you hold this. Their fiery attacks splash around their targets, and they set nearby enemies on fire. A fallen phoenix leaves an egg where it fell, and is reborn from it 16 seconds later. They follow your hero, but range further from it than other summons.
+
+Damage (attack): |cffffcc0061 - 75|r
+Cooldown (attack): |cffffcc001.4s|r
+Damage (phoenix fire): |cffffcc0050 + 5 per second for 10s|r
+Cooldown (phoenix fire): |cffffcc000.5s|r
+Health: |cffffcc002500|r
+Rebirth: |cffffcc0016s|r
+Range: |cffffcc00600|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r
+}
+
+STRING 3923
+// Items: I0G9 (Twin Phoenixes), Description (Description)
+{
+Two phoenixes fight by your side for as long as you hold this. Their fiery attacks splash around their targets, and they set nearby enemies on fire. A fallen phoenix leaves an egg where it fell, and is reborn from it 16 seconds later. They follow your hero, but range further from it than other summons.
+
+Damage (attack): |cffffcc0061 - 75|r
+Cooldown (attack): |cffffcc001.4s|r
+Damage (phoenix fire): |cffffcc0050 + 5 per second for 10s|r
+Cooldown (phoenix fire): |cffffcc000.5s|r
+Health: |cffffcc002500|r
+Rebirth: |cffffcc0016s|r
+Range: |cffffcc00600|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r
+}
+
+STRING 3924
+// Items: I0G9 (Twin Phoenixes), Name (Name)
+{
+Twin Phoenixes
+}
+
+STRING 3925
+// Units: h00O (Phoenix), Name (Name)
+{
+Phoenix
+}
+
+STRING 3926
+// Abilities: A06Q (Healing Ward (weapon)), Name (Name)
+{
+Healing Ward (weapon)
+}
+
+STRING 3927
+// Units: o00G (Healing Ward), Name (Name)
+{
+Healing Ward
+}
+
+STRING 3928
+// Abilities: A06R (Healing Wave (weapon)), Name (Name)
+{
+Healing Wave (weapon)
+}
+
+STRING 3929
+// Items: I0GA (Healing Ward), Name (Name)
+{
+Healing Ward
+}
+
+STRING 3930
+// Items: I0GA (Healing Ward), Tip (Tooltip - Basic)
+{
+Purchase Healing Ward
+}
+
+STRING 3931
+// Items: I0GA (Healing Ward), Description (Description)
+{
+Every 30 seconds a healing ward is placed at your hero, healing it and your other units around it.
+}
+
+STRING 3932
+// Items: I0GA (Healing Ward), Ubertip (Tooltip - Extended)
+{
+Every 30 seconds a healing ward is placed at your hero, healing it and your other units around it.
+}
+
+STRING 3933
+// Items: I0GB (Healing Wave), Tip (Tooltip - Basic)
+{
+Purchase Healing Wave
+}
+
+STRING 3934
+// Items: I0GB (Healing Wave), Description (Description)
+{
+Every few seconds a healing wave washes over your hero or whichever of your units is hurt the most, then jumps on to the next most hurt.
+}
+
+STRING 3935
+// Items: I0GB (Healing Wave), Ubertip (Tooltip - Extended)
+{
+Every few seconds a healing wave washes over your hero or whichever of your units is hurt the most, then jumps on to the next most hurt.
+}
+
+STRING 3936
+// Items: I0GB (Healing Wave), Name (Name)
+{
+Healing Wave
+}
+
+STRING 3937
+// Items: I0GC (Healing Wave), Tip (Tooltip - Basic)
+{
+Purchase Healing Wave
+}
+
+STRING 3938
+// Items: I0GC (Healing Wave), Ubertip (Tooltip - Extended)
+{
+Every 5 seconds a healing wave washes over your hero, or whichever of your units near it is hurt the most, then jumps on to the next most hurt, 3 more times. It only comes when one of them is hurt, and heals wherever your hero goes.
+
+Healing: |cffffcc00300|r, |cffffcc0015%|r less with each jump
+Jumps: |cffffcc003|r
+Cooldown: |cffffcc005s|r
+Range: |cffffcc00900|r (|cffffcc00600|r between jumps)
+Targets: |cffffcc00your units|r
+}
+
+STRING 3939
+// Items: I0GC (Healing Wave), Description (Description)
+{
+Every 5 seconds a healing wave washes over your hero, or whichever of your units near it is hurt the most, then jumps on to the next most hurt, 3 more times. It only comes when one of them is hurt, and heals wherever your hero goes.
+
+Healing: |cffffcc00300|r, |cffffcc0015%|r less with each jump
+Jumps: |cffffcc003|r
+Cooldown: |cffffcc005s|r
+Range: |cffffcc00900|r (|cffffcc00600|r between jumps)
+Targets: |cffffcc00your units|r
+}
+
+STRING 3940
+// Items: I0GC (Healing Wave), Name (Name)
+{
+Healing Wave
+}
+

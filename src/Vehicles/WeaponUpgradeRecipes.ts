@@ -187,4 +187,11 @@ export const weaponRecipes = [
   new Recipes.Sanctuary(),
   new Recipes.Metamorphosis(),
   new Recipes.Bladestorm(),
+  new Recipes.Earthsplitter(),
+  new Recipes.IcePhoenix(),
+  new Recipes.BladeDance(),
+  new Recipes.Bloodfire(),
+  new Recipes.PhoenixDive(),
+  new Recipes.TwinPhoenixes(),
+  new Recipes.HealingWave(),
 ];
