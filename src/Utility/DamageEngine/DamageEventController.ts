@@ -26,6 +26,7 @@ import { CoupDeGraceDamageEvent } from "./DamageEvents/CoupDeGraceDamageEvent";
 import { BoobyTrapDamageEvent } from "./DamageEvents/BoobyTrapDamageEvent";
 import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
 import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
+import { SpiritBarrierDamageEvent } from "./DamageEvents/SpiritBarrierDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -114,6 +115,10 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new BansheeShellDamageEvent(),
+      DamageEventType.OnDamageEvent,
+    );
+    DamageEngine.register(
+      new SpiritBarrierDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(

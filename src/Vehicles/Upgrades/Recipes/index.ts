@@ -193,3 +193,5 @@ export * from "./HolyLight";
 export * from "./InnerFire";
 export * from "./Reinforcements";
 export * from "./HealingSpirit";
+export * from "./Overcharge";
+export * from "./SpiritBarrier";

@@ -198,4 +198,6 @@ export const weaponRecipes = [
   new Recipes.InnerFire(),
   new Recipes.Reinforcements(),
   new Recipes.HealingSpirit(),
+  new Recipes.Overcharge(),
+  new Recipes.SpiritBarrier(),
 ];

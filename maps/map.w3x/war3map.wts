@@ -17524,3 +17524,133 @@ STRING 3991
 Healing Spirit
 }
 
+STRING 3992
+// Items: I0GM (Overcharge), Tip (Tooltip - Basic)
+{
+Purchase Overcharge
+}
+
+STRING 3993
+// Items: I0GM (Overcharge), Description (Description)
+{
+Zaps an enemy unit close to your hero with lightning, faster and faster for as long as there are enemies within reach.
+}
+
+STRING 3994
+// Items: I0GM (Overcharge), Ubertip (Tooltip - Extended)
+{
+Zaps an enemy unit close to your hero with lightning, faster and faster for as long as there are enemies within reach.
+}
+
+STRING 3995
+// Items: I0GM (Overcharge), Name (Name)
+{
+Overcharge
+}
+
+STRING 3996
+// Items: I0GN (Overcharge), Tip (Tooltip - Basic)
+{
+Purchase Overcharge
+}
+
+STRING 3997
+// Items: I0GN (Overcharge), Ubertip (Tooltip - Extended)
+{
+Zaps a random enemy unit close to your hero with a short bolt of lightning. Every zap comes 10% sooner than the one before for as long as an enemy is within reach, until it crackles 4 times a second. The moment no enemy is within reach, it slows right back down.
+
+Damage: |cffffcc0060|r
+Cooldown: |cffffcc001.5s|r, |cffffcc0010%|r shorter after every zap, down to |cffffcc000.25s|r
+Range: |cffffcc00400|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r
+}
+
+STRING 3998
+// Items: I0GN (Overcharge), Description (Description)
+{
+Zaps a random enemy unit close to your hero with a short bolt of lightning. Every zap comes 10% sooner than the one before for as long as an enemy is within reach, until it crackles 4 times a second. The moment no enemy is within reach, it slows right back down.
+
+Damage: |cffffcc0060|r
+Cooldown: |cffffcc001.5s|r, |cffffcc0010%|r shorter after every zap, down to |cffffcc000.25s|r
+Range: |cffffcc00400|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00magic|r
+}
+
+STRING 3999
+// Items: I0GN (Overcharge), Name (Name)
+{
+Overcharge
+}
+
+STRING 4000
+// Items: I0GO (Spirit Barrier), Tip (Tooltip - Basic)
+{
+Purchase Spirit Barrier
+}
+
+STRING 4001
+// Items: I0GO (Spirit Barrier), Description (Description)
+{
+A barrier of spirit lightning shields your hero, and bursts out at every enemy around it when it breaks.
+}
+
+STRING 4002
+// Items: I0GO (Spirit Barrier), Ubertip (Tooltip - Extended)
+{
+A barrier of spirit lightning shields your hero, and bursts out at every enemy around it when it breaks.
+}
+
+STRING 4003
+// Items: I0GO (Spirit Barrier), Name (Name)
+{
+Spirit Barrier
+}
+
+STRING 4004
+// Items: I0GP (Spirit Barrier), Tip (Tooltip - Basic)
+{
+Purchase Spirit Barrier
+}
+
+STRING 4005
+// Items: I0GP (Spirit Barrier), Ubertip (Tooltip - Extended)
+{
+A barrier of spirit lightning wraps your hero for as long as you hold this and soaks up the damage enemies deal to it. The item's charges show how much of it is left. When the barrier breaks, the lightning in it bursts out: every enemy unit around your hero is hurt and purged, stopped in its tracks, giving your hero room to get away. Once no enemy has hurt your hero for 5 seconds, a damaged barrier slowly mends until it is whole again. Barriers stack: each one takes the blows once the one before it has broken.
+
+Barrier: |cffffcc00500|r
+Mending: |cffffcc0020|r per second, after |cffffcc005s|r without being hurt
+Damage: |cffffcc00250|r (burst)
+Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
+Area of effect: |cffffcc00400|r (burst)
+Targets: |cffffcc00air & ground|r (burst)
+Damage type: |cffffcc00magic|r
+}
+
+STRING 4006
+// Items: I0GP (Spirit Barrier), Description (Description)
+{
+A barrier of spirit lightning wraps your hero for as long as you hold this and soaks up the damage enemies deal to it. The item's charges show how much of it is left. When the barrier breaks, the lightning in it bursts out: every enemy unit around your hero is hurt and purged, stopped in its tracks, giving your hero room to get away. Once no enemy has hurt your hero for 5 seconds, a damaged barrier slowly mends until it is whole again. Barriers stack: each one takes the blows once the one before it has broken.
+
+Barrier: |cffffcc00500|r
+Mending: |cffffcc0020|r per second, after |cffffcc005s|r without being hurt
+Damage: |cffffcc00250|r (burst)
+Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
+Area of effect: |cffffcc00400|r (burst)
+Targets: |cffffcc00air & ground|r (burst)
+Damage type: |cffffcc00magic|r
+}
+
+STRING 4007
+// Items: I0GP (Spirit Barrier), Name (Name)
+{
+Spirit Barrier
+}
+
+STRING 4008
+// Abilities: A071 (Spirit Barrier (purge)), Name (Name)
+{
+Spirit Barrier (purge)
+}
+
