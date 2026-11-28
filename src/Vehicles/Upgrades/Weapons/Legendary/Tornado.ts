@@ -7,13 +7,14 @@ import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Race } from "../../../../Game/Race";
+import { AreaBurn } from "../../../../Utility/AreaBurn";
 
 export class Tornado extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
   public readonly race = Race.NIGHT_ELF;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNTornado.blp";
   public readonly cost = 500;
-  public readonly cooldown = 10;
+  public readonly cooldown = 16;
   public readonly itemTypeId = FourCC("I00X");
   public readonly description = (
     level: number,
@@ -21,8 +22,8 @@ export class Tornado extends WeaponUpgrade {
 
 Damage: |cffffcc0025 - 180|r
 Cooldown (damage): |cffffcc001s|r
-Cooldown (summon): |cffffcc0010s|r
-Area of Effect (damage): |cffffcc00650|r
+Cooldown (summon): |cffffcc0016s|r
+Area of Effect (damage): |cffffcc00500|r
 Area of Effect (cyclone): |cffffcc00275|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
@@ -41,7 +42,7 @@ Damage type: |cffffcc00spell|r`;
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    t.start(10, true, () => {
+    t.start(this.cooldown, true, () => {
       this.spawnTornado(vehicle, owner, itemId, weaponIndex);
     });
 
@@ -60,6 +61,7 @@ Damage type: |cffffcc00spell|r`;
     TimerUtils.releaseTimer(t);
 
     const tornado = this.itemTornadoMap.get(itemId);
+    this.itemTornadoMap.delete(itemId);
     if (tornado == null) return;
 
     tornado.kill();
@@ -74,6 +76,21 @@ Damage type: |cffffcc00spell|r`;
     const { x, y } = vehicle.unit;
     const tornado = Unit.create(owner, this.tornadoUnitTypeId, x, y);
     tornado.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
+    // Every second of its 10, 60 to enemy units within 125 of it and 20 out
+    // to 650 (an AreaBurn, so overlapping tornadoes add up; its damage aura,
+    // A001, deals nothing)
+    AreaBurn.start({
+      source: tornado,
+      around: tornado,
+      rings: [
+        { radius: 125, damage: 90 },
+        { radius: 500, damage: 30 },
+      ],
+      every: 1,
+      ticks: 10,
+      air: true,
+      ground: true,
+    });
     this.itemTornadoMap.set(itemId, tornado);
 
     tornado.issueOrderAt(

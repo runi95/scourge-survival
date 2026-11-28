@@ -84,7 +84,7 @@ export class Pyre extends WeaponUpgradeRecipe {
     };
     this.blazes.set(itemId, blaze);
 
-    blaze.timer.start(this.cooldown, true, () => {
+    const burn = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -99,7 +99,9 @@ export class Pyre extends WeaponUpgradeRecipe {
         fire.effect.destroy();
         blaze.fires.splice(i, 1);
       }
-    });
+    };
+    blaze.timer.start(this.cooldown, true, burn);
+    burn();
   }
 
   public onDrop(

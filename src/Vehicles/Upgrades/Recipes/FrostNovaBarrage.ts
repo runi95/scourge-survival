@@ -25,7 +25,7 @@ export class FrostNovaBarrage extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const barrage = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -48,7 +48,9 @@ export class FrostNovaBarrage extends WeaponUpgradeRecipe {
         dummy.issueTargetOrder("frostnova", u);
       });
       grp.destroy();
-    });
+    };
+    t.start(this.cooldown, true, barrage);
+    barrage();
   }
 
   public onDrop(

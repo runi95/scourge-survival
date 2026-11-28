@@ -16,7 +16,7 @@ export class SearingArrow extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNSearingArrows.blp";
   public readonly cost = 75;
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I04P");
   public readonly description = (
     level: number,
@@ -40,9 +40,7 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const shoot = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -75,7 +73,12 @@ Damage type: |cffffcc00piercing|r`;
       const dummy = Unit.create(owner, unitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.issueTargetOrder("attack", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, shoot);
+    shoot();
   }
 
   public onDrop(

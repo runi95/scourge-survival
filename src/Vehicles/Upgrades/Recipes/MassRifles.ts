@@ -30,75 +30,68 @@ export class MassRifles extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
-
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
+    // Half-second ticks since the riflemen were last called in, from 0 (at
+    // once) up to a cooldown: their marks at ticks 0 - 2, the riflemen in at
+    // 2 - 4 and out at 7 - 9
     this.itemIterations.set(itemId, 0);
-    t.start(0.5, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations >= 15) {
-        const destination = this.itemToDestinationMap1.get(itemId);
-        if (destination == null) {
-          this.itemIterations.set(itemId, 0);
-          return;
-        }
-
+      this.itemIterations.set(
+        itemId,
+        iterations + 1 >= this.cooldown / 0.5 ? 0 : iterations + 1,
+      );
+      if (iterations === 0) {
+        // The next riflemen are called in a cooldown after these
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
-
-        this.itemIterations.set(itemId, 0);
+        this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap1);
+      } else if (iterations === 1) {
+        this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap2);
+      } else if (iterations === 2) {
+        this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap3);
+        this.spawnRifleman(
+          owner,
+          itemId,
+          this.itemToDestinationMap1,
+          this.itemRiflemanMap1,
+        );
+      } else if (iterations === 3) {
+        this.spawnRifleman(
+          owner,
+          itemId,
+          this.itemToDestinationMap2,
+          this.itemRiflemanMap2,
+        );
+      } else if (iterations === 4) {
+        this.spawnRifleman(
+          owner,
+          itemId,
+          this.itemToDestinationMap3,
+          this.itemRiflemanMap3,
+        );
+      } else if (iterations === 5) {
         this.itemToDestinationMap1.delete(itemId);
         this.itemToDestinationMap2.delete(itemId);
         this.itemToDestinationMap3.delete(itemId);
-      } else {
-        if (iterations === 14) {
-          this.spawnRifleman(
-            owner,
-            itemId,
-            this.itemToDestinationMap3,
-            this.itemRiflemanMap3,
-          );
-        } else if (iterations === 13) {
-          this.spawnRifleman(
-            owner,
-            itemId,
-            this.itemToDestinationMap2,
-            this.itemRiflemanMap2,
-          );
-        } else if (iterations === 12) {
-          this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap3);
-          this.spawnRifleman(
-            owner,
-            itemId,
-            this.itemToDestinationMap1,
-            this.itemRiflemanMap1,
-          );
-        } else if (iterations === 11) {
-          this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap2);
-        } else if (iterations === 10) {
-          this.setTeleportLocation(vehicle, itemId, this.itemToDestinationMap1);
-        } else if (iterations === 1) {
-          this.blinkOut(this.itemRiflemanMap1, itemId);
-        } else if (iterations === 2) {
-          this.blinkOut(this.itemRiflemanMap2, itemId);
-        } else if (iterations === 3) {
-          this.blinkOut(this.itemRiflemanMap3, itemId);
-        }
-
-        this.itemIterations.set(itemId, iterations + 1);
+      } else if (iterations === 7) {
+        this.blinkOut(this.itemRiflemanMap1, itemId);
+      } else if (iterations === 8) {
+        this.blinkOut(this.itemRiflemanMap2, itemId);
+      } else if (iterations === 9) {
+        this.blinkOut(this.itemRiflemanMap3, itemId);
       }
-    });
+    };
+    t.start(0.5, true, tick);
+    tick();
   }
 
   private setTeleportLocation(
@@ -128,10 +121,7 @@ export class MassRifles extends WeaponUpgradeRecipe {
     itemRiflemanMap: Map<number, Unit>,
   ) {
     const destination = itemToDestinationMap.get(itemId);
-    if (destination == null) {
-      this.itemIterations.set(itemId, 0);
-      return;
-    }
+    if (destination == null) return;
 
     const [x, y] = destination;
     const rifleman = Unit.create(owner, this.longRifleUnitTypeId, x, y);
@@ -164,17 +154,22 @@ export class MassRifles extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
     this.itemIterations.delete(itemId);
     this.itemToDestinationMap1.delete(itemId);
+    this.itemToDestinationMap2.delete(itemId);
+    this.itemToDestinationMap3.delete(itemId);
 
     const rifleman1 = this.itemRiflemanMap1.get(itemId);
+    this.itemRiflemanMap1.delete(itemId);
     if (rifleman1 != null) {
       rifleman1.destroy();
     }
 
     const rifleman2 = this.itemRiflemanMap2.get(itemId);
+    this.itemRiflemanMap2.delete(itemId);
     if (rifleman2 != null) {
       rifleman2.destroy();
     }
     const rifleman3 = this.itemRiflemanMap3.get(itemId);
+    this.itemRiflemanMap3.delete(itemId);
     if (rifleman3 != null) {
       rifleman3.destroy();
     }

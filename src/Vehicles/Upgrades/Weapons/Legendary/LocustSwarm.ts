@@ -7,7 +7,7 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
 
-// On purchase and every 40 seconds a dummy at the hero casts Locust Swarm
+// At pickup and every 40 seconds a dummy at the hero casts Locust Swarm
 // (A02G): 20 locusts (u00R: 69 a bite, ground only) feed on enemies within
 // 800 of it for 15 s. The dummy is put back on the hero every 0.5 s, as the
 // locusts swarm round their caster, and dies 1 s after the swarm. Every bite

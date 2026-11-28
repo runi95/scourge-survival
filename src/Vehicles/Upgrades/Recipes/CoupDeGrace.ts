@@ -57,8 +57,7 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
       spear.issueTargetOrder("attack", target);
     });
 
-    const daggers = TimerUtils.newTimer();
-    daggers.start(this.cooldown, true, () => {
+    const strike = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -75,8 +74,11 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
       dummy.addAbility(this.daggerAbilityId);
       this.watch(dummy, (struck) => this.cull(hero, hunt, struck));
       dummy.issueTargetOrder("shadowstrike", target);
-    });
+    };
+    const daggers = TimerUtils.newTimer();
+    daggers.start(this.cooldown, true, strike);
     hunt.timers.push(spears, daggers);
+    strike();
   }
 
   public onDrop(

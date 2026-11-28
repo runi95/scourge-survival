@@ -24,7 +24,7 @@ export class Marksman extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const mark = () => {
       const target = this.farthestEnemy(vehicle.unit, owner);
       if (target == null) return;
 
@@ -50,7 +50,9 @@ export class Marksman extends WeaponUpgradeRecipe {
         this.burn(vehicle.unit, owner, x, y);
         if (ticks >= 4) TimerUtils.releaseTimer(burnTimer);
       });
-    });
+    };
+    t.start(this.cooldown, true, mark);
+    mark();
   }
 
   public onDrop(

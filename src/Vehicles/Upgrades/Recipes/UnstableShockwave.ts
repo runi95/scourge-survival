@@ -25,9 +25,7 @@ export class UnstableShockwave extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.4, true, () => {
+    const fire = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -45,7 +43,12 @@ export class UnstableShockwave extends WeaponUpgradeRecipe {
         x + 400 * Math.cos(radian),
         y + 400 * Math.sin(radian),
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

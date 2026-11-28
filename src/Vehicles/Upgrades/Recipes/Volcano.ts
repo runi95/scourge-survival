@@ -13,10 +13,10 @@ import { Group } from "../../../Utility/Group";
 // raining rocks that stun for 2 s) with 300 a rock instead of 100, an area of
 // 650 instead of 500 with 4 rings of rocks instead of 3 (as dense), and only
 // enemies hit (the game's own would hurt the hero too). On
-// purchase, and again once the last one has gone out; with no enemy ground
+// pickup, and again once the last one has gone out; with no enemy ground
 // unit in range it tries again every second
 export class Volcano extends WeaponUpgradeRecipe {
-  public readonly cooldown = 40;
+  public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0FO");
   public readonly merchantItemTypeId = FourCC("I0FP");
   public readonly recipe: number[] = [FourCC("I0FB"), FourCC("I0FB")];
@@ -61,7 +61,7 @@ export class Volcano extends WeaponUpgradeRecipe {
 
       // (channelled for its 40 s: the dummy outlives it)
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
-      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, this.cooldown + 2);
+      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 42);
       dummy.addAbility(this.volcanoAbilityId);
       if (!dummy.issueOrderAt(OrderId.Volcano, target.x, target.y)) return;
 

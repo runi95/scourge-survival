@@ -47,8 +47,7 @@ export class BurningSap extends WeaponUpgradeRecipe {
     const grove: Grove = { dripping: new Map(), puddles: [], timers: [] };
     this.groves.set(itemId, grove);
 
-    const throwing = TimerUtils.newTimer();
-    throwing.start(this.cooldown, true, () => {
+    const hurl = () => {
       const hero = vehicle.unit;
       const dry: Unit[] = [];
       const all: Unit[] = [];
@@ -72,7 +71,9 @@ export class BurningSap extends WeaponUpgradeRecipe {
       );
       const target = pool[RandomNumberGenerator.random(0, pool.length - 1)];
       this.spear(hero, owner, target, grove);
-    });
+    };
+    const throwing = TimerUtils.newTimer();
+    throwing.start(this.cooldown, true, hurl);
 
     let ticks = 0;
     const burn = TimerUtils.newTimer();
@@ -136,6 +137,7 @@ export class BurningSap extends WeaponUpgradeRecipe {
       }
     });
     grove.timers.push(throwing, burn);
+    hurl();
   }
 
   public onDrop(

@@ -71,32 +71,23 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
       this.crates.set(itemId, crates);
     }
     // The first plane comes at the next wave
-    if (!this.waves.has(itemId)) {
-      this.waves.set(itemId, GameMap.PLAYER_WAVES[owner.id]);
-    }
-    let gryphon = this.gryphons.get(itemId);
-    if (gryphon == null) {
-      gryphon = { unit: undefined, back: 0 };
-      this.gryphons.set(itemId, gryphon);
-    }
-    // One that fell before the item was dropped is still on its way back
-    if (gryphon.back > 0) {
-      hero.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        gryphon.back,
-      );
-    }
+    this.waves.set(itemId, GameMap.PLAYER_WAVES[owner.id]);
+    // (the gryphon comes at once)
+    const gryphon: Gryphon = { unit: undefined, back: 0 };
+    this.gryphons.set(itemId, gryphon);
 
     const leash = () => {
       const { unit } = gryphon;
       if (unit == null || !unit.isAlive()) {
         if (unit != null) {
+          // (back a cooldown after the tick that saw it fall)
           gryphon.unit = undefined;
-          gryphon.back = 10;
+          gryphon.back = this.cooldown;
           hero.startAbilityCooldown(
             weaponDummyAbilityIds[weaponIndex],
             this.cooldown,
           );
+          return;
         }
         gryphon.back -= 0.5;
         if (gryphon.back <= 0) gryphon.unit = this.summon(owner, hero);
@@ -156,24 +147,30 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     for (const t of this.timers.get(itemId) ?? []) TimerUtils.releaseTimer(t);
     this.timers.delete(itemId);
+    this.waves.delete(itemId);
     // A living gryphon goes with the item and is back as soon as it is picked
-    // up again; one that just fell still takes its 10 s
+    // up again (its icon shows no cooldown)
     const gryphon = this.gryphons.get(itemId);
+    this.gryphons.delete(itemId);
     if (gryphon?.unit == null) return;
     if (gryphon.unit.isAlive()) {
       gryphon.unit.kill();
     } else {
-      gryphon.back = 10;
+      // Fallen since the last tick: its 10 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
+      );
     }
-    gryphon.unit = undefined;
   }
 
   private summon(owner: MapPlayer, hero: Unit): Unit {

@@ -17,8 +17,8 @@ interface Flight {
   ride: Timer | undefined;
 }
 
-// Blizzard + Phoenix: Phoenix in ice, as strong as two. 2 s after purchase
-// and every 60 s after, an Ice Phoenix (h00M: war3mapImported/IcePhoenix.mdx,
+// Blizzard + Phoenix: Phoenix in ice, as strong as two. On purchase and every
+// 60 s after, an Ice Phoenix (h00M: war3mapImported/IcePhoenix.mdx,
 // invulnerable, 121 - 135 magic splash every 1.4 s, range 600, its missile
 // the Frost Wyrm's, Afrc: Frost Attack slowing what it hits) appears within
 // 250 of the hero. Every 2 s it attack-moves to a spot within 250 of the hero
@@ -56,9 +56,9 @@ export class IcePhoenix extends WeaponUpgradeRecipe {
     };
     this.flights.set(itemId, flight);
 
-    flight.timer.start(2, true, () => {
+    const tick = () => {
       const step = flight.step;
-      flight.step = step >= 29 ? 0 : step + 1;
+      flight.step = step >= this.cooldown / 2 - 1 ? 0 : step + 1;
       const hero = vehicle.unit;
 
       if (step === 0) {
@@ -106,7 +106,9 @@ export class IcePhoenix extends WeaponUpgradeRecipe {
       } else {
         phoenix.issueOrderAt(OrderId.Move, x, y);
       }
-    });
+    };
+    flight.timer.start(2, true, tick);
+    tick();
   }
 
   public onDrop(

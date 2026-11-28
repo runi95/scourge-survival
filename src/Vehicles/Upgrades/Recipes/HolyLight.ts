@@ -7,7 +7,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Heal + Heal: on purchase and every 4 seconds a dummy at the hero casts Holy
+// Heal + Heal: on purchase and every 6 seconds a dummy at the hero casts Holy
 // Light (A06T, the Paladin's: 400 healed, or half of it, 200, as damage to an
 // undead enemy) on, in turn:
 // - the player's unit within 800 of the hero missing the most life (the hero
@@ -17,7 +17,7 @@ import { Group } from "../../../Utility/Group";
 // - with neither, the hero: the game refuses Holy Light on a unit at full
 //   life, so only its light is shown on it
 export class HolyLight extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0GE");
   public readonly merchantItemTypeId = FourCC("I0GF");
   public readonly recipe: number[] = [FourCC("I0GD"), FourCC("I0GD")];

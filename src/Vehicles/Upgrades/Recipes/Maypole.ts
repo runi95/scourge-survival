@@ -39,7 +39,7 @@ export class Maypole extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const whirl = () => {
       const hero = vehicle.unit;
       const enemies: Unit[] = [];
       const grp = Group.fromRange(800, hero.point);
@@ -81,7 +81,9 @@ export class Maypole extends WeaponUpgradeRecipe {
         anchor.x,
         anchor.y,
       );
-    });
+    };
+    t.start(this.cooldown, true, whirl);
+    whirl();
   }
 
   public onDrop(

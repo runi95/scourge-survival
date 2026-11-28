@@ -47,7 +47,7 @@ export class NetTrap extends WeaponUpgradeRecipe {
     this.itemTraps.set(itemId, traps);
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const place = () => {
       const elapsed = (this.itemElapsed.get(itemId) ?? 0) + this.cooldown;
       this.itemElapsed.set(itemId, elapsed);
 
@@ -65,7 +65,9 @@ export class NetTrap extends WeaponUpgradeRecipe {
         unit: Unit.create(owner, this.trapUnitTypeId, x, y),
         placedAt: elapsed,
       });
-    });
+    };
+    t.start(this.cooldown, true, place);
+    place();
   }
 
   public onDrop(

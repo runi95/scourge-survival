@@ -18,12 +18,13 @@ interface Hammer {
   time: number;
 }
 
-// The hero has one red-hot hammer. 1 second after it has it in hand it throws
-// it (1000 a second) at the enemy within 700 with the most enemies within 200
-// of it: 150 and a 2 s stun, and 100 to every other enemy within 200. The
-// hammer lies where it fell and burns every enemy within 200 of it twice a
-// second, 30 a second + 10 for every second it has lain. The hero picks it up
-// by coming within 120 of it; after 10 seconds it flies back by itself
+// The hero has one red-hot hammer. It throws it at once, and again 1 second
+// after it has it back in hand (1000 a second), at the enemy within 700 with
+// the most enemies within 200 of it: 150 and a 2 s stun, and 100 to every
+// other enemy within 200. The hammer lies where it fell and burns every enemy
+// within 200 of it twice a second, 30 a second + 10 for every second it has
+// lain. The hero picks it up by coming within 120 of it; after 10 seconds it
+// flies back by itself
 export class MoltenHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I06W");
@@ -46,11 +47,12 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
       target: undefined,
       x: 0,
       y: 0,
-      time: 1,
+      // (thrown at once)
+      time: 0,
     };
     this.hammers.set(itemId, hammer);
 
-    hammer.timer.start(0.05, true, () => {
+    const tick = () => {
       const hero = vehicle.unit;
       if (hammer.missile == null) {
         hammer.time -= 0.05;
@@ -99,7 +101,7 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
       const dx = hero.x - hammer.x;
       const dy = hero.y - hammer.y;
       hammer.time += 0.05;
-      if (dx * dx + dy * dy <= 14400 || hammer.time >= 10) {
+      if (dx * dx + dy * dy <= 14400 || hammer.time >= this.cooldown) {
         this.quench(hammer);
         hammer.time = 1;
         hero.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 1);
@@ -117,7 +119,9 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
         15 + 5 * Math.floor(hammer.time),
         undefined,
       );
-    });
+    };
+    hammer.timer.start(0.05, true, tick);
+    tick();
   }
 
   public onDrop(

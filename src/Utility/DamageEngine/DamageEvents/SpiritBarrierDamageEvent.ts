@@ -8,6 +8,8 @@ export interface SpiritBarrierState {
   calm: number;
   // A blow broke it since its weapon last looked
   broken: boolean;
+  // Damage it has soaked up and not yet sent out as lightning arcs
+  stored: number;
 }
 
 // Spirit Barrier's shield (see SpiritBarrier.ts): the damage a scourge unit
@@ -32,6 +34,7 @@ export class SpiritBarrierDamageEvent implements DamageEvent {
 
       const absorbed = Math.min(damageInstance.damage, barrier.life);
       barrier.life -= absorbed;
+      barrier.stored += absorbed;
       damageInstance.damage -= absorbed;
       if (barrier.life < 0.01) {
         barrier.life = 0;

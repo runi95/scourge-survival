@@ -14,7 +14,7 @@ export class PocketFactory extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.COMMON;
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNPocketFactory.blp";
-  public readonly cooldown = 60;
+  public readonly cooldown = 90;
   public readonly itemTypeId = FourCC("I00O");
   public readonly cost = 150;
   public readonly description = (
@@ -22,7 +22,7 @@ export class PocketFactory extends WeaponUpgrade {
   ) => `Spawns a Pocket Factory every 60 seconds. The Pocket Factory spawns a Clockwerk Goblin every 5 seconds that explodes upon death.
 
 Damage: |cffffcc008 (attack) + 60 (explosion)|r
-Cooldown: |cffffcc0060s (factory) + 5s (goblin)|r
+Cooldown: |cffffcc0090s (factory) + 5s (goblin)|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal (attack) + spell (explosion)|r
 Health: |cffffcc00500 (factory) + 125 (goblin)|r
@@ -42,25 +42,19 @@ Duration: |cffffcc0060s (factory) + 12s (goblin)|r`;
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
+    // 2 s ticks: a factory every cooldown / 2 of them (so that the first
+    // tick, at once, spawns one)
+    const ticks = this.cooldown / 2;
+    this.itemIterations.set(itemId, ticks - 1);
 
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 30);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        2 * (30 - existingIterations),
-      );
-    }
-
-    t.start(2, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations < 29) {
+      if (iterations < ticks - 1) {
         this.itemIterations.set(itemId, iterations + 1);
         return;
       }
@@ -83,7 +77,10 @@ Duration: |cffffcc0060s (factory) + 12s (goblin)|r`;
         x + 400 * Math.cos(radians),
         y + 400 * Math.sin(radians),
       );
-    });
+    };
+
+    t.start(2, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -96,6 +93,6 @@ Duration: |cffffcc0060s (factory) + 12s (goblin)|r`;
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
-    // this.itemIterations.delete(itemId);
+    this.itemIterations.delete(itemId);
   }
 }

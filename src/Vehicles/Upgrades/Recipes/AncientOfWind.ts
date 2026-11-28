@@ -33,18 +33,8 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const hero = vehicle.unit;
-    let ancient = this.ancients.get(itemId);
-    if (ancient == null) {
-      ancient = { unit: undefined, back: 0 };
-      this.ancients.set(itemId, ancient);
-    }
-    // One that fell before the item was dropped is still on its way back
-    if (ancient.back > 0) {
-      hero.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        ancient.back,
-      );
-    }
+    const ancient: Ancient = { unit: undefined, back: 0 };
+    this.ancients.set(itemId, ancient);
 
     const leash = () => {
       const { unit } = ancient;
@@ -56,6 +46,8 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
             weaponDummyAbilityIds[weaponIndex],
             this.cooldown,
           );
+          // (counted down from the next tick: back as the icon's cooldown ends)
+          return;
         }
         ancient.back -= 0.5;
         if (ancient.back <= 0) ancient.unit = this.summon(owner, hero);
@@ -77,25 +69,30 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
     // A living ancient goes with the item and is back as soon as it is picked
-    // up again; one that just fell still takes its 60 s
+    // up again (its icon shows no cooldown while it lives)
     const ancient = this.ancients.get(itemId);
+    this.ancients.delete(itemId);
     if (ancient?.unit == null) return;
     if (ancient.unit.isAlive()) {
       ancient.unit.kill();
     } else {
-      ancient.back = this.cooldown;
+      // Fallen since the last tick: its 60 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
+      );
     }
-    ancient.unit = undefined;
   }
 
   private summon(owner: MapPlayer, hero: Unit): Unit {

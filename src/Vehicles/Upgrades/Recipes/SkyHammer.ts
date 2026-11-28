@@ -27,10 +27,12 @@ export class SkyHammer extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    item.charges = 10;
+    // (charges left when it was dropped stay on the item; one dropped with
+    // none was on its 30 s cooldown, which WeaponUpgradeSystem waits out)
+    if (item.charges < 1) item.charges = 10;
     const gather = TimerUtils.newTimer();
     const hammers = TimerUtils.newTimer();
-    hammers.start(1, true, () => {
+    const strike = () => {
       const charges = item.charges;
       if (charges < 1) return;
       const hero = vehicle.unit;
@@ -47,8 +49,10 @@ export class SkyHammer extends WeaponUpgradeRecipe {
       gather.start(this.cooldown, false, () => {
         item.charges = 10;
       });
-    });
+    };
+    hammers.start(1, true, strike);
     this.skies.set(itemId, [hammers, gather]);
+    strike();
   }
 
   public onDrop(

@@ -25,9 +25,7 @@ export class CannonTower extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const target = this.randomEnemy(vehicle.unit, owner);
       if (target == null) return;
 
@@ -45,7 +43,12 @@ export class CannonTower extends WeaponUpgradeRecipe {
         target.x + distance * Math.cos(radians),
         target.y + distance * Math.sin(radians),
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

@@ -23,9 +23,7 @@ export class Starfall extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fall = () => {
       let hasEnemies = false;
       const grp = Group.fromRange(700, vehicle.unit.point);
       grp.for((u) => {
@@ -51,7 +49,12 @@ export class Starfall extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 7);
       dummy.addAbility(this.starfallAbilityId);
       dummy.issueImmediateOrder("starfall");
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fall);
+    fall();
   }
 
   public onDrop(

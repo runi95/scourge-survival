@@ -29,25 +29,19 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
+    // Ticks of 4 s from one forge to the next (so that the first tick, at
+    // once, builds one)
+    const ticks = this.cooldown / 4;
+    this.itemIterations.set(itemId, ticks - 1);
 
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 15);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        4 * (15 - existingIterations),
-      );
-    }
-
-    t.start(4, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations < 14) {
+      if (iterations < ticks - 1) {
         this.itemIterations.set(itemId, iterations + 1);
 
         // A whelp every 8 seconds
@@ -83,7 +77,10 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
       );
       forge.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 60);
       this.itemForges.set(itemId, forge);
-    });
+    };
+
+    t.start(4, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -96,6 +93,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    this.itemIterations.delete(itemId);
     this.itemForges.delete(itemId);
   }
 }

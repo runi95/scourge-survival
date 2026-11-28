@@ -30,15 +30,13 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
       flyingMachines.push(this.takeOff(vehicle, owner));
     }
 
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
-
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
+    // Ticks of 2 s from one dive to the next (so that the first tick, at
+    // once, sends one diving)
+    const ticks = this.cooldown / 2;
+    this.itemIterations.set(itemId, ticks - 1);
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
@@ -46,7 +44,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
       }
 
       this.itemIterations.set(itemId, iterations + 1);
-      if (iterations % 3 === 2) {
+      if (iterations % ticks === ticks - 1) {
         this.dive(vehicle, owner, itemId, weaponIndex);
       }
 
@@ -61,7 +59,9 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
           y + RandomNumberGenerator.random(-250, 250),
         );
       }
-    });
+    };
+    t.start(2, true, tick);
+    tick();
   }
 
   public onDrop(

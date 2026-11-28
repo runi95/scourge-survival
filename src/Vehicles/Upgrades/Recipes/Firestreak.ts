@@ -43,7 +43,7 @@ export class Firestreak extends WeaponUpgradeRecipe {
 
     const fire: Timer = TimerUtils.newTimer();
     this.fireTimers.set(itemId, fire);
-    fire.start(this.cooldown, true, () => {
+    const shoot = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -59,7 +59,9 @@ export class Firestreak extends WeaponUpgradeRecipe {
         damage = 6;
       }
       this.launch(hero, owner, target, damage, streaks);
-    });
+    };
+    fire.start(this.cooldown, true, shoot);
+    shoot();
 
     const burn: Timer = TimerUtils.newTimer();
     this.burnTimers.set(itemId, burn);

@@ -26,7 +26,7 @@ export class FocusedImpale extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    t.start(this.cooldown, true, () => {
+    const impale = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -50,7 +50,9 @@ export class FocusedImpale extends WeaponUpgradeRecipe {
         dummy.issueOrderAt("impale", u.x, u.y);
       });
       grp.destroy();
-    });
+    };
+    t.start(this.cooldown, true, impale);
+    impale();
   }
 
   public onDrop(

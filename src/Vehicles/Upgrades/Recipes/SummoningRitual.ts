@@ -6,6 +6,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 const MULT = Math.PI / 180;
 
@@ -17,15 +18,6 @@ interface Ritual {
   infernals: Unit[];
 }
 
-// On purchase and every 60 s a pentagram (war3mapImported/Pentagram.mdx) is
-// drawn under the enemy ground unit within 900 of the hero with the most enemy
-// ground units within 250 of it (the Inferno's aim), or 200 from the hero in
-// a random direction when there is none. 5.2 s later, when it lights up and
-// plays the Dark Portal's summon, a Greater Infernal (n027: the Inferno's n024
-// at 1.6 scale, 4000 life, 101 - 112 chaos, A06I burning 50 a second within
-// 350) rises in its middle and fights for 60 s. The pentagram fades once the
-// summon is over, 7.8 s in. Dropping the item stops a ritual in progress and
-// kills its Greater Infernals
 export class SummoningRitual extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0FM");
@@ -69,6 +61,14 @@ export class SummoningRitual extends WeaponUpgradeRecipe {
         infernal.queueAnimation("stand");
         infernal.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 60);
         ritual.infernals.push(infernal);
+        AreaBurn.start({
+          source: infernal,
+          around: infernal,
+          rings: [{ radius: 350, damage: 45 }],
+          every: 1,
+          air: true,
+          ground: true,
+        });
         step.start(2.6, false, () => this.finish(ritual));
       });
     };

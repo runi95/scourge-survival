@@ -29,9 +29,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const loose = () => {
       const hero = vehicle.unit;
       const ground: Unit[] = [];
       const air: Unit[] = [];
@@ -55,7 +53,12 @@ export class BriarPatch extends WeaponUpgradeRecipe {
       );
       const target = pool[RandomNumberGenerator.random(0, pool.length - 1)];
       this.shoot(hero, owner, target.x, target.y);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, loose);
+    loose();
   }
 
   public onDrop(

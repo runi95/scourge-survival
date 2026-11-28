@@ -38,9 +38,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fling = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -63,7 +61,12 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.fanOfKnivesAbilityId);
       dummy.issueImmediateOrder("fanofknives");
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fling);
+    fling();
   }
 
   public onDrop(

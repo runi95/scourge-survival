@@ -72,8 +72,7 @@ export class Chimaera extends WeaponUpgradeRecipe {
       spit.issueTargetOrder("attack", target);
     });
 
-    const breaths = TimerUtils.newTimer();
-    breaths.start(this.cooldown, true, () => {
+    const breath = () => {
       const target = this.breathTarget(beast);
       if (target == null) return;
       vehicle.unit.startAbilityCooldown(
@@ -81,8 +80,11 @@ export class Chimaera extends WeaponUpgradeRecipe {
         this.cooldown,
       );
       this.breathe(vehicle.unit, owner, beast, target);
-    });
+    };
+    const breaths = TimerUtils.newTimer();
+    breaths.start(this.cooldown, true, breath);
     beast.timers.push(follow, spits, breaths);
+    breath();
   }
 
   public onDrop(

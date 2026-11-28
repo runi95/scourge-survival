@@ -5,6 +5,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 const MULT = Math.PI / 180;
 
@@ -26,9 +27,7 @@ export class SteamRockets extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -49,8 +48,25 @@ export class SteamRockets extends WeaponUpgradeRecipe {
         TimerUtils.releaseTimer(burst);
         const steam = Unit.create(owner, this.steamUnitId, tx, ty);
         steam.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
+        // Scalding: 25 a second to enemy units within 300, 3 times (an
+        // AreaBurn, so overlapping clouds add up; the steam unit's Permanent
+        // Immolation, A03Y, only shows it)
+        AreaBurn.start({
+          source: steam,
+          around: steam,
+          rings: [{ radius: 300, damage: 25 }],
+          every: 1,
+          ticks: 3,
+          air: true,
+          ground: true,
+        });
       });
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

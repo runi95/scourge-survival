@@ -9,11 +9,6 @@ import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
-// Every 1.5 seconds a ball of lightning (u02U: 100, air & ground) at a random
-// enemy unit within 600, one not purged yet if it can. Its orb (A067, an
-// Orb of Lightning) purges every unit it hits (A066): its buffs are gone, it
-// can't move for 1 s and gets its speed back in 4 steps over 4 seconds (the
-// game keeps a slowed unit at 150 speed at least, so only the hold stops it)
 export class OrbOfLightning extends WeaponUpgrade {
   public readonly name = "Orb of Lightning";
   public readonly rarity = VehicleUpgradeRarity.RARE;
@@ -45,9 +40,7 @@ Damage type: |cffffcc00magic|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const hurl = () => {
       // Enemies that are not purged yet go first
       const fresh: Unit[] = [];
       const purged: Unit[] = [];
@@ -77,7 +70,12 @@ Damage type: |cffffcc00magic|r`;
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
       dummy.issueTargetOrder("attack", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, hurl);
+    hurl();
   }
 
   public onDrop(

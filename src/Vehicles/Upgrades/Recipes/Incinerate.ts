@@ -73,7 +73,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -116,7 +116,9 @@ export class Incinerate extends WeaponUpgradeRecipe {
       const rocket = Unit.create(owner, this.rocketUnitId, hero.x, hero.y);
       rocket.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1.5);
       rocket.issueTargetOrder("attack", target);
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

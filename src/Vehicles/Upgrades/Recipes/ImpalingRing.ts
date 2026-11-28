@@ -31,7 +31,7 @@ export class ImpalingRing extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const ring = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -56,7 +56,9 @@ export class ImpalingRing extends WeaponUpgradeRecipe {
           y + 232 * Math.sin(to),
         );
       }
-    });
+    };
+    t.start(this.cooldown, true, ring);
+    ring();
   }
 
   public onDrop(

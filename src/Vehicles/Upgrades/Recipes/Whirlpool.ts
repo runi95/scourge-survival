@@ -6,9 +6,10 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 export class Whirlpool extends WeaponUpgradeRecipe {
-  public readonly cooldown = 10;
+  public readonly cooldown = 14;
   public readonly itemTypeId = FourCC("I01O");
   public readonly merchantItemTypeId = FourCC("I01P");
   public readonly recipe: number[] = [FourCC("I00X"), FourCC("I00X")];
@@ -66,6 +67,21 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     whirlpool.setAnimation("birth");
     whirlpool.queueAnimation("stand");
     this.itemWhirlpoolMap.set(itemId, whirlpool);
+    // Every second of its 10, 60 to enemy units within 125 of it and 20 out
+    // to 650 (an AreaBurn, so overlapping whirlpools add up; its damage aura,
+    // A075, deals nothing)
+    AreaBurn.start({
+      source: whirlpool,
+      around: whirlpool,
+      rings: [
+        { radius: 125, damage: 90 },
+        { radius: 650, damage: 45 },
+      ],
+      every: 1,
+      ticks: 10,
+      air: true,
+      ground: true,
+    });
 
     // The previous whirlpool has expired by now, so its geysers stop with it
     this.stopGeysers(itemId);

@@ -29,7 +29,7 @@ export class Landslide extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const lob = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -57,7 +57,9 @@ export class Landslide extends WeaponUpgradeRecipe {
       if (target == null) return;
 
       this.lob(hero, owner, target.x, target.y);
-    });
+    };
+    t.start(this.cooldown, true, lob);
+    lob();
   }
 
   public onDrop(

@@ -29,7 +29,7 @@ export class ScatteringSwarm extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -74,7 +74,9 @@ export class ScatteringSwarm extends WeaponUpgradeRecipe {
           );
         }
       });
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

@@ -19,7 +19,6 @@ export class TeslaCoil extends WeaponUpgradeRecipe {
   private readonly teslaCoilUnitTypeId: number = FourCC("n009");
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly chainLightningAbilityId: number = FourCC("A029");
-  private readonly itemIterations = new Map<number, number>();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -31,31 +30,7 @@ export class TeslaCoil extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    // Keep counting from where we were so dropping the item can't reset the cooldown
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 30);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        2 * (30 - existingIterations),
-      );
-    }
-
-    t.start(2, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
-        TimerUtils.releaseTimer(t);
-        return;
-      }
-
-      if (iterations < 29) {
-        this.itemIterations.set(itemId, iterations + 1);
-        return;
-      }
-
-      this.itemIterations.set(itemId, 0);
-
+    const tick = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -68,7 +43,9 @@ export class TeslaCoil extends WeaponUpgradeRecipe {
         x + 400 * Math.cos(radians),
         y + 400 * Math.sin(radians),
       );
-    });
+    };
+    t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

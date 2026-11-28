@@ -40,9 +40,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const strike = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(700, vehicle.unit.point);
       grp.for((u) => {
@@ -69,7 +67,12 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 11);
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("shadowstrike", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, strike);
+    strike();
   }
 
   public onDrop(

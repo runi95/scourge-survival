@@ -25,7 +25,7 @@ export class NightTerror extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const release = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(700, vehicle.unit.point);
       grp.for((u) => {
@@ -48,7 +48,9 @@ export class NightTerror extends WeaponUpgradeRecipe {
           ? enemies[RandomNumberGenerator.random(0, enemies.length - 1)]
           : undefined;
       this.hunt(owner, vehicle.unit, target);
-    });
+    };
+    t.start(this.cooldown, true, release);
+    release();
   }
 
   public onDrop(

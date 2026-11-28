@@ -19,7 +19,7 @@ export class ElementalTwins extends WeaponUpgradeRecipe {
   private readonly fireElementalUnitTypeId: number = FourCC("h008");
   private readonly itemIceElementalMap = new Map<number, Unit>();
   private readonly itemFireElementalMap = new Map<number, Unit>();
-  private readonly itemIterations = new Map<number, number>();
+  private readonly itemSeconds = new Map<number, number>();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -31,15 +31,21 @@ export class ElementalTwins extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
+    // Seconds since the elementals came, from 0 (at once) up to a cooldown;
+    // they are forgotten 12 s in, before their 14 s are over
+    this.itemSeconds.set(itemId, 0);
+    const tick = () => {
+      const seconds = this.itemSeconds.get(itemId);
+      if (seconds == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations === 0) {
+      this.itemSeconds.set(
+        itemId,
+        seconds + 1 >= this.cooldown ? 0 : seconds + 1,
+      );
+      if (seconds === 0) {
         const { x, y } = vehicle.unit;
         const randomIceElementalAngle = RandomNumberGenerator.random(0, 359);
         const iceElementalRadian = randomIceElementalAngle * MULT;
@@ -73,15 +79,13 @@ export class ElementalTwins extends WeaponUpgradeRecipe {
         );
       }
 
-      this.itemIterations.set(itemId, iterations + 1);
-      if (iterations === 6) {
+      if (seconds === 12) {
         this.itemIceElementalMap.delete(itemId);
         this.itemFireElementalMap.delete(itemId);
-        return;
-      } else if (iterations >= 7) {
-        this.itemIterations.set(itemId, 0);
       }
-    });
+    };
+    t.start(1, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -94,14 +98,16 @@ export class ElementalTwins extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
-    this.itemIterations.delete(itemId);
+    this.itemSeconds.delete(itemId);
 
     const iceElemental = this.itemIceElementalMap.get(itemId);
+    this.itemIceElementalMap.delete(itemId);
     if (iceElemental != null) {
       iceElemental.kill();
     }
 
     const fireElemental = this.itemFireElementalMap.get(itemId);
+    this.itemFireElementalMap.delete(itemId);
     if (fireElemental != null) {
       fireElemental.kill();
     }

@@ -14,7 +14,7 @@ export class PermanentImmolation extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNImmolationOn.blp";
   public readonly cost = 250;
-  public readonly cooldown = 1;
+  public readonly cooldown = 0.75;
   public readonly itemTypeId = FourCC("I005");
   public readonly description = (
     level: number,
@@ -34,10 +34,8 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const { id } = owner;
-    t.start(1, true, () => {
+    const burn = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -55,7 +53,7 @@ Damage type: |cffffcc00spell|r`;
         ).destroy();
         vehicle.unit.damageTarget(
           u.handle,
-          20,
+          25,
           false,
           false,
           ATTACK_TYPE_NORMAL,
@@ -63,7 +61,12 @@ Damage type: |cffffcc00spell|r`;
           WEAPON_TYPE_WHOKNOWS,
         );
       });
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, burn);
+    burn();
   }
 
   public onDrop(

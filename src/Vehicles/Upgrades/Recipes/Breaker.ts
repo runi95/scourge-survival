@@ -43,22 +43,22 @@ export class Breaker extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
+    // (the first surge as soon as there is a target)
     const tide: Tide = {
       elemental: undefined,
       back: 0,
-      surge: this.cooldown,
+      surge: 0,
       breaking: false,
       timer: TimerUtils.newTimer(),
     };
     this.tides.set(itemId, tide);
     this.rise(owner, tide, vehicle.unit.x + 150, vehicle.unit.y);
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
 
     tide.timer.start(0.25, true, () => {
       const hero = vehicle.unit;
+      // (counted down while it surges and while it is down too: a surge every
+      // cooldown)
+      tide.surge -= 0.25;
       if (tide.breaking) return;
       const { elemental } = tide;
       if (elemental == null || !elemental.isAlive()) {
@@ -66,13 +66,15 @@ export class Breaker extends WeaponUpgradeRecipe {
           tide.elemental = undefined;
           tide.back = 10;
           hero.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 10);
+          // (counted down from the next tick: it rises as the icon's cooldown
+          // ends)
+          return;
         }
         tide.back -= 0.25;
         if (tide.back <= 0) this.rise(owner, tide, hero.x + 150, hero.y);
         return;
       }
 
-      tide.surge -= 0.25;
       if (tide.surge > 0) return;
       const target = this.farthest(hero, owner, elemental);
       if (target == null) return;
@@ -87,20 +89,25 @@ export class Breaker extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const tide = this.tides.get(itemId);
     this.tides.delete(itemId);
     if (tide == null) return;
     TimerUtils.releaseTimer(tide.timer);
     const { elemental } = tide;
-    if (elemental != null && elemental.isAlive()) {
+    if (elemental == null) return;
+    if (elemental.isAlive()) {
       elemental.show = true;
       elemental.kill();
+    } else {
+      // Fallen since the last tick: its wait to rise again on the icon, as
+      // the tick would have put it, to be kept through the drop
+      vehicle.unit.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 10);
     }
   }
 

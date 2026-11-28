@@ -15,7 +15,7 @@ export class FrostNova extends WeaponUpgrade {
   public readonly race = Race.UNDEAD;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNGlacier.blp";
   public readonly cost = 200;
-  public readonly cooldown = 2.5;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I041");
   public readonly description = (
     level: number,
@@ -40,9 +40,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const nova = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -69,7 +67,12 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
       dummy.addAbility(this.frostNovaAbilityId);
       dummy.issueTargetOrder("frostnova", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, nova);
+    nova();
   }
 
   public onDrop(

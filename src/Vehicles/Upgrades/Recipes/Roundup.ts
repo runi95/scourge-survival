@@ -36,7 +36,7 @@ export class Roundup extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const lasso = () => {
       const hero = vehicle.unit;
       const far: { unit: Unit; d: number }[] = [];
       const grp = Group.fromRange(800, hero.point);
@@ -81,7 +81,9 @@ export class Roundup extends WeaponUpgradeRecipe {
         };
       });
       this.haul(hero, owner, hauls);
-    });
+    };
+    t.start(this.cooldown, true, lasso);
+    lasso();
   }
 
   public onDrop(

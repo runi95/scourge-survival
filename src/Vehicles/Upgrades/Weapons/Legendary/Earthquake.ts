@@ -8,13 +8,12 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { Globals } from "../../../../Utility/Globals";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { GameMap } from "../../../../Game/GameMap";
+import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
+import { AreaBurn } from "../../../../Utility/AreaBurn";
 
-// On purchase and every 20 seconds a dummy at the hero channels Earthquake
-// (A06D) on the enemy ground unit within 900 with the most enemy ground units
-// within 300 of it. From 0.5 s on, for 8 s, the ground there slows enemy
-// ground units within 300 by 75% (the ability's own) and every second they
-// take 60 from the hero (Earthquake itself only hurts buildings). Nothing is
-// cast with no enemy ground unit in range
+const MULT = Math.PI / 180;
+
 export class Earthquake extends WeaponUpgrade {
   public readonly name = "Earthquake";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -25,7 +24,7 @@ export class Earthquake extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0FB");
   public readonly description = (
     _level: number,
-  ) => `Every 20 seconds the ground splits under the largest group of enemy ground units near your hero. For 8 seconds it shakes, slowing every enemy ground unit on it and damaging them every second.
+  ) => `Every 20 seconds the ground splits under the largest group of enemy ground units near your hero, or somewhere near your hero when there are none. For 8 seconds it shakes, slowing every enemy ground unit on it and damaging them every second.
 
 Damage: |cffffcc0060 per second|r
 Slow: |cffffcc00-75% movement speed|r
@@ -55,48 +54,27 @@ Damage type: |cffffcc00spell|r`;
       );
 
       const enemies = this.enemies(hero.x, hero.y, 900, owner);
-      if (enemies.length === 0) return;
-
-      let target = enemies[0];
-      let most = 0;
-      for (const u of enemies) {
-        let around = 0;
-        for (const v of enemies) {
-          const dx = v.x - u.x;
-          const dy = v.y - u.y;
-          if (dx * dx + dy * dy <= 300 * 300) around++;
-        }
-        if (around > most) {
-          target = u;
-          most = around;
-        }
-      }
-
-      const { x, y } = target;
+      const { x, y } =
+        enemies.length > 0
+          ? this.largestGroup(enemies)
+          : this.randomSpot(hero, owner);
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
       dummy.addAbility(this.earthquakeAbilityId);
       if (!dummy.issueOrderAt(OrderId.Earthquake, x, y)) return;
 
-      let pulses = 0;
-      const shake = TimerUtils.newTimer();
-      const pulse = () => {
-        pulses++;
-        for (const u of this.enemies(x, y, 300, owner)) {
-          vehicle.unit.damageTarget(
-            u.handle,
-            60,
-            false,
-            false,
-            ATTACK_TYPE_NORMAL,
-            DAMAGE_TYPE_MAGIC,
-            WEAPON_TYPE_WHOKNOWS,
-          );
-        }
-        if (pulses < 8) shake.start(1, false, pulse);
-        else TimerUtils.releaseTimer(shake);
-      };
-      shake.start(0.5, false, pulse);
+      // Earthquake itself only hurts buildings: enemy ground units within 300
+      // take 60 from the hero, at once and then every second, 8 times
+      AreaBurn.start({
+        source: hero,
+        x,
+        y,
+        rings: [{ radius: 300, damage: 65 }],
+        every: 1,
+        ticks: 8,
+        air: false,
+        ground: true,
+      });
     };
 
     const t: Timer = TimerUtils.newTimer();
@@ -115,6 +93,47 @@ Damage type: |cffffcc00spell|r`;
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+  }
+
+  // The enemy with the most enemies within 300 of it
+  private largestGroup(enemies: Unit[]) {
+    let target = enemies[0];
+    let most = 0;
+    for (const u of enemies) {
+      let around = 0;
+      for (const v of enemies) {
+        const dx = v.x - u.x;
+        const dy = v.y - u.y;
+        if (dx * dx + dy * dy <= 300 * 300) around++;
+      }
+      if (around > most) {
+        target = u;
+        most = around;
+      }
+    }
+    return { x: target.x, y: target.y };
+  }
+
+  // A random spot on walkable ground within 900 of the hero, in the player's
+  // own area; the hero's own spot if 20 tries find none
+  private randomSpot(hero: Unit, owner: MapPlayer) {
+    const area = GameMap.PLAYER_AREAS[owner.id];
+    for (let i = 0; i < 20; i++) {
+      const radians = RandomNumberGenerator.random(0, 359) * MULT;
+      const distance = RandomNumberGenerator.random(0, 900);
+      const x = hero.x + distance * Math.cos(radians);
+      const y = hero.y + distance * Math.sin(radians);
+      if (
+        area != null &&
+        (x < area.minX || x > area.maxX || y < area.minY || y > area.maxY)
+      )
+        continue;
+      // (true where it is not walkable)
+      if (IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) continue;
+
+      return { x, y };
+    }
+    return { x: hero.x, y: hero.y };
   }
 
   // The visible enemy ground units within range of (x, y)

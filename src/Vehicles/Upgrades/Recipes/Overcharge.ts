@@ -29,19 +29,19 @@ export class Overcharge extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     // Seconds from the next zap to the one after it
-    let gap = 1.5;
+    let gap = this.cooldown;
     // Seconds until the next zap is due
     let wait = 0;
 
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(0.05, true, () => {
+    const tick = () => {
       wait -= 0.05;
 
       const hero = vehicle.unit;
       const enemies = this.enemies(hero, owner);
       if (enemies.length === 0) {
-        gap = 1.5;
+        gap = this.cooldown;
         return;
       }
       if (wait > 0.001) return;
@@ -56,7 +56,9 @@ export class Overcharge extends WeaponUpgradeRecipe {
         hero,
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)],
       );
-    });
+    };
+    t.start(0.05, true, tick);
+    tick();
   }
 
   public onDrop(

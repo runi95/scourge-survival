@@ -15,7 +15,7 @@ export class DryadSpear extends WeaponUpgrade {
   public readonly race = Race.NIGHT_ELF;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNDryad.blp";
   public readonly cost = 100;
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 1.4;
   public readonly itemTypeId = FourCC("I05O");
   public readonly description = (
     level: number,
@@ -23,7 +23,7 @@ export class DryadSpear extends WeaponUpgrade {
 
 Damage: |cffffcc0015|r
 Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc001.5s|r
+Cooldown: |cffffcc001.4s|r
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
@@ -38,9 +38,7 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const throwSpear = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -66,7 +64,12 @@ Damage type: |cffffcc00piercing|r`;
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.issueTargetOrder("attack", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, throwSpear);
+    throwSpear();
   }
 
   public onDrop(

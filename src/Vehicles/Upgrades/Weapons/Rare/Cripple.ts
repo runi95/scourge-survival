@@ -10,18 +10,22 @@ import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
+// Every 2 s a dummy casts Cripple (A03P: -50% movement and attack speed for
+// 3 s) on an enemy unit within 600, those not crippled yet first. Once the
+// Cripple can be seen on it, the hero deals it 150 over the 3 s, 25 every
+// 0.5 s (the first at once), for as long as it lives
 export class Cripple extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.RARE;
   public readonly race = Race.UNDEAD;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNCripple.blp";
   public readonly cost = 300;
-  public readonly cooldown = 2;
+  public readonly cooldown = 2.25;
   public readonly itemTypeId = FourCC("I04O");
   public readonly description = (
     level: number,
   ) => `Cripples a nearby enemy unit.
 
-Damage: |cffffcc00150|r
+Damage: |cffffcc00150 over 3s|r
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00600|r
 Duration: |cffffcc003s|r
@@ -40,9 +44,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const cripple = () => {
       // Enemies that are not crippled yet go first
       const fresh: Unit[] = [];
       const crippled: Unit[] = [];
@@ -73,15 +75,46 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       dummy.addAbility(this.crippleAbilityId);
       dummy.issueTargetOrder(OrderId.Cripple, target);
-      dummy.damageTarget(
+      this.wither(vehicle.unit, target);
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, cripple);
+    cripple();
+  }
+
+  // The 150 once the Cripple is on the target, so that it never dies before
+  // the spell shows: looked for every 0.1 s, given up after 1 s without it
+  // (the cast refused)
+  private wither(hero: Unit, target: Unit) {
+    let waited = 0;
+    let dealt = 0;
+    const t = TimerUtils.newTimer();
+    const burn = () => {
+      if (!target.isAlive() || dealt >= 6) {
+        TimerUtils.releaseTimer(t);
+        return;
+      }
+      dealt++;
+      hero.damageTarget(
         target.handle,
-        150,
+        30, // x6
         false,
         false,
         ATTACK_TYPE_NORMAL,
         DAMAGE_TYPE_MAGIC,
         WEAPON_TYPE_WHOKNOWS,
       );
+    };
+    t.start(0.1, true, () => {
+      if (target.isAlive() && target.getAbilityLevel(this.crippleBuffId) > 0) {
+        t.start(0.5, true, burn);
+        burn();
+        return;
+      }
+      waited += 0.1;
+      if (!target.isAlive() || waited >= 1) TimerUtils.releaseTimer(t);
     });
   }
 

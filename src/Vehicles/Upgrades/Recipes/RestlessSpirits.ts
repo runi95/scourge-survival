@@ -75,6 +75,7 @@ export class RestlessSpirits extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(0.05, true, () => this.tick(ring));
+    this.tick(ring);
   }
 
   public onDrop(

@@ -19,12 +19,6 @@ interface Pack {
   timer: Timer;
 }
 
-// 2 Quilbeasts (n025: 22 - 32 piercing, 550 range, 500 life) for as long as
-// the item is held, a fallen one back 10 s later. Like the burrow, a
-// Quilbeast throws faster the longer it holds its ground: a quill every 1 s,
-// every 0.5 s once it has stood still for 1 s and every 0.25 s after 2 s,
-// back to 1 s as soon as it moves. Quilbeasts more than 600 from the hero are
-// sent back to it
 export class Quilbeasts extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I09E");
@@ -54,11 +48,14 @@ export class Quilbeasts extends WeaponUpgradeRecipe {
         if (unit == null || !unit.isAlive()) {
           if (unit != null) {
             beast.unit = undefined;
-            beast.back = 10;
+            beast.back = this.cooldown;
             hero.startAbilityCooldown(
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
+            // (counted down from the next tick: back as the icon's cooldown
+            // ends)
+            return;
           }
           beast.back -= 0.5;
           if (beast.back <= 0) this.summon(hero, owner, beast, i);
@@ -91,18 +88,26 @@ export class Quilbeasts extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const pack = this.packs.get(itemId);
     this.packs.delete(itemId);
     if (pack == null) return;
     TimerUtils.releaseTimer(pack.timer);
-    for (const beast of pack.beasts) {
-      if (beast.unit != null && beast.unit.isAlive()) beast.unit.kill();
+    for (const { unit } of pack.beasts) {
+      if (unit != null && unit.isAlive()) unit.kill();
+      // Fallen since the last tick: its 10 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      else if (unit != null) {
+        vehicle.unit.startAbilityCooldown(
+          weaponDummyAbilityIds[weaponIndex],
+          this.cooldown,
+        );
+      }
     }
   }
 

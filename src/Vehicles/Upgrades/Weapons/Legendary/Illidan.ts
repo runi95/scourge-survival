@@ -7,6 +7,7 @@ import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { AreaBurn } from "../../../../Utility/AreaBurn";
 
 interface Show {
   unit: Unit;
@@ -15,6 +16,8 @@ interface Show {
   timer: Timer;
   // Tenths of a second since he appeared
   tick: number;
+  // His Immolation's burn, once it is on
+  burn: AreaBurn | undefined;
 }
 
 // On purchase and every 60 seconds Illidan (e00B: a Grunt with the TFT
@@ -25,8 +28,9 @@ interface Show {
 // His show, in tenths of a second:
 //   0 - 6     fades in through a fel portal (Dark Portal's art)
 //   6 - 18    channels (Spell Channel)
-//   18        turns Immolation on (A06K: 40 a second to every enemy unit
-//             within 250, draining no mana) and fights
+//   18        turns Immolation on and fights: 85 a second to every enemy
+//             unit within 250 (an AreaBurn, so two Illidans' burns add up;
+//             his Immolation, A06K, drains no mana and only shows the fire)
 //   218       dissipates, fading out over 1 s, and is removed
 // While he fights he is sent, whenever he is idle, to attack the largest
 // group within 900 of the hero, and back to the hero when he is more than
@@ -45,7 +49,7 @@ export class Illidan extends WeaponUpgrade {
     _level: number,
   ) => `Every 60 seconds Illidan comes to fight among the largest group of enemy units near your hero. Wreathed in flames that burn every enemy around him, he cuts into them with his warglaives for 20 seconds.
 
-Damage (burn): |cffffcc0040 per second|r
+Damage (burn): |cffffcc0085 per second|r
 Damage (warglaives): |cffffcc0046 - 57|r
 Cooldown: |cffffcc0060s|r
 Area of effect (burn): |cffffcc00250|r
@@ -125,7 +129,13 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
     const unit = Unit.create(owner, this.illidanUnitTypeId, x, y, facing);
     unit.setVertexColor(255, 255, 255, 0);
 
-    const show: Show = { unit, hero, timer: TimerUtils.newTimer(), tick: 0 };
+    const show: Show = {
+      unit,
+      hero,
+      timer: TimerUtils.newTimer(),
+      tick: 0,
+      burn: undefined,
+    };
     shows.push(show);
     show.timer.start(0.1, true, () => this.step(show, owner, shows));
   }
@@ -157,7 +167,17 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
       unit.setAnimation("spell channel");
       unit.queueAnimation("stand ready");
     }
-    if (tick === 18) unit.issueImmediateOrder(OrderId.Immolation);
+    if (tick === 18) {
+      unit.issueImmediateOrder(OrderId.Immolation);
+      show.burn = AreaBurn.start({
+        source: unit,
+        around: unit,
+        rings: [{ radius: 250, damage: 85 }],
+        every: 1,
+        air: true,
+        ground: true,
+      });
+    }
 
     // Fighting: every second, idle ones sent at the enemies round the hero
     if (tick > 18 && tick % 10 === 0) {
@@ -174,6 +194,7 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
 
   private end(show: Show, shows: Show[]) {
     TimerUtils.releaseTimer(show.timer);
+    show.burn?.stop();
     show.unit.destroy();
     const i = shows.indexOf(show);
     if (i >= 0) shows.splice(i, 1);

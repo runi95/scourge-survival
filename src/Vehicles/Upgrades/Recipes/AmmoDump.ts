@@ -24,10 +24,12 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    item.charges = 30;
+    // (shells left when it was dropped stay on the item; one dropped with
+    // none was restocking, which WeaponUpgradeSystem waits out)
+    if (item.charges < 1) item.charges = 30;
     const restock = TimerUtils.newTimer();
     const cannon = TimerUtils.newTimer();
-    cannon.start(0.5, true, () => {
+    const shoot = () => {
       if (item.charges < 1) return;
       const hero = vehicle.unit;
       const target = this.nearest(hero, owner);
@@ -43,8 +45,10 @@ export class AmmoDump extends WeaponUpgradeRecipe {
       restock.start(this.cooldown, false, () => {
         item.charges = 30;
       });
-    });
+    };
+    cannon.start(0.5, true, shoot);
     this.batteries.set(itemId, [cannon, restock]);
+    shoot();
   }
 
   public onDrop(

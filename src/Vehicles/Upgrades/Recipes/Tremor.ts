@@ -16,7 +16,7 @@ export class Tremor extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitPositions = new Map<number, [number, number]>();
-  private readonly itemSpeedMultipliers = new Map<number, number>();
+  private readonly itemIntervals = new Map<number, number>();
   private readonly itemIterations = new Map<number, number>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly shockwaveAbilityId: number = FourCC("A00P");
@@ -28,17 +28,19 @@ export class Tremor extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    this.unitPositions.set(itemId, [vehicle.unit.x, vehicle.unit.y]);
-    this.itemSpeedMultipliers.set(itemId, 7);
-    this.itemIterations.set(itemId, 0);
+    // 0.25 s ticks between shockwaves: the cooldown's worth while the hero
+    // moves, half that once it has stood still, a quarter after that (the
+    // first shockwave at once: no position to compare with yet, so it counts
+    // as moved)
+    const moving = this.cooldown / 0.25;
+    this.itemIntervals.set(itemId, moving);
+    this.itemIterations.set(itemId, moving - 1);
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, () => {
-      let itemSpeed = this.itemSpeedMultipliers.get(itemId);
+    const tick = () => {
+      let interval = this.itemIntervals.get(itemId);
       const iterations = this.itemIterations.get(itemId);
 
-      if (iterations < itemSpeed) {
+      if (iterations < interval - 1) {
         this.itemIterations.set(itemId, iterations + 1);
         return;
       }
@@ -47,24 +49,23 @@ export class Tremor extends WeaponUpgradeRecipe {
 
       const { x, y } = vehicle.unit;
       const pos = this.unitPositions.get(itemId);
-      if (pos[0] === x && pos[1] === y) {
-        if (itemSpeed === 7) {
-          itemSpeed = 3;
-          this.itemSpeedMultipliers.set(itemId, 3);
-        } else if (itemSpeed === 3) {
-          itemSpeed = 1;
-          this.itemSpeedMultipliers.set(itemId, 1);
+      if (pos != null && pos[0] === x && pos[1] === y) {
+        if (interval === moving) {
+          interval = moving / 2;
+          this.itemIntervals.set(itemId, interval);
+        } else if (interval === moving / 2) {
+          interval = moving / 4;
+          this.itemIntervals.set(itemId, interval);
         }
       } else {
-        pos[0] = x;
-        pos[1] = y;
-        itemSpeed = 7;
-        this.itemSpeedMultipliers.set(itemId, 7);
+        this.unitPositions.set(itemId, [x, y]);
+        interval = moving;
+        this.itemIntervals.set(itemId, interval);
       }
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
-        0.25 * (itemSpeed + 1),
+        0.25 * interval,
       );
       const radians = RandomNumberGenerator.random(0, 359) * MULT;
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
@@ -75,7 +76,12 @@ export class Tremor extends WeaponUpgradeRecipe {
         x + 400 * Math.cos(radians),
         y + 400 * Math.sin(radians),
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(0.25, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -88,5 +94,8 @@ export class Tremor extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    this.unitPositions.delete(itemId);
+    this.itemIntervals.delete(itemId);
+    this.itemIterations.delete(itemId);
   }
 }

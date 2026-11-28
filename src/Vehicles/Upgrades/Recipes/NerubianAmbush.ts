@@ -11,7 +11,9 @@ interface Hunt {
   busy: boolean;
   // Seconds until new spikes can set out
   wait: number;
+  weaponIndex: number;
   timer: Timer;
+  tick: (this: void) => void;
 }
 
 // Sends spikes burrowing after the enemy ground unit farthest from the hero
@@ -26,6 +28,9 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I04O"), FourCC("I001")];
 
   private readonly hunts = new Map<number, Hunt>();
+  // Items whose spikes are on their way: they keep going when the item is
+  // dropped, and a hunt of the item picked up again waits for them
+  private readonly burrowing = new Set<number>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly impaleAbilityId: number = FourCC("A00A");
 
@@ -36,13 +41,19 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const hunt: Hunt = { busy: false, wait: 0, timer: TimerUtils.newTimer() };
+    const hunt: Hunt = {
+      busy: this.burrowing.has(itemId),
+      wait: 0,
+      weaponIndex,
+      timer: TimerUtils.newTimer(),
+      tick: undefined,
+    };
     this.hunts.set(itemId, hunt);
     const playerId = owner.id;
     const area = GameMap.PLAYER_AREAS[playerId];
     const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
 
-    hunt.timer.start(0.25, true, () => {
+    hunt.tick = () => {
       if (hunt.busy) return;
       hunt.wait -= 0.25;
       if (hunt.wait > 0) return;
@@ -65,15 +76,24 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
       if (prey == null) return;
 
       hunt.busy = true;
+      this.burrowing.add(itemId);
       this.burrow(vehicle.unit, owner, prey, () => {
-        hunt.busy = false;
-        hunt.wait = this.cooldown;
+        this.burrowing.delete(itemId);
+        // (the hunt of the item as it is now: it may have been dropped, and
+        // picked up again into another slot, while they burrowed)
+        const now = this.hunts.get(itemId);
+        if (now == null) return;
+        now.busy = false;
+        now.wait = this.cooldown;
+        // (its ticks from now on, so that the wait ends with the cooldown)
+        now.timer.start(0.25, true, now.tick);
         vehicle.unit.startAbilityCooldown(
-          weaponDummyAbilityIds[weaponIndex],
+          weaponDummyAbilityIds[now.weaponIndex],
           this.cooldown,
         );
       });
-    });
+    };
+    hunt.timer.start(0.25, true, hunt.tick);
   }
 
   public onDrop(

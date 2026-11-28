@@ -25,9 +25,7 @@ export class SkippingShot extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const shoot = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -53,7 +51,12 @@ export class SkippingShot extends WeaponUpgradeRecipe {
       grp.destroy();
       if (target == null) return;
       this.fire(hero, owner, target.x, target.y);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, shoot);
+    shoot();
   }
 
   public onDrop(

@@ -37,9 +37,7 @@ Damage type: |cffffcc00siege|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(800, vehicle.unit.point);
       grp.for((u) => {
@@ -66,7 +64,12 @@ Damage type: |cffffcc00siege|r`;
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1.5);
       dummy.issueTargetOrder("attack", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

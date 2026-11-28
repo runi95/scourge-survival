@@ -33,7 +33,6 @@ export * from "./Marksman";
 export * from "./CarpetBombing";
 export * from "./CannonTower";
 export * from "./Crucible";
-export * from "./RiflemanBarracks";
 export * from "./Scattergun";
 export * from "./Tremor";
 export * from "./EnvenomedSpears";

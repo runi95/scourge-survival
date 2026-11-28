@@ -8,6 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { OrderId } from "w3ts/globals/order";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 const MULT = Math.PI / 180;
 
@@ -18,7 +19,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00X"), FourCC("I0FD")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly itemIterations = new Map<number, number>();
+  private readonly cyclones = new Map<number, Unit>();
   private readonly cycloneUnitTypeId: number = FourCC("n00H");
   private readonly crowFormAbilityId: number = FourCC("Amrf");
 
@@ -32,35 +33,15 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 30);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        30 - existingIterations,
-      );
-    }
-
-    t.start(2, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
-        TimerUtils.releaseTimer(t);
-        return;
-      }
-
-      if (iterations < 29) {
-        this.itemIterations.set(itemId, iterations + 1);
-        return;
-      }
-
-      this.itemIterations.set(itemId, 0);
+    const tick = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.spawnCyclone(vehicle, owner);
-    });
+      this.spawnCyclone(vehicle, owner, itemId);
+    };
+    t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -73,9 +54,14 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+
+    // Its burn and its flings end with it
+    const cyclone = this.cyclones.get(itemId);
+    this.cyclones.delete(itemId);
+    if (cyclone != null && cyclone.isAlive()) cyclone.kill();
   }
 
-  private spawnCyclone(vehicle: Vehicle, owner: MapPlayer): void {
+  private spawnCyclone(vehicle: Vehicle, owner: MapPlayer, itemId: number) {
     const spawnAngle = RandomNumberGenerator.random(0, 359) * MULT;
     const cyclone = Unit.create(
       owner,
@@ -85,9 +71,23 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     );
     cyclone.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 45);
     cyclone.issueTargetOrder("move", vehicle.unit);
+    this.cyclones.set(itemId, cyclone);
+    // The Tornado's burn: every second while it lives, 90 to enemy units
+    // within 125 of it and 30 out to 500
+    AreaBurn.start({
+      source: cyclone,
+      around: cyclone,
+      rings: [
+        { radius: 125, damage: 90 },
+        { radius: 500, damage: 30 },
+      ],
+      every: 1,
+      air: true,
+      ground: true,
+    });
 
     const t = TimerUtils.newTimer();
-    t.start(3, true, () => {
+    t.start(6, true, () => {
       if (!cyclone.isAlive()) {
         TimerUtils.releaseTimer(t);
         return;
@@ -161,7 +161,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
       if (--damageTicks <= 0) {
         cyclone.damageTarget(
           unit.handle,
-          104,
+          200,
           false,
           false,
           ATTACK_TYPE_NORMAL,

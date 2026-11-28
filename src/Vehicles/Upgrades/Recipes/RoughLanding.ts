@@ -31,7 +31,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       const enemies: Unit[] = [];
       const grp = Group.fromRange(1000, hero.point);
@@ -53,7 +53,9 @@ export class RoughLanding extends WeaponUpgradeRecipe {
       const target =
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       this.launch(hero, owner, target.x, target.y);
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

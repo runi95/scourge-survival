@@ -44,18 +44,20 @@ export class BoobyTrap extends WeaponUpgradeRecipe {
     watches.push(watch);
     BoobyTrapDamageEvent.WATCHES.set(heroId, watches);
 
+    // Ticks (0.1 s) until it re-arms
     let rearm = 0;
     const timer = TimerUtils.newTimer();
     this.traps.set(itemId, { watch, heroId, timer });
     timer.start(0.1, true, () => {
       if (rearm > 0) {
-        rearm -= 0.1;
+        rearm--;
         watch.struck = false;
         return;
       }
       if (!watch.struck) return;
       watch.struck = false;
-      rearm = this.cooldown;
+      // (re-armed on the tick its cooldown ends)
+      rearm = Math.round(this.cooldown / 0.1) - 1;
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],

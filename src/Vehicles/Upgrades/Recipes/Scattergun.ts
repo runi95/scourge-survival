@@ -29,14 +29,15 @@ export class Scattergun extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     this.itemIterations.set(itemId, 0);
-    t.start(0.5, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      this.itemIterations.set(itemId, (iterations + 1) % 4);
+      // (ticks of 0.5 s: a cooldown's worth from one rifleman to the next)
+      this.itemIterations.set(itemId, (iterations + 1) % (this.cooldown / 0.5));
       if (iterations === 0) {
         const { x, y } = vehicle.unit;
         const radian = RandomNumberGenerator.random(0, 359) * MULT;
@@ -76,7 +77,9 @@ export class Scattergun extends WeaponUpgradeRecipe {
         rifleman.destroy();
         this.itemRiflemanMap.delete(itemId);
       }
-    });
+    };
+    t.start(0.5, true, tick);
+    tick();
   }
 
   public onDrop(

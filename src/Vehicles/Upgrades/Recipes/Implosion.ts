@@ -32,7 +32,7 @@ export class Implosion extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const implosion = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -42,7 +42,9 @@ export class Implosion extends WeaponUpgradeRecipe {
       if (center == null) return;
 
       this.implode(owner, center.x, center.y);
-    });
+    };
+    t.start(this.cooldown, true, implosion);
+    implosion();
   }
 
   public onDrop(

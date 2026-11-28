@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class TwinStrike extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I0EQ");
   public readonly merchantItemTypeId = FourCC("I0ER");
   public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I05Q")];
@@ -71,6 +71,7 @@ export class TwinStrike extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

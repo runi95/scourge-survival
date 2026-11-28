@@ -35,8 +35,9 @@ export class Avatar extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const form: Form = {
+      // (the first slam at once)
       slam: 0,
-      left: this.cooldown,
+      left: 0,
       avatarSlams: 0,
       scale: undefined,
       effect: undefined,
@@ -49,9 +50,8 @@ export class Avatar extends WeaponUpgradeRecipe {
         seconds,
       );
     };
-    startCooldown(this.cooldown);
 
-    form.timer.start(0.1, true, () => {
+    const tick = () => {
       const hero = vehicle.unit;
       form.left -= 0.1;
       if (form.left > 0.01) return;
@@ -64,14 +64,15 @@ export class Avatar extends WeaponUpgradeRecipe {
           startCooldown(1);
           return;
         }
-        // The last Avatar slam: a second later it starts over
+        // The last Avatar slam: a second later it starts over (its whole wait
+        // on the icon now, so that a drop in that second keeps it)
         form.slam = 0;
         form.left = 1 + this.cooldown;
+        startCooldown(form.left);
         const shrink = TimerUtils.newTimer();
         shrink.start(1, false, () => {
           TimerUtils.releaseTimer(shrink);
           if (form.scale != null) this.shrink(form, vehicle.unit);
-          if (this.forms.get(itemId) === form) startCooldown(this.cooldown);
         });
         return;
       }
@@ -89,13 +90,15 @@ export class Avatar extends WeaponUpgradeRecipe {
         return;
       }
 
-      // 30 seconds in
+      // 30 seconds in (22 after a pickup, whose first slam is at once)
       this.grow(form, hero);
       this.clap(hero, owner, this.avatarClapAbilityId);
       form.avatarSlams = 4;
       form.left = 1;
       startCooldown(1);
-    });
+    };
+    form.timer.start(0.1, true, tick);
+    tick();
   }
 
   public onDrop(

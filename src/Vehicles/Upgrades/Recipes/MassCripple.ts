@@ -31,7 +31,7 @@ export class MassCripple extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const cripple = () => {
       const fresh: Unit[] = [];
       const crippled: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
@@ -77,7 +77,9 @@ export class MassCripple extends WeaponUpgradeRecipe {
           WEAPON_TYPE_WHOKNOWS,
         );
       }
-    });
+    };
+    t.start(this.cooldown, true, cripple);
+    cripple();
   }
 
   public onDrop(

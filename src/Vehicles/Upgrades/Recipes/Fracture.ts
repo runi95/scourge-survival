@@ -32,7 +32,7 @@ export class Fracture extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fracture = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -43,7 +43,9 @@ export class Fracture extends WeaponUpgradeRecipe {
 
       const { x, y } = vehicle.unit;
       this.crack(owner, x, y, Math.atan2(target.y - y, target.x - x), 4);
-    });
+    };
+    t.start(this.cooldown, true, fracture);
+    fracture();
   }
 
   public onDrop(

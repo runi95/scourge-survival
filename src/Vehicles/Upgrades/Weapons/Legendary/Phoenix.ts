@@ -7,11 +7,6 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Race } from "../../../../Game/Race";
 
-// 2 s after purchase and every 60 s after, a Phoenix (h005: invulnerable,
-// 61 - 75 magic splash every 1.4 s, range 600, Phoenix Fire A01U: 50 and 5 a
-// second for 10 s every 0.5 s) appears within 250 of the hero. Every 2 s it
-// attack-moves to a spot within 250 of the hero (moves there when it is
-// 1000 or more away); it is killed after 46 s
 export class Phoenix extends WeaponUpgrade {
   public readonly name = "Phoenix";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -50,7 +45,7 @@ Damage type: |cffffcc00magic|r`;
     this.timers.set(itemId, t);
 
     this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
@@ -75,7 +70,7 @@ Damage type: |cffffcc00magic|r`;
       }
 
       this.itemIterations.set(itemId, iterations + 1);
-      if (iterations === 23) {
+      if (iterations === 15) {
         const phoenix = this.playerPhoenix.get(itemId);
         if (phoenix == null) return;
 
@@ -83,9 +78,10 @@ Damage type: |cffffcc00magic|r`;
         phoenix.kill();
 
         return;
-      } else if (iterations >= 29) {
+      } else if (iterations >= this.cooldown / 2 - 1) {
+        // (2 s ticks: the next one, a cooldown after the last, summons)
         this.itemIterations.set(itemId, 0);
-      } else if (iterations > 23) {
+      } else if (iterations > 15) {
         return;
       }
 
@@ -108,7 +104,10 @@ Damage type: |cffffcc00magic|r`;
           y + RandomNumberGenerator.random(-250, 250),
         );
       }
-    });
+    };
+
+    t.start(2, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -124,6 +123,7 @@ Damage type: |cffffcc00magic|r`;
     this.itemIterations.delete(itemId);
 
     const phoenix = this.playerPhoenix.get(itemId);
+    this.playerPhoenix.delete(itemId);
     if (phoenix == null) return;
     phoenix.kill();
   }

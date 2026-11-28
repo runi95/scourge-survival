@@ -25,9 +25,7 @@ export class Tunneler extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -38,7 +36,12 @@ export class Tunneler extends WeaponUpgradeRecipe {
       const target =
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       this.tunnel(hero, owner, target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

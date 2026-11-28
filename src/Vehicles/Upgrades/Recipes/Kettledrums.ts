@@ -45,7 +45,7 @@ export class Kettledrums extends WeaponUpgradeRecipe {
     this.bands.set(itemId, band);
 
     const lay = TimerUtils.newTimer();
-    lay.start(this.cooldown, true, () => {
+    const place = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -54,7 +54,9 @@ export class Kettledrums extends WeaponUpgradeRecipe {
       const unit = Unit.create(owner, this.drumUnitId, hero.x, hero.y, 270);
       unit.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 30);
       band.drums.push({ unit, rest: 2, beats: 0 });
-    });
+    };
+    lay.start(this.cooldown, true, place);
+    place();
 
     const watch = TimerUtils.newTimer();
     watch.start(0.25, true, () => {

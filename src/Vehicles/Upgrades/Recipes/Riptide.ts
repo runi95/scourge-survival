@@ -49,7 +49,7 @@ export class Riptide extends WeaponUpgradeRecipe {
     };
     this.tides.set(itemId, tide);
 
-    tide.timer.start(0.5, true, () => {
+    const tick = () => {
       const hero = vehicle.unit;
       tide.next -= 0.5;
       if (tide.next <= 0) {
@@ -83,7 +83,9 @@ export class Riptide extends WeaponUpgradeRecipe {
       elemental.setAnimation("attack slam");
       elemental.queueAnimation("stand");
       this.roll(hero, owner, elemental.x, elemental.y);
-    });
+    };
+    tide.timer.start(0.5, true, tick);
+    tick();
   }
 
   public onDrop(

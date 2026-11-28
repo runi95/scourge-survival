@@ -35,8 +35,7 @@ export class Bonestitch extends WeaponUpgradeRecipe {
       bolt.issueTargetOrder("attack", target);
     });
 
-    const stitches = TimerUtils.newTimer();
-    stitches.start(this.cooldown, true, () => {
+    const sew = () => {
       const hero = vehicle.unit;
       const seam = this.seam(hero, owner);
       if (seam.length === 0) return;
@@ -45,8 +44,11 @@ export class Bonestitch extends WeaponUpgradeRecipe {
         this.cooldown,
       );
       this.stitch(hero, owner, seam);
-    });
+    };
+    const stitches = TimerUtils.newTimer();
+    stitches.start(this.cooldown, true, sew);
     this.timers.set(itemId, [bolts, stitches]);
+    sew();
   }
 
   public onDrop(

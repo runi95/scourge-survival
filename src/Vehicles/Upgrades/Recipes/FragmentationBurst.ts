@@ -10,7 +10,7 @@ import { StunUtils } from "../../../Utility/StunUtils";
 const MULT = Math.PI / 180;
 
 export class FragmentationBurst extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I020");
   public readonly merchantItemTypeId = FourCC("I021");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I00N")];
@@ -26,7 +26,7 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const burst = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -76,7 +76,9 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
           );
         }
       });
-    });
+    };
+    t.start(this.cooldown, true, burst);
+    burst();
   }
 
   public onDrop(

@@ -112,11 +112,11 @@ export class TwinPhoenixes extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const pair = this.pairs.get(itemId);
     this.pairs.delete(itemId);
@@ -124,6 +124,14 @@ export class TwinPhoenixes extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(pair.timer);
     for (const bird of pair.birds) {
       if (bird.unit != null && bird.unit.isAlive()) bird.unit.kill();
+      // Fallen since the last tick: its 16 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      else if (bird.unit != null) {
+        vehicle.unit.startAbilityCooldown(
+          weaponDummyAbilityIds[weaponIndex],
+          this.cooldown,
+        );
+      }
       bird.egg?.destroy();
     }
   }

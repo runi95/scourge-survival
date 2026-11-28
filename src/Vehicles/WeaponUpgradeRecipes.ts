@@ -38,7 +38,6 @@ export const weaponRecipes = [
   new Recipes.CarpetBombing(),
   new Recipes.CannonTower(),
   new Recipes.Crucible(),
-  new Recipes.RiflemanBarracks(),
   new Recipes.Scattergun(),
   new Recipes.Tremor(),
   new Recipes.EnvenomedSpears(),

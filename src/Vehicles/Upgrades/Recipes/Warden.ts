@@ -63,7 +63,8 @@ export class Warden extends WeaponUpgradeRecipe {
           this.cooldown,
         );
       }
-      if (fallen < this.cooldown) return;
+      // (counted from the tick that put her wait on the icon: back as it ends)
+      if (fallen <= this.cooldown) return;
       fallen = 0;
       summon();
     });
@@ -71,18 +72,29 @@ export class Warden extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
 
-    this.wardens.get(itemId)?.kill();
+    const warden = this.wardens.get(itemId);
     this.wardens.delete(itemId);
+    if (warden == null) return;
+    if (warden.isAlive()) {
+      warden.kill();
+      return;
+    }
+    // Fallen since the last tick (her wait is not on the icon yet): her 10 s
+    // on the icon, as the tick would have put it, to be kept through the drop
+    const abilityId = weaponDummyAbilityIds[weaponIndex];
+    if (vehicle.unit.getAbilityCooldownRemaining(abilityId) <= 0) {
+      vehicle.unit.startAbilityCooldown(abilityId, this.cooldown);
+    }
   }
 
   private enemiesAround(owner: MapPlayer, x: number, y: number, r: number) {

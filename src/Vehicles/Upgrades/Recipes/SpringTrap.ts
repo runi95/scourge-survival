@@ -47,8 +47,7 @@ export class SpringTrap extends WeaponUpgradeRecipe {
     const set: Traps = { traps: [], timers: [] };
     this.sets.set(itemId, set);
 
-    const lay = TimerUtils.newTimer();
-    lay.start(this.cooldown, true, () => {
+    const layTrap = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -61,7 +60,10 @@ export class SpringTrap extends WeaponUpgradeRecipe {
       const unit = Unit.create(owner, this.trapUnitId, hero.x, hero.y, 270);
       unit.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 30);
       set.traps.push({ unit, arming: 2, throws: 3 });
-    });
+    };
+    const lay = TimerUtils.newTimer();
+    lay.start(this.cooldown, true, layTrap);
+    layTrap();
 
     const watch = TimerUtils.newTimer();
     watch.start(0.25, true, () => {

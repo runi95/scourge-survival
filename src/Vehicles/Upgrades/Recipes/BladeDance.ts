@@ -6,21 +6,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Group } from "../../../Utility/Group";
 
-// Blademaster + Chain Lightning: every 8 s, once an enemy unit is within 600
-// of the hero (looked for every second), the Blademaster (o00F, acquiring
-// nothing) strikes 10 times in a row, 0.6 s apart, like a chain lightning
-// that is him. Each strike is Earthsplitter's leap at 1.5 times its speed: he
-// appears 90 from his target facing it, unseen, playing Attack Slam (its
-// sword landing at 0.5 s), fades in from 0.05 to 0.25 s, and when the sword
-// lands the target takes 200 from the hero (Chain Lightning's bolt impact);
-// he fades out by 0.65 s and is removed. A flying target he strikes at its
-// own height (Crow Form's trick). The first target is a random visible enemy
-// unit within 600 of the hero; each next one a random visible enemy within
-// 500 of the last strike, the one just struck too if it lives (else within
-// 600 of the hero; the chain ends with none). Chain Lightning's secondary
-// bolt flashes for 0.2 s from the last strike to where he reappears
 export class BladeDance extends WeaponUpgradeRecipe {
-  public readonly cooldown = 8;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0G2");
   public readonly merchantItemTypeId = FourCC("I0G3");
   public readonly recipe: number[] = [FourCC("I0FA"), FourCC("I00Q")];
@@ -170,7 +157,7 @@ export class BladeDance extends WeaponUpgradeRecipe {
         ).destroy();
         vehicle.unit.damageTarget(
           prey.handle,
-          200,
+          350,
           false,
           false,
           ATTACK_TYPE_NORMAL,

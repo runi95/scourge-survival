@@ -7,12 +7,12 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
 // Orb of Corruption + Orb of Corruption, the corruption grown into the Goblin
-// Alchemist's Acid Bomb. Every 2 seconds a flask of acid is lobbed at the
+// Alchemist's Acid Bomb. Every 5 seconds a flask of acid is lobbed at the
 // heart of the largest group within 800 that isn't doused yet. Every enemy
 // within 250 of where it lands loses 4 armor, is slowed by 25% and burns for
 // 15 a second (25 the one hit) for 6 seconds
 export class AcidBomb extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0DI");
   public readonly merchantItemTypeId = FourCC("I0DJ");
   public readonly recipe: number[] = [FourCC("I0F7"), FourCC("I0F7")];
@@ -29,9 +29,7 @@ export class AcidBomb extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const lob = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -45,7 +43,12 @@ export class AcidBomb extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 9);
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("acidbomb", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, lob);
+    lob();
   }
 
   public onDrop(

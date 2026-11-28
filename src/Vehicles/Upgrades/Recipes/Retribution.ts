@@ -78,7 +78,7 @@ export class Retribution extends WeaponUpgradeRecipe {
     });
 
     const releases = TimerUtils.newTimer();
-    releases.start(this.cooldown, true, () => {
+    const release = () => {
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -100,7 +100,9 @@ export class Retribution extends WeaponUpgradeRecipe {
         90 + 8 * count,
       );
       dummy.issueOrderAt("carrionswarm", target.x, target.y);
-    });
+    };
+    releases.start(this.cooldown, true, release);
+    release();
     wrath.timers.push(circles, releases);
   }
 

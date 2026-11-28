@@ -48,9 +48,10 @@ export class Miasma extends WeaponUpgradeRecipe {
     };
     this.storms.set(itemId, storm);
 
-    let ticks = 0;
+    // (the first tick, at once, spins and poisons and starts the icon)
+    let ticks = -1;
     let goal: Unit | undefined;
-    storm.timer.start(0.1, true, () => {
+    const tick = () => {
       ticks++;
       if (ticks % 10 === 1) goal = this.largestGroup(vehicle.unit, owner);
       if (goal != null && !goal.isAlive()) goal = undefined;
@@ -67,20 +68,19 @@ export class Miasma extends WeaponUpgradeRecipe {
         storm.funnel.x = storm.x;
         storm.funnel.y = storm.y;
       }
-      if (ticks % 5 !== 0) return;
-
-      this.spin(vehicle, owner, storm, ticks % 15 === 0);
-      if (ticks % 40 === 0) {
+      // (0.1 s ticks: the icon again every cooldown)
+      if (ticks % Math.round(this.cooldown / 0.1) === 0) {
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
       }
-    });
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
+      if (ticks % 5 !== 0) return;
+
+      this.spin(vehicle, owner, storm, ticks % 15 === 0);
+    };
+    storm.timer.start(0.1, true, tick);
+    tick();
   }
 
   public onDrop(

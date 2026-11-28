@@ -44,7 +44,7 @@ export class MountainGiant extends WeaponUpgradeRecipe {
     t.start(1, true, () => {
       elapsed++;
       const giant = this.giants.get(itemId);
-      if (giant.isAlive()) {
+      if (giant != null && giant.isAlive()) {
         if (elapsed % 8 === 0) this.taunt(giant);
         if (elapsed % 8 === 4) this.release(giant);
         // It keeps up with the hero between taunts
@@ -55,12 +55,16 @@ export class MountainGiant extends WeaponUpgradeRecipe {
       fallen++;
       if (fallen === 1) {
         this.release(giant);
+        // (seen to have fallen: nothing left for onDrop to do with it)
+        this.giants.delete(itemId);
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
       }
-      if (fallen < this.cooldown) return;
+      // (fallen is 1 on the tick the icon starts, so it is back a cooldown
+      // after that)
+      if (fallen <= this.cooldown) return;
       fallen = 0;
       awaken();
     });
@@ -68,11 +72,11 @@ export class MountainGiant extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
@@ -82,7 +86,16 @@ export class MountainGiant extends WeaponUpgradeRecipe {
     this.giants.delete(itemId);
     if (giant == null) return;
     this.release(giant);
-    giant.kill();
+    if (giant.isAlive()) {
+      giant.kill();
+    } else {
+      // Fallen since the last tick: its 10 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
+      );
+    }
   }
 
   private taunt(giant: Unit): void {

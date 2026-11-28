@@ -17,7 +17,6 @@ export class GoblinLaboratory extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly goblinLaboratoryAbilityId: number = FourCC("A00J");
-  private readonly itemIterations = new Map<number, number>();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -29,30 +28,8 @@ export class GoblinLaboratory extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 30);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        2 * (30 - existingIterations),
-      );
-    }
-
-    t.start(2, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
-        TimerUtils.releaseTimer(t);
-        return;
-      }
-
-      if (iterations < 29) {
-        this.itemIterations.set(itemId, iterations + 1);
-        return;
-      }
-
-      this.itemIterations.set(itemId, 0);
-
+    // A laboratory at once and every cooldown
+    const tick = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -69,7 +46,10 @@ export class GoblinLaboratory extends WeaponUpgradeRecipe {
         x + 400 * Math.cos(radians),
         y + 400 * Math.sin(radians),
       );
-    });
+    };
+
+    t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -82,6 +62,5 @@ export class GoblinLaboratory extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
-    // this.itemIterations.delete(itemId);
   }
 }

@@ -7,7 +7,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Tranquility with a harsher burn: on purchase and every 40 seconds a dummy
+// Tranquility that also burns: on purchase and every 40 seconds a dummy
 // at the hero channels Tranquility (A06E) for 12 s, healing the hero and the
 // player's other units within 800 of where the hero stood 25 a second. Every
 // second the rain also sears every enemy unit in it for 120, from the hero
@@ -53,7 +53,7 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
           ).destroy();
           vehicle.unit.damageTarget(
             u.handle,
-            120,
+            32,
             false,
             false,
             ATTACK_TYPE_NORMAL,

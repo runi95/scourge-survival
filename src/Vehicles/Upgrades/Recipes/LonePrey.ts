@@ -27,7 +27,7 @@ export class LonePrey extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const shoot = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -55,7 +55,9 @@ export class LonePrey extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 11);
       dummy.addAbility(alone ? this.loneAbilityId : this.arrowAbilityId);
       dummy.issueTargetOrder("shadowstrike", target);
-    });
+    };
+    t.start(this.cooldown, true, shoot);
+    shoot();
   }
 
   public onDrop(

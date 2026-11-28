@@ -3,6 +3,7 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 const MULT = Math.PI / 180;
 
@@ -23,12 +24,13 @@ interface Brood {
 }
 
 // 3 Hellspawn (n026: the Inferno's Infernal n024 at 0.65 scale, 800 life,
-// 29 - 40 chaos every 1 s, A06G burning 25 a second within 200) for as long
-// as the item is held, a fallen one back 15 s later. Each comes down as the
-// Inferno's falling stone (InfernalBirth art) 200 from the hero, a third of
-// the way round from the others, and rises out of it 1 s later. Like the
-// Quilbeasts, one more than 600 from the hero is sent back to it and an idle
-// one more than 300 away attack-moves to it
+// 29 - 40 chaos every 1 s) for as long as the item is held, a fallen one back
+// 15 s later. Each comes down as the Inferno's falling stone (InfernalBirth
+// art) 200 from the hero, a third of the way round from the others, and rises
+// out of it 1 s later. Like the Quilbeasts, one more than 600 from the hero is
+// sent back to it and an idle one more than 300 away attack-moves to it. Each
+// burns enemy units within 200 for 30 a second (an AreaBurn, so the three
+// burns add up; its Permanent Immolation, A06G, only shows the fire)
 export class Hellspawn extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I0FG");
@@ -70,6 +72,9 @@ export class Hellspawn extends WeaponUpgradeRecipe {
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
+            // (counted down from the next tick: it falls as the icon's
+            // cooldown ends)
+            return;
           }
           if (spawn.stone != null) {
             spawn.falling -= 0.5;
@@ -95,18 +100,27 @@ export class Hellspawn extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const brood = this.broods.get(itemId);
     this.broods.delete(itemId);
     if (brood == null) return;
     TimerUtils.releaseTimer(brood.timer);
     for (const spawn of brood.spawns) {
-      if (spawn.unit != null && spawn.unit.isAlive()) spawn.unit.kill();
+      const { unit } = spawn;
+      if (unit != null && unit.isAlive()) unit.kill();
+      // Fallen since the last tick: its 15 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      else if (unit != null) {
+        vehicle.unit.startAbilityCooldown(
+          weaponDummyAbilityIds[weaponIndex],
+          this.cooldown,
+        );
+      }
       spawn.stone?.destroy();
     }
   }
@@ -130,5 +144,13 @@ export class Hellspawn extends WeaponUpgradeRecipe {
     unit.setAnimation("birth");
     unit.queueAnimation("stand");
     spawn.unit = unit;
+    AreaBurn.start({
+      source: unit,
+      around: unit,
+      rings: [{ radius: 200, damage: 30 }],
+      every: 1,
+      air: true,
+      ground: true,
+    });
   }
 }

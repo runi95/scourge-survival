@@ -7,6 +7,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
+import { SpellFlames } from "../../../Utility/SpellFlames";
 
 interface Flight {
   phoenix: Unit | undefined;
@@ -16,17 +17,19 @@ interface Flight {
 }
 
 // Flame Strike + Phoenix: Phoenix's phoenix (h005, the same unit: 61 - 75
-// magic splash, Phoenix Fire), but every 12 s and for 9 s: 1 s after purchase
-// and every 12 s after it appears within 250 of the hero and every 2 s
-// attack-moves to a spot within 250 of the hero (moves there when it is 1000
-// or more away), as Phoenix's. When its 9 s are up it dives: the unit gives
-// way to its model (units/human/phoenix/phoenix.mdl as an effect, at its
-// place, height and size) that climbs 250 in 0.4 s, then dives nose first in
+// magic splash, Phoenix Fire), but every 12 s and for 9 s: at once when
+// picked up and every 12 s after it appears within 250 of the hero and every
+// 2 s attack-moves to a spot within 250 of the hero (moves there when it is
+// 1000 or more away), as Phoenix's. When its 9 s are up it dives: the unit
+// gives way to its model (units/human/phoenix/phoenix.mdl as an effect, at
+// its place, height and size) that climbs 250 in 0.4 s, then dives nose first in
 // 0.6 s at the enemy ground unit within 800 of it with the most enemy ground
 // units within 200 of it (any enemy unit's spot without one; straight down
-// with none). As it starts to climb a dummy casts Flame Strike (A02V, as the
-// Flame Strike weapon's: 55 every 0.33 s for 2.67 s, at most 200 a pulse,
-// then 30 a second till 4 s, within 200) there, so its runes mark the spot
+// with none). As it starts to climb a dummy casts Flame Strike (A077, the
+// Flame Strike weapon's A02V, as SpellFlames: once its 0.8 s channel has run
+// its course 55 every 0.33 s for 2.67 s, at most 200 a pulse, then 30 a
+// second till 4 s, within 200, added to any other Flame Strike's; the ability
+// deals nothing and only shows the flames) there, so its runes mark the spot
 // and its pillar comes down (1.03 s) as the bird crashes (1 s): a fiery
 // explosion (the Firelord's death) that deals 450 from the hero to every
 // enemy unit within 250, air ones too
@@ -39,7 +42,7 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
   private readonly flights = new Map<number, Flight>();
   private readonly phoenixUnitTypeId: number = FourCC("h005");
   private readonly dummyUnitTypeId: number = FourCC("u000");
-  private readonly flameStrikeAbilityId: number = FourCC("A02V");
+  private readonly flameStrikeAbilityId: number = FourCC("A077");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -55,9 +58,9 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     };
     this.flights.set(itemId, flight);
 
-    flight.timer.start(1, true, () => {
+    const tick = () => {
       const second = flight.second;
-      flight.second = second >= 11 ? 0 : second + 1;
+      flight.second = second >= this.cooldown - 1 ? 0 : second + 1;
       const hero = vehicle.unit;
 
       if (second === 0) {
@@ -94,7 +97,9 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
       } else {
         phoenix.issueOrderAt(OrderId.Move, x, y);
       }
-    });
+    };
+    flight.timer.start(1, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -133,7 +138,18 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     const dummy = Unit.create(owner, this.dummyUnitTypeId, tx, ty);
     dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
     dummy.addAbility(this.flameStrikeAbilityId);
-    dummy.issueOrderAt(OrderId.Flamestrike, tx, ty);
+    SpellFlames.cast(dummy, OrderId.Flamestrike, tx, ty, {
+      damage: 55,
+      every: 0.33,
+      fullTime: 2.67,
+      halfDamage: 30,
+      halfEvery: 1,
+      duration: 4,
+      radius: 200,
+      cap: 200,
+      air: false,
+      ground: true,
+    });
 
     const bird = Effect.create("units/human/phoenix/phoenix.mdl", x0, y0);
     bird.playAnimation(ANIM_TYPE_WALK);

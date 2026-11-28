@@ -32,9 +32,7 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const bomb = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -47,7 +45,12 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
           ? Math.atan2(target.y - y, target.x - x)
           : RandomNumberGenerator.random(0, 359) * MULT;
       this.flyOver(vehicle.unit, owner, angle);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, bomb);
+    bomb();
   }
 
   public onDrop(

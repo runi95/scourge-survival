@@ -27,7 +27,7 @@ export class MeatWagon extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -55,7 +55,9 @@ export class MeatWagon extends WeaponUpgradeRecipe {
         wagon.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1.5);
         wagon.issueOrderAt("attackground", tx, ty);
       }
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

@@ -42,16 +42,18 @@ export class Wildseed extends WeaponUpgradeRecipe {
     const treants: Unit[] = [];
     this.itemTreants.set(itemId, treants);
 
-    const place: Timer = TimerUtils.newTimer();
-    this.placeTimers.set(itemId, place);
-    place.start(this.cooldown, true, () => {
+    const plantPod = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
       // A pod under the hero arms after 2 seconds
       pods.push(this.plant(vehicle.unit.x, vehicle.unit.y, 2));
-    });
+    };
+    const place: Timer = TimerUtils.newTimer();
+    this.placeTimers.set(itemId, place);
+    place.start(this.cooldown, true, plantPod);
+    plantPod();
 
     const grow: Timer = TimerUtils.newTimer();
     this.growTimers.set(itemId, grow);

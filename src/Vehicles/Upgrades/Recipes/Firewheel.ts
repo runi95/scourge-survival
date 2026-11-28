@@ -20,9 +20,9 @@ interface Wheel {
 }
 
 // 3 spokes of fire, 400 long and 120 degrees apart, wheel round the hero, a
-// turn every 3 seconds. An enemy a spoke sweeps over (within 400 of the hero)
-// is scorched for 40 and set alight: 10 twice a second for 2 s, started again
-// by the next spoke
+// turn every 3 cooldowns (3 s): a spoke past every enemy each cooldown. An
+// enemy a spoke sweeps over (within 400 of the hero) is scorched for 40 and
+// set alight: 10 twice a second for 2 s, started again by the next spoke
 export class Firewheel extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0CI");
@@ -64,7 +64,8 @@ export class Firewheel extends WeaponUpgradeRecipe {
     wheel.timer.start(0.05, true, () => {
       const hero = vehicle.unit;
       wheel.time += 0.05;
-      wheel.angle = (wheel.angle + 6) % 360;
+      // (6 degrees a 0.05 s tick at a cooldown of 1: 120 a cooldown)
+      wheel.angle = (wheel.angle + 6 / this.cooldown) % 360;
       wheel.spokes.forEach((spoke, i) => {
         const radians = (wheel.angle + 120 * i) * MULT;
         spoke.forEach((part, j) => {
@@ -87,7 +88,7 @@ export class Firewheel extends WeaponUpgradeRecipe {
           const past = (((wheel.angle + 120 * i - at) % 360) + 360) % 360;
           if (past > 12) continue;
           const last = wheel.scorched[i].get(u);
-          if (last != null && wheel.time - last < 1) continue;
+          if (last != null && wheel.time - last < this.cooldown) continue;
 
           wheel.scorched[i].set(u, wheel.time);
           wheel.burning.set(u, 2);

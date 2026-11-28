@@ -30,6 +30,7 @@ import { HeroSetup, initializePlayerRaces, Race, RACE_SETUPS } from "./Race";
 import { OverdriveDamageEvent } from "../Utility/DamageEngine/DamageEvents/OverdriveDamageEvent";
 import { BansheeShellDamageEvent } from "../Utility/DamageEngine/DamageEvents/BansheeShellDamageEvent";
 import { GameSetupSystem } from "./GameSetupSystem";
+import { DroppedCooldowns } from "../Utility/DroppedCooldowns";
 
 // Set by `npm start` when config.json has "devSkipIntro"
 declare const DEV_SKIP_INTRO: boolean | undefined;
@@ -273,6 +274,9 @@ export class Game {
     const [x, y] = this.heroStart(playerId);
     const vehicleUnit = this.createHero(player, hero, x, y, 315.0);
     vehicle.unit = vehicleUnit;
+    // (arriving in its transport, its starting weapon starts as it lands)
+    if (DEV_SKIP_INTRO !== true) vehicle.isArriving = true;
+    this.giveStartingWeapon(vehicleUnit, hero);
     GameMap.PLAYER_HEROES[playerId] = hero;
     if (hero.startingWeapon != null) {
       vehicle.upgradeMap.set(hero.startingWeapon.upgradeName, 1);
@@ -308,15 +312,17 @@ export class Game {
     facing: number,
   ): Unit {
     const vehicleUnit = Unit.create(player, hero.heroUnitTypeId, x, y, facing);
-    if (hero.startingWeapon != null) {
-      vehicleUnit.addItemById(hero.startingWeapon.itemTypeId);
-    }
-
     vehicleUnit.disableAbility(FourCC("A004"), true, true);
     vehicleUnit.disableAbility(FourCC("A006"), true, true);
     vehicleUnit.disableAbility(FourCC("A007"), true, true);
     vehicleUnit.disableAbility(FourCC("A008"), true, true);
     return vehicleUnit;
+  }
+
+  // Once the vehicle has the hero: a weapon fires as it is picked up
+  private giveStartingWeapon(vehicleUnit: Unit, hero: HeroSetup): void {
+    if (hero.startingWeapon == null) return;
+    vehicleUnit.addItemById(hero.startingWeapon.itemTypeId);
   }
 
   // The hero arrives in its race's transport, which loses life over time and
@@ -412,7 +418,9 @@ export class Game {
       const item = oldHero.getItemInSlot(slot);
       if (item == null) continue;
       oldHero.removeItem(item);
+      const itemId = item.id;
       item.destroy();
+      DroppedCooldowns.forget(itemId);
     }
 
     const hero = this.createHero(
@@ -426,6 +434,7 @@ export class Game {
     if (level > 1) hero.setHeroLevel(level, false);
 
     vehicle.unit = hero;
+    this.giveStartingWeapon(hero, setup);
     GameMap.PLAYER_HEROES[playerId] = setup;
     vehicle.upgradeMap.clear();
     vehicle.skillMap.clear();

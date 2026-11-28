@@ -10,7 +10,7 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 export class SeismicBoulder extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I07U");
   public readonly merchantItemTypeId = FourCC("I07V");
   public readonly recipe: number[] = [FourCC("I002"), FourCC("I05F")];
@@ -66,7 +66,7 @@ export class SeismicBoulder extends WeaponUpgradeRecipe {
         later.start(flight, false, () => {
           TimerUtils.releaseTimer(later);
           const startAngle = RandomNumberGenerator.random(0, 359);
-          for (const angle of [0, 180]) {
+          for (const angle of [0, 90, 180, 270]) {
             const radians = (startAngle + angle) * MULT;
             {
               const dummy = Unit.create(owner, this.dummyUnitId, at.x, at.y);
@@ -86,6 +86,7 @@ export class SeismicBoulder extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

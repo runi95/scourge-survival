@@ -31,6 +31,7 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitTypeId: number = FourCC("o00D");
   private readonly etherealUnitTypeId: number = FourCC("o00E");
+  private readonly rebirthAbilityId: number = FourCC("A060");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -52,11 +53,14 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
         if (unit == null || !unit.isAlive()) {
           if (unit != null) {
             wolf.unit = undefined;
-            wolf.back = 10;
+            wolf.back = this.cooldown;
             hero.startAbilityCooldown(
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
+            // (counted down from the next tick: back as the icon's cooldown
+            // ends)
+            return;
           }
           wolf.back -= 0.5;
           if (wolf.back <= 0) this.summon(hero, owner, wolf, i);
@@ -87,18 +91,32 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const pack = this.packs.get(itemId);
     this.packs.delete(itemId);
     if (pack == null) return;
     TimerUtils.releaseTimer(pack.timer);
     for (const wolf of pack.wolves) {
-      if (wolf.unit != null && wolf.unit.isAlive()) wolf.unit.kill();
+      const { unit } = wolf;
+      if (unit == null) continue;
+      // Killed, or turned ethereal, since the last tick: its 10 s on the
+      // icon, as the tick would have put it, to be kept through the drop
+      const fell = !unit.isAlive() || unit.typeId == this.etherealUnitTypeId;
+      if (fell && !wolf.ethereal) {
+        vehicle.unit.startAbilityCooldown(
+          weaponDummyAbilityIds[weaponIndex],
+          this.cooldown,
+        );
+      }
+      if (!unit.isAlive()) continue;
+      // (a Spirit Wolf killed would turn ethereal and stay behind)
+      unit.removeAbility(this.rebirthAbilityId);
+      unit.kill();
     }
   }
 

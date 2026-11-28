@@ -15,14 +15,14 @@ export class ClusterRockets extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNClusterRockets.blp";
   public readonly cost = 250;
-  public readonly cooldown = 2;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I00N");
   public readonly description = (
     level: number,
   ) => `Sends Cluster Rockets firing off in a random area at a random direction.
 
 Damage: |cffffcc006 x 17.5 (max 210)|r
-Cooldown: |cffffcc002s|r
+Cooldown: |cffffcc005s|r
 Area of effect: |cffffcc00300|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
@@ -39,9 +39,7 @@ Effect: stuns for |cffffcc001s|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(2, true, () => {
+    const fire = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -57,7 +55,12 @@ Effect: stuns for |cffffcc001s|r`;
         x + 400 * Math.cos(radians),
         y + 400 * Math.sin(radians),
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

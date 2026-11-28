@@ -59,7 +59,7 @@ Damage type: |cffffcc00normal|r`;
           wy,
         ).destroy();
         const wolf = Unit.create(owner, this.wolfUnitTypeId, wx, wy);
-        wolf.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 25);
+        wolf.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
         wolves.push(wolf);
       }
       this.itemWolves.set(itemId, wolves);

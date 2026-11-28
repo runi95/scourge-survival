@@ -9,7 +9,8 @@ import { StunUtils } from "../../../Utility/StunUtils";
 const MULT = Math.PI / 180;
 
 interface Ring {
-  // A hammer that has struck is undefined until it is back
+  // A hammer that has struck is undefined until it is back, and the ticks
+  // (0.05 s) until it is
   hammers: (Effect | undefined)[];
   back: number[];
   // Where the first hammer is on the circle, in degrees
@@ -54,7 +55,7 @@ export class StormRing extends WeaponUpgradeRecipe {
         const y = hero.y + 450 * Math.sin(radians);
         let hammer = ring.hammers[i];
         if (hammer == null) {
-          ring.back[i] -= 0.05;
+          ring.back[i]--;
           if (ring.back[i] > 0) continue;
           hammer = Effect.create(
             "Abilities/Spells/Human/StormBolt/StormBoltMissile.mdl",
@@ -72,7 +73,8 @@ export class StormRing extends WeaponUpgradeRecipe {
         if (struck == null) continue;
         hammer.destroy();
         ring.hammers[i] = undefined;
-        ring.back[i] = this.cooldown;
+        // (back on the tick its cooldown ends)
+        ring.back[i] = Math.round(this.cooldown / 0.05);
         hero.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,

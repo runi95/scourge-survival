@@ -25,8 +25,10 @@ export class RocketFactory extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    let ticks = 3;
-    t.start(0.5, true, () => {
+    // Seconds until the next charge (the first tick, at once, counts too: a
+    // charge every 2 s as before)
+    let recharge = 2;
+    const tick = () => {
       const { charges } = item;
       if (charges > 0) {
         let hasTarget = false;
@@ -51,15 +53,16 @@ export class RocketFactory extends WeaponUpgradeRecipe {
         }
       }
 
-      if (ticks <= 0) {
-        ticks = 3;
+      if (recharge <= 0) {
+        recharge += 2;
         if (charges < 30) {
           item.charges = charges + 1;
         }
-      } else {
-        ticks--;
       }
-    });
+      recharge -= this.cooldown;
+    };
+    t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

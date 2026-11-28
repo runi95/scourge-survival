@@ -17,7 +17,7 @@ export class MachineGunner extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly machineGunnerUnitTypeId: number = FourCC("h00A");
   private readonly itemMachineGunnerMap = new Map<number, Unit>();
-  private readonly itemIterations = new Map<number, number>();
+  private readonly itemSeconds = new Map<number, number>();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -29,15 +29,21 @@ export class MachineGunner extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
+    // Seconds since the gunner came, from 0 (at once) up to a cooldown; he is
+    // forgotten 12 s in, before his 14 s are over
+    this.itemSeconds.set(itemId, 0);
+    const tick = () => {
+      const seconds = this.itemSeconds.get(itemId);
+      if (seconds == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations === 0) {
+      this.itemSeconds.set(
+        itemId,
+        seconds + 1 >= this.cooldown ? 0 : seconds + 1,
+      );
+      if (seconds === 0) {
         const { x, y } = vehicle.unit;
         const randomAngle = RandomNumberGenerator.random(0, 359);
         const radian = randomAngle * MULT;
@@ -58,14 +64,10 @@ export class MachineGunner extends WeaponUpgradeRecipe {
         );
       }
 
-      this.itemIterations.set(itemId, iterations + 1);
-      if (iterations === 6) {
-        this.itemMachineGunnerMap.delete(itemId);
-        return;
-      } else if (iterations >= 7) {
-        this.itemIterations.set(itemId, 0);
-      }
-    });
+      if (seconds === 12) this.itemMachineGunnerMap.delete(itemId);
+    };
+    t.start(1, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -78,9 +80,10 @@ export class MachineGunner extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
-    this.itemIterations.delete(itemId);
+    this.itemSeconds.delete(itemId);
 
     const machineGunner = this.itemMachineGunnerMap.get(itemId);
+    this.itemMachineGunnerMap.delete(itemId);
     if (machineGunner == null) return;
 
     machineGunner.kill();

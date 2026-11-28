@@ -9,7 +9,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 const MULT = Math.PI / 180;
 
 export class ImpalingCross extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 4.5;
   public readonly itemTypeId = FourCC("I04Q");
   public readonly merchantItemTypeId = FourCC("I04R");
   public readonly recipe: number[] = [FourCC("I001"), FourCC("I001")];
@@ -28,7 +28,7 @@ export class ImpalingCross extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    t.start(this.cooldown, true, () => {
+    const impale = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -47,7 +47,9 @@ export class ImpalingCross extends WeaponUpgradeRecipe {
           y + 200 * Math.sin(radians),
         );
       }
-    });
+    };
+    t.start(this.cooldown, true, impale);
+    impale();
   }
 
   public onDrop(

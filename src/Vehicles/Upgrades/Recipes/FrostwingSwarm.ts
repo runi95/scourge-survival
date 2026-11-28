@@ -28,7 +28,7 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const swarm = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(700, vehicle.unit.point);
       grp.for((u) => {
@@ -51,7 +51,9 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
       const target =
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       this.fly(owner, vehicle.unit, target.x, target.y);
-    });
+    };
+    t.start(this.cooldown, true, swarm);
+    swarm();
   }
 
   public onDrop(

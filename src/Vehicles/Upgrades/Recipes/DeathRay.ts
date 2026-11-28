@@ -29,9 +29,7 @@ export class DeathRay extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const ray = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -42,7 +40,12 @@ export class DeathRay extends WeaponUpgradeRecipe {
 
       const { x, y } = vehicle.unit;
       this.sweep(owner, vehicle.unit, Math.atan2(target.y - y, target.x - x));
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, ray);
+    ray();
   }
 
   public onDrop(

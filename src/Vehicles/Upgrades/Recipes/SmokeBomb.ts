@@ -45,15 +45,17 @@ export class SmokeBomb extends WeaponUpgradeRecipe {
     this.itemClouds.set(itemId, clouds);
     SmokeBombDamageEvent.CLOUDS[owner.id] = clouds;
 
-    const drop = TimerUtils.newTimer();
-    drop.start(this.cooldown, true, () => {
+    const bomb = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
       clouds.push(this.drop(owner, hero.x, hero.y));
-    });
+    };
+    const drop = TimerUtils.newTimer();
+    drop.start(this.cooldown, true, bomb);
+    bomb();
 
     const watch = TimerUtils.newTimer();
     watch.start(0.5, true, () => {

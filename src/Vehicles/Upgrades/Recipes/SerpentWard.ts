@@ -25,9 +25,7 @@ export class SerpentWard extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const ward = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -44,7 +42,12 @@ export class SerpentWard extends WeaponUpgradeRecipe {
         x + distance * Math.cos(radians),
         y + distance * Math.sin(radians),
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, ward);
+    ward();
   }
 
   public onDrop(

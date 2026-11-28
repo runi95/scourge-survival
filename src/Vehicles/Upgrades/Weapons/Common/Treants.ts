@@ -15,7 +15,7 @@ export class Treants extends WeaponUpgrade {
   public readonly race = Race.NIGHT_ELF;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNEnt.blp";
   public readonly cost = 150;
-  public readonly cooldown = 20;
+  public readonly cooldown = 22;
   public readonly itemTypeId = FourCC("I05N");
   public readonly description = (
     level: number,

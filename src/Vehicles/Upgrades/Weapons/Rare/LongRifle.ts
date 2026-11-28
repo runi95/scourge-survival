@@ -40,22 +40,22 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
-
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    this.itemIterations.set(itemId, 0);
-    t.start(1, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
+    // Seconds since the rifleman came: he goes at 3, the next one's spot is
+    // picked a second before he comes, a cooldown after the last (so that the
+    // first two ticks, at once, pick a spot and put the rifleman there)
+    this.itemIterations.set(itemId, this.cooldown - 2);
+    const tick = () => {
+      const last = this.itemIterations.get(itemId);
+      if (last == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations >= 5) {
+      const iterations = last + 1;
+      this.itemIterations.set(itemId, iterations);
+      if (iterations >= this.cooldown) {
         const destination = this.itemToDestinationMap.get(itemId);
         if (destination == null) {
           this.itemIterations.set(itemId, 0);
@@ -74,7 +74,20 @@ Damage type: |cffffcc00piercing|r`;
         this.itemIterations.set(itemId, 0);
         this.itemToDestinationMap.delete(itemId);
       } else {
-        if (iterations === 4) {
+        if (iterations === 3) {
+          const rifleman = this.itemRiflemanMap.get(itemId);
+          if (rifleman != null) {
+            const { x, y } = rifleman;
+            Effect.create(
+              "Abilities/Spells/NightElf/Blink/BlinkCaster.mdl",
+              x,
+              y,
+            ).destroy();
+            rifleman.destroy();
+            this.itemRiflemanMap.delete(itemId);
+          }
+        }
+        if (iterations === this.cooldown - 1) {
           const { x, y } = vehicle.unit;
 
           const randomAngle = RandomNumberGenerator.random(0, 359);
@@ -88,23 +101,13 @@ Damage type: |cffffcc00piercing|r`;
             dx,
             dy,
           ).destroy();
-        } else if (iterations === 2) {
-          const rifleman = this.itemRiflemanMap.get(itemId);
-          if (rifleman != null) {
-            const { x, y } = rifleman;
-            Effect.create(
-              "Abilities/Spells/NightElf/Blink/BlinkCaster.mdl",
-              x,
-              y,
-            ).destroy();
-            rifleman.destroy();
-            this.itemRiflemanMap.delete(itemId);
-          }
         }
-
-        this.itemIterations.set(itemId, iterations + 1);
       }
-    });
+    };
+
+    t.start(1, true, tick);
+    tick();
+    tick();
   }
 
   public onDrop(
@@ -121,6 +124,7 @@ Damage type: |cffffcc00piercing|r`;
     this.itemToDestinationMap.delete(itemId);
 
     const rifleman = this.itemRiflemanMap.get(itemId);
+    this.itemRiflemanMap.delete(itemId);
     if (rifleman == null) return;
 
     rifleman.destroy();

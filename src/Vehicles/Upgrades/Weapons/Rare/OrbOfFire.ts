@@ -13,7 +13,7 @@ export class OrbOfFire extends WeaponUpgrade {
   public readonly race = Race.HUMAN;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNOrbOfFire.blp";
   public readonly cost = 400;
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I00V");
   public readonly description = (
     level: number,
@@ -36,9 +36,7 @@ Damage type: |cffffcc00magic|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -46,7 +44,12 @@ Damage type: |cffffcc00magic|r`;
       );
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

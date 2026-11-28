@@ -30,7 +30,7 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const strike = () => {
       const hero = vehicle.unit;
       const fresh: Unit[] = [];
       const struck: Unit[] = [];
@@ -65,7 +65,9 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
         dummy.addAbility(this.strikeAbilityId);
         dummy.issueTargetOrder("shadowstrike", target);
       }
-    });
+    };
+    t.start(this.cooldown, true, strike);
+    strike();
   }
 
   public onDrop(

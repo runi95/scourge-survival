@@ -28,24 +28,17 @@ export class StormElemental extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 5);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        5 - existingIterations,
-      );
-    }
+    // 1 s ticks: one every cooldown of them (the first comes at once)
+    this.itemIterations.set(itemId, this.cooldown - 1);
 
-    t.start(1, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations < 4) {
+      if (iterations < this.cooldown - 1) {
         this.itemIterations.set(itemId, iterations + 1);
         return;
       }
@@ -68,7 +61,9 @@ export class StormElemental extends WeaponUpgradeRecipe {
       stormElemental.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
       stormElemental.setAnimation("birth");
       stormElemental.queueAnimation("stand");
-    });
+    };
+    t.start(1, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -81,5 +76,6 @@ export class StormElemental extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    this.itemIterations.delete(itemId);
   }
 }

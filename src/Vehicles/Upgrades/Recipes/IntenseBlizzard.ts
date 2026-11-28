@@ -1,12 +1,19 @@
 import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { SpellWaves } from "../../../Utility/SpellWaves";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
+// Blizzard + Blizzard: every 8 s a dummy at the hero casts Blizzard (A01I) on
+// a random enemy unit within 800: 3 waves, 1 s apart, each landing 0.9 s
+// after it starts for 350 to every enemy unit within 200 (SpellWaves, so
+// overlapping Blizzards add up; the ability deals nothing and only shows the
+// waves)
 export class IntenseBlizzard extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I012");
@@ -26,7 +33,7 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const blizzard = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(800, vehicle.unit.point);
       grp.for((u) => {
@@ -52,8 +59,17 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
       dummy.addAbility(this.abilityId);
-      dummy.issueOrderAt("blizzard", target.x, target.y);
-    });
+      SpellWaves.cast(dummy, OrderId.Blizzard, target.x, target.y, {
+        count: 3,
+        every: 1,
+        damage: 350,
+        radius: 200,
+        air: true,
+        ground: true,
+      });
+    };
+    t.start(this.cooldown, true, blizzard);
+    blizzard();
   }
 
   public onDrop(

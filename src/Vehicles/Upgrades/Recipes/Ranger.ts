@@ -42,7 +42,7 @@ export class Ranger extends WeaponUpgradeRecipe {
     t.start(1, true, () => {
       const ranger = this.rangers.get(itemId);
       const hero = vehicle.unit;
-      if (ranger.isAlive()) {
+      if (ranger != null && ranger.isAlive()) {
         const dx = hero.x - ranger.x;
         const dy = hero.y - ranger.y;
         if (dx * dx + dy * dy > 400 * 400) {
@@ -53,12 +53,15 @@ export class Ranger extends WeaponUpgradeRecipe {
 
       fallen++;
       if (fallen === 1) {
+        // (seen to have fallen: nothing left for onDrop to do with it)
+        this.rangers.delete(itemId);
         hero.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
       }
-      if (fallen < this.cooldown) return;
+      // (fallen is 1 at the tick that saw it fall: a cooldown after that)
+      if (fallen <= this.cooldown) return;
       fallen = 0;
       summon();
     });
@@ -66,11 +69,11 @@ export class Ranger extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
     _item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
@@ -78,6 +81,16 @@ export class Ranger extends WeaponUpgradeRecipe {
 
     const ranger = this.rangers.get(itemId);
     this.rangers.delete(itemId);
-    if (ranger != null && ranger.isAlive()) ranger.kill();
+    if (ranger == null) return;
+    if (ranger.isAlive()) {
+      ranger.kill();
+    } else {
+      // Fallen since the last tick: its 10 s on the icon, as the tick would
+      // have put it, to be kept through the drop
+      vehicle.unit.startAbilityCooldown(
+        weaponDummyAbilityIds[weaponIndex],
+        this.cooldown,
+      );
+    }
   }
 }

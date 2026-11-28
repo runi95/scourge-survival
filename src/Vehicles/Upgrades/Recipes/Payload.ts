@@ -28,7 +28,7 @@ export class Payload extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const launch = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -95,7 +95,9 @@ export class Payload extends WeaponUpgradeRecipe {
         mark.destroy();
         this.impact(hero, owner, x, y);
       });
-    });
+    };
+    t.start(this.cooldown, true, launch);
+    launch();
   }
 
   public onDrop(

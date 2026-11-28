@@ -14,7 +14,7 @@ export class Ensnare extends WeaponUpgrade {
   public readonly race = Race.ORC;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNEnsnare.blp";
   public readonly cost = 200;
-  public readonly cooldown = 3;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I05G");
   public readonly description = (
     level: number,
@@ -38,9 +38,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const ensnare = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -67,16 +65,32 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("ensnare", target);
-      dummy.damageTarget(
-        target.handle,
-        120,
-        false,
-        false,
-        ATTACK_TYPE_NORMAL,
-        DAMAGE_TYPE_MAGIC,
-        WEAPON_TYPE_WHOKNOWS,
-      );
-    });
+
+      // The net flies at 1500 a second (Ensnare's missile speed), so the
+      // damage waits until about when it lands
+      const flight =
+        Math.sqrt((target.x - x) ** 2 + (target.y - y) ** 2) / 1500;
+      const hit = TimerUtils.newTimer();
+      hit.start(flight, false, () => {
+        TimerUtils.releaseTimer(hit);
+        if (!target.isAlive()) return;
+
+        dummy.damageTarget(
+          target.handle,
+          400,
+          false,
+          false,
+          ATTACK_TYPE_NORMAL,
+          DAMAGE_TYPE_MAGIC,
+          WEAPON_TYPE_WHOKNOWS,
+        );
+      });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, ensnare);
+    ensnare();
   }
 
   public onDrop(

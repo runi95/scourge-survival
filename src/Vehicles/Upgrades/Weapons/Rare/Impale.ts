@@ -39,10 +39,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
-    t.start(this.cooldown, true, () => {
+    const impale = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -59,7 +56,12 @@ Damage type: |cffffcc00spell|r`;
         x + 200 * Math.cos(radian),
         y + 200 * Math.sin(radian),
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, impale);
+    impale();
   }
 
   public onDrop(

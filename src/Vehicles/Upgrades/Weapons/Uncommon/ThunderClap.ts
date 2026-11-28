@@ -15,7 +15,7 @@ export class ThunderClap extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNThunderclap.blp";
   public readonly cost = 200;
-  public readonly cooldown = 3;
+  public readonly cooldown = 7;
   public readonly itemTypeId = FourCC("I05C");
   public readonly description = (
     level: number,
@@ -39,9 +39,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const clap = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -70,7 +68,12 @@ Damage type: |cffffcc00spell|r`;
         x,
         y,
       ).destroy();
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, clap);
+    clap();
   }
 
   public onDrop(

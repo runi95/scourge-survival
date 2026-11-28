@@ -35,7 +35,7 @@ export class HeatSeekers extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const fireballs = TimerUtils.newTimer();
-    fireballs.start(this.cooldown, true, () => {
+    const fireball = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -43,7 +43,9 @@ export class HeatSeekers extends WeaponUpgradeRecipe {
       );
       const dummy = Unit.create(owner, this.fireballUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    });
+    };
+    fireballs.start(this.cooldown, true, fireball);
+    fireball();
 
     const rockets = TimerUtils.newTimer();
     rockets.start(0.5, true, () => {

@@ -26,9 +26,7 @@ export class BlackArrow extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const shoot = () => {
       let target: Unit | undefined;
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -53,7 +51,12 @@ export class BlackArrow extends WeaponUpgradeRecipe {
       const arrow = Unit.create(owner, this.arrowUnitTypeId, x, y);
       arrow.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       arrow.issueTargetOrder("attack", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, shoot);
+    shoot();
   }
 
   public onDrop(

@@ -10,7 +10,7 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 export class FocusedShockwave extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I014");
   public readonly merchantItemTypeId = FourCC("I013");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I002")];
@@ -28,7 +28,7 @@ export class FocusedShockwave extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(3, true, () => {
+    const shockwave = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -66,7 +66,9 @@ export class FocusedShockwave extends WeaponUpgradeRecipe {
           y + 400 * Math.sin(radian),
         );
       }
-    });
+    };
+    t.start(this.cooldown, true, shockwave);
+    shockwave();
   }
 
   public onDrop(

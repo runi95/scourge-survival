@@ -12,7 +12,7 @@ export class GoblinLandMine extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNGoblinLandMine.blp";
   public readonly cost = 200;
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I003");
   public readonly description = (
     level: number,
@@ -34,9 +34,7 @@ Mine activation delay: |cffffcc004s|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(3, true, () => {
+    const place = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -44,7 +42,12 @@ Mine activation delay: |cffffcc004s|r`;
       );
       const dummy = Unit.create(owner, this.landMineUnitTypeId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, place);
+    place();
   }
 
   public onDrop(

@@ -48,9 +48,7 @@ export class ShockMines extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const lay = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -64,7 +62,12 @@ export class ShockMines extends WeaponUpgradeRecipe {
         vehicle.unit.facing,
       );
       mine.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 120);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, lay);
+    lay();
   }
 
   public onDrop(

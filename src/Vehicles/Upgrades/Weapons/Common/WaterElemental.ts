@@ -16,7 +16,7 @@ export class WaterElemental extends WeaponUpgrade {
   public readonly race = Race.HUMAN;
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNSummonWaterElemental.blp";
-  public readonly cooldown = 15;
+  public readonly cooldown = 16;
   public readonly itemTypeId = FourCC("I00M");
   public readonly cost = 250;
   public readonly description = (
@@ -24,7 +24,8 @@ export class WaterElemental extends WeaponUpgrade {
   ) => `Spawns a static Water Elemental that attacks nearby enemy units within range.
 
 Damage: |cffffcc028 - 35|r
-Cooldown: |cffffcc000.5s|r
+Cooldown (attack): |cffffcc000.5s|r
+Cooldown (summon): |cffffcc0016s|r
 Range: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
@@ -45,7 +46,7 @@ Damage type: |cffffcc00piercing|r`;
     this.timers.set(itemId, t);
 
     this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
@@ -62,7 +63,7 @@ Damage type: |cffffcc00piercing|r`;
           x + 300 * Math.cos(radian),
           y + 300 * Math.sin(radian),
         );
-        waterElemental.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 14);
+        waterElemental.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 12);
         waterElemental.setAnimation("birth");
         waterElemental.queueAnimation("stand");
         this.itemWaterElementalMap.set(itemId, waterElemental);
@@ -77,10 +78,14 @@ Damage type: |cffffcc00piercing|r`;
       if (iterations === 6) {
         this.itemWaterElementalMap.delete(itemId);
         return;
-      } else if (iterations >= 7) {
+      } else if (iterations >= this.cooldown / 2 - 1) {
+        // (2 s ticks: the next one, a cooldown after the last, summons)
         this.itemIterations.set(itemId, 0);
       }
-    });
+    };
+
+    t.start(2, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -96,6 +101,7 @@ Damage type: |cffffcc00piercing|r`;
     this.itemIterations.delete(itemId);
 
     const waterElemental = this.itemWaterElementalMap.get(itemId);
+    this.itemWaterElementalMap.delete(itemId);
     if (waterElemental == null) return;
 
     waterElemental.kill();

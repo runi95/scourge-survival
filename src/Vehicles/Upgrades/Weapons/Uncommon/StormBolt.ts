@@ -15,13 +15,13 @@ export class StormBolt extends WeaponUpgrade {
   public readonly race = Race.HUMAN;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNStormBolt.blp";
   public readonly cost = 250;
-  public readonly cooldown = 3;
+  public readonly cooldown = 3.25;
   public readonly itemTypeId = FourCC("I05D");
   public readonly description = (
     level: number,
   ) => `Throws a magical hammer at a random enemy unit within range, damaging and stunning it.
 
-Damage: |cffffcc00100|r
+Damage: |cffffcc00200|r
 Cooldown: |cffffcc003s|r
 Range: |cffffcc00600|r
 Stun duration: |cffffcc001s|r
@@ -39,9 +39,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const bolt = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -68,7 +66,12 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("thunderbolt", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, bolt);
+    bolt();
   }
 
   public onDrop(

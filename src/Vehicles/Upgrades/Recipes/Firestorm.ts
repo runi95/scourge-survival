@@ -5,9 +5,14 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 const MULT = Math.PI / 180;
 
+// Every 10 s a burning tornado (n01J) for 10 s. Every second of it, 60 to
+// enemy units within 125 of it and 20 out to 650, and its fire 12 within 300
+// (AreaBurns, so overlapping Firestorms add up; its damage aura, A076, deals
+// nothing and its Permanent Immolation, A03U, only shows the fire)
 export class Firestorm extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0CW");
@@ -38,6 +43,27 @@ export class Firestorm extends WeaponUpgradeRecipe {
         const sy = hy + 50 * Math.sin(radians);
         const summoned = Unit.create(owner, this.unitTypeId, sx, sy);
         summoned.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
+        AreaBurn.start({
+          source: summoned,
+          around: summoned,
+          rings: [
+            { radius: 125, damage: 60 },
+            { radius: 650, damage: 20 },
+          ],
+          every: 1,
+          ticks: 10,
+          air: true,
+          ground: true,
+        });
+        AreaBurn.start({
+          source: summoned,
+          around: summoned,
+          rings: [{ radius: 300, damage: 12 }],
+          every: 1,
+          ticks: 10,
+          air: true,
+          ground: true,
+        });
         summoned.issueOrderAt(
           "move",
           sx + RandomNumberGenerator.random(-500, 500),

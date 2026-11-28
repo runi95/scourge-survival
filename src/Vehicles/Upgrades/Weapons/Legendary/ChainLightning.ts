@@ -15,7 +15,7 @@ export class ChainLightning extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNChainLightning.blp";
   public readonly cost = 500;
-  public readonly cooldown = 2;
+  public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I00Q");
   public readonly description = (
     level: number,
@@ -40,11 +40,9 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const playerId = owner.id;
 
-    t.start(2, true, () => {
+    const strike = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -68,7 +66,12 @@ Damage type: |cffffcc00spell|r`;
         dummy.issueTargetOrder("chainlightning", u);
       });
       grp.destroy();
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, strike);
+    strike();
   }
 
   public onDrop(

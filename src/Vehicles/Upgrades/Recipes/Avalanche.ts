@@ -28,9 +28,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const avalanche = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -53,7 +51,12 @@ export class Avalanche extends WeaponUpgradeRecipe {
         angle + Math.PI,
         distance + 300,
       );
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, avalanche);
+    avalanche();
   }
 
   public onDrop(

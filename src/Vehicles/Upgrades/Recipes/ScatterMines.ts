@@ -7,7 +7,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
 export class ScatterMines extends WeaponUpgradeRecipe {
-  public readonly cooldown = 7;
+  public readonly cooldown = 14;
   public readonly itemTypeId = FourCC("I01W");
   public readonly merchantItemTypeId = FourCC("I01X");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I003")];
@@ -24,7 +24,7 @@ export class ScatterMines extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const scatter = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -62,7 +62,9 @@ export class ScatterMines extends WeaponUpgradeRecipe {
         );
         mine.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 60);
       }
-    });
+    };
+    t.start(this.cooldown, true, scatter);
+    scatter();
   }
 
   public onDrop(

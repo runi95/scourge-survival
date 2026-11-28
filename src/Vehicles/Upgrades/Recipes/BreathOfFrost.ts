@@ -24,9 +24,7 @@ export class BreathOfFrost extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const breathe = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -41,7 +39,12 @@ export class BreathOfFrost extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 6);
       dummy.addAbility(this.breathAbilityId);
       dummy.issueOrderAt("breathoffrost", tx, ty);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, breathe);
+    breathe();
   }
 
   public onDrop(

@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class NetVolley extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I09Q");
   public readonly merchantItemTypeId = FourCC("I09R");
   public readonly recipe: number[] = [FourCC("I05G"), FourCC("I05G")];
@@ -56,21 +56,33 @@ export class NetVolley extends WeaponUpgradeRecipe {
           dummy.addAbility(this.abilityId);
           dummy.issueTargetOrder("ensnare", target);
         }
-        vehicle.unit.damageTarget(
-          target.handle,
-          40,
-          false,
-          false,
-          ATTACK_TYPE_NORMAL,
-          DAMAGE_TYPE_MAGIC,
-          WEAPON_TYPE_WHOKNOWS,
-        );
+
+        // The net flies at 1500 a second (Ensnare's missile speed), so the
+        // damage waits until about when it lands
+        const flight =
+          Math.sqrt((target.x - hx) ** 2 + (target.y - hy) ** 2) / 1500;
+        const hit = TimerUtils.newTimer();
+        hit.start(flight, false, () => {
+          TimerUtils.releaseTimer(hit);
+          if (!target.isAlive()) return;
+
+          vehicle.unit.damageTarget(
+            target.handle,
+            400,
+            false,
+            false,
+            ATTACK_TYPE_NORMAL,
+            DAMAGE_TYPE_MAGIC,
+            WEAPON_TYPE_WHOKNOWS,
+          );
+        });
       }
     };
 
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

@@ -23,7 +23,7 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       const target = this.randomEnemy(owner, hero.x, hero.y);
       if (target == null) return;
@@ -32,7 +32,9 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
         this.cooldown,
       );
       this.fly(hero, owner, hero.x, hero.y, target);
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

@@ -21,9 +21,7 @@ export class DualCannons extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, () => {
+    const fire = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -34,7 +32,12 @@ export class DualCannons extends WeaponUpgradeRecipe {
 
       const dummy2 = Unit.create(owner, this.dummyUnitId, x, y);
       dummy2.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

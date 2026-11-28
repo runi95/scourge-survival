@@ -29,7 +29,7 @@ export class ShockwaveStorm extends WeaponUpgradeRecipe {
     this.timers.set(itemId, t);
 
     this.itemIterations.set(itemId, 0);
-    t.start(0.25, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
@@ -61,7 +61,9 @@ export class ShockwaveStorm extends WeaponUpgradeRecipe {
           y + 400 * Math.sin(radians[i]),
         );
       }
-    });
+    };
+    t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

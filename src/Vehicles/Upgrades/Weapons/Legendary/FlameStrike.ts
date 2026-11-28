@@ -1,4 +1,5 @@
 import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
@@ -8,21 +9,17 @@ import { Globals } from "../../../../Utility/Globals";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { SpellFlames } from "../../../../Utility/SpellFlames";
 
 const MULT = Math.PI / 180;
 
-// On purchase and every 10 seconds a dummy at the hero casts Flame Strike
-// (A02V) on the enemy ground unit within 700 with the most enemy ground
-// units within 200 of it, or a random spot within 700 when there is none:
-// 55 every 0.33 s for 2.67 s (at most 200 a pulse, shared by everything in
-// it), then 30 a second till 4 s, to enemy ground units within 200
 export class FlameStrike extends WeaponUpgrade {
   public readonly name = "Flame Strike";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
   public readonly race = Race.HUMAN;
   public readonly icon = "ReplaceableTextures/CommandButtons/BTNWallOfFire.blp";
   public readonly cost = 500;
-  public readonly cooldown = 10;
+  public readonly cooldown = 14;
   public readonly itemTypeId = FourCC("I035");
   public readonly description = (
     _level: number,
@@ -71,7 +68,18 @@ Damage type: |cffffcc00spell|r`;
       const dummy = Unit.create(owner, this.dummyUnitTypeId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
       dummy.addAbility(this.flameStrikeAbilityId);
-      dummy.issueOrderAt("flamestrike", targetX, targetY);
+      SpellFlames.cast(dummy, OrderId.Flamestrike, targetX, targetY, {
+        damage: 45,
+        every: 0.33,
+        fullTime: 2.67,
+        halfDamage: 20,
+        halfEvery: 1,
+        duration: 4,
+        radius: 200,
+        cap: 200,
+        air: false,
+        ground: true,
+      });
     };
 
     const t: Timer = TimerUtils.newTimer();

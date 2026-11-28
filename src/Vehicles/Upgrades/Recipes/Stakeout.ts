@@ -44,7 +44,9 @@ export class Stakeout extends WeaponUpgradeRecipe {
 
     let lastX = vehicle.unit.x;
     let lastY = vehicle.unit.y;
-    let still = 0;
+    // The first stake on the first look, 0.25 s after pickup, if the hero has
+    // not moved by then (a look at once could not tell)
+    let still = this.cooldown - 0.25;
     watch.timer.start(0.25, true, () => {
       const hero = vehicle.unit;
       const moved = (hero.x - lastX) ** 2 + (hero.y - lastY) ** 2 > 10 * 10;
@@ -61,6 +63,7 @@ export class Stakeout extends WeaponUpgradeRecipe {
       }
       still += 0.25;
       const second = still % 1 === 0;
+      const stake = still % this.cooldown === 0;
       for (const staked of watch.staked) {
         if (second) this.hurt(hero, staked.unit, 30);
         staked.renew -= 0.25;
@@ -68,7 +71,7 @@ export class Stakeout extends WeaponUpgradeRecipe {
         staked.renew = 2.5;
         this.net(owner, staked.unit);
       }
-      if (!second || watch.staked.length >= 6) return;
+      if (!stake || watch.staked.length >= 6) return;
       const prey = this.nearest(hero, owner, watch);
       if (prey == null) return;
 

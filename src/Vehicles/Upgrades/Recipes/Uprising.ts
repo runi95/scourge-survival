@@ -60,7 +60,7 @@ export class Uprising extends WeaponUpgradeRecipe {
     };
     this.graves.set(itemId, grave);
 
-    grave.timer.start(this.cooldown, true, () => {
+    const rise = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -91,7 +91,9 @@ export class Uprising extends WeaponUpgradeRecipe {
         skeleton.queueAnimation("stand");
         grave.skeletons.push(skeleton);
       }
-    });
+    };
+    grave.timer.start(this.cooldown, true, rise);
+    rise();
   }
 
   public onDrop(

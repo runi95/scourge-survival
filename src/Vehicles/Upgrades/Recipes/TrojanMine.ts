@@ -38,9 +38,7 @@ export class TrojanMine extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(3, true, () => {
+    const lay = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -48,7 +46,12 @@ export class TrojanMine extends WeaponUpgradeRecipe {
       );
       const dummy = Unit.create(owner, this.trojanMineUnitTypeId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, lay);
+    lay();
   }
 
   public onDrop(

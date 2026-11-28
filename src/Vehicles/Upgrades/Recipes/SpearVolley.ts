@@ -60,6 +60,7 @@ export class SpearVolley extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
     t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

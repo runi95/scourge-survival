@@ -44,12 +44,11 @@ export class Caltrops extends WeaponUpgradeRecipe {
     const fields: Field[] = [];
     this.fields.set(itemId, fields);
     const walkers = new Map<number, Walker>();
-    let elapsed = 0;
+    // (the first fan at once)
+    let elapsed = this.cooldown;
     let clock = 0;
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, () => {
+    const tick = () => {
       elapsed += 0.25;
       clock += 0.25;
       for (let i = fields.length - 1; i >= 0; i--) {
@@ -68,7 +67,12 @@ export class Caltrops extends WeaponUpgradeRecipe {
       }
 
       this.cut(vehicle.unit, owner, fields, walkers, clock);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(0.25, true, tick);
+    tick();
   }
 
   public onDrop(

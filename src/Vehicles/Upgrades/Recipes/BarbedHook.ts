@@ -24,9 +24,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const hook = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -51,7 +49,12 @@ export class BarbedHook extends WeaponUpgradeRecipe {
       if (farthest == null) return;
 
       this.throwSpear(hero, owner, farthest);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, hook);
+    hook();
   }
 
   public onDrop(
@@ -111,7 +114,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
     spear: Effect,
     chain: lightning,
   ): void {
-    this.cut(owner, hooked, 150);
+    this.cut(owner, hooked, 250);
     const distance = Math.sqrt(
       (hooked.x - hero.x) ** 2 + (hooked.y - hero.y) ** 2,
     );
@@ -154,7 +157,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
         if (cut.has(u.id)) return;
 
         cut.add(u.id);
-        this.cut(owner, u, 90);
+        this.cut(owner, u, 120);
       });
       grp.destroy();
     });

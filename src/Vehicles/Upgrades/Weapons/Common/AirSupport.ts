@@ -21,7 +21,8 @@ export class AirSupport extends WeaponUpgrade {
   ) => `Spawns 3 Flying Machines that follows your hero around to attack nearby enemy units.
 
 Damage: |cffffcc003 x 25|r
-Cooldown: |cffffcc002s|r
+Cooldown (attack): |cffffcc002s|r
+Cooldown (summon): |cffffcc0060s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r`;
 
@@ -40,8 +41,9 @@ Damage type: |cffffcc00siege|r`;
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
+    // (the first ones come at once)
     this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
@@ -80,7 +82,8 @@ Damage type: |cffffcc00siege|r`;
         }
 
         return;
-      } else if (iterations >= 29) {
+      } else if (iterations >= this.cooldown / 2 - 1) {
+        // (2 s ticks: the next one, a cooldown after the last, summons)
         this.itemIterations.set(itemId, 0);
       } else if (iterations > 23) {
         return;
@@ -107,7 +110,9 @@ Damage type: |cffffcc00siege|r`;
           );
         }
       }
-    });
+    };
+    t.start(2, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -123,6 +128,7 @@ Damage type: |cffffcc00siege|r`;
     this.itemIterations.delete(itemId);
 
     const flyingMachines = this.playerFlyingMachines.get(itemId);
+    this.playerFlyingMachines.delete(itemId);
     if (flyingMachines == null) return;
 
     for (const flyingMachine of flyingMachines) {

@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { WeaponUpgrade, WeaponUpgradeI } from "./WeaponUpgrade";
 import { vehicleUpgrades } from "./VehicleUpgrades";
 import { GameMap } from "../Game/GameMap";
@@ -6,6 +6,8 @@ import { LinkedList } from "../Utility/LinkedList";
 import { weaponDummyAbilityIds } from "../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "./WeaponUpgradeRecipe";
 import { weaponRecipes } from "./WeaponUpgradeRecipes";
+import { TimerUtils } from "../Utility/TimerUtils";
+import { DroppedCooldowns } from "../Utility/DroppedCooldowns";
 
 interface PendingWeapon {
   upgrade: WeaponUpgradeI;
@@ -24,9 +26,19 @@ export class WeaponUpgradeSystem {
     WeaponUpgradeRecipe
   >();
   private readonly pendingWeapons = new Map<number, PendingWeapon[]>();
+  // Weapons picked up again with some of their cooldown left: by item, the
+  // timer that starts them once it is over
+  private readonly coolingWeapons = new Map<number, Timer>();
+  private readonly droppedCooldowns = new DroppedCooldowns();
+  // Weapon items sold to a shop: its pawn event comes before the drop event
+  private readonly soldItems = new Set<number>();
+  // Weapon items whose death is registered, so their kept cooldown goes too
+  private readonly watchedItems = new Set<number>();
   private dropItemTrig: Trigger;
   private acquireItemTrig: Trigger;
   private itemSoldTrig: Trigger;
+  private itemPawnTrig: Trigger;
+  private itemDeathTrig: Trigger;
 
   constructor() {
     for (let i = 0; i < 9; i++) {
@@ -89,6 +101,8 @@ export class WeaponUpgradeSystem {
 
       const itemId = item.id;
       this.itemIdToIndex.set(itemId, weaponCooldownIndex.value);
+      // (what was left of its cooldown when it was dropped)
+      const left = this.droppedCooldowns.take(item);
       if (vehicle.isArriving) {
         const pending = this.pendingWeapons.get(ownerId) ?? [];
         pending.push({
@@ -98,6 +112,23 @@ export class WeaponUpgradeSystem {
           weaponIndex: weaponCooldownIndex.value,
         });
         this.pendingWeapons.set(ownerId, pending);
+      } else if (left > 0) {
+        // Dropped with some of its cooldown left: shown again, and the
+        // weapon starts, firing, once it is over
+        vehicle.unit.startAbilityCooldown(weaponDummyAbilityId, left);
+        const t = TimerUtils.newTimer();
+        this.coolingWeapons.set(itemId, t);
+        t.start(left, false, () => {
+          this.coolingWeapons.delete(itemId);
+          TimerUtils.releaseTimer(t);
+          upgrade.onAcquire(
+            vehicle,
+            owner,
+            item,
+            itemId,
+            weaponCooldownIndex.value,
+          );
+        });
       } else {
         upgrade.onAcquire(
           vehicle,
@@ -179,11 +210,31 @@ export class WeaponUpgradeSystem {
       this.itemIdToIndex.delete(itemId);
       const pending = this.pendingWeapons.get(ownerId);
       const pendingIndex = pending?.findIndex((p) => p.itemId === itemId) ?? -1;
+      const cooling = this.coolingWeapons.get(itemId);
       if (pendingIndex >= 0) {
         pending.splice(pendingIndex, 1);
+      } else if (cooling != null) {
+        // Dropped again before it started: what was left of the wait is kept
+        this.coolingWeapons.delete(itemId);
+        this.keep(item, cooling.remaining);
+        TimerUtils.releaseTimer(cooling);
       } else {
         upgrade.onDrop(vehicle, owner, item, itemId, weaponCooldownIndex);
+        // What is left on its icon once onDrop is done (which may start it
+        // for a summon that fell since the weapon last looked; the item is
+        // still in the inventory at the drop event)
+        this.keep(
+          item,
+          trig.getAbilityCooldownRemaining(
+            weaponDummyAbilityIds[weaponCooldownIndex],
+          ),
+        );
       }
+      // The slot's cooldown ability stays with the slot: left on the item, a
+      // later pickup into another slot would give it two, its icon showing
+      // the first (the other weapon's slot) and two of the hero's abilities
+      // sharing an id
+      item.removeAbility(weaponDummyAbilityIds[weaponCooldownIndex]);
 
       const weaponRecipes = this.weaponRecipeMap.get(typeId);
       if (weaponRecipes != null) {
@@ -272,12 +323,42 @@ export class WeaponUpgradeSystem {
       if (!hasAllItems) return;
 
       for (const itemToDestroy of itemsToDestroy) {
+        const itemId = itemToDestroy.id;
         itemToDestroy.destroy();
+        // (its drop event kept its cooldown)
+        DroppedCooldowns.forget(itemId);
       }
 
       vehicle.unit.addItemById(weaponUpgrade.itemTypeId);
     });
     this.itemSoldTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SELL_ITEM);
+
+    // A weapon sold to a shop is gone: nothing kept for it
+    this.itemPawnTrig = Trigger.create();
+    this.itemPawnTrig.addAction(() => {
+      const itemId = GetHandleId(GetSoldItem());
+      DroppedCooldowns.forget(itemId);
+      // (still held: its drop event comes next and keeps nothing)
+      if (this.itemIdToIndex.has(itemId)) this.soldItems.add(itemId);
+    });
+    this.itemPawnTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_PAWN_ITEM);
+
+    // So is one that is destroyed lying on the ground
+    this.itemDeathTrig = Trigger.create();
+    this.itemDeathTrig.addAction(() => {
+      DroppedCooldowns.forget(GetHandleId(GetTriggerWidget()));
+    });
+  }
+
+  // A dropped weapon item's cooldown left, kept until it is picked up again
+  private keep(item: Item, left: number) {
+    const itemId = item.id;
+    if (this.soldItems.delete(itemId)) return;
+    this.droppedCooldowns.keep(item, left);
+    if (left > 0 && !this.watchedItems.has(itemId)) {
+      this.watchedItems.add(itemId);
+      this.itemDeathTrig.registerDeathEvent(item);
+    }
   }
 
   // The hero left its intro transport: start the weapons it got on the way

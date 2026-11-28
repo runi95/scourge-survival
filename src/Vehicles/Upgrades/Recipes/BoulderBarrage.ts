@@ -24,9 +24,7 @@ export class BoulderBarrage extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const hurl = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -49,7 +47,12 @@ export class BoulderBarrage extends WeaponUpgradeRecipe {
         dummy.issueTargetOrder(OrderId.Creepthunderbolt, u);
       });
       grp.destroy();
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, hurl);
+    hurl();
   }
 
   public onDrop(

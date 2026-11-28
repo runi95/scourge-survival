@@ -38,7 +38,7 @@ export class IceCrystal extends WeaponUpgradeRecipe {
 
     const place: Timer = TimerUtils.newTimer();
     this.placeTimers.set(itemId, place);
-    place.start(this.cooldown, true, () => {
+    const form = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -53,7 +53,9 @@ export class IceCrystal extends WeaponUpgradeRecipe {
       );
       effect.scale = 0.5;
       crystals.push({ effect, at: Point.create(x, y), age: 0 });
-    });
+    };
+    place.start(this.cooldown, true, form);
+    form();
 
     const grow: Timer = TimerUtils.newTimer();
     this.growTimers.set(itemId, grow);

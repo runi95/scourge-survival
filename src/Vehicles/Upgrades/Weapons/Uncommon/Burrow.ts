@@ -27,7 +27,7 @@ Damage type: |cffffcc00piercing|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitPositions = new Map<number, [number, number]>();
-  private readonly itemSpeedMultipliers = new Map<number, number>();
+  private readonly itemIntervals = new Map<number, number>();
   private readonly itemIterations = new Map<number, number>();
   private readonly dummyUnitId: number = FourCC("u00W");
 
@@ -38,17 +38,18 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    this.unitPositions.set(itemId, [vehicle.unit.x, vehicle.unit.y]);
-    this.itemSpeedMultipliers.set(itemId, 3);
-    this.itemIterations.set(itemId, 0);
+    // 0.25 s ticks between spears: the cooldown's worth while the hero moves,
+    // half that once it has stood still, a quarter after that
+    const moving = this.cooldown / 0.25;
+    this.itemIntervals.set(itemId, moving);
+    // (so that the first tick, at once, throws)
+    this.itemIterations.set(itemId, moving - 1);
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, () => {
-      let itemSpeed = this.itemSpeedMultipliers.get(itemId);
+    const tick = () => {
+      let interval = this.itemIntervals.get(itemId);
       const iterations = this.itemIterations.get(itemId);
 
-      if (iterations < itemSpeed) {
+      if (iterations < interval - 1) {
         this.itemIterations.set(itemId, iterations + 1);
         return;
       }
@@ -56,29 +57,38 @@ Damage type: |cffffcc00piercing|r`;
       this.itemIterations.set(itemId, 0);
 
       const { x, y } = vehicle.unit;
+      // (none at the first throw: it has nothing to compare with and stays at
+      // the slowest rate)
       const pos = this.unitPositions.get(itemId);
-      if (pos[0] === x && pos[1] === y) {
-        if (itemSpeed === 3) {
-          itemSpeed = 1;
-          this.itemSpeedMultipliers.set(itemId, 1);
-        } else if (itemSpeed === 1) {
-          itemSpeed = 0;
-          this.itemSpeedMultipliers.set(itemId, 0);
+      if (pos == null) {
+        this.unitPositions.set(itemId, [x, y]);
+      } else if (pos[0] === x && pos[1] === y) {
+        if (interval === moving) {
+          interval = moving / 2;
+          this.itemIntervals.set(itemId, interval);
+        } else if (interval === moving / 2) {
+          interval = moving / 4;
+          this.itemIntervals.set(itemId, interval);
         }
       } else {
         pos[0] = x;
         pos[1] = y;
-        itemSpeed = 3;
-        this.itemSpeedMultipliers.set(itemId, 3);
+        interval = moving;
+        this.itemIntervals.set(itemId, interval);
       }
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
-        0.25 * (itemSpeed + 1),
+        0.25 * interval,
       );
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(0.25, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -91,5 +101,8 @@ Damage type: |cffffcc00piercing|r`;
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    this.unitPositions.delete(itemId);
+    this.itemIntervals.delete(itemId);
+    this.itemIterations.delete(itemId);
   }
 }

@@ -29,8 +29,9 @@ export class MortarTeam extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
+    // Seconds since the last team, a new one at 0
     this.itemIterations.set(itemId, 0);
-    t.start(2, true, () => {
+    const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
         TimerUtils.releaseTimer(t);
@@ -56,14 +57,15 @@ export class MortarTeam extends WeaponUpgradeRecipe {
         );
       }
 
-      this.itemIterations.set(itemId, iterations + 1);
-      if (iterations === 6) {
-        this.itemMortarTeamMap.delete(itemId);
-        return;
-      } else if (iterations >= 7) {
-        this.itemIterations.set(itemId, 0);
-      }
-    });
+      this.itemIterations.set(
+        itemId,
+        iterations >= this.cooldown - 1 ? 0 : iterations + 1,
+      );
+      // (left to its timed life near its end)
+      if (iterations === 12) this.itemMortarTeamMap.delete(itemId);
+    };
+    t.start(1, true, tick);
+    tick();
   }
 
   public onDrop(

@@ -17,7 +17,6 @@ import { ScourgeBoneChimesDamageEvent } from "./DamageEvents/ScourgeBoneChimesDa
 import { StrengthInNumbersDamageEvent } from "./DamageEvents/StrengthInNumbersDamageEvent";
 import { ThornsDamageEvent } from "./DamageEvents/ThornsDamageEvent";
 import { WarDrumsDamageEvent } from "./DamageEvents/WarDrumsDamageEvent";
-import { WarDanceDamageEvent } from "./DamageEvents/WarDanceDamageEvent";
 import { ElunesVeilDamageEvent } from "./DamageEvents/ElunesVeilDamageEvent";
 import { IronhideDamageEvent } from "./DamageEvents/IronhideDamageEvent";
 import { RavenousWyrmDamageEvent } from "./DamageEvents/RavenousWyrmDamageEvent";
@@ -75,10 +74,6 @@ export class DamageEventController {
     );
     DamageEngine.register(
       new WarDrumsDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
-      new WarDanceDamageEvent(),
       DamageEventType.OnDamageEvent,
     );
     DamageEngine.register(

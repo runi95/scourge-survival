@@ -7,7 +7,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 export class Monsoon extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I004");
   public readonly merchantItemTypeId = FourCC("I00W");
   public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I00Q")];
@@ -27,7 +27,7 @@ export class Monsoon extends WeaponUpgradeRecipe {
     const area = GameMap.PLAYER_AREAS[playerId];
 
     const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -57,7 +57,9 @@ export class Monsoon extends WeaponUpgradeRecipe {
         );
       });
       grp.destroy();
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

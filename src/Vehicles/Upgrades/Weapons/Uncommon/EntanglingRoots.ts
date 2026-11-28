@@ -16,7 +16,7 @@ export class EntanglingRoots extends WeaponUpgrade {
   public readonly icon =
     "ReplaceableTextures/CommandButtons/BTNEntanglingRoots.blp";
   public readonly cost = 200;
-  public readonly cooldown = 3;
+  public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I05P");
   public readonly description = (
     level: number,
@@ -40,9 +40,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const entangle = () => {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
@@ -70,7 +68,12 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 4);
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("entanglingroots", target);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, entangle);
+    entangle();
   }
 
   public onDrop(

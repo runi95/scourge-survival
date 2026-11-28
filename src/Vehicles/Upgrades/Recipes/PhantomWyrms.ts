@@ -9,11 +9,6 @@ interface Escort {
   timer: Timer;
 }
 
-// 2 Phantom Wyrms (u02Y: the Frost Wyrm u01R with Locust, Aloc, so they can't
-// be harmed or targeted) for as long as the item is held. They follow the
-// hero like Air Support's Flying Machines: every 2 s each attack-moves to a
-// random spot within 250 of the hero, or moves there when it is 1000 or more
-// away
 export class PhantomWyrms extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0FI");

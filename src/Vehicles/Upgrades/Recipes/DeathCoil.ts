@@ -25,9 +25,7 @@ export class DeathCoil extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const raise = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -54,7 +52,12 @@ export class DeathCoil extends WeaponUpgradeRecipe {
           totem.issueTargetOrder(OrderId.Deathcoil, vehicle.unit);
         }
       });
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, raise);
+    raise();
   }
 
   public onDrop(

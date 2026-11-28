@@ -18,8 +18,7 @@ interface Wolf {
 
 interface Pack {
   wolves: Wolf[];
-  // Seconds until the next wolf joins, counted from the last one that joined
-  // or fell
+  // Seconds until the cooldown running brings one back, 0 when none runs
   clock: number;
   timer: Timer;
 }
@@ -28,8 +27,11 @@ interface Pack {
 // 1000 life, biting flyers too, and A06S: Orb of Lightning's orb on their
 // bites, 70 more damage each and Orb of Lightning's purge, A066: the bitten
 // loses its buffs, can't move for 1 s and gets its speed back over 3 s) for
-// as long as the item is held: 2 at first, and another 10 s after the last
-// one joined or fell while there are fewer than 2. Every 2.5 s each wolf
+// as long as the item is held, one for each of the item's charges (2, its
+// object data's). A wolf that falls takes a charge and starts the 10 s
+// cooldown, unless it is already running; when it is over a wolf comes back
+// with its charge, and the cooldown starts again while one is still missing.
+// The charges stay on the item through a drop. Every 2.5 s each wolf
 // pounces on a random enemy unit within 600 of it (and 800 of the hero),
 // farther than 200 from it if it can: it vanishes, the Feral Spirit art marks
 // the spot, and 0.4 s later it lands beside the enemy and bites it, the bite
@@ -46,44 +48,35 @@ export class Stormstalkers extends WeaponUpgradeRecipe {
   public onAcquire(
     vehicle: Vehicle,
     owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
     weaponIndex: number,
   ): void {
-    const pack: Pack = { wolves: [], clock: 10, timer: TimerUtils.newTimer() };
+    // Fewer than 2 charges: the cooldown was running when the item was
+    // dropped, and WeaponUpgradeSystem calls onAcquire once it is over, so a
+    // wolf is back
+    if (item.charges < 2) item.charges += 1;
+    const pack: Pack = { wolves: [], clock: 0, timer: TimerUtils.newTimer() };
     this.packs.set(itemId, pack);
-    this.summon(vehicle.unit, owner, pack);
-    this.summon(vehicle.unit, owner, pack);
-    vehicle.unit.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
+    for (let i = 0; i < item.charges; i++) {
+      this.summon(vehicle.unit, owner, pack);
+    }
+    if (item.charges < 2) this.startCooldown(vehicle.unit, pack, weaponIndex);
 
     pack.timer.start(0.25, true, () => {
       const hero = vehicle.unit;
-      const before = pack.wolves.length;
-      pack.wolves = pack.wolves.filter((w) => w.leaping || w.unit.isAlive());
-      if (pack.wolves.length < before) {
-        pack.clock = 10;
-        hero.startAbilityCooldown(
-          weaponDummyAbilityIds[weaponIndex],
-          this.cooldown,
-        );
-      }
-
-      if (pack.wolves.length < 2) {
+      if (pack.clock > 0) {
         pack.clock -= 0.25;
         if (pack.clock <= 0) {
+          pack.clock = 0;
+          item.charges += 1;
           this.summon(hero, owner, pack);
-          pack.clock = 10;
-          if (pack.wolves.length < 2) {
-            hero.startAbilityCooldown(
-              weaponDummyAbilityIds[weaponIndex],
-              this.cooldown,
-            );
-          }
+          if (item.charges < 2) this.startCooldown(hero, pack, weaponIndex);
         }
-      } else pack.clock = 10;
+      }
+      // (after the clock: a cooldown started here runs from the next tick on,
+      // its full length)
+      this.count(hero, item, pack, weaponIndex);
 
       for (const wolf of pack.wolves) {
         if (wolf.leaping) continue;
@@ -103,21 +96,42 @@ export class Stormstalkers extends WeaponUpgradeRecipe {
   }
 
   public onDrop(
-    _vehicle: Vehicle,
+    vehicle: Vehicle,
     _owner: MapPlayer,
-    _item: Item,
+    item: Item,
     itemId: number,
-    _weaponIndex: number,
+    weaponIndex: number,
   ): void {
     const pack = this.packs.get(itemId);
     this.packs.delete(itemId);
     if (pack == null) return;
     TimerUtils.releaseTimer(pack.timer);
+    // (one that fell since the last tick takes its charge and starts the
+    // cooldown, which WeaponUpgradeSystem keeps from the icon)
+    this.count(vehicle.unit, item, pack, weaponIndex);
     for (const wolf of pack.wolves) {
       wolf.unit.show = true;
       if (wolf.unit.isAlive()) wolf.unit.kill();
     }
     pack.wolves.length = 0;
+  }
+
+  // Wolves that fell each take a charge, and start the cooldown unless it is
+  // running
+  private count(hero: Unit, item: Item, pack: Pack, weaponIndex: number) {
+    const before = pack.wolves.length;
+    pack.wolves = pack.wolves.filter((w) => w.leaping || w.unit.isAlive());
+    if (pack.wolves.length === before) return;
+    item.charges = Math.max(0, item.charges - (before - pack.wolves.length));
+    if (pack.clock <= 0) this.startCooldown(hero, pack, weaponIndex);
+  }
+
+  private startCooldown(hero: Unit, pack: Pack, weaponIndex: number) {
+    pack.clock = this.cooldown;
+    hero.startAbilityCooldown(
+      weaponDummyAbilityIds[weaponIndex],
+      this.cooldown,
+    );
   }
 
   private summon(hero: Unit, owner: MapPlayer, pack: Pack) {

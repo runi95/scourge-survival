@@ -58,7 +58,7 @@ export class Momentum extends WeaponUpgradeRecipe {
     });
 
     const throws = TimerUtils.newTimer();
-    throws.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -71,7 +71,9 @@ export class Momentum extends WeaponUpgradeRecipe {
       run.dx = 0;
       run.dy = 0;
       this.fling(hero, owner, radians, javelins);
-    });
+    };
+    throws.start(this.cooldown, true, fire);
+    fire();
     run.timers.push(pace, throws);
   }
 
@@ -146,7 +148,7 @@ export class Momentum extends WeaponUpgradeRecipe {
         if (!hit.unit.isAlive()) continue;
         hero.damageTarget(
           hit.unit.handle,
-          150,
+          225,
           false,
           false,
           ATTACK_TYPE_PIERCE,

@@ -42,7 +42,7 @@ export class Fever extends WeaponUpgradeRecipe {
     const fevers = new Map<number, Fevered>();
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const tick = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -88,7 +88,9 @@ export class Fever extends WeaponUpgradeRecipe {
         fevered.burn = Math.min(60, fevered.burn + 10);
       }
       for (const id of cured) fevers.delete(id);
-    });
+    };
+    t.start(this.cooldown, true, tick);
+    tick();
   }
 
   public onDrop(

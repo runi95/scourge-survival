@@ -28,7 +28,7 @@ export class IceCage extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const cast = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -36,7 +36,9 @@ export class IceCage extends WeaponUpgradeRecipe {
 
       const center = this.largestGroup(vehicle.unit, owner);
       if (center != null) this.cage(owner, center[0], center[1]);
-    });
+    };
+    t.start(this.cooldown, true, cast);
+    cast();
   }
 
   public onDrop(

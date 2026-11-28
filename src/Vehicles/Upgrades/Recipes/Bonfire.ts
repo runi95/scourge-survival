@@ -68,7 +68,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
     const build = () => {
       const hero = vehicle.unit;
       if (pit.fire != null) this.putOut(pit.fire);
-      startCooldown(5);
+      startCooldown(this.cooldown);
       const start = RandomNumberGenerator.random(0, 359);
       let x = hero.x;
       let y = hero.y;
@@ -88,7 +88,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
         x,
         y,
         stage: 0,
-        left: 5,
+        left: this.cooldown,
         missed: 0,
       };
     };
@@ -109,10 +109,10 @@ export class Bonfire extends WeaponUpgradeRecipe {
         if (d <= 350 * 350) {
           this.stoke(fire);
           fire.missed = 0;
-          fire.left = fire.stage === 3 ? 10 : 5;
+          fire.left = fire.stage === 3 ? 10 : this.cooldown;
         } else {
           fire.missed++;
-          fire.left = 5;
+          fire.left = this.cooldown;
           // Left behind for good: the hero gets a new one
           if (fire.missed >= 3) {
             build();

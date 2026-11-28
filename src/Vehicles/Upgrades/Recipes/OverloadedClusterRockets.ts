@@ -27,7 +27,7 @@ export class OverloadedClusterRockets extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(2, true, () => {
+    const fire = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -52,7 +52,9 @@ export class OverloadedClusterRockets extends WeaponUpgradeRecipe {
         x + 400 * Math.cos(radians + 180),
         y + 400 * Math.sin(radians + 180),
       );
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

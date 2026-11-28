@@ -5,6 +5,7 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Group } from "../../../Utility/Group";
+import { AreaBurn } from "../../../Utility/AreaBurn";
 
 interface Show {
   unit: Unit;
@@ -16,27 +17,10 @@ interface Show {
   // Whether he has been in his demon form, and when he started to leave
   demon: boolean;
   leaving: number | undefined;
+  // His Immolation's burn (his demon form's in it), once it is on
+  burn: AreaBurn | undefined;
 }
 
-// Illidan + Illidan: on purchase and every 60 seconds Illidan (e00B, as the
-// base weapon's) comes to fight in the middle of the largest group of enemy
-// ground units near the hero: on the enemy ground unit within 900 with the
-// most enemy ground units within 300 of it. With none in range he waits,
-// looking again every second. His show, in tenths of a second:
-//   0 - 6    fades in through a fel portal (Dark Portal's art)
-//   6 - 18   channels (Spell Channel)
-//   18       turns Immolation on (A06K: 40 a second to every enemy unit
-//            within 250, draining no mana) and fights
-//   118      casts Metamorphosis (A06L): his demon form (e00C, the model's
-//            alternate animations: a chaos attack, 61 - 72, range 250 so he
-//            stays among the enemies, that splashes, and a hotter
-//            Immolation, A06O: 80 a second within 300) for 20 s, Immolation
-//            turned on again once he has morphed; then he turns back
-//   once he is back (or at 420 at the latest) he dissipates and fades out
-//   over 1 s, and is removed
-// While he fights he is sent, whenever he is idle, to attack the largest
-// group within 900 of the hero, and back to the hero when he is more than
-// 900 from it
 export class Metamorphosis extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0FU");
@@ -45,7 +29,7 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly shows = new Map<number, Show[]>();
-  private readonly illidanUnitTypeId: number = FourCC("e00B");
+  private readonly illidanUnitTypeId: number = FourCC("e00D");
   private readonly demonUnitTypeId: number = FourCC("e00C");
 
   public onAcquire(
@@ -123,6 +107,7 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
       tick: 0,
       demon: false,
       leaving: undefined,
+      burn: undefined,
     };
     shows.push(show);
     show.timer.start(0.1, true, () => this.step(show, owner, shows));
@@ -151,7 +136,10 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
       unit.setAnimation("spell channel");
       unit.queueAnimation("stand ready");
     }
-    if (tick === 18) unit.issueImmediateOrder(OrderId.Immolation);
+    if (tick === 18) {
+      unit.issueImmediateOrder(OrderId.Immolation);
+      show.burn = this.burn(unit, 250, 85);
+    }
     if (tick === 118) unit.issueImmediateOrder(OrderId.Metamorphosis);
 
     // In his demon form, and back from it
@@ -159,7 +147,11 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
     if (!show.demon && type === this.demonUnitTypeId) {
       show.demon = true;
       unit.issueImmediateOrder(OrderId.Immolation);
+      show.burn?.stop();
+      show.burn = this.burn(unit, 300, 200);
     } else if ((show.demon && type === this.illidanUnitTypeId) || tick >= 420) {
+      // Back from his demon form his Immolation is out
+      if (type === this.illidanUnitTypeId) show.burn?.stop();
       show.leaving = tick;
       unit.issueImmediateOrder(OrderId.Stop);
       unit.setAnimation("dissipate");
@@ -181,9 +173,21 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
 
   private end(show: Show, shows: Show[]) {
     TimerUtils.releaseTimer(show.timer);
+    show.burn?.stop();
     show.unit.destroy();
     const i = shows.indexOf(show);
     if (i >= 0) shows.splice(i, 1);
+  }
+
+  private burn(unit: Unit, radius: number, damage: number): AreaBurn {
+    return AreaBurn.start({
+      source: unit,
+      around: unit,
+      rings: [{ radius, damage }],
+      every: 1,
+      air: true,
+      ground: true,
+    });
   }
 
   // The enemy ground unit within range of (x, y) with the most enemy ground

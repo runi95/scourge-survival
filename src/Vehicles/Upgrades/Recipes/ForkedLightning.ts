@@ -6,12 +6,12 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Every 1.5 seconds a dummy at the hero casts Forked Lightning (A05T, ACfl:
+// Every 5 seconds a dummy at the hero casts Forked Lightning (A05T, ACfl:
 // 175 to the 5 enemies nearest the target in a cone 900 long, 125 to either
 // side at the caster and 300 at its end) at the enemy unit within 700 whose
 // cone holds the most enemy units
 export class ForkedLightning extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I03X");
   public readonly merchantItemTypeId = FourCC("I03Y");
   public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I0FB")];
@@ -29,7 +29,7 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fork = () => {
       const hero = vehicle.unit;
       const target = this.aim(hero, owner);
       if (target == null) return;
@@ -50,7 +50,9 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
       dummy.addAbility(this.forkAbilityId);
       dummy.issueTargetOrder("forkedlightning", target);
-    });
+    };
+    t.start(this.cooldown, true, fork);
+    fork();
   }
 
   public onDrop(

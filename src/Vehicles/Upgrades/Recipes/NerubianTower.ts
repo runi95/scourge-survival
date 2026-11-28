@@ -25,7 +25,7 @@ export class NerubianTower extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -51,7 +51,9 @@ export class NerubianTower extends WeaponUpgradeRecipe {
       const missile = Unit.create(owner, this.missileUnitId, x, y);
       missile.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       missile.issueTargetOrder("attack", target);
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

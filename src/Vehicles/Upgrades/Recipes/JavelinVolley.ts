@@ -24,7 +24,7 @@ export class JavelinVolley extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const volley = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -46,7 +46,9 @@ export class JavelinVolley extends WeaponUpgradeRecipe {
         dummy.issueTargetOrder("attack", u);
       });
       grp.destroy();
-    });
+    };
+    t.start(this.cooldown, true, volley);
+    volley();
   }
 
   public onDrop(

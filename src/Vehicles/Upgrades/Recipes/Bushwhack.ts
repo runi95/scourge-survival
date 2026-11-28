@@ -44,8 +44,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
     item.charges = 0;
 
     let turn = 0;
-    const plant = TimerUtils.newTimer();
-    plant.start(this.cooldown, true, () => {
+    const sow = () => {
       if (grove.sleepers.length >= 5) return;
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
@@ -74,7 +73,9 @@ export class Bushwhack extends WeaponUpgradeRecipe {
       tree.scale = 0.6;
       grove.sleepers.push({ tree, x, y, drowsy: 1.5 });
       item.charges = grove.sleepers.length;
-    });
+    };
+    const plant = TimerUtils.newTimer();
+    plant.start(this.cooldown, true, sow);
 
     const watch = TimerUtils.newTimer();
     watch.start(0.25, true, () => {
@@ -90,6 +91,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
       }
     });
     grove.timers.push(plant, watch);
+    sow();
   }
 
   public onDrop(

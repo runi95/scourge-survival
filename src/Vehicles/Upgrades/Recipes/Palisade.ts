@@ -59,7 +59,7 @@ export class Palisade extends WeaponUpgradeRecipe {
     this.forts.set(itemId, fort);
 
     const stomp = TimerUtils.newTimer();
-    stomp.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -83,7 +83,9 @@ export class Palisade extends WeaponUpgradeRecipe {
       fort.lastX = x;
       fort.lastY = y;
       this.raise(fort, x, y, 25 + 25 * fort.height);
-    });
+    };
+    stomp.start(this.cooldown, true, fire);
+    fire();
 
     const impale = TimerUtils.newTimer();
     impale.start(0.25, true, () => {

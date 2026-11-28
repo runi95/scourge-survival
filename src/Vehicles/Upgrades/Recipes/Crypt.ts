@@ -16,7 +16,7 @@ export class Crypt extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I02K")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly itemIterations = new Map<number, number>();
+  private readonly itemSeconds = new Map<number, number>();
   private readonly itemCrypts = new Map<number, Unit>();
   private readonly cryptUnitTypeId: number = FourCC("n00W");
   private readonly ghoulUnitTypeId: number = FourCC("u016");
@@ -30,26 +30,19 @@ export class Crypt extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
+    // Seconds since the crypt rose, at each 5 s tick: a new one once that is
+    // the cooldown (the first at once)
+    this.itemSeconds.set(itemId, this.cooldown);
 
-    const existingIterations = this.itemIterations.get(itemId);
-    if (existingIterations == null) {
-      this.itemIterations.set(itemId, 12);
-    } else {
-      vehicle.unit.startAbilityCooldown(
-        weaponDummyAbilityIds[weaponIndex],
-        5 * (12 - existingIterations),
-      );
-    }
-
-    t.start(5, true, () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
+    const tick = () => {
+      const seconds = this.itemSeconds.get(itemId);
+      if (seconds == null) {
         TimerUtils.releaseTimer(t);
         return;
       }
 
-      if (iterations < 11) {
-        this.itemIterations.set(itemId, iterations + 1);
+      if (seconds < this.cooldown) {
+        this.itemSeconds.set(itemId, seconds + 5);
 
         const crypt = this.itemCrypts.get(itemId);
         if (crypt == null || !crypt.isAlive()) return;
@@ -58,7 +51,7 @@ export class Crypt extends WeaponUpgradeRecipe {
         return;
       }
 
-      this.itemIterations.set(itemId, 0);
+      this.itemSeconds.set(itemId, 5);
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -75,7 +68,10 @@ export class Crypt extends WeaponUpgradeRecipe {
       );
       crypt.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 60);
       this.itemCrypts.set(itemId, crypt);
-    });
+    };
+
+    t.start(5, true, tick);
+    tick();
   }
 
   public onDrop(
@@ -88,6 +84,7 @@ export class Crypt extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    this.itemSeconds.delete(itemId);
     this.itemCrypts.delete(itemId);
   }
 

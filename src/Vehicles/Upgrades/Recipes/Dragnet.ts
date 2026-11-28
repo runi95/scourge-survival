@@ -9,10 +9,10 @@ import { StunUtils } from "../../../Utility/StunUtils";
 
 const MULT = Math.PI / 180;
 
-// A 12 second round. 10 seconds in, a net at every enemy unit within 400 of
-// the hero (0.25 s flight): 60 and stunned for 3 s. 2 seconds later, with the
-// catch still held, 12 shockwaves (A05Z: 80, 800 long, 150 wide) from the
-// hero in all directions, 30 degrees apart
+// Every 12 seconds (the first as soon as the item is picked up) a net at
+// every enemy unit within 400 of the hero (0.25 s flight): 60 and stunned for
+// 3 s. 2 seconds later, with the catch still held, 12 shockwaves (A05Z: 80,
+// 800 long, 150 wide) from the hero in all directions, 30 degrees apart
 export class Dragnet extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I080");
@@ -30,27 +30,27 @@ export class Dragnet extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const hero = vehicle.unit;
-    hero.startAbilityCooldown(
-      weaponDummyAbilityIds[weaponIndex],
-      this.cooldown,
-    );
-    let seconds = 0;
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, () => {
+    // Seconds since the nets were thrown: again a cooldown after (the first
+    // tick, at once, throws them), the shockwaves at 2
+    let seconds = this.cooldown - 1;
+    const tick = () => {
       seconds++;
-      if (seconds == 10) {
-        this.nets(vehicle.unit, owner);
-      } else if (seconds == 12) {
+      if (seconds >= this.cooldown) {
         seconds = 0;
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
+        this.nets(vehicle.unit, owner);
+      } else if (seconds == 2) {
         this.shockwaves(vehicle.unit, owner);
       }
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(1, true, tick);
+    tick();
   }
 
   public onDrop(

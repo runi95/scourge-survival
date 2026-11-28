@@ -26,9 +26,7 @@ export class StoppingPower extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       const hero = vehicle.unit;
       let target: Unit | undefined;
       let nearest = 1000 * 1000;
@@ -52,7 +50,12 @@ export class StoppingPower extends WeaponUpgradeRecipe {
         this.cooldown,
       );
       this.shoot(hero, target, Math.sqrt(nearest));
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

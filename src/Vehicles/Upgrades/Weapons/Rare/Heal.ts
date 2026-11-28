@@ -9,7 +9,7 @@ import { Globals } from "../../../../Utility/Globals";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
-// On purchase and every 2 seconds a dummy at the hero casts Heal (A06U, the
+// At pickup and every 2 seconds a dummy at the hero casts Heal (A06U, the
 // Priest's: 75) on the player's unit within 800 of the hero missing the most
 // life (the hero too; not mechanical ones, which Heal can't heal). Heal is an
 // order that goes on healing its target till it is whole, so A06U costs 1

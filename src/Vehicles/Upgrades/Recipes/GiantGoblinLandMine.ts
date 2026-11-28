@@ -23,7 +23,7 @@ export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(3, true, () => {
+    const plant = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -31,7 +31,9 @@ export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
       );
       const dummy = Unit.create(owner, this.giantLandMineUnitTypeId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
-    });
+    };
+    t.start(this.cooldown, true, plant);
+    plant();
   }
 
   public onDrop(

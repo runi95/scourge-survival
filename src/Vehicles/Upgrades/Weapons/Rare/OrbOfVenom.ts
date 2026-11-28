@@ -34,7 +34,6 @@ Damage type: |cffffcc00magic (orb) + poison|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u02W");
-  private readonly orbItemTypeId: number = FourCC("I0F9");
   private readonly venomBuffId: number = FourCC("BIpb");
 
   public onAcquire(
@@ -44,9 +43,7 @@ Damage type: |cffffcc00magic (orb) + poison|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       // Enemies that are not poisoned yet go first; mechanical ones never are
       const fresh: Unit[] = [];
       const poisoned: Unit[] = [];
@@ -78,16 +75,19 @@ Damage type: |cffffcc00magic (orb) + poison|r`;
       const target =
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
-      const orb = dummy.addItemById(this.orbItemTypeId);
       dummy.issueTargetOrder("attack", target);
 
       const cleanup = TimerUtils.newTimer();
       cleanup.start(8, false, () => {
-        orb?.destroy();
         dummy.destroy();
         TimerUtils.releaseTimer(cleanup);
       });
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

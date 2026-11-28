@@ -36,16 +36,19 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     this.registerTrapDeaths();
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const lay = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
       this.placeTrap(owner, x, y);
-    });
+    };
+
+    const t: Timer = TimerUtils.newTimer();
+    this.timers.set(itemId, t);
+    t.start(this.cooldown, true, lay);
+    lay();
   }
 
   public onDrop(

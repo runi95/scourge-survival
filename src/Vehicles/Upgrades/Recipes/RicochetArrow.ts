@@ -26,7 +26,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -37,7 +37,9 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
       if (target == null) return;
 
       this.fly(hero, owner, hero.x, hero.y, target, 1, new Set());
-    });
+    };
+    t.start(this.cooldown, true, fire);
+    fire();
   }
 
   public onDrop(

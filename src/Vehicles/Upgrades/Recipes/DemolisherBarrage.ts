@@ -9,7 +9,8 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 interface Barrage {
-  // Where the hero stood at the last look, and for how long it has stood
+  // Where the hero stood at the last look, and for how many looks (0.1 s
+  // apart) it has stood
   x: number;
   y: number;
   still: number;
@@ -20,12 +21,13 @@ interface Barrage {
   timer: Timer;
 }
 
-// Once the hero has stood still for 1 second, the catapult lobs a boulder
-// every 0.3 s onto a ring around it, going round 60 degrees at a time. After
-// every lap of 6 the ring is 150 closer to the hero: 750, 600, 450, 300, 150,
-// then out at 750 again. A boulder lands 0.4 s after it is lobbed and crushes
-// every enemy ground unit within 175 for 80 (siege). Moving stops the
-// barrage and starts it over at 750
+// Once the hero has stood still for 1 second, the cooldown (and from the
+// first look, 0.1 s after the item is picked up, if it has not moved), the
+// catapult lobs a boulder every 0.3 s onto a ring around it, going round 60
+// degrees at a time. After every lap of 6 the ring is 150 closer to the hero:
+// 750, 600, 450, 300, 150, then out at 750 again. A boulder lands 0.4 s after
+// it is lobbed and crushes every enemy ground unit within 175 for 80 (siege).
+// Moving stops the barrage and starts it over at 750
 export class DemolisherBarrage extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I08M");
@@ -42,10 +44,15 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const hero = vehicle.unit;
+    // Looks the hero must stand still for before the first boulder (looks
+    // 0.1 s apart: a boulder's 0.3 s does not divide the cooldown)
+    const wait = Math.round(this.cooldown / 0.1);
     const barrage: Barrage = {
       x: hero.x,
       y: hero.y,
-      still: 0,
+      // Counted as having stood still for its cooldown: the first look lobs
+      // unless the hero has moved since (a look now would see no movement)
+      still: wait - 1,
       radius: 750,
       angle: RandomNumberGenerator.random(0, 359),
       fallen: 0,
@@ -53,7 +60,7 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
     };
     this.barrages.set(itemId, barrage);
 
-    barrage.timer.start(0.3, true, () => {
+    barrage.timer.start(0.1, true, () => {
       const moved = (hero.x - barrage.x) ** 2 + (hero.y - barrage.y) ** 2;
       barrage.x = hero.x;
       barrage.y = hero.y;
@@ -68,8 +75,9 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
         barrage.fallen = 0;
         return;
       }
-      barrage.still += 0.3;
-      if (barrage.still < 1) return;
+      barrage.still++;
+      // The first a cooldown after the hero stopped, then every 0.3 s
+      if (barrage.still < wait || (barrage.still - wait) % 3 !== 0) return;
 
       const radians = (barrage.angle + GetRandomReal(-15, 15)) * MULT;
       this.lob(
