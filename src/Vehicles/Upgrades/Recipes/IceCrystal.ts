@@ -17,7 +17,7 @@ export class IceCrystal extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0C6");
   public readonly merchantItemTypeId = FourCC("I0C7");
-  public readonly recipe: number[] = [FourCC("I05M")];
+  public readonly recipe: number[] = [];
 
   private readonly placeTimers = new Map<number, Timer>();
   private readonly growTimers = new Map<number, Timer>();

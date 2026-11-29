@@ -9,7 +9,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 const MULT = Math.PI / 180;
 
 export class OverloadedClusterRockets extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I02B");
   public readonly merchantItemTypeId = FourCC("I02A");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05G")];

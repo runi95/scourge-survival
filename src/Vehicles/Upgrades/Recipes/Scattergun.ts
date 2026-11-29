@@ -11,7 +11,7 @@ export class Scattergun extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I03B");
   public readonly merchantItemTypeId = FourCC("I03C");
-  public readonly recipe: number[] = [FourCC("I00Y")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly scattergunUnitTypeId: number = FourCC("u011");

@@ -62,7 +62,7 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
       SpellWaves.cast(dummy, OrderId.Blizzard, target.x, target.y, {
         count: 3,
         every: 1,
-        damage: 350,
+        damage: 300,
         radius: 200,
         air: true,
         ground: true,

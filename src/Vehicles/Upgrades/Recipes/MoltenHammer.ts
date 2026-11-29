@@ -14,19 +14,20 @@ interface Hammer {
   target: Unit | undefined;
   x: number;
   y: number;
-  // Seconds until the next throw, or seconds it has lain
-  time: number;
+  // Seconds until the next throw
+  wait: number;
+  // Ticks (0.05 s) it has lain
+  lain: number;
 }
 
-// The hero has one red-hot hammer. It throws it at once, and again 1 second
-// after it has it back in hand (1000 a second), at the enemy within 700 with
-// the most enemies within 200 of it: 150 and a 2 s stun, and 100 to every
-// other enemy within 200. The hammer lies where it fell and burns every enemy
-// within 200 of it twice a second, 30 a second + 10 for every second it has
-// lain. The hero picks it up by coming within 120 of it; after 10 seconds it
-// flies back by itself
+// The hero has one red-hot hammer. It throws it at once, and again every 10
+// seconds (1000 a second), at the enemy within 700 with the most enemies
+// within 200 of it: 150 and a 2 s stun, and 100 to every other enemy within
+// 200. The hammer lies where it fell and burns every enemy within 200 of it
+// twice a second, 30 a second + 10 for every second it has lain. After 5
+// seconds it flies back
 export class MoltenHammer extends WeaponUpgradeRecipe {
-  public readonly cooldown = 10;
+  public readonly cooldown = 9;
   public readonly itemTypeId = FourCC("I06W");
   public readonly merchantItemTypeId = FourCC("I06X");
   public readonly recipe: number[] = [FourCC("I05D"), FourCC("I003")];
@@ -48,15 +49,16 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
       x: 0,
       y: 0,
       // (thrown at once)
-      time: 0,
+      wait: 0,
+      lain: 0,
     };
     this.hammers.set(itemId, hammer);
 
     const tick = () => {
       const hero = vehicle.unit;
+      hammer.wait -= 0.05;
       if (hammer.missile == null) {
-        hammer.time -= 0.05;
-        if (hammer.time > 0) return;
+        if (hammer.wait > 0) return;
         const target = this.thickest(hero, owner);
         if (target == null) return;
 
@@ -64,6 +66,7 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
+        hammer.wait = this.cooldown;
         hammer.target = target;
         hammer.x = hero.x;
         hammer.y = hero.y;
@@ -93,30 +96,25 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
         hammer.x = target.x;
         hammer.y = target.y;
         hammer.target = undefined;
-        hammer.time = 0;
+        hammer.lain = 0;
         this.land(hero, owner, hammer, target);
         return;
       }
 
-      const dx = hero.x - hammer.x;
-      const dy = hero.y - hammer.y;
-      hammer.time += 0.05;
-      if (dx * dx + dy * dy <= 14400 || hammer.time >= this.cooldown) {
+      hammer.lain++;
+      // 5 seconds; the hero then holds it until the cooldown is over
+      if (hammer.lain >= 100) {
         this.quench(hammer);
-        hammer.time = 1;
-        hero.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 1);
         return;
       }
       // Twice a second
-      if (Math.floor(hammer.time * 2) == Math.floor((hammer.time - 0.05) * 2)) {
-        return;
-      }
+      if (hammer.lain % 10 != 0) return;
       this.burn(
         hero,
         owner,
         hammer.x,
         hammer.y,
-        15 + 5 * Math.floor(hammer.time),
+        15 + 5 * Math.floor(hammer.lain / 20),
         undefined,
       );
     };

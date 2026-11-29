@@ -8,15 +8,6 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// Every 10 seconds a rocket on a vine, tied to the tree nearest the enemy
-// unit within 800 of the hero with the most enemies within 250 of it, or
-// nearest the hero when no enemy is that close (within 1600 of that spot;
-// without a tree there is no maypole). The rocket flies out from the tree and
-// whirls around it for 6 s, the vine as long as the tree is from that spot:
-// 6 turns up to 400, 4 up to 800, 2 beyond, the last one ending on that spot.
-// Every enemy unit within 110 of the rocket takes 60 (at most once a turn)
-// and is wrapped in the vine. Then every wrapped enemy ground unit takes 130
-// and is rooted (A046, Entangling Roots: 2.5 s, 50 a second)
 export class Maypole extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0DO");
@@ -184,7 +175,7 @@ export class Maypole extends WeaponUpgradeRecipe {
         wrapped.add(u);
         hero.damageTarget(
           u.handle,
-          60,
+          50,
           false,
           false,
           ATTACK_TYPE_NORMAL,
@@ -212,7 +203,7 @@ export class Maypole extends WeaponUpgradeRecipe {
 
       hero.damageTarget(
         u.handle,
-        130,
+        80,
         false,
         false,
         ATTACK_TYPE_NORMAL,

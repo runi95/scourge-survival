@@ -8,7 +8,8 @@ interface Wolf {
   unit: Unit | undefined;
   // Fallen and turned into an ethereal wolf (o00E) for a while
   ethereal: boolean;
-  // Seconds until a killed one is back
+  // Seconds until it is back: a killed one by the hero, an ethereal one as a
+  // Spirit Wolf
   back: number;
 }
 
@@ -21,7 +22,8 @@ interface Pack {
 // doesn't die (A060, Phoenix): it turns into an ethereal wolf (o00E: no
 // attack, the player can move it) and 10 seconds later back into a Spirit
 // Wolf. An ethereal wolf that is killed is back by the hero 10 seconds
-// later. Wolves more than 800 from the hero are sent back to it
+// later. Wolves more than 800 from the hero are sent back to it. The icon's
+// cooldown is a killed wolf's wait; an ethereal one's goes on it at a drop
 export class TwinSpirits extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I09C");
@@ -31,7 +33,6 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitTypeId: number = FourCC("o00D");
   private readonly etherealUnitTypeId: number = FourCC("o00E");
-  private readonly rebirthAbilityId: number = FourCC("A060");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -68,13 +69,11 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
         }
 
         if (unit.typeId == this.etherealUnitTypeId) {
+          // Not on the icon: it hasn't died. Counted for a drop (A060's 10 s)
           if (!wolf.ethereal) {
             wolf.ethereal = true;
-            hero.startAbilityCooldown(
-              weaponDummyAbilityIds[weaponIndex],
-              this.cooldown,
-            );
-          }
+            wolf.back = 10;
+          } else wolf.back -= 0.5;
           return;
         }
         wolf.ethereal = false;
@@ -101,22 +100,33 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
     this.packs.delete(itemId);
     if (pack == null) return;
     TimerUtils.releaseTimer(pack.timer);
+    // The longest wait for a wolf, put on the icon to be kept through the drop
+    let wait = 0;
     for (const wolf of pack.wolves) {
       const { unit } = wolf;
       if (unit == null) continue;
-      // Killed, or turned ethereal, since the last tick: its 10 s on the
-      // icon, as the tick would have put it, to be kept through the drop
-      const fell = !unit.isAlive() || unit.typeId == this.etherealUnitTypeId;
-      if (fell && !wolf.ethereal) {
-        vehicle.unit.startAbilityCooldown(
-          weaponDummyAbilityIds[weaponIndex],
-          this.cooldown,
-        );
+      // Killed since the last tick: its 10 s, as the tick would have put it
+      if (!unit.isAlive()) {
+        wait = this.cooldown;
+        continue;
       }
-      if (!unit.isAlive()) continue;
-      // (a Spirit Wolf killed would turn ethereal and stay behind)
-      unit.removeAbility(this.rebirthAbilityId);
-      unit.kill();
+      // Ethereal: what is left until it would be back, so a drop and pickup
+      // can't bring it back sooner (10 s if it turned since the last tick)
+      if (unit.typeId == this.etherealUnitTypeId) {
+        wait = Math.max(wait, wolf.ethereal ? wolf.back : 10);
+      }
+      // Removed, not killed: a Spirit Wolf killed turns ethereal (A060), and
+      // in game one killed with A060 taken away first stays at 1 HP, undying
+      Effect.create(
+        "Abilities/Spells/Orc/FeralSpirit/feralspirittarget.mdl",
+        unit.x,
+        unit.y,
+      ).destroy();
+      unit.destroy();
+    }
+    const abilityId = weaponDummyAbilityIds[weaponIndex];
+    if (wait > vehicle.unit.getAbilityCooldownRemaining(abilityId)) {
+      vehicle.unit.startAbilityCooldown(abilityId, wait);
     }
   }
 

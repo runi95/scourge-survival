@@ -2,9 +2,10 @@ import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
+import { SkeletonWarriors } from "../../../Utility/SkeletonWarriors";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
@@ -16,17 +17,16 @@ interface Grave {
 }
 
 // The item's charges are its stacks, 1 to start with. Every enemy killed by
-// one of the player's units adds a stack, up to 4. Every 5 seconds as many
-// Skeleton Warriors (u02T: 300 life, 20 s) as there are stacks rise around
+// one of the player's units adds a stack, up to 3. Every 5 seconds as many
+// Skeleton Warriors (u01A: 300 life, 20 s) as there are stacks rise around
 // the hero, and the stacks go back to 1
 export class Uprising extends WeaponUpgradeRecipe {
-  public readonly cooldown = 6;
+  public readonly cooldown = 9;
   public readonly itemTypeId = FourCC("I0A4");
   public readonly merchantItemTypeId = FourCC("I0A5");
   public readonly recipe: number[] = [FourCC("I05K"), FourCC("I00O")];
 
   private readonly graves = new Map<number, Grave>();
-  private readonly skeletonUnitTypeId: number = FourCC("u02T");
 
   public onInitialize(): void {
     const trig = Trigger.create();
@@ -39,7 +39,7 @@ export class Uprising extends WeaponUpgradeRecipe {
       this.graves.forEach((grave) => {
         if (grave.owner.id !== killerOwner) return;
         if (!IsUnitEnemy(dying, grave.owner.handle)) return;
-        if (grave.item.charges < 4) grave.item.charges += 1;
+        if (grave.item.charges < 3) grave.item.charges += 1;
       });
     });
   }
@@ -69,9 +69,11 @@ export class Uprising extends WeaponUpgradeRecipe {
       const count = Math.max(1, item.charges);
       item.charges = 1;
       grave.skeletons = grave.skeletons.filter((s) => s.isAlive());
-      const start = RandomNumberGenerator.random(0, 359);
+      // Side by side on the nearest enemy's side (or behind the hero), so they
+      // never box the hero in
+      const center = this.nearestEnemyAngle(hero, owner) ?? hero.facing + 180;
       for (let i = 0; i < count; i++) {
-        const radians = (start + (360 * i) / count) * MULT;
+        const radians = (center + 35 * (i - (count - 1) / 2)) * MULT;
         const x = hero.x + 150 * Math.cos(radians);
         const y = hero.y + 150 * Math.sin(radians);
         Effect.create(
@@ -79,13 +81,7 @@ export class Uprising extends WeaponUpgradeRecipe {
           x,
           y,
         ).destroy();
-        const skeleton = Unit.create(
-          owner,
-          this.skeletonUnitTypeId,
-          x,
-          y,
-          radians / MULT,
-        );
+        const skeleton = SkeletonWarriors.create(owner, x, y, radians / MULT);
         skeleton.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
         skeleton.setAnimation("birth");
         skeleton.queueAnimation("stand");
@@ -110,5 +106,35 @@ export class Uprising extends WeaponUpgradeRecipe {
     for (const skeleton of grave.skeletons) {
       if (skeleton.isAlive()) skeleton.kill();
     }
+  }
+
+  // Degrees from the hero to the nearest ground enemy within 1000
+  private nearestEnemyAngle(hero: Unit, owner: MapPlayer): number | undefined {
+    const at = hero.point;
+    const grp = Group.fromRange(1000, at);
+    const enemies: Unit[] = [];
+    grp.for((u) => {
+      if (!u.isAlive()) return;
+      if (!u.isVisible(owner)) return;
+      if (!u.isEnemy(owner)) return;
+      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+
+      enemies.push(u);
+    });
+    grp.destroy();
+    at.destroy();
+
+    let nearest: Unit | undefined;
+    let best = 0;
+    for (const u of enemies) {
+      const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
+      if (nearest == null || d < best) {
+        nearest = u;
+        best = d;
+      }
+    }
+    if (nearest == null) return undefined;
+    return Atan2(nearest.y - hero.y, nearest.x - hero.x) / MULT;
   }
 }

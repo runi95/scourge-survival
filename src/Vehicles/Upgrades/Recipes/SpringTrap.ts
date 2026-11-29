@@ -29,7 +29,7 @@ export class SpringTrap extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I07G");
   public readonly merchantItemTypeId = FourCC("I07H");
-  public readonly recipe: number[] = [FourCC("I003")];
+  public readonly recipe: number[] = [];
 
   private readonly sets = new Map<number, Traps>();
   private readonly trapUnitId: number = FourCC("n018");

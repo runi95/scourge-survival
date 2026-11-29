@@ -8,13 +8,6 @@ import { Globals } from "../../../Utility/Globals";
 
 const MULT = Math.PI / 180;
 
-// On purchase and every 30 s an Infernal Wyrm (u02X: the Frost Wyrm u01R
-// without its Frost Attack slow, InfernalWyrm.mdx, a fire breath) bursts out
-// of the fire within 200 of the hero and fights for 60 s, so two fight at
-// once from the second on (the Inferno's rhythm). Its breath sets every enemy
-// it hits on fire, hotter with every hit (InfernalWyrmDamageEvent). One more
-// than 900 from the hero is sent back to it; an idle one more than 400 away
-// attack-moves to it
 export class InfernalWyrm extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0FE");

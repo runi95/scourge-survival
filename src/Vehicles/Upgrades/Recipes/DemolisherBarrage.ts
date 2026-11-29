@@ -9,10 +9,11 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 interface Barrage {
-  // Where the hero stood at the last look, and for how many looks (0.1 s
-  // apart) it has stood
+  // Where the hero stood at the last look, whether it had moved since the
+  // look before, and for how many looks (0.1 s apart) it has stood
   x: number;
   y: number;
+  moving: boolean;
   still: number;
   // The ring the boulders are falling on and how far round they are
   radius: number;
@@ -21,13 +22,6 @@ interface Barrage {
   timer: Timer;
 }
 
-// Once the hero has stood still for 1 second, the cooldown (and from the
-// first look, 0.1 s after the item is picked up, if it has not moved), the
-// catapult lobs a boulder every 0.3 s onto a ring around it, going round 60
-// degrees at a time. After every lap of 6 the ring is 150 closer to the hero:
-// 750, 600, 450, 300, 150, then out at 750 again. A boulder lands 0.4 s after
-// it is lobbed and crushes every enemy ground unit within 175 for 80 (siege).
-// Moving stops the barrage and starts it over at 750
 export class DemolisherBarrage extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I08M");
@@ -50,6 +44,7 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
     const barrage: Barrage = {
       x: hero.x,
       y: hero.y,
+      moving: false,
       // Counted as having stood still for its cooldown: the first look lobs
       // unless the hero has moved since (a look now would see no movement)
       still: wait - 1,
@@ -65,20 +60,29 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
       barrage.x = hero.x;
       barrage.y = hero.y;
       if (moved > 25) {
-        // Shown as cooling down until the hero has stood still for a second
-        hero.startAbilityCooldown(
-          weaponDummyAbilityIds[weaponIndex],
-          this.cooldown,
-        );
+        // (the icon cleared once, as the hero starts moving)
+        if (!barrage.moving) {
+          hero.endAbilityCooldown(weaponDummyAbilityIds[weaponIndex]);
+        }
+        barrage.moving = true;
         barrage.still = 0;
         barrage.radius = 750;
         barrage.fallen = 0;
         return;
       }
       barrage.still++;
+      // Just stopped: the wait for the first boulder
+      if (barrage.moving) {
+        barrage.moving = false;
+        hero.startAbilityCooldown(
+          weaponDummyAbilityIds[weaponIndex],
+          (wait - barrage.still) * 0.1,
+        );
+      }
       // The first a cooldown after the hero stopped, then every 0.3 s
       if (barrage.still < wait || (barrage.still - wait) % 3 !== 0) return;
 
+      hero.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 0.3);
       const radians = (barrage.angle + GetRandomReal(-15, 15)) * MULT;
       this.lob(
         hero,
@@ -139,7 +143,7 @@ export class DemolisherBarrage extends WeaponUpgradeRecipe {
 
         hero.damageTarget(
           u.handle,
-          80,
+          70,
           false,
           false,
           ATTACK_TYPE_SIEGE,

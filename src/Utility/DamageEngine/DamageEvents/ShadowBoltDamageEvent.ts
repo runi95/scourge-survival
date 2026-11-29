@@ -6,6 +6,7 @@ export class ShadowBoltDamageEvent implements DamageEvent {
   private readonly shadowBoltUnitTypeId = FourCC("u01Q");
   private readonly academyNecromancerUnitTypeId = FourCC("u01Y");
   private readonly bonestitchBoltUnitTypeId = FourCC("u02I");
+  private readonly shadowSpireUnitTypeId = FourCC("u026");
   private readonly curseAbilityId = FourCC("A016");
   private readonly maxLevel = 10;
   private readonly damagePerLevel = 0.1;
@@ -18,7 +19,8 @@ export class ShadowBoltDamageEvent implements DamageEvent {
     if (
       damageInstance.sourceUnitTypeId !== this.shadowBoltUnitTypeId &&
       damageInstance.sourceUnitTypeId !== this.academyNecromancerUnitTypeId &&
-      damageInstance.sourceUnitTypeId !== this.bonestitchBoltUnitTypeId
+      damageInstance.sourceUnitTypeId !== this.bonestitchBoltUnitTypeId &&
+      damageInstance.sourceUnitTypeId !== this.shadowSpireUnitTypeId
     )
       return;
 

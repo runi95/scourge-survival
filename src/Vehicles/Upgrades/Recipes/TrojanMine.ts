@@ -6,7 +6,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 export class TrojanMine extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I02D");
   public readonly merchantItemTypeId = FourCC("I02C");
   public readonly recipe: number[] = [FourCC("I003"), FourCC("I05C")];

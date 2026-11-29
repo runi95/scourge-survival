@@ -25,7 +25,7 @@ export class Firestreak extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0CY");
   public readonly merchantItemTypeId = FourCC("I0CZ");
-  public readonly recipe: number[] = [FourCC("I04P")];
+  public readonly recipe: number[] = [];
 
   private readonly fireTimers = new Map<number, Timer>();
   private readonly burnTimers = new Map<number, Timer>();

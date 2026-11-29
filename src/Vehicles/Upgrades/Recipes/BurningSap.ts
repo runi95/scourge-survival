@@ -31,7 +31,7 @@ export class BurningSap extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0D0");
   public readonly merchantItemTypeId = FourCC("I0D1");
-  public readonly recipe: number[] = [FourCC("I005")];
+  public readonly recipe: number[] = [];
 
   private readonly groves = new Map<number, Grove>();
   private readonly dummyUnitId: number = FourCC("u000");

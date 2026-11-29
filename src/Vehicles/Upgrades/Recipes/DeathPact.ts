@@ -6,6 +6,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
+import { SkeletonWarriors } from "../../../Utility/SkeletonWarriors";
 import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
@@ -18,14 +19,13 @@ export class DeathPact extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0BE");
   public readonly merchantItemTypeId = FourCC("I0BF");
-  public readonly recipe: number[] = [FourCC("I05K")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemSkeletons = new Map<
     number,
     { unit: Unit; age: number }[]
   >();
-  private readonly skeletonUnitTypeId: number = FourCC("u01A");
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly crippleAbilityId: number = FourCC("A03P");
 
@@ -53,7 +53,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
         sx,
         sy,
       ).destroy();
-      const skeleton = Unit.create(owner, this.skeletonUnitTypeId, sx, sy);
+      const skeleton = SkeletonWarriors.create(owner, sx, sy);
       skeleton.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
       skeleton.setAnimation("birth");
       skeleton.queueAnimation("stand");

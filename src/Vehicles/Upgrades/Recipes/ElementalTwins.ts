@@ -12,7 +12,7 @@ export class ElementalTwins extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I02J");
   public readonly merchantItemTypeId = FourCC("I02I");
-  public readonly recipe: number[] = [FourCC("I00M")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly iceElementalUnitTypeId: number = FourCC("h009");

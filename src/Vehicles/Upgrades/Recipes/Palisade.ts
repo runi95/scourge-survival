@@ -12,7 +12,6 @@ interface Ring {
   x: number;
   y: number;
   damage: number;
-  // Seconds it still stands
   left: number;
   spikes: Effect[];
   impaled: Unit[];
@@ -20,20 +19,14 @@ interface Ring {
 
 interface Fort {
   ring?: Ring;
-  // How tall the last ring was (1 - 3), and where the hero stomped it
   height: number;
   lastX: number;
   lastY: number;
   timers: Timer[];
 }
 
-// Every 4 seconds, with an enemy ground unit within 420, a stomp (A043: 90
-// within 300, 1.5 s stun) and a ring 150 - 420 around the hero that stands
-// for 4 s: every enemy ground unit inside it is impaled once (50, 75 or 100
-// by its height) and slowed (A05K: -50% for 1.5 s). A ring stomped where the
-// last one was is one taller, up to 3
 export class Palisade extends WeaponUpgradeRecipe {
-  public readonly cooldown = 4;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I094");
   public readonly merchantItemTypeId = FourCC("I095");
   public readonly recipe: number[] = [FourCC("I02L"), FourCC("I003")];

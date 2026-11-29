@@ -14,7 +14,7 @@ interface Ancient {
 }
 
 // An uprooted Ancient of Wind (e000) that stays until it is killed and is
-// back 60 s later. It is called back when more than 600 from the hero
+// back 60 s later. It is called back when more than 1000 from the hero
 export class AncientOfWind extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I04G");
@@ -56,7 +56,7 @@ export class AncientOfWind extends WeaponUpgradeRecipe {
 
       const dx = unit.x - hero.x;
       const dy = unit.y - hero.y;
-      if (dx * dx + dy * dy > 600 * 600) {
+      if (dx * dx + dy * dy > 1000 * 1000) {
         unit.issueOrderAt("move", hero.x, hero.y);
       } else if (unit.currentOrder === 0 && dx * dx + dy * dy > 300 * 300) {
         unit.issueOrderAt("attack", hero.x, hero.y);

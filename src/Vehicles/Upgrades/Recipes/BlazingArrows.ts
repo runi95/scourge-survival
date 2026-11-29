@@ -11,7 +11,7 @@ export class BlazingArrows extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0CG");
   public readonly merchantItemTypeId = FourCC("I0CH");
-  public readonly recipe: number[] = [FourCC("I04P")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u01K");

@@ -11,7 +11,7 @@ export class NerubianTower extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.3;
   public readonly itemTypeId = FourCC("I052");
   public readonly merchantItemTypeId = FourCC("I053");
-  public readonly recipe: number[] = [FourCC("I02K")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly missileUnitId: number = FourCC("u01N");

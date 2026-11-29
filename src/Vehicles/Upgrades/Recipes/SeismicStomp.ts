@@ -10,7 +10,7 @@ export class SeismicStomp extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I08W");
   public readonly merchantItemTypeId = FourCC("I08X");
-  public readonly recipe: number[] = [FourCC("I05H")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

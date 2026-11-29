@@ -22,7 +22,7 @@ export class PackHowl extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I07Y");
   public readonly merchantItemTypeId = FourCC("I07Z");
-  public readonly recipe: number[] = [FourCC("I05I")];
+  public readonly recipe: number[] = [];
 
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitId: number = FourCC("o004");

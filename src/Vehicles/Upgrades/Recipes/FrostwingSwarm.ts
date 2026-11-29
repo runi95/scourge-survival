@@ -9,7 +9,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class FrostwingSwarm extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0AK");
   public readonly merchantItemTypeId = FourCC("I0AL");
   public readonly recipe: number[] = [FourCC("I041"), FourCC("I05L")];
@@ -113,7 +113,7 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
         const chilled = returning && u.getAbilityLevel(this.frostBuffId) > 0;
         dummy.damageTarget(
           u.handle,
-          chilled ? 80 : 40,
+          chilled ? 110 : 55,
           false,
           false,
           ATTACK_TYPE_NORMAL,

@@ -7,9 +7,6 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// Every 1.25 seconds a rocket tunnelling at 700 a second after a random enemy
-// within 800 (wherever it goes, for up to 2 s). Under it, 120 to it and a 1 s
-// stun, and 60 to every other enemy unit within 175
 export class Tunneler extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.25;
   public readonly itemTypeId = FourCC("I09I");

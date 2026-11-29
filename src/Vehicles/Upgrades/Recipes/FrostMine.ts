@@ -7,8 +7,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-export class NovaMine extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+export class FrostMine extends WeaponUpgradeRecipe {
+  public readonly cooldown = 6.5;
   public readonly itemTypeId = FourCC("I0BK");
   public readonly merchantItemTypeId = FourCC("I0BL");
   public readonly recipe: number[] = [FourCC("I003"), FourCC("I041")];

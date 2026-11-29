@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class Overgrowth extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 7;
   public readonly itemTypeId = FourCC("I0DE");
   public readonly merchantItemTypeId = FourCC("I0DF");
   public readonly recipe: number[] = [FourCC("I05P"), FourCC("I05P")];

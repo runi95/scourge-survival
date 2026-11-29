@@ -11,7 +11,7 @@ export class ThunderBombs extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I05U");
   public readonly merchantItemTypeId = FourCC("I05V");
-  public readonly recipe: number[] = [FourCC("I05C")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

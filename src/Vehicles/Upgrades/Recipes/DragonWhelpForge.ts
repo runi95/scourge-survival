@@ -12,7 +12,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I054");
   public readonly merchantItemTypeId = FourCC("I055");
-  public readonly recipe: number[] = [FourCC("I041")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemIterations = new Map<number, number>();

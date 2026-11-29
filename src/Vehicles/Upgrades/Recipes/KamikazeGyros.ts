@@ -7,7 +7,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class KamikazeGyros extends WeaponUpgradeRecipe {
-  public readonly cooldown = 6;
+  public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I02R");
   public readonly merchantItemTypeId = FourCC("I02S");
   public readonly recipe: number[] = [FourCC("I006"), FourCC("I006")];
@@ -15,7 +15,6 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly flyingMachineUnitTypeId: number = FourCC("h000");
   private readonly itemFlyingMachines = new Map<number, Unit[]>();
-  private readonly itemIterations = new Map<number, number>();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -32,20 +31,14 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
 
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Ticks of 2 s from one dive to the next (so that the first tick, at
-    // once, sends one diving)
-    const ticks = this.cooldown / 2;
-    this.itemIterations.set(itemId, ticks - 1);
+    // Seconds until the next dive is due: one at once, then a cooldown after
+    // each, or as soon as an enemy comes once it is due. (A countdown: the
+    // game's float % is inexact, 5.0 % 3.0 is 1.9999999)
+    let wait = 0;
     const tick = () => {
-      const iterations = this.itemIterations.get(itemId);
-      if (iterations == null) {
-        TimerUtils.releaseTimer(t);
-        return;
-      }
-
-      this.itemIterations.set(itemId, iterations + 1);
-      if (iterations % ticks === ticks - 1) {
-        this.dive(vehicle, owner, itemId, weaponIndex);
+      wait -= 2;
+      if (wait <= 0 && this.dive(vehicle, owner, itemId, weaponIndex)) {
+        wait = this.cooldown;
       }
 
       const { x, y } = vehicle.unit;
@@ -74,7 +67,6 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
-    this.itemIterations.delete(itemId);
 
     const flyingMachines = this.itemFlyingMachines.get(itemId);
     this.itemFlyingMachines.delete(itemId);
@@ -98,17 +90,18 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
     return flyingMachine;
   }
 
+  // Returns false when there is nothing to dive at
   private dive(
     vehicle: Vehicle,
     owner: MapPlayer,
     itemId: number,
     weaponIndex: number,
-  ): void {
+  ): boolean {
     const flyingMachines = this.itemFlyingMachines.get(itemId);
-    if (flyingMachines == null || flyingMachines.length === 0) return;
+    if (flyingMachines == null || flyingMachines.length === 0) return false;
 
     const target = this.randomEnemy(vehicle.unit, owner);
-    if (target == null) return;
+    if (target == null) return false;
 
     vehicle.unit.startAbilityCooldown(
       weaponDummyAbilityIds[weaponIndex],
@@ -144,6 +137,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
         flyingMachines.push(this.takeOff(vehicle, owner));
       }
     });
+    return true;
   }
 
   private crash(source: Unit, owner: MapPlayer, x: number, y: number): void {

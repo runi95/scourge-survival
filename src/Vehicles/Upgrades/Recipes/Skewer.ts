@@ -8,7 +8,7 @@ import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
 export class Skewer extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I082");
   public readonly merchantItemTypeId = FourCC("I083");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I05F")];

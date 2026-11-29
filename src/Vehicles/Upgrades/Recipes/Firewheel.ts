@@ -27,7 +27,7 @@ export class Firewheel extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0CI");
   public readonly merchantItemTypeId = FourCC("I0CJ");
-  public readonly recipe: number[] = [FourCC("I005")];
+  public readonly recipe: number[] = [];
 
   private readonly wheels = new Map<number, Wheel>();
 

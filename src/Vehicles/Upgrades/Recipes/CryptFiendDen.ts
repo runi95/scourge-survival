@@ -12,7 +12,7 @@ export class CryptFiendDen extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0AE");
   public readonly merchantItemTypeId = FourCC("I0AF");
-  public readonly recipe: number[] = [FourCC("I05L")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u01Z");

@@ -16,25 +16,8 @@ interface Flight {
   timer: Timer;
 }
 
-// Flame Strike + Phoenix: Phoenix's phoenix (h005, the same unit: 61 - 75
-// magic splash, Phoenix Fire), but every 12 s and for 9 s: at once when
-// picked up and every 12 s after it appears within 250 of the hero and every
-// 2 s attack-moves to a spot within 250 of the hero (moves there when it is
-// 1000 or more away), as Phoenix's. When its 9 s are up it dives: the unit
-// gives way to its model (units/human/phoenix/phoenix.mdl as an effect, at
-// its place, height and size) that climbs 250 in 0.4 s, then dives nose first in
-// 0.6 s at the enemy ground unit within 800 of it with the most enemy ground
-// units within 200 of it (any enemy unit's spot without one; straight down
-// with none). As it starts to climb a dummy casts Flame Strike (A077, the
-// Flame Strike weapon's A02V, as SpellFlames: once its 0.8 s channel has run
-// its course 55 every 0.33 s for 2.67 s, at most 200 a pulse, then 30 a
-// second till 4 s, within 200, added to any other Flame Strike's; the ability
-// deals nothing and only shows the flames) there, so its runes mark the spot
-// and its pillar comes down (1.03 s) as the bird crashes (1 s): a fiery
-// explosion (the Firelord's death) that deals 450 from the hero to every
-// enemy unit within 250, air ones too
 export class PhoenixDive extends WeaponUpgradeRecipe {
-  public readonly cooldown = 12;
+  public readonly cooldown = 14;
   public readonly itemTypeId = FourCC("I0G6");
   public readonly merchantItemTypeId = FourCC("I0G7");
   public readonly recipe: number[] = [FourCC("I035"), FourCC("I01E")];

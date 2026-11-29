@@ -30,7 +30,7 @@ interface Mill {
 }
 
 export class Whirligig extends WeaponUpgradeRecipe {
-  public readonly cooldown = 10;
+  public readonly cooldown = 18;
   public readonly itemTypeId = FourCC("I03P");
   public readonly merchantItemTypeId = FourCC("I03Q");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I00O")];
@@ -132,7 +132,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
           if (!hit.unit.isAlive()) continue;
           hero.damageTarget(
             hit.unit.handle,
-            16,
+            24,
             false,
             false,
             ATTACK_TYPE_PIERCE,

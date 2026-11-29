@@ -53,7 +53,7 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
           ).destroy();
           vehicle.unit.damageTarget(
             u.handle,
-            32,
+            80,
             false,
             false,
             ATTACK_TYPE_NORMAL,

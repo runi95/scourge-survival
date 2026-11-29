@@ -14,12 +14,6 @@ interface Trail {
   dropped: boolean;
 }
 
-// A patch of fire (u00D) under the hero for 10 s, one at once and then every
-// 0.5 s once the hero has moved 50 since the last one. Every second each
-// enemy ground unit within 125 of any of one item's patches takes 50 once,
-// however many of them it stands in; another item's patches burn it again.
-// (The patches' damage aura, A01J, deals nothing: the game's would let no two
-// patches burn a unit, of one item or of two)
 export class LiquidFire extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.5;
   public readonly itemTypeId = FourCC("I00P");
@@ -118,7 +112,7 @@ export class LiquidFire extends WeaponUpgradeRecipe {
         burned.add(u);
         patch.damageTarget(
           u.handle,
-          50,
+          40,
           false,
           false,
           ATTACK_TYPE_NORMAL,

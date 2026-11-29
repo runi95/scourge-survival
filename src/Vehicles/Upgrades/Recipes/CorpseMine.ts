@@ -2,6 +2,7 @@ import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
+import { SkeletonWarriors } from "../../../Utility/SkeletonWarriors";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
@@ -13,10 +14,9 @@ export class CorpseMine extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0A8");
   public readonly merchantItemTypeId = FourCC("I0A9");
-  public readonly recipe: number[] = [FourCC("I003")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly unitTypeId: number = FourCC("u01A");
   private readonly mineUnitTypeId: number = FourCC("n01D");
 
   public onInitialize(): void {
@@ -54,7 +54,7 @@ export class CorpseMine extends WeaponUpgradeRecipe {
           sx,
           sy,
         ).destroy();
-        const summoned = Unit.create(owner, this.unitTypeId, sx, sy);
+        const summoned = SkeletonWarriors.create(owner, sx, sy);
         summoned.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 12);
         summoned.setAnimation("birth");
         summoned.queueAnimation("stand");

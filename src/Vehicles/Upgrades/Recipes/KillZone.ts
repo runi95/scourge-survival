@@ -22,7 +22,7 @@ export class KillZone extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I08K");
   public readonly merchantItemTypeId = FourCC("I08L");
-  public readonly recipe: number[] = [FourCC("I003")];
+  public readonly recipe: number[] = [];
 
   private readonly zones = new Map<number, Zone>();
   private readonly stakeUnitId: number = FourCC("n01T");

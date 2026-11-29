@@ -26,7 +26,7 @@ export class IronWolf extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I07O");
   public readonly merchantItemTypeId = FourCC("I07P");
-  public readonly recipe: number[] = [FourCC("I05I")];
+  public readonly recipe: number[] = [];
 
   private readonly packs = new Map<number, Pack>();
   private readonly wolfUnitId: number = FourCC("o005");

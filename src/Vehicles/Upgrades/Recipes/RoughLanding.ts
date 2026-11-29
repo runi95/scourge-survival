@@ -17,7 +17,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I0EM");
   public readonly merchantItemTypeId = FourCC("I0EN");
-  public readonly recipe: number[] = [FourCC("I05N")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly treantUnitTypeId: number = FourCC("e003");

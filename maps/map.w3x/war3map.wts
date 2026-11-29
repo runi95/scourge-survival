@@ -3117,11 +3117,11 @@ STRING 1142
 {
 Spawns a Goblin Laboratory every 60 seconds. The Goblin Laboratory spawns a Super Clockwerk Goblin every 2.5 seconds that explodes upon death.
 
-Damage: |cffffcc008 (attack) + 90 (explosion)|r
+Damage: |cffffcc0026 (attack) + 200 (explosion)|r
 Cooldown: |cffffcc0060s (factory) + 2.5s (goblin)|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal (attack) + spell (explosion)|r
-Health: |cffffcc00 600 (factory) + 125 (goblin)|r
+Health: |cffffcc001000 (factory) + 160 (goblin)|r
 Duration: |cffffcc0090s (factory) + 12s (goblin)|r
 }
 
@@ -3130,11 +3130,11 @@ STRING 1143
 {
 Spawns a Goblin Laboratory every 60 seconds. The Goblin Laboratory spawns a Super Clockwerk Goblin every 2.5 seconds that explodes upon death.
 
-Damage: |cffffcc008 (attack) + 90 (explosion)|r
+Damage: |cffffcc0026 (attack) + 200 (explosion)|r
 Cooldown: |cffffcc0060s (factory) + 2.5s (goblin)|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal (attack) + spell (explosion)|r
-Health: |cffffcc00 600 (factory) + 125 (goblin)|r
+Health: |cffffcc001000 (factory) + 160 (goblin)|r
 Duration: |cffffcc0090s (factory) + 12s (goblin)|r
 }
 
@@ -4295,41 +4295,41 @@ Envenomed Spears
 }
 
 STRING 1410
-// Items: I03L (Javelin Volley), Tip (Tooltip - Basic)
+// Items: I03L (Enhanced Javelin), Tip (Tooltip - Basic)
 {
-Purchase Javelin Volley
+Purchase Enhanced Javelin
 }
 
 STRING 1411
-// Items: I03L (Javelin Volley), Description (Description)
+// Items: I03L (Enhanced Javelin), Description (Description)
 {
-Throws a volley of javelins at up to 3 different enemy units at once.
+Throws an enhanced javelin at a random enemy unit within range.
 }
 
 STRING 1412
-// Items: I03L (Javelin Volley), Ubertip (Tooltip - Extended)
+// Items: I03L (Enhanced Javelin), Ubertip (Tooltip - Extended)
 {
-Throws a volley of javelins at up to 3 different enemy units at once.
+Throws an enhanced javelin at a random enemy unit within range.
 }
 
 STRING 1413
-// Units: u013 (Javelin Volley), Name (Name)
+// Units: u013 (Enhanced Javelin), Name (Name)
 {
-Javelin Volley
+Enhanced Javelin
 }
 
 STRING 1414
-// Items: I03M (Javelin Volley), Tip (Tooltip - Basic)
+// Items: I03M (Enhanced Javelin), Tip (Tooltip - Basic)
 {
-Purchase Javelin Volley
+Purchase Enhanced Javelin
 }
 
 STRING 1415
-// Items: I03M (Javelin Volley), Ubertip (Tooltip - Extended)
+// Items: I03M (Enhanced Javelin), Ubertip (Tooltip - Extended)
 {
-Throws a volley of javelins at up to 3 different enemy units at once.
+Throws an enhanced javelin at a random enemy unit within range.
 
-Damage: |cffffcc003 x 25|r
+Damage: |cffffcc00100|r
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
@@ -4337,11 +4337,11 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 1416
-// Items: I03M (Javelin Volley), Description (Description)
+// Items: I03M (Enhanced Javelin), Description (Description)
 {
-Throws a volley of javelins at up to 3 different enemy units at once.
+Throws an enhanced javelin at a random enemy unit within range.
 
-Damage: |cffffcc003 x 25|r
+Damage: |cffffcc00100|r
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
@@ -4349,15 +4349,15 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 1417
-// Items: I03L (Javelin Volley), Name (Name)
+// Items: I03L (Enhanced Javelin), Name (Name)
 {
-Javelin Volley
+Enhanced Javelin
 }
 
 STRING 1418
-// Items: I03M (Javelin Volley), Name (Name)
+// Items: I03M (Enhanced Javelin), Name (Name)
 {
-Javelin Volley
+Enhanced Javelin
 }
 
 STRING 1429
@@ -4997,7 +4997,7 @@ Damage: |cffffcc00750 - 758|r
 Cooldown (attack): |cffffcc002.5s|r
 Cooldown (after death): |cffffcc0060s|r
 Health: |cffffcc00900|r
-Leash: |cffffcc00600|r
+Leash: |cffffcc001000|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
 }
@@ -5011,7 +5011,7 @@ Damage: |cffffcc00750 - 758|r
 Cooldown (attack): |cffffcc002.5s|r
 Cooldown (after death): |cffffcc0060s|r
 Health: |cffffcc00900|r
-Leash: |cffffcc00600|r
+Leash: |cffffcc001000|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
 }
@@ -7705,13 +7705,13 @@ Purchase Molten Hammer
 STRING 2205
 // Items: I06W (Molten Hammer), Description (Description)
 {
-Throws a red-hot hammer into the largest enemy group. It lies where it fell, burning everything around it hotter and hotter, until your hero picks it up and throws it again.
+Throws a red-hot hammer into the largest enemy group. It lies where it fell, burning everything around it hotter and hotter, until it flies back to your hero to be thrown again.
 }
 
 STRING 2206
 // Items: I06W (Molten Hammer), Ubertip (Tooltip - Extended)
 {
-Throws a red-hot hammer into the largest enemy group. It lies where it fell, burning everything around it hotter and hotter, until your hero picks it up and throws it again.
+Throws a red-hot hammer into the largest enemy group. It lies where it fell, burning everything around it hotter and hotter, until it flies back to your hero to be thrown again.
 }
 
 STRING 2207
@@ -7729,7 +7729,7 @@ Purchase Molten Hammer
 STRING 2209
 // Items: I06X (Molten Hammer), Ubertip (Tooltip - Extended)
 {
-Your hero has one red-hot hammer and throws it into the largest enemy group. It stuns the enemy it hits and burns every enemy around it. The hammer then lies where it fell, burning everything around it hotter every second. Walk over it to pick it up and throw it again 1 second later. Left alone it flies back after 10 seconds.
+Your hero has one red-hot hammer and throws it into the largest enemy group. It stuns the enemy it hits and burns every enemy around it. The hammer then lies where it fell, burning everything around it hotter every second. After 5 seconds it flies back to your hero, who throws it again once the cooldown is over.
 
 Damage: |cffffcc00150|r (hammer), |cffffcc00100|r (enemies around it)
 Burn: |cffffcc0030|r per second, |cffffcc00+10|r for every second it has lain
@@ -7743,7 +7743,7 @@ Damage type: |cffffcc00spell|r
 STRING 2210
 // Items: I06X (Molten Hammer), Description (Description)
 {
-Your hero has one red-hot hammer and throws it into the largest enemy group. It stuns the enemy it hits and burns every enemy around it. The hammer then lies where it fell, burning everything around it hotter every second. Walk over it to pick it up and throw it again 1 second later. Left alone it flies back after 10 seconds.
+Your hero has one red-hot hammer and throws it into the largest enemy group. It stuns the enemy it hits and burns every enemy around it. The hammer then lies where it fell, burning everything around it hotter every second. After 5 seconds it flies back to your hero, who throws it again once the cooldown is over.
 
 Damage: |cffffcc00150|r (hammer), |cffffcc00100|r (enemies around it)
 Burn: |cffffcc0030|r per second, |cffffcc00+10|r for every second it has lain
@@ -9053,13 +9053,13 @@ Purchase Stormstalkers
 STRING 2482
 // Items: I08S (Stormstalkers), Description (Description)
 {
-Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy, and its lightning bites purge what they hit.
+Storm-charged Spirit Wolves fight by your side and keep coming back. Their bites crackle with lightning, sometimes purging what they hit.
 }
 
 STRING 2483
 // Items: I08S (Stormstalkers), Ubertip (Tooltip - Extended)
 {
-Storm-charged Spirit Wolves fight by your side and keep coming back. Every few seconds a wolf vanishes and pounces on an enemy, and its lightning bites purge what they hit.
+Storm-charged Spirit Wolves fight by your side and keep coming back. Their bites crackle with lightning, sometimes purging what they hit.
 }
 
 STRING 2484
@@ -9077,12 +9077,11 @@ Purchase Stormstalkers
 STRING 2486
 // Items: I08T (Stormstalkers), Ubertip (Tooltip - Extended)
 {
-Two storm-charged Spirit Wolves fight by your side for as long as you hold this. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it and biting. Their bites crackle with lightning: every enemy they bite is purged, losing its buffs, stopped in its tracks, then slowly picking up speed again.
+Two storm-charged Spirit Wolves fight by your side for as long as you hold this. A fallen wolf is replaced 10 seconds later, one wolf at a time. Their bites crackle with lightning: an enemy they bite is sometimes purged, losing its buffs, stopped in its tracks, then slowly picking up speed again.
 
 Damage: |cffffcc00116 - 117|r per bite
 Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
-Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
-Pounce: |cffffcc00every 2.5s|r, range |cffffcc00600|r
+Purge: |cffffcc0025%|r chance per bite, |cffffcc00stopped for 1s, then slowed for 3s|r
 Health: |cffffcc001000|r
 Respawn: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
@@ -9092,12 +9091,11 @@ Damage type: |cffffcc00normal|r
 STRING 2487
 // Items: I08T (Stormstalkers), Description (Description)
 {
-Two storm-charged Spirit Wolves fight by your side for as long as you hold this. A fallen wolf is replaced 10 seconds later, one wolf at a time. Every 2.5 seconds each wolf vanishes and pounces on a nearby enemy unit, landing beside it and biting. Their bites crackle with lightning: every enemy they bite is purged, losing its buffs, stopped in its tracks, then slowly picking up speed again.
+Two storm-charged Spirit Wolves fight by your side for as long as you hold this. A fallen wolf is replaced 10 seconds later, one wolf at a time. Their bites crackle with lightning: an enemy they bite is sometimes purged, losing its buffs, stopped in its tracks, then slowly picking up speed again.
 
 Damage: |cffffcc00116 - 117|r per bite
 Critical strike: |cffffcc0015%|r chance for |cffffcc00x2|r damage
-Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
-Pounce: |cffffcc00every 2.5s|r, range |cffffcc00600|r
+Purge: |cffffcc0025%|r chance per bite, |cffffcc00stopped for 1s, then slowed for 3s|r
 Health: |cffffcc001000|r
 Respawn: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
@@ -10776,72 +10774,6 @@ STRING 2828
 Bitter Cold
 }
 
-STRING 2829
-// Items: I0B4 (Frost Armor), Tip (Tooltip - Basic)
-{
-Purchase Frost Armor
-}
-
-STRING 2830
-// Items: I0B4 (Frost Armor), Description (Description)
-{
-Raises Skeleton Warriors clad in the Lich's Frost Armor. Whatever strikes them is slowed, and when one falls its armor bursts in a Frost Nova.
-}
-
-STRING 2831
-// Items: I0B4 (Frost Armor), Ubertip (Tooltip - Extended)
-{
-Raises Skeleton Warriors clad in the Lich's Frost Armor. Whatever strikes them is slowed, and when one falls its armor bursts in a Frost Nova.
-}
-
-STRING 2832
-// Units: u01M (Frost Armor), Name (Name)
-{
-Frost Armor
-}
-
-STRING 2833
-// Items: I0B5 (Frost Armor), Tip (Tooltip - Basic)
-{
-Purchase Frost Armor
-}
-
-STRING 2834
-// Items: I0B5 (Frost Armor), Ubertip (Tooltip - Extended)
-{
-Raises 3 Skeleton Warriors next to your hero every 10 seconds, clad in the Lich's Frost Armor. Every enemy unit that strikes one in melee is slowed. When one falls, its armor bursts in a Frost Nova on the nearest enemy unit.
-
-Damage: |cffffcc0026 - 42|r (attack) + |cffffcc0060|r (nova target) + |cffffcc0040|r (nova area)
-Armor: |cffffcc00+5|r
-Slow: |cffffcc00-50% movement and attack speed for 3s|r
-Cooldown: |cffffcc0010s|r
-Health: |cffffcc00200|r
-Duration: |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (nova)
-Damage type: |cffffcc00normal|r (attack) + |cffffcc00spell|r (nova)
-}
-
-STRING 2835
-// Items: I0B5 (Frost Armor), Description (Description)
-{
-Raises 3 Skeleton Warriors next to your hero every 10 seconds, clad in the Lich's Frost Armor. Every enemy unit that strikes one in melee is slowed. When one falls, its armor bursts in a Frost Nova on the nearest enemy unit.
-
-Damage: |cffffcc0026 - 42|r (attack) + |cffffcc0060|r (nova target) + |cffffcc0040|r (nova area)
-Armor: |cffffcc00+5|r
-Slow: |cffffcc00-50% movement and attack speed for 3s|r
-Cooldown: |cffffcc0010s|r
-Health: |cffffcc00200|r
-Duration: |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r (attack), |cffffcc00air & ground|r (nova)
-Damage type: |cffffcc00normal|r (attack) + |cffffcc00spell|r (nova)
-}
-
-STRING 2836
-// Items: I0B4 (Frost Armor), Name (Name)
-{
-Frost Armor
-}
-
 STRING 2837
 // Items: I0B6 (Ice Cage), Tip (Tooltip - Basic)
 {
@@ -11175,13 +11107,13 @@ Purchase Haunted Graveyard
 STRING 2878
 // Items: I0BG (Haunted Graveyard), Description (Description)
 {
-Raises 2 Skeleton Warriors every 10 seconds that fight by your side.
+Raises 3 Skeleton Warriors every 10 seconds that fight by your side. Every Haunted Graveyard you hold upgrades the Skeleton Warriors of all your weapons, and upgraded ones rise as Skeleton Knights.
 }
 
 STRING 2879
 // Items: I0BG (Haunted Graveyard), Ubertip (Tooltip - Extended)
 {
-Raises 2 Skeleton Warriors every 10 seconds that fight by your side.
+Raises 3 Skeleton Warriors every 10 seconds that fight by your side. Every Haunted Graveyard you hold upgrades the Skeleton Warriors of all your weapons, and upgraded ones rise as Skeleton Knights.
 }
 
 STRING 2880
@@ -11199,12 +11131,14 @@ Purchase Haunted Graveyard
 STRING 2882
 // Items: I0BH (Haunted Graveyard), Ubertip (Tooltip - Extended)
 {
-Raises 2 Skeleton Warriors every 10 seconds that fight by your side.
+Raises 3 Skeleton Warriors every 10 seconds that fight by your side. Every Haunted Graveyard you hold upgrades the Skeleton Warriors of all your weapons, and upgraded ones rise as Skeleton Knights.
 
-Damage: |cffffcc002 x 26 - 42|r
+Damage: |cffffcc003 x 40 - 56|r
 Cooldown: |cffffcc0010s|r
-Health: |cffffcc00200|r
-Duration: |cffffcc0010s|r
+Health: |cffffcc00500|r
+Armor: |cffffcc004|r
+Duration: |cffffcc0020s|r
+Upgrade: |cffffcc00+250 health, +16 damage, +3 armor|r per Haunted Graveyard
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
 }
@@ -11212,12 +11146,14 @@ Damage type: |cffffcc00normal|r
 STRING 2883
 // Items: I0BH (Haunted Graveyard), Description (Description)
 {
-Raises 2 Skeleton Warriors every 10 seconds that fight by your side.
+Raises 3 Skeleton Warriors every 10 seconds that fight by your side. Every Haunted Graveyard you hold upgrades the Skeleton Warriors of all your weapons, and upgraded ones rise as Skeleton Knights.
 
-Damage: |cffffcc002 x 26 - 42|r
+Damage: |cffffcc003 x 40 - 56|r
 Cooldown: |cffffcc0010s|r
-Health: |cffffcc00200|r
-Duration: |cffffcc0010s|r
+Health: |cffffcc00500|r
+Armor: |cffffcc004|r
+Duration: |cffffcc0020s|r
+Upgrade: |cffffcc00+250 health, +16 damage, +3 armor|r per Haunted Graveyard
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r
 }
@@ -11291,37 +11227,37 @@ Necromancer Academy
 }
 
 STRING 2893
-// Items: I0BK (Nova Mine), Tip (Tooltip - Basic)
+// Items: I0BK (Frost Mine), Tip (Tooltip - Basic)
 {
-Purchase Nova Mine
+Purchase Frost Mine
 }
 
 STRING 2894
-// Items: I0BK (Nova Mine), Description (Description)
+// Items: I0BK (Frost Mine), Description (Description)
 {
 Places freezing land mines underneath your hero. When an enemy steps on one, it explodes and blasts it with a Frost Nova.
 }
 
 STRING 2895
-// Items: I0BK (Nova Mine), Ubertip (Tooltip - Extended)
+// Items: I0BK (Frost Mine), Ubertip (Tooltip - Extended)
 {
 Places freezing land mines underneath your hero. When an enemy steps on one, it explodes and blasts it with a Frost Nova.
 }
 
 STRING 2896
-// Units: n01E (Nova Mine), Name (Name)
+// Units: n01E (Frost Mine), Name (Name)
 {
-Nova Mine
+Frost Mine
 }
 
 STRING 2897
-// Items: I0BL (Nova Mine), Tip (Tooltip - Basic)
+// Items: I0BL (Frost Mine), Tip (Tooltip - Basic)
 {
-Purchase Nova Mine
+Purchase Frost Mine
 }
 
 STRING 2898
-// Items: I0BL (Nova Mine), Ubertip (Tooltip - Extended)
+// Items: I0BL (Frost Mine), Ubertip (Tooltip - Extended)
 {
 Places freezing land mines underneath your hero. When an enemy steps on one, it explodes and blasts it with a Frost Nova.
 
@@ -11335,7 +11271,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2899
-// Items: I0BL (Nova Mine), Description (Description)
+// Items: I0BL (Frost Mine), Description (Description)
 {
 Places freezing land mines underneath your hero. When an enemy steps on one, it explodes and blasts it with a Frost Nova.
 
@@ -11349,15 +11285,15 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 2900
-// Items: I0BK (Nova Mine), Name (Name)
+// Items: I0BK (Frost Mine), Name (Name)
 {
-Nova Mine
+Frost Mine
 }
 
 STRING 2901
-// Items: I0BL (Nova Mine), Name (Name)
+// Items: I0BL (Frost Mine), Name (Name)
 {
-Nova Mine
+Frost Mine
 }
 
 STRING 2919
@@ -12627,13 +12563,13 @@ Purchase Watchers
 STRING 3126
 // Items: I0D4 (Watchers), Description (Description)
 {
-Three of Maiev's Watchers guard your hero's back, stabbing enemies that get behind it with poisoned daggers.
+Three of Maiev's Watchers shadow your hero, stabbing enemies with poisoned daggers.
 }
 
 STRING 3127
 // Items: I0D4 (Watchers), Ubertip (Tooltip - Extended)
 {
-Three of Maiev's Watchers guard your hero's back, stabbing enemies that get behind it with poisoned daggers.
+Three of Maiev's Watchers shadow your hero, stabbing enemies with poisoned daggers.
 }
 
 STRING 3128
@@ -12651,12 +12587,12 @@ Purchase Watchers
 STRING 3130
 // Items: I0D5 (Watchers), Ubertip (Tooltip - Extended)
 {
-Three of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it, and the Watchers go for enemies that aren't poisoned yet first. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
+Three of Maiev's Watchers shadow your hero unseen. Every 8 seconds they strike one after another, each at a random enemy unit you can see in your area: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it.
 
-Damage: |cffffcc00100|r (stab) + |cffffcc00110 + 40 every 3s for 9s|r (poison)
+Damage: |cffffcc00420|r (stab) + |cffffcc0080 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc004s|r (3 Watchers)
-Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
+Cooldown: |cffffcc008s|r (3 Watchers)
+Range: |cffffcc00global|r (enemies you can see)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -12664,12 +12600,12 @@ Damage type: |cffffcc00spell|r
 STRING 3131
 // Items: I0D5 (Watchers), Description (Description)
 {
-Three of Maiev's Watchers shadow your hero unseen and guard its back. An enemy unit you can see behind or to the side of your hero is struck from the shadows: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it, and the Watchers go for enemies that aren't poisoned yet first. With nobody there, the Watchers slip round the crowd and stab the enemy at its back.
+Three of Maiev's Watchers shadow your hero unseen. Every 8 seconds they strike one after another, each at a random enemy unit you can see in your area: a Watcher appears behind it, stabs it in the back with a poisoned dagger and fades. The poison keeps hurting and slowing it.
 
-Damage: |cffffcc00100|r (stab) + |cffffcc00110 + 40 every 3s for 9s|r (poison)
+Damage: |cffffcc00420|r (stab) + |cffffcc0080 every 3s for 9s|r (poison)
 Slow: |cffffcc00-50% movement speed for 9s|r
-Cooldown: |cffffcc004s|r (3 Watchers)
-Range: |cffffcc00global|r (enemies you can see), more than |cffffcc0060|r degrees from where your hero faces
+Cooldown: |cffffcc008s|r (3 Watchers)
+Range: |cffffcc00global|r (enemies you can see)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -12945,13 +12881,13 @@ Purchase Root Mine
 STRING 3200
 // Items: I0DM (Root Mine), Description (Description)
 {
-Places land mines underneath your hero. When an enemy steps on one, it explodes and roots 3 enemy units nearby in place.
+Places land mines underneath your hero. When an enemy steps on one, it goes off and roots up to 3 enemy units nearby in place.
 }
 
 STRING 3201
 // Items: I0DM (Root Mine), Ubertip (Tooltip - Extended)
 {
-Places land mines underneath your hero. When an enemy steps on one, it explodes and roots 3 enemy units nearby in place.
+Places land mines underneath your hero. When an enemy steps on one, it goes off and roots up to 3 enemy units nearby in place.
 }
 
 STRING 3202
@@ -12969,11 +12905,10 @@ Purchase Root Mine
 STRING 3204
 // Items: I0DN (Root Mine), Ubertip (Tooltip - Extended)
 {
-Places land mines underneath your hero. When an enemy steps on one, it explodes and roots 3 enemy units nearby in place.
+Places land mines underneath your hero. When an enemy steps on one, it goes off and roots up to 3 enemy units nearby in place.
 
-Damage: |cffffcc00100 (explosion) + 3 x 15 per second (roots)|r
+Damage: |cffffcc003 x 15 per second (roots)|r
 Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00300|r
 Range: |cffffcc00400 (roots)|r
 Duration: |cffffcc002.5s|r
 Mine activation delay: |cffffcc004s|r
@@ -12984,11 +12919,10 @@ Damage type: |cffffcc00spell|r
 STRING 3205
 // Items: I0DN (Root Mine), Description (Description)
 {
-Places land mines underneath your hero. When an enemy steps on one, it explodes and roots 3 enemy units nearby in place.
+Places land mines underneath your hero. When an enemy steps on one, it goes off and roots up to 3 enemy units nearby in place.
 
-Damage: |cffffcc00100 (explosion) + 3 x 15 per second (roots)|r
+Damage: |cffffcc003 x 15 per second (roots)|r
 Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00300|r
 Range: |cffffcc00400 (roots)|r
 Duration: |cffffcc002.5s|r
 Mine activation delay: |cffffcc004s|r
@@ -14153,13 +14087,13 @@ Purchase Ranger
 STRING 3406
 // Items: I0F0 (Ranger), Description (Description)
 {
-Summons a Ranger by your hero's side that fires searing arrows at enemies, and summons a new one when it falls.
+A Ranger fights by your side, firing searing arrows at enemies from afar.
 }
 
 STRING 3407
 // Items: I0F0 (Ranger), Ubertip (Tooltip - Extended)
 {
-Summons a Ranger by your hero's side that fires searing arrows at enemies, and summons a new one when it falls.
+A Ranger fights by your side, firing searing arrows at enemies from afar.
 }
 
 STRING 3408
@@ -14177,12 +14111,13 @@ Purchase Ranger
 STRING 3410
 // Items: I0F1 (Ranger), Ubertip (Tooltip - Extended)
 {
-Summons a Ranger by your hero's side that fires searing arrows at nearby enemy units. If it falls, a new one is summoned 10 seconds later.
+A Ranger fights by your side for as long as you hold this, firing searing arrows at enemies from afar. If it falls, it comes back 10 seconds later.
 
-Damage: |cffffcc00130 - 150|r
-Cooldown: |cffffcc001s|r (arrows), |cffffcc0010s|r (after it falls)
+Damage: |cffffcc0035 - 37|r
+Attack cooldown: |cffffcc000.5s|r
 Range: |cffffcc00700|r
 Health: |cffffcc00600|r
+Cooldown: |cffffcc0010s|r (after it falls)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
 }
@@ -14190,12 +14125,13 @@ Damage type: |cffffcc00piercing|r
 STRING 3411
 // Items: I0F1 (Ranger), Description (Description)
 {
-Summons a Ranger by your hero's side that fires searing arrows at nearby enemy units. If it falls, a new one is summoned 10 seconds later.
+A Ranger fights by your side for as long as you hold this, firing searing arrows at enemies from afar. If it falls, it comes back 10 seconds later.
 
-Damage: |cffffcc00130 - 150|r
-Cooldown: |cffffcc001s|r (arrows), |cffffcc0010s|r (after it falls)
+Damage: |cffffcc0035 - 37|r
+Attack cooldown: |cffffcc000.5s|r
 Range: |cffffcc00700|r
 Health: |cffffcc00600|r
+Cooldown: |cffffcc0010s|r (after it falls)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
 }
@@ -14696,12 +14632,6 @@ STRING 3544
 Black Arrow
 }
 
-STRING 3545
-// Units: u02B (Dark Minion), Name (Name)
-{
-Dark Minion
-}
-
 STRING 3546
 // Abilities: A04W (Frostwing Swarm (chill)), Name (Name)
 {
@@ -14726,12 +14656,6 @@ STRING 3550
 Ravenous Wyrm
 }
 
-STRING 3551
-// Abilities: A04Z (Frost Armor (weapon)), Name (Name)
-{
-Frost Armor (weapon)
-}
-
 STRING 3552
 // Abilities: A050 (Fracture), Name (Name)
 {
@@ -14754,30 +14678,6 @@ STRING 3556
 // Abilities: A04X (Black Ice (chill)), EditorSuffix (Editor Suffix)
 {
 (Slow)
-}
-
-STRING 3557
-// Items: I0B5 (Frost Armor), Name (Name)
-{
-Frost Armor
-}
-
-STRING 3558
-// Abilities: A021 (Frost Armor), EditorSuffix (Editor Suffix)
-{
-(Frost Nova)
-}
-
-STRING 3559
-// Units: u01M (Frost Armor), EditorSuffix (Name - Editor Suffix)
-{
-(Skeleton Warrior)
-}
-
-STRING 3560
-// Abilities: A021 (Frost Armor), Name (Name)
-{
-Frost Armor
 }
 
 STRING 3561
@@ -15054,12 +14954,6 @@ STRING 3646
 // Abilities: A05T (Forked Lightning Cone), Name (Name)
 {
 Forked Lightning Cone
-}
-
-STRING 3647
-// Units: u02T (Skeleton Warrior), Name (Name)
-{
-Skeleton Warrior
 }
 
 STRING 3648
@@ -15504,12 +15398,6 @@ STRING 3726
 Mass Cripple
 }
 
-STRING 3727
-// Abilities: A066 (Orb of Lightning Purge), Name (Name)
-{
-Orb of Lightning Purge
-}
-
 STRING 3728
 // Units: u02U (Orb of Lightning), Name (Name)
 {
@@ -15718,36 +15606,6 @@ STRING 3766
 // Abilities: A06D (Earthquake (weapon)), Name (Name)
 {
 Earthquake (weapon)
-}
-
-STRING 3768
-// Units: E001 (Demon Huntress), Name (Name)
-{
-Demon Huntress
-}
-
-STRING 3769
-// Units: E001 (Demon Huntress), Propernames (Proper Names)
-{
-Nightblade,Moonshadow,Silverleaf,Whisperwind,Starglaive,Shadowmoon
-}
-
-STRING 3770
-// Units: E001 (Demon Huntress), Awakentip (Tooltip - Awaken)
-{
-Revive Huntress
-}
-
-STRING 3771
-// Units: E001 (Demon Huntress), Tip (Tooltip - Basic)
-{
-Summon Huntress
-}
-
-STRING 3772
-// Units: E001 (Demon Huntress), Revivetip (Tooltip - Revive)
-{
-Revive Huntress
 }
 
 STRING 3773
@@ -16303,13 +16161,13 @@ Purchase Sanctuary
 STRING 3845
 // Items: I0FS (Sanctuary), Description (Description)
 {
-Every 40 seconds a great rain of light falls around your hero. It heals your units and burns your enemies, and in its middle your units regain mana much faster.
+Every 40 seconds a great rain of light falls around your hero, healing your units in it, and in its middle your units regain mana much faster.
 }
 
 STRING 3846
 // Items: I0FS (Sanctuary), Ubertip (Tooltip - Extended)
 {
-Every 40 seconds a great rain of light falls around your hero. It heals your units and burns your enemies, and in its middle your units regain mana much faster.
+Every 40 seconds a great rain of light falls around your hero, healing your units in it, and in its middle your units regain mana much faster.
 }
 
 STRING 3847
@@ -16327,31 +16185,27 @@ Purchase Sanctuary
 STRING 3849
 // Items: I0FT (Sanctuary), Ubertip (Tooltip - Extended)
 {
-Every 40 seconds a great rain of light falls around your hero for 15 seconds. It heals your hero and your other units in it, and burns every enemy unit in it. In its middle, inside the blue rings, your hero and your other units regain mana much faster.
+Every 40 seconds a great rain of light falls around your hero for 12 seconds, healing your hero and your other units in it. In its middle, inside the blue rings, your hero and your other units regain mana much faster.
 
-Damage: |cffffcc00100 per second|r
-Healing: |cffffcc0050 per second|r
+Healing: |cffffcc00300 per second|r
 Mana regeneration: |cffffcc00+5 per second|r (in the middle)
 Cooldown: |cffffcc0040s|r
-Area of effect: |cffffcc00900|r (|cffffcc00400|r for mana)
-Duration: |cffffcc0015s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Area of effect: |cffffcc00800|r (|cffffcc00400|r for mana)
+Duration: |cffffcc0012s|r
+Targets: |cffffcc00your units|r
 }
 
 STRING 3850
 // Items: I0FT (Sanctuary), Description (Description)
 {
-Every 40 seconds a great rain of light falls around your hero for 15 seconds. It heals your hero and your other units in it, and burns every enemy unit in it. In its middle, inside the blue rings, your hero and your other units regain mana much faster.
+Every 40 seconds a great rain of light falls around your hero for 12 seconds, healing your hero and your other units in it. In its middle, inside the blue rings, your hero and your other units regain mana much faster.
 
-Damage: |cffffcc00100 per second|r
-Healing: |cffffcc0050 per second|r
+Healing: |cffffcc00300 per second|r
 Mana regeneration: |cffffcc00+5 per second|r (in the middle)
 Cooldown: |cffffcc0040s|r
-Area of effect: |cffffcc00900|r (|cffffcc00400|r for mana)
-Duration: |cffffcc0015s|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
+Area of effect: |cffffcc00800|r (|cffffcc00400|r for mana)
+Duration: |cffffcc0012s|r
+Targets: |cffffcc00your units|r
 }
 
 STRING 3851
@@ -17050,12 +16904,6 @@ STRING 3940
 // Items: I0GC (Healing Wave), Name (Name)
 {
 Healing Wave
-}
-
-STRING 3941
-// Abilities: A06S (Storm Wolf's Orb of Lightning), Name (Name)
-{
-Storm Wolf's Orb of Lightning
 }
 
 STRING 3942
@@ -17782,5 +17630,169 @@ STRING 4049
 // Abilities: A07B (Bash), EditorSuffix (Editor Suffix)
 {
 (Mountain King)
+}
+
+STRING 4050
+// Items: I01C (Enhanced Searing Arrow), Tip (Tooltip - Basic)
+{
+Purchase Enhanced Searing Arrow
+}
+
+STRING 4051
+// Items: I01C (Enhanced Searing Arrow), Ubertip (Tooltip - Extended)
+{
+Fires a rapid stream of searing arrows at random enemy units within range. Without mana it fires plain arrows instead.
+
+Damage: |cffffcc0012 or 24 (with mana)|r
+Cooldown: |cffffcc000.4s|r
+Range: |cffffcc00600|r
+Additional cost: |cffffcc003 mana|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
+}
+
+STRING 4052
+// Items: I01C (Enhanced Searing Arrow), Description (Description)
+{
+Fires a rapid stream of searing arrows at random enemy units within range. Without mana it fires plain arrows instead.
+
+Damage: |cffffcc0012 or 24 (with mana)|r
+Cooldown: |cffffcc000.4s|r
+Range: |cffffcc00600|r
+Additional cost: |cffffcc003 mana|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00piercing|r
+}
+
+STRING 4053
+// Units: u031 (Enhanced Searing Arrow), Name (Name)
+{
+Enhanced Searing Arrow
+}
+
+STRING 4054
+// Items: I01D (Enhanced Searing Arrow), Tip (Tooltip - Basic)
+{
+Purchase Enhanced Searing Arrow
+}
+
+STRING 4055
+// Items: I01D (Enhanced Searing Arrow), Description (Description)
+{
+Fires a rapid stream of searing arrows at nearby enemy units.
+}
+
+STRING 4056
+// Items: I01D (Enhanced Searing Arrow), Ubertip (Tooltip - Extended)
+{
+Fires a rapid stream of searing arrows at nearby enemy units.
+}
+
+STRING 4057
+// Items: I01C (Enhanced Searing Arrow), Name (Name)
+{
+Enhanced Searing Arrow
+}
+
+STRING 4058
+// Units: u030 (Enhanced Arrow), Name (Name)
+{
+Enhanced Arrow
+}
+
+STRING 4059
+// Items: I01D (Enhanced Searing Arrow), Name (Name)
+{
+Enhanced Searing Arrow
+}
+
+STRING 4060
+// Abilities: A07C (Shadow Strike (Watchers)), Name (Name)
+{
+Shadow Strike (Watchers)
+}
+
+STRING 4061
+// Abilities: A066 (Item Purge), EditorSuffix (Editor Suffix)
+{
+(Stormstalkers)
+}
+
+STRING 4062
+// Abilities: A06S (Item Attack Lightning Bonus), EditorSuffix (Editor Suffix)
+{
+(Stormstalkers)
+}
+
+STRING 4063
+// Abilities: A06S (Item Attack Lightning Bonus), Name (Name)
+{
+Item Attack Lightning Bonus
+}
+
+STRING 4065
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), Name (Name)
+{
+Haunted Graveyard
+}
+
+STRING 4066
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), Name (Name)
+{
+Haunted Graveyard
+}
+
+STRING 4067
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), Name (Name)
+{
+Haunted Graveyard
+}
+
+STRING 4068
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), Name (Name)
+{
+Haunted Graveyard
+}
+
+STRING 4069
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), Name (Name)
+{
+Haunted Graveyard
+}
+
+STRING 4070
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), Name (Name)
+{
+Haunted Graveyard
+}
+
+STRING 4071
+// Units: u032 (Greater Skeleton Warrior), Name (Name)
+{
+Greater Skeleton Warrior
+}
+
+STRING 4072
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), effect1 (Effect 1)
+{
+rhpx
+}
+
+STRING 4073
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), effect2 (Effect 2)
+{
+ratx
+}
+
+STRING 4074
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), effect3 (Effect 3)
+{
+rarm
+}
+
+STRING 4075
+// Upgrades: R00E (Unholy Armor,Improved Unholy Armor,Advanced Unholy Armor), class (Class)
+{
+melee
 }
 

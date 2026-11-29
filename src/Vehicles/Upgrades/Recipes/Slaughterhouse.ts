@@ -12,7 +12,7 @@ export class Slaughterhouse extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0C2");
   public readonly merchantItemTypeId = FourCC("I0C3");
-  public readonly recipe: number[] = [FourCC("I04O")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("u020");

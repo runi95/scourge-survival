@@ -23,7 +23,7 @@ export class Roundup extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I096");
   public readonly merchantItemTypeId = FourCC("I097");
-  public readonly recipe: number[] = [FourCC("I05H")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
 

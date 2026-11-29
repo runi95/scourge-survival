@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class LonePrey extends WeaponUpgradeRecipe {
-  public readonly cooldown = 1;
+  public readonly cooldown = 1.75;
   public readonly itemTypeId = FourCC("I0DK");
   public readonly merchantItemTypeId = FourCC("I0DL");
   public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05O")];

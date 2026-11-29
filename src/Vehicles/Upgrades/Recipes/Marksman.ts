@@ -10,7 +10,7 @@ export class Marksman extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I02V");
   public readonly merchantItemTypeId = FourCC("I02W");
-  public readonly recipe: number[] = [FourCC("I00Y")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly flareUnitTypeId: number = FourCC("u00Y");

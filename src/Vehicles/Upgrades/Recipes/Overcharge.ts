@@ -103,7 +103,7 @@ export class Overcharge extends WeaponUpgradeRecipe {
     ).destroy();
     hero.damageTarget(
       target.handle,
-      60,
+      90,
       false,
       false,
       ATTACK_TYPE_NORMAL,

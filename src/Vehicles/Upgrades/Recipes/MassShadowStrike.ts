@@ -6,12 +6,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Shadow Strike + Fan of Knives: every 3 seconds a fan of Shadow Strikes
-// (A059: 150, then 30 every 3 s for 9 s and a fading 50% slow) from the hero
-// at up to 6 enemy units within 700 of it, each from a dummy of its own:
-// those not struck yet (no Shadow Strike buff) first, then the nearest
 export class MassShadowStrike extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0EU");
   public readonly merchantItemTypeId = FourCC("I0EV");
   public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I05R")];

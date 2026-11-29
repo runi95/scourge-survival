@@ -17,7 +17,7 @@ export class Firestorm extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0CW");
   public readonly merchantItemTypeId = FourCC("I0CX");
-  public readonly recipe: number[] = [FourCC("I00X")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("n01J");

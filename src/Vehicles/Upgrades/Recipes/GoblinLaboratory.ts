@@ -9,7 +9,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 const MULT = Math.PI / 180;
 
 export class GoblinLaboratory extends WeaponUpgradeRecipe {
-  public readonly cooldown = 60;
+  public readonly cooldown = 90;
   public readonly itemTypeId = FourCC("I026");
   public readonly merchantItemTypeId = FourCC("I027");
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I00O")];

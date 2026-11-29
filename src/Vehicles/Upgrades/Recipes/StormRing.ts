@@ -27,7 +27,7 @@ export class StormRing extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I05W");
   public readonly merchantItemTypeId = FourCC("I05X");
-  public readonly recipe: number[] = [FourCC("I05D")];
+  public readonly recipe: number[] = [];
 
   private readonly rings = new Map<number, Ring>();
 

@@ -18,7 +18,7 @@ export class VortexTrap extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I01S");
   public readonly merchantItemTypeId = FourCC("I01T");
-  public readonly recipe: number[] = [FourCC("I00X")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   // Trap handle id -> the timer that removes it when it expires untriggered

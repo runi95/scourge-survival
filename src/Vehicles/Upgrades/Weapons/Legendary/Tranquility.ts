@@ -8,10 +8,6 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
 
-// At pickup and every 40 s a dummy at the hero channels Tranquility (A06E)
-// for 12 s: light rains within 800 of where the hero stood, healing the hero
-// and the player's other units there 25 a second. It only heals: Corrupted
-// Tranquility is the one that burns
 export class Tranquility extends WeaponUpgrade {
   public readonly name = "Tranquility";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;

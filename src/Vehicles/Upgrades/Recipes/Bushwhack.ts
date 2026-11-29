@@ -25,7 +25,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0E6");
   public readonly merchantItemTypeId = FourCC("I0E7");
-  public readonly recipe: number[] = [FourCC("I05N")];
+  public readonly recipe: number[] = [];
 
   private readonly groves = new Map<number, Grove>();
   private readonly treantUnitTypeId: number = FourCC("e003");

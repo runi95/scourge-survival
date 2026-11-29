@@ -8,7 +8,7 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 export class DryadVolley extends WeaponUpgradeRecipe {
-  public readonly cooldown = 1.5;
+  public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0CS");
   public readonly merchantItemTypeId = FourCC("I0CT");
   public readonly recipe: number[] = [FourCC("I05O"), FourCC("I05O")];

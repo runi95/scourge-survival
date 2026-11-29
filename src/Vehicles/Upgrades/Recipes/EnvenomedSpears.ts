@@ -9,7 +9,7 @@ export class EnvenomedSpears extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I03H");
   public readonly merchantItemTypeId = FourCC("I03I");
-  public readonly recipe: number[] = [FourCC("I02M")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u012");

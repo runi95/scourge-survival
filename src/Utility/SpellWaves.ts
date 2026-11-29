@@ -1,4 +1,4 @@
-import { Timer, Trigger, Unit } from "w3ts";
+import { Effect, Timer, Trigger, Unit } from "w3ts";
 import { AreaBurn } from "./AreaBurn";
 import { TimerUtils } from "./TimerUtils";
 
@@ -15,7 +15,8 @@ export interface Waves {
   ground: boolean;
   // Rain of Fire's burn: every unit a wave hits burns for `damage` a second,
   // 0.01 s after the hit and then every second, till `duration` seconds after
-  // the last wave that hit it (Hbz5, and the ability's Duration)
+  // the last wave that hit it (Hbz5, and the ability's Duration). It shows
+  // the game's burn art (BNrd's), which the ability gives nobody at Hbz5 0
   burn?: { damage: number; duration: number };
 }
 
@@ -45,6 +46,37 @@ export class SpellWaves {
   private static trigger: Trigger | undefined;
   // By the dummy's handle id, till its effect
   private static readonly casts = new Map<number, Cast>();
+  // The burn art on burning units by handle id, one however many casts burn
+  // a unit, with how many do
+  private static readonly fires = new Map<
+    number,
+    { effect: Effect; casts: number }
+  >();
+
+  private static ignite(u: Unit) {
+    const fire = SpellWaves.fires.get(u.id);
+    if (fire != null) {
+      fire.casts++;
+      return;
+    }
+    SpellWaves.fires.set(u.id, {
+      effect: Effect.createAttachment(
+        "Abilities/Spells/Human/FlameStrike/FlameStrikeDamageTarget.mdl",
+        u,
+        "origin",
+      ),
+      casts: 1,
+    });
+  }
+
+  private static douse(id: number) {
+    const fire = SpellWaves.fires.get(id);
+    if (fire == null) return;
+    fire.casts--;
+    if (fire.casts > 0) return;
+    SpellWaves.fires.delete(id);
+    fire.effect.destroy();
+  }
 
   // Orders the dummy to cast at (x, y); false when it refuses
   public static cast(
@@ -89,11 +121,11 @@ export class SpellWaves {
       burnTicks++;
       const out: number[] = [];
       burning.forEach((b, id) => {
-        if (now >= b.until - 0.001) {
+        if (now >= b.until - 0.001 || !b.unit.isAlive()) {
           out.push(id);
           return;
         }
-        if (now < b.from - 0.001 || !b.unit.isAlive()) return;
+        if (now < b.from - 0.001) return;
         dummy.damageTarget(
           b.unit.handle,
           waves.burn.damage,
@@ -104,7 +136,10 @@ export class SpellWaves {
           WEAPON_TYPE_WHOKNOWS,
         );
       });
-      for (const id of out) burning.delete(id);
+      for (const id of out) {
+        burning.delete(id);
+        SpellWaves.douse(id);
+      }
       // Out: a later wave that hits starts it again
       if (burning.size === 0) {
         TimerUtils.releaseTimer(burnTimer);
@@ -131,6 +166,7 @@ export class SpellWaves {
             from: at + 0.01,
             until: at + waves.burn.duration,
           });
+          SpellWaves.ignite(u);
         } else {
           b.until = at + waves.burn.duration;
         }

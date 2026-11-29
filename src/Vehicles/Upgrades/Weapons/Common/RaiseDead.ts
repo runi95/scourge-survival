@@ -6,6 +6,7 @@ import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
+import { SkeletonWarriors } from "../../../../Utility/SkeletonWarriors";
 import { Race } from "../../../../Game/Race";
 
 const MULT = Math.PI / 180;
@@ -32,7 +33,6 @@ Damage type: |cffffcc00normal|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemSkeletons = new Map<number, Unit[]>();
-  private readonly skeletonUnitTypeId: number = FourCC("u01A");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -61,7 +61,7 @@ Damage type: |cffffcc00normal|r`;
           wx,
           wy,
         ).destroy();
-        const skeleton = Unit.create(owner, this.skeletonUnitTypeId, wx, wy);
+        const skeleton = SkeletonWarriors.create(owner, wx, wy);
         skeleton.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
         skeleton.setAnimation("birth");
         skeleton.queueAnimation("stand");

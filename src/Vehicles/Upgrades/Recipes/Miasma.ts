@@ -21,7 +21,7 @@ export class Miasma extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0ES");
   public readonly merchantItemTypeId = FourCC("I0ET");
-  public readonly recipe: number[] = [FourCC("I00X")];
+  public readonly recipe: number[] = [];
 
   private readonly storms = new Map<number, Storm>();
   private readonly spearDummyId: number = FourCC("u01S");

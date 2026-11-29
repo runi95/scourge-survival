@@ -11,7 +11,7 @@ export class ShockMines extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I024");
   public readonly merchantItemTypeId = FourCC("I025");
-  public readonly recipe: number[] = [FourCC("I003")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private shockMinesTrigger: Trigger;

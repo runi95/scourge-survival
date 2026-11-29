@@ -9,7 +9,7 @@ import { Group } from "../../../Utility/Group";
 // Every 2 seconds a black arrow (u02A) is shot at the weakest enemy within
 // 600. The arrow unit has Black Arrow (A063, ACbk: no mana cost, autocast on
 // by default), so an enemy that dies within 5 seconds of being hit rises as a
-// Dark Minion (u02B) for 20 seconds
+// Dark Minion (u01A) for 20 seconds
 export class BlackArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I0AG");

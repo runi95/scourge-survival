@@ -15,7 +15,7 @@ export class Implosion extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0AU");
   public readonly merchantItemTypeId = FourCC("I0AV");
-  public readonly recipe: number[] = [FourCC("I041")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

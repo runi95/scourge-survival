@@ -13,7 +13,7 @@ export class AmmoDump extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I01H");
   public readonly merchantItemTypeId = FourCC("I01G");
-  public readonly recipe: number[] = [FourCC("I00O")];
+  public readonly recipe: number[] = [];
 
   private readonly batteries = new Map<number, Timer[]>();
 

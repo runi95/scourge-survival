@@ -11,7 +11,7 @@ export class BreathOfFrost extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0AY");
   public readonly merchantItemTypeId = FourCC("I0AZ");
-  public readonly recipe: number[] = [FourCC("I05L")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

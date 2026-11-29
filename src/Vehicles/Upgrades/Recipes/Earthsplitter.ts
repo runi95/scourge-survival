@@ -8,21 +8,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Blademaster + Earthquake: on purchase and every 20 seconds a dummy at the
-// hero channels Earthquake (A06D) on the enemy ground unit within 900 with the
-// most enemy ground units within 300 of it, as the base weapon: from 0.5 s on,
-// for 8 s, the ground there slows enemy ground units within 300 by 75% and
-// every second they take 60 from the hero. Unlike the base weapon, with no
-// enemy ground unit in range it tries again every second. On each of those
-// seconds the Blademaster (o00F, acquiring nothing) leaps at a random enemy
-// ground unit in the quake: he appears 90 from it facing it, unseen, playing
-// Attack Slam (1.13 s: he leaves the ground at 0.2 s, is highest at 0.43 s
-// and lands his sword at 0.75 s, with the model's critical strike sound). He
-// fades in from 0.1 to 0.4 s, in the air; when the sword lands every enemy
-// ground unit within 150 of where it lands takes 300 from the hero (a small
-// War Stomp), and he fades out over the next 0.25 s and is removed
 export class Earthsplitter extends WeaponUpgradeRecipe {
-  public readonly cooldown = 20;
+  public readonly cooldown = 28;
   public readonly itemTypeId = FourCC("I0FY");
   public readonly merchantItemTypeId = FourCC("I0FZ");
   public readonly recipe: number[] = [FourCC("I0FA"), FourCC("I0FB")];

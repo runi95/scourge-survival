@@ -12,7 +12,7 @@ export class SerpentWard extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I03V");
   public readonly merchantItemTypeId = FourCC("I03W");
-  public readonly recipe: number[] = [FourCC("I003")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

@@ -25,7 +25,7 @@ export class BoobyTrap extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I050");
   public readonly merchantItemTypeId = FourCC("I051");
-  public readonly recipe: number[] = [FourCC("I04O")];
+  public readonly recipe: number[] = [];
 
   private readonly traps = new Map<number, Trap>();
   private readonly dummyUnitId: number = FourCC("u000");

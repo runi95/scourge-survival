@@ -10,7 +10,7 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 export class CannonTower extends WeaponUpgradeRecipe {
-  public readonly cooldown = 2;
+  public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I02Z");
   public readonly merchantItemTypeId = FourCC("I030");
   public readonly recipe: number[] = [FourCC("I000"), FourCC("I006")];

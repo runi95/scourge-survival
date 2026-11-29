@@ -12,7 +12,7 @@ export class RaiderCamp extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I07S");
   public readonly merchantItemTypeId = FourCC("I07T");
-  public readonly recipe: number[] = [FourCC("I00O")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly unitTypeId: number = FourCC("o009");

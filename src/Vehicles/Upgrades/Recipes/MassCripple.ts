@@ -8,9 +8,11 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Cripple's cast (A03P and 150 damage) at 3 different enemy units within 600
-// of the hero every 2 seconds, enemies that are not crippled yet first; fewer
-// when there are fewer enemies
+// Cripple's cast (A03P) at 3 different enemy units within 600 of the hero
+// every 2 seconds, enemies that are not crippled yet first; fewer when there
+// are fewer enemies. As with Cripple, once the Cripple can be seen on an enemy
+// the hero deals it 150, 25 every 0.5 s (the first at once), for as long as it
+// lives
 export class MassCripple extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0F4");
@@ -67,19 +69,45 @@ export class MassCripple extends WeaponUpgradeRecipe {
         dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
         dummy.addAbility(this.crippleAbilityId);
         dummy.issueTargetOrder(OrderId.Cripple, target);
-        dummy.damageTarget(
-          target.handle,
-          150,
-          false,
-          false,
-          ATTACK_TYPE_NORMAL,
-          DAMAGE_TYPE_MAGIC,
-          WEAPON_TYPE_WHOKNOWS,
-        );
+        this.wither(vehicle.unit, target);
       }
     };
     t.start(this.cooldown, true, cripple);
     cripple();
+  }
+
+  // The 150 once the Cripple is on the target, so that it never dies before
+  // the spell shows: looked for every 0.1 s, given up after 1 s without it
+  // (the cast refused)
+  private wither(hero: Unit, target: Unit) {
+    let waited = 0;
+    let dealt = 0;
+    const t = TimerUtils.newTimer();
+    const burn = () => {
+      if (!target.isAlive() || dealt >= 6) {
+        TimerUtils.releaseTimer(t);
+        return;
+      }
+      dealt++;
+      hero.damageTarget(
+        target.handle,
+        25, // x6
+        false,
+        false,
+        ATTACK_TYPE_NORMAL,
+        DAMAGE_TYPE_MAGIC,
+        WEAPON_TYPE_WHOKNOWS,
+      );
+    };
+    t.start(0.1, true, () => {
+      if (target.isAlive() && target.getAbilityLevel(this.crippleBuffId) > 0) {
+        t.start(0.5, true, burn);
+        burn();
+        return;
+      }
+      waited += 0.1;
+      if (!target.isAlive() || waited >= 1) TimerUtils.releaseTimer(t);
+    });
   }
 
   public onDrop(

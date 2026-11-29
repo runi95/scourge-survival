@@ -10,7 +10,7 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.4;
   public readonly itemTypeId = FourCC("I0E0");
   public readonly merchantItemTypeId = FourCC("I0E1");
-  public readonly recipe: number[] = [FourCC("I04P"), FourCC("I04P")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
 

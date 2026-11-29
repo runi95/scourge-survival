@@ -19,7 +19,7 @@ export class HeatSeekers extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I058");
   public readonly merchantItemTypeId = FourCC("I059");
-  public readonly recipe: number[] = [FourCC("I00V")];
+  public readonly recipe: number[] = [];
 
   private readonly launchers = new Map<number, Launcher>();
   private readonly fireballUnitId: number = FourCC("u02P");

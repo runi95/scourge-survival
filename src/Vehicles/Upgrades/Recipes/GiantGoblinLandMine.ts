@@ -6,7 +6,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
-  public readonly cooldown = 3;
+  public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I010");
   public readonly merchantItemTypeId = FourCC("I00Z");
   public readonly recipe: number[] = [FourCC("I003"), FourCC("I003")];

@@ -13,7 +13,7 @@ export class SteamRockets extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I05A");
   public readonly merchantItemTypeId = FourCC("I05B");
-  public readonly recipe: number[] = [FourCC("I00N")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

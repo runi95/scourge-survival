@@ -12,7 +12,7 @@ export class IceCage extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0B6");
   public readonly merchantItemTypeId = FourCC("I0B7");
-  public readonly recipe: number[] = [FourCC("I001")];
+  public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
