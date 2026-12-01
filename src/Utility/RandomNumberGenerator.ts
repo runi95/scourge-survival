@@ -24,5 +24,3 @@ export class RandomNumberGenerator {
     return ModuloInteger(Math.floor(this.next() / 0x8000), max + 1 - min) + min;
   }
 }
-
-RandomNumberGenerator.setSeed(GetRandomInt(1, 0x7fffffff));
