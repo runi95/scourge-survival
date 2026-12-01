@@ -96,7 +96,7 @@ export * from "./Roundup";
 export * from "./TwinSpirits";
 export * from "./Quilbeasts";
 export * from "./Tunneler";
-export * from "./Stakeout";
+export * from "./Tripwire";
 export * from "./NetVolley";
 export * from "./SpearVolley";
 export * from "./NightTerror";

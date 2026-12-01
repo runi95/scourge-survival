@@ -9535,63 +9535,67 @@ Tunneler
 }
 
 STRING 2613
-// Items: I09O (Stakeout), Tip (Tooltip - Basic)
+// Items: I09O (Tripwire), Tip (Tooltip - Basic)
 {
-Purchase Stakeout
+Purchase Tripwire
 }
 
 STRING 2614
-// Items: I09O (Stakeout), Description (Description)
+// Items: I09O (Tripwire), Description (Description)
 {
-The longer your hero stands still, the more enemies around it are netted and staked to the ground. They stay held until your hero moves.
+Strings net lines from thrown spears to your hero. Every enemy a line touches is speared and caught in the net.
 }
 
 STRING 2615
-// Items: I09O (Stakeout), Ubertip (Tooltip - Extended)
+// Items: I09O (Tripwire), Ubertip (Tooltip - Extended)
 {
-The longer your hero stands still, the more enemies around it are netted and staked to the ground. They stay held until your hero moves.
+Strings net lines from thrown spears to your hero. Every enemy a line touches is speared and caught in the net.
 }
 
 STRING 2616
-// Items: I09O (Stakeout), Name (Name)
+// Items: I09O (Tripwire), Name (Name)
 {
-Stakeout
+Tripwire
 }
 
 STRING 2617
-// Items: I09P (Stakeout), Tip (Tooltip - Basic)
+// Items: I09P (Tripwire), Tip (Tooltip - Basic)
 {
-Purchase Stakeout
+Purchase Tripwire
 }
 
 STRING 2618
-// Items: I09P (Stakeout), Ubertip (Tooltip - Extended)
+// Items: I09P (Tripwire), Ubertip (Tooltip - Extended)
 {
-While your hero stands still, it nets one more enemy unit around it every second and stakes it to the ground with a spear, up to 6. Staked enemies are held in place and hurt every second for as long as your hero stays put; flying units are pulled to the ground. When your hero moves, they all break free.
+Every 3 seconds your hero hurls a spear past the largest group of enemy units within range. It sticks in the ground, and for 8 seconds a net line runs from it to your hero, following your hero wherever it goes. Every enemy unit the line touches is speared and caught in the net, held in place; flying units are pulled to the ground. A line catches each enemy only once, so walk round the spear to sweep it through the enemies chasing you. The spear is pulled out if your hero gets more than 1200 away from it.
 
-Damage: |cffffcc0080|r (spear), |cffffcc0040|r per second (staked)
-Enemies staked: up to |cffffcc006|r, |cffffcc001|r more every second
-Range: |cffffcc00500|r
+Damage: |cffffcc00180|r
+Net: |cffffcc002.5s|r
+Cooldown: |cffffcc003s|r
+Line: |cffffcc008s|r
+Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
 }
 
 STRING 2619
-// Items: I09P (Stakeout), Description (Description)
+// Items: I09P (Tripwire), Description (Description)
 {
-While your hero stands still, it nets one more enemy unit around it every second and stakes it to the ground with a spear, up to 6. Staked enemies are held in place and hurt every second for as long as your hero stays put; flying units are pulled to the ground. When your hero moves, they all break free.
+Every 3 seconds your hero hurls a spear past the largest group of enemy units within range. It sticks in the ground, and for 8 seconds a net line runs from it to your hero, following your hero wherever it goes. Every enemy unit the line touches is speared and caught in the net, held in place; flying units are pulled to the ground. A line catches each enemy only once, so walk round the spear to sweep it through the enemies chasing you. The spear is pulled out if your hero gets more than 1200 away from it.
 
-Damage: |cffffcc0080|r (spear), |cffffcc0040|r per second (staked)
-Enemies staked: up to |cffffcc006|r, |cffffcc001|r more every second
-Range: |cffffcc00500|r
+Damage: |cffffcc00180|r
+Net: |cffffcc002.5s|r
+Cooldown: |cffffcc003s|r
+Line: |cffffcc008s|r
+Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r
 }
 
 STRING 2620
-// Items: I09P (Stakeout), Name (Name)
+// Items: I09P (Tripwire), Name (Name)
 {
-Stakeout
+Tripwire
 }
 
 STRING 2621

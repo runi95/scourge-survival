@@ -101,7 +101,7 @@ export const weaponRecipes = [
   new Recipes.TwinSpirits(),
   new Recipes.Quilbeasts(),
   new Recipes.Tunneler(),
-  new Recipes.Stakeout(),
+  new Recipes.Tripwire(),
   new Recipes.NetVolley(),
   new Recipes.SpearVolley(),
   new Recipes.NightTerror(),
