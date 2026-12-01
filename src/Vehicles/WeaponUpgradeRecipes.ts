@@ -19,7 +19,7 @@ export const weaponRecipes = [
   new Recipes.Whirlpool(),
   new Recipes.TeslaCoil(),
   new Recipes.VortexTrap(),
-  new Recipes.StormElemental(),
+  new Recipes.TidalWave(),
   new Recipes.ScatterMines(),
   new Recipes.FragmentationBurst(),
   new Recipes.PocketCyclone(),

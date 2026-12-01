@@ -14,7 +14,7 @@ export * from "./MortarTeam";
 export * from "./Whirlpool";
 export * from "./TeslaCoil";
 export * from "./VortexTrap";
-export * from "./StormElemental";
+export * from "./TidalWave";
 export * from "./ScatterMines";
 export * from "./FragmentationBurst";
 export * from "./PocketCyclone";
