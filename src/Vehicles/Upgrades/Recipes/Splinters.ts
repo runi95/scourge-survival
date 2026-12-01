@@ -4,6 +4,7 @@ import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { TreantSummons } from "../../../Utility/TreantSummons";
 
 const MULT = Math.PI / 180;
 
@@ -20,7 +21,6 @@ export class Splinters extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   // The players holding one, by item
   private readonly holders = new Map<number, MapPlayer>();
-  private readonly treantUnitId: number = FourCC("e003");
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly fanAbilityId: number = FourCC("A065");
 
@@ -65,7 +65,7 @@ export class Splinters extends WeaponUpgradeRecipe {
         tx,
         ty,
       ).destroy();
-      const treant = Unit.create(owner, this.treantUnitId, tx, ty, hero.facing);
+      const treant = TreantSummons.create(owner, tx, ty, hero.facing);
       treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
     };
     summon();

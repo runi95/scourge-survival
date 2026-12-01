@@ -159,7 +159,7 @@ export * from "./Bushwhack";
 export * from "./StingingNettles";
 export * from "./BriarPatch";
 export * from "./Splinters";
-export * from "./Deadwood";
+export * from "./Felwood";
 export * from "./RoughLanding";
 export * from "./TreantGrove";
 export * from "./TwinStrike";

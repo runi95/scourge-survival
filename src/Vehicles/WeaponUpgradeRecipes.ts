@@ -164,7 +164,7 @@ export const weaponRecipes = [
   new Recipes.StingingNettles(),
   new Recipes.BriarPatch(),
   new Recipes.Splinters(),
-  new Recipes.Deadwood(),
+  new Recipes.Felwood(),
   new Recipes.RoughLanding(),
   new Recipes.TreantGrove(),
   new Recipes.TwinStrike(),

@@ -1,10 +1,11 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { TreantSummons } from "../../../Utility/TreantSummons";
 
 const MULT = Math.PI / 180;
 
@@ -41,7 +42,13 @@ export class TreantGrove extends WeaponUpgradeRecipe {
           sx,
           sy,
         ).destroy();
-        const summoned = Unit.create(owner, this.unitTypeId, sx, sy);
+        const summoned = TreantSummons.create(
+          owner,
+          sx,
+          sy,
+          undefined,
+          this.unitTypeId,
+        );
         summoned.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
       }
     };

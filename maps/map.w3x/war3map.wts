@@ -13557,69 +13557,71 @@ Splinters
 }
 
 STRING 3339
-// Items: I0EK (Deadwood), Tip (Tooltip - Basic)
+// Items: I0EK (Felwood), Tip (Tooltip - Basic)
 {
-Purchase Deadwood
+Purchase Felwood
 }
 
 STRING 3340
-// Items: I0EK (Deadwood), Description (Description)
+// Items: I0EK (Felwood), Description (Description)
 {
-Treants that break off poisoned branches and hurl them at the enemy, shrinking until only a stump remains.
+Corrupts the Treants of all your weapons, giving them a poison attack that grows stronger with every Felwood you hold.
 }
 
 STRING 3341
-// Items: I0EK (Deadwood), Ubertip (Tooltip - Extended)
+// Items: I0EK (Felwood), Ubertip (Tooltip - Extended)
 {
-Treants that break off poisoned branches and hurl them at the enemy, shrinking until only a stump remains.
+Corrupts the Treants of all your weapons, giving them a poison attack that grows stronger with every Felwood you hold.
 }
 
 STRING 3342
-// Items: I0EK (Deadwood), Name (Name)
+// Items: I0EK (Felwood), Name (Name)
 {
-Deadwood
+Felwood
 }
 
 STRING 3343
-// Items: I0EL (Deadwood), Tip (Tooltip - Basic)
+// Items: I0EL (Felwood), Tip (Tooltip - Basic)
 {
-Purchase Deadwood
+Purchase Felwood
 }
 
 STRING 3344
-// Items: I0EL (Deadwood), Ubertip (Tooltip - Extended)
+// Items: I0EL (Felwood), Ubertip (Tooltip - Extended)
 {
-Summons 2 Treants every 10 seconds that fight by your side. Every 1.25 seconds each one breaks off a poisoned branch and hurls it at the nearest enemy unit within range, slowing it, and shrinks a little. After 6 branches only a stump remains, and it falls apart.
+Raises 2 Corrupted Treants every 15 seconds that fight by your side. While you hold a Felwood, the Treants of all your weapons rise corrupted, and their blows poison enemy units, hurting them every second and slowing them. Every Felwood you hold makes the poison stronger, and the poison of every Treant hitting the same enemy adds up.
 
-Damage: |cffffcc0040|r + poison (branch), |cffffcc0041 - 43|r (Treant)
-Poison: |cffffcc0010|r per second for |cffffcc002s|r
-Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc0010s|r (Treants), |cffffcc001.25s|r (branch)
-Range: |cffffcc00600|r
+Damage: |cffffcc0041 - 43|r
+Poison: |cffffcc0015|r per second, |cffffcc00+8|r per Felwood after the first
+Slow: |cffffcc00-25% movement speed|r
+Poison duration: |cffffcc003s|r
+Cooldown: |cffffcc0015s|r
 Health: |cffffcc00300|r
-Targets: |cffffcc00air & ground|r (branch), |cffffcc00ground only!|r (Treant)
-Damage type: |cffffcc00piercing|r (branch), |cffffcc00normal|r (Treant)
+Duration: |cffffcc0015s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00normal|r
 }
 
 STRING 3345
-// Items: I0EL (Deadwood), Description (Description)
+// Items: I0EL (Felwood), Description (Description)
 {
-Summons 2 Treants every 10 seconds that fight by your side. Every 1.25 seconds each one breaks off a poisoned branch and hurls it at the nearest enemy unit within range, slowing it, and shrinks a little. After 6 branches only a stump remains, and it falls apart.
+Raises 2 Corrupted Treants every 15 seconds that fight by your side. While you hold a Felwood, the Treants of all your weapons rise corrupted, and their blows poison enemy units, hurting them every second and slowing them. Every Felwood you hold makes the poison stronger, and the poison of every Treant hitting the same enemy adds up.
 
-Damage: |cffffcc0040|r + poison (branch), |cffffcc0041 - 43|r (Treant)
-Poison: |cffffcc0010|r per second for |cffffcc002s|r
-Slow: |cffffcc00-25% movement speed for 2s|r
-Cooldown: |cffffcc0010s|r (Treants), |cffffcc001.25s|r (branch)
-Range: |cffffcc00600|r
+Damage: |cffffcc0041 - 43|r
+Poison: |cffffcc0015|r per second, |cffffcc00+8|r per Felwood after the first
+Slow: |cffffcc00-25% movement speed|r
+Poison duration: |cffffcc003s|r
+Cooldown: |cffffcc0015s|r
 Health: |cffffcc00300|r
-Targets: |cffffcc00air & ground|r (branch), |cffffcc00ground only!|r (Treant)
-Damage type: |cffffcc00piercing|r (branch), |cffffcc00normal|r (Treant)
+Duration: |cffffcc0015s|r
+Targets: |cffffcc00ground only!|r
+Damage type: |cffffcc00normal|r
 }
 
 STRING 3346
-// Items: I0EL (Deadwood), Name (Name)
+// Items: I0EL (Felwood), Name (Name)
 {
-Deadwood
+Felwood
 }
 
 STRING 3348
@@ -14916,18 +14918,6 @@ STRING 3642
 // Units: e002 (Corrupted Treant), Name (Name)
 {
 Corrupted Treant
-}
-
-STRING 3643
-// Units: u02R (Branch), EditorSuffix (Name - Editor Suffix)
-{
-(Deadwood)
-}
-
-STRING 3644
-// Units: u02R (Branch), Name (Name)
-{
-Branch
 }
 
 STRING 3645
@@ -17786,5 +17776,47 @@ STRING 4076
 // Units: h00R (Tidal Elemental), Name (Name)
 {
 Tidal Elemental
+}
+
+STRING 4077
+// Abilities: A07D (Felwood Poison), Name (Name)
+{
+Felwood Poison
+}
+
+STRING 4078
+// Upgrades: R00F (Felwood), Name (Name)
+{
+Felwood
+}
+
+STRING 4079
+// Upgrades: R00F (Felwood), Name (Name)
+{
+Felwood
+}
+
+STRING 4080
+// Upgrades: R00F (Felwood), Name (Name)
+{
+Felwood
+}
+
+STRING 4081
+// Upgrades: R00F (Felwood), Name (Name)
+{
+Felwood
+}
+
+STRING 4082
+// Upgrades: R00F (Felwood), Name (Name)
+{
+Felwood
+}
+
+STRING 4083
+// Upgrades: R00F (Felwood), Name (Name)
+{
+Felwood
 }
 

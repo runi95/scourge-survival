@@ -5,6 +5,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { TreantSummons } from "../../../Utility/TreantSummons";
 
 const MULT = Math.PI / 180;
 
@@ -28,7 +29,6 @@ export class Bushwhack extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [];
 
   private readonly groves = new Map<number, Grove>();
-  private readonly treantUnitTypeId: number = FourCC("e003");
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly daggerAbilityId: number = FourCC("A05E");
 
@@ -151,7 +151,7 @@ export class Bushwhack extends WeaponUpgradeRecipe {
     dummy.addAbility(this.daggerAbilityId);
     dummy.issueTargetOrder("shadowstrike", prey);
 
-    const treant = Unit.create(owner, this.treantUnitTypeId, x, y);
+    const treant = TreantSummons.create(owner, x, y);
     treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
     treant.issueTargetOrder("attack", prey);
   }

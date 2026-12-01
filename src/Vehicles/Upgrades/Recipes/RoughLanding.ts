@@ -6,6 +6,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { Globals } from "../../../Utility/Globals";
+import { TreantSummons } from "../../../Utility/TreantSummons";
 
 // Every 5 seconds a goblin rocket with a Treant riding on it, aimed at where
 // a random visible enemy unit within 1000 of the hero stands. It starts 800
@@ -20,7 +21,6 @@ export class RoughLanding extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly treantUnitTypeId: number = FourCC("e003");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -86,7 +86,13 @@ export class RoughLanding extends WeaponUpgradeRecipe {
     );
     rocket.scale = 2.5;
     rocket.setYaw(facing);
-    const rider = Effect.create("Units/NightElf/Ent/Ent.mdl", sx, sy);
+    const rider = Effect.create(
+      TreantSummons.corrupted(owner)
+        ? "Units/Creeps/CorruptedEnt/CorruptedEnt.mdl"
+        : "Units/NightElf/Ent/Ent.mdl",
+      sx,
+      sy,
+    );
     rider.scale = 0.8;
     rider.setYaw(facing);
     rider.playAnimation(ANIM_TYPE_STAND);
@@ -141,13 +147,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
       grp.destroy();
       at.destroy();
 
-      const treant = Unit.create(
-        owner,
-        this.treantUnitTypeId,
-        tx,
-        ty,
-        facing / bj_DEGTORAD,
-      );
+      const treant = TreantSummons.create(owner, tx, ty, facing / bj_DEGTORAD);
       treant.life = 0.5 * treant.maxLife;
       treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
     });

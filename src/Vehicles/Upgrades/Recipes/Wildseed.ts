@@ -5,6 +5,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { TreantSummons } from "../../../Utility/TreantSummons";
 
 interface Pod {
   effect: Effect;
@@ -28,7 +29,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
   private readonly itemPods = new Map<number, Pod[]>();
   private readonly itemTreants = new Map<number, Unit[]>();
   private readonly dummyUnitId: number = FourCC("u000");
-  private readonly treantUnitTypeId: number = FourCC("e003");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -160,12 +160,7 @@ export class Wildseed extends WeaponUpgradeRecipe {
       pod.at.x,
       pod.at.y,
     ).destroy();
-    const treant = Unit.create(
-      owner,
-      this.treantUnitTypeId,
-      pod.at.x,
-      pod.at.y,
-    );
+    const treant = TreantSummons.create(owner, pod.at.x, pod.at.y);
     treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
     pod.at.destroy();
     return treant;

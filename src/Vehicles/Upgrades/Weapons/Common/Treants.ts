@@ -7,6 +7,7 @@ import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { TreantSummons } from "../../../../Utility/TreantSummons";
 
 const MULT = Math.PI / 180;
 
@@ -30,7 +31,6 @@ Damage type: |cffffcc00normal|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly itemTreants = new Map<number, Unit[]>();
-  private readonly treantUnitTypeId: number = FourCC("e003");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -56,7 +56,7 @@ Damage type: |cffffcc00normal|r`;
           wx,
           wy,
         ).destroy();
-        const treant = Unit.create(owner, this.treantUnitTypeId, wx, wy);
+        const treant = TreantSummons.create(owner, wx, wy);
         treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
         treants.push(treant);
       }
