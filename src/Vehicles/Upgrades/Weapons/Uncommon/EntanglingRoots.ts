@@ -20,12 +20,12 @@ export class EntanglingRoots extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05P");
   public readonly description = (
     level: number,
-  ) => `Roots a random enemy unit within range in place, damaging it over time.
+  ) => `Roots a random nearby enemy ground unit in place, hurting it over time.
 
-Damage: |cffffcc0015 per second|r
-Cooldown: |cffffcc003s|r
+Damage: |cffffcc00125 per second|r
+Cooldown: |cffffcc008s|r
 Range: |cffffcc00600|r
-Duration: |cffffcc002.5s|r
+Duration: |cffffcc002s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 

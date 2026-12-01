@@ -19,10 +19,11 @@ export class Cripple extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I04O");
   public readonly description = (
     level: number,
-  ) => `Cripples a nearby enemy unit.
+  ) => `Cripples a random nearby enemy that isn't crippled yet: it slows down, hits weaker and withers away.
 
-Damage: |cffffcc00150 over 3s|r
-Cooldown: |cffffcc002s|r
+Damage: |cffffcc00180 over 2.5s|r
+Cripple: |cffffcc00-50% movement speed, attack speed and damage|r
+Cooldown: |cffffcc002.25s|r
 Range: |cffffcc00600|r
 Duration: |cffffcc003s|r
 Targets: |cffffcc00air & ground|r

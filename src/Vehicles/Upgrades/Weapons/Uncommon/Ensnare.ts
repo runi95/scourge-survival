@@ -18,12 +18,12 @@ export class Ensnare extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05G");
   public readonly description = (
     level: number,
-  ) => `Throws a net at a random enemy unit within range, damaging it and holding it in place. Flying units are pulled to the ground.
+  ) => `Throws a net at a random nearby enemy, hurting it and holding it in place. Flying enemies are pulled to the ground.
 
-Damage: |cffffcc0040|r
-Cooldown: |cffffcc003s|r
+Damage: |cffffcc00400|r
+Cooldown: |cffffcc0010s|r
 Range: |cffffcc00600|r
-Duration: |cffffcc003s|r
+Duration: |cffffcc002.5s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

@@ -19,12 +19,12 @@ export class StormBolt extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05D");
   public readonly description = (
     level: number,
-  ) => `Throws a magical hammer at a random enemy unit within range, damaging and stunning it.
+  ) => `Throws a hammer at a random nearby enemy, hurting and stunning it.
 
 Damage: |cffffcc00200|r
-Cooldown: |cffffcc003s|r
-Range: |cffffcc00600|r
 Stun duration: |cffffcc001s|r
+Cooldown: |cffffcc003.25s|r
+Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

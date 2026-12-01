@@ -19,13 +19,14 @@ export class FrostNova extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I041");
   public readonly description = (
     level: number,
-  ) => `Blasts a random enemy unit within range with a Frost Nova, damaging it and slowing every enemy unit around it.
+  ) => `Blasts a random nearby enemy with frost, hurting and slowing it and every enemy around it.
 
-Damage: |cffffcc0060 (target) + 40 (area)|r
-Slow: |cffffcc00-50% movement speed for 3s|r
-Cooldown: |cffffcc002.5s|r
+Damage: |cffffcc00100|r (target), |cffffcc0040|r (around it)
+Slow: |cffffcc00-50% movement and -25% attack speed|r
+Cooldown: |cffffcc004s|r
 Range: |cffffcc00600|r
 Area of effect: |cffffcc00200|r
+Duration: |cffffcc003s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

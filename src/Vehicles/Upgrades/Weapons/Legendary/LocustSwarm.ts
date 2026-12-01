@@ -18,9 +18,9 @@ export class LocustSwarm extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I01Y");
   public readonly description = (
     _level: number,
-  ) => `Releases a swarm of locusts around your hero every 40 seconds. The locusts feed on enemy units, and every bite heals your hero for half the damage dealt.
+  ) => `Releases a swarm of locusts around your hero that feed on nearby enemies. Every bite heals your hero for half its damage.
 
-Damage: |cffffcc0069 per bite|r
+Damage: |cffffcc0069|r (per bite)
 Healing: |cffffcc0050% of damage dealt|r
 Locusts: |cffffcc0020|r
 Cooldown: |cffffcc0040s|r

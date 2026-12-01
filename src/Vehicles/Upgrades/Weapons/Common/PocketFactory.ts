@@ -19,14 +19,16 @@ export class PocketFactory extends WeaponUpgrade {
   public readonly cost = 150;
   public readonly description = (
     level: number,
-  ) => `Spawns a Pocket Factory every 60 seconds. The Pocket Factory spawns a Clockwerk Goblin every 5 seconds that explodes upon death.
+  ) => `Builds a Pocket Factory near your hero that turns out Clockwerk Goblins. They fight for you and explode when they die.
 
-Damage: |cffffcc008 (attack) + 60 (explosion)|r
-Cooldown: |cffffcc0090s (factory) + 5s (goblin)|r
+Damage: |cffffcc0012 - 14|r (goblin), |cffffcc0045 - 100|r (explosion)
+Goblins: |cffffcc001 every 5s|r
+Cooldown: |cffffcc0090s|r
+Area of effect: |cffffcc00250|r (explosion)
+Duration: |cffffcc0030s|r (factory), |cffffcc0010s|r (goblin)
+Health: |cffffcc00500|r (factory), |cffffcc0080|r (goblin)
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal (attack) + spell (explosion)|r
-Health: |cffffcc00500 (factory) + 125 (goblin)|r
-Duration: |cffffcc0060s (factory) + 12s (goblin)|r`;
+Damage type: |cffffcc00normal|r (goblin), |cffffcc00spell|r (explosion)`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

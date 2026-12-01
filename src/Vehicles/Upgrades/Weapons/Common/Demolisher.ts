@@ -18,9 +18,9 @@ export class Demolisher extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05F");
   public readonly description = (
     level: number,
-  ) => `Lobs a flaming boulder at a random enemy unit within range, crushing everything it lands on.
+  ) => `Lobs a boulder at a random nearby enemy ground unit, hurting every enemy ground unit where it lands.
 
-Damage: |cffffcc0045|r
+Damage: |cffffcc0059 - 60|r
 Cooldown: |cffffcc003s|r
 Range: |cffffcc00800|r
 Area of effect: |cffffcc00150|r

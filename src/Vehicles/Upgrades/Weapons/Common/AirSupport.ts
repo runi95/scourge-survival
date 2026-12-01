@@ -18,11 +18,11 @@ export class AirSupport extends WeaponUpgrade {
   public readonly cost = 150;
   public readonly description = (
     level: number,
-  ) => `Spawns 3 Flying Machines that follows your hero around to attack nearby enemy units.
+  ) => `Sends 3 Flying Machines that follow your hero and bomb nearby enemies.
 
-Damage: |cffffcc003 x 25|r
-Cooldown (attack): |cffffcc002s|r
-Cooldown (summon): |cffffcc0060s|r
+Damage: |cffffcc0032 - 36|r
+Cooldown: |cffffcc0060s|r
+Duration: |cffffcc0046s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r`;
 

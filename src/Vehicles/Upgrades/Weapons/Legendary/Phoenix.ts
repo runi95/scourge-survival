@@ -17,17 +17,16 @@ export class Phoenix extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I01E");
   public readonly description = (
     _level: number,
-  ) => `Summons a phoenix every 60 seconds that fights by your side for 46 seconds. Its fiery attack splashes around its target, and it sets nearby enemies on fire.
+  ) => `A Phoenix flies with your hero and attacks nearby enemies, splashing those around its target. It also sets nearby enemies on fire.
 
-Damage (attack): |cffffcc0061 - 75|r
-Cooldown (attack): |cffffcc001.4s|r
-Damage (phoenix fire): |cffffcc0050 + 5 per second for 10s|r
-Cooldown (phoenix fire): |cffffcc000.5s|r
-Cooldown (summon): |cffffcc0060s|r
+Damage: |cffffcc0061 - 75|r
+Phoenix Fire: |cffffcc0040 + 5 per second for 10s|r (a bolt every 0.5s)
+Cooldown: |cffffcc0060s|r
 Range: |cffffcc00600|r
-Duration: |cffffcc0046s|r
+Area of effect: |cffffcc00125|r (splash)
+Duration: |cffffcc0030s|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00magic|r`;
+Damage type: |cffffcc00magic|r (attack), |cffffcc00spell|r (Phoenix Fire)`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly phoenixUnitTypeId: number = FourCC("h005");

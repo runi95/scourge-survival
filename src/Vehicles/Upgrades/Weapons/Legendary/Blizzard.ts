@@ -20,10 +20,11 @@ export class Blizzard extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05E");
   public readonly description = (
     level: number,
-  ) => `Calls down waves of freezing ice shards on a random enemy unit and everything around it.
+  ) => `Calls down waves of ice shards on a random nearby enemy, hurting every enemy around it.
 
-Damage: |cffffcc003 x 150|r
-Cooldown: |cffffcc008s|r
+Damage: |cffffcc00150|r (per wave)
+Waves: |cffffcc003|r
+Cooldown: |cffffcc0013s|r
 Range: |cffffcc00800|r
 Area of effect: |cffffcc00200|r
 Targets: |cffffcc00air & ground|r

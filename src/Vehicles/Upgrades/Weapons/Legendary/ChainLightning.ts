@@ -19,14 +19,14 @@ export class ChainLightning extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I00Q");
   public readonly description = (
     level: number,
-  ) => `Calls a chain lightning every so often that hits any nearby enemy units.
+  ) => `Strikes a nearby enemy with lightning that jumps to the enemies near it, losing some damage with each jump.
 
-Damage: |cffffcc00180|r
-Damage reduction (jump): |cffffcc00-15%|r
-Cooldown: |cffffcc002s|r
+Damage: |cffffcc00125|r (-15% per jump)
+Enemies hit: |cffffcc004|r
+Cooldown: |cffffcc002.5s|r
 Range: |cffffcc00500|r
-Area of Effect (chain): |cffffcc00500|r
-Targets: |cffffcc00air & ground|r
+Area of effect: |cffffcc00500|r (jump)
+Targets: |cffffcc00air & ground|r (not mechanical)
 Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();

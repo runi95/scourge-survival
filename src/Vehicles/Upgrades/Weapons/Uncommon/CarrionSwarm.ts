@@ -20,9 +20,9 @@ export class CarrionSwarm extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05L");
   public readonly description = (
     level: number,
-  ) => `Sends a horde of bats towards a random enemy unit within range, damaging every enemy unit in their path.
+  ) => `Sends a swarm of bats toward a random nearby enemy, hurting every enemy in their path.
 
-Damage: |cffffcc0075|r
+Damage: |cffffcc0050|r
 Cooldown: |cffffcc003s|r
 Range: |cffffcc00600|r
 Distance: |cffffcc00800|r

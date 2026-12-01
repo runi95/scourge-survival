@@ -20,12 +20,12 @@ export class SearingArrow extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I04P");
   public readonly description = (
     level: number,
-  ) => `Fires a searing arrow at a nearby enemy unit.
+  ) => `Shoots an arrow at a random nearby enemy. When your hero has the mana, it shoots a searing arrow instead, for double damage.
 
-Damage: |cffffcc0010 or 20 (with mana)|r
-Cooldown: |cffffcc001.5s|r
+Damage: |cffffcc0070|r (searing arrow), |cffffcc0035 - 36|r (arrow)
+Mana cost: |cffffcc008|r (searing arrow)
+Cooldown: |cffffcc003s|r
 Range: |cffffcc00600|r
-Additional cost: |cffffcc008 mana|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 

@@ -17,10 +17,10 @@ export class Burrow extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I02L");
   public readonly description = (
     level: number,
-  ) => `Throws increasingly more rapid spears at enemies when standing still.
+  ) => `Throws spears at a nearby enemy, faster the longer your hero stands still.
 
-Damage: |cffffcc0020 - 30|r
-Cooldown: |cffffcc001/0.5/0.25s|r
+Damage: |cffffcc0010 - 24|r
+Cooldown: |cffffcc001s|r (moving), |cffffcc000.5s|r, then |cffffcc000.25s|r (standing still)
 Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;

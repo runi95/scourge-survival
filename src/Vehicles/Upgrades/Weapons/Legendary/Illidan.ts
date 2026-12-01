@@ -29,15 +29,15 @@ export class Illidan extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0FD");
   public readonly description = (
     _level: number,
-  ) => `Every 60 seconds Illidan comes to fight among the largest group of enemy units near your hero. Wreathed in flames that burn every enemy around him, he cuts into them with his warglaives for 20 seconds.
+  ) => `Illidan appears among the largest group of enemy ground units near your hero and cuts into them, wreathed in flames that burn every enemy around him.
 
-Damage (burn): |cffffcc0085 per second|r
-Damage (warglaives): |cffffcc0046 - 57|r
+Damage: |cffffcc00151 - 154|r (warglaives), |cffffcc0085 per second|r (flames)
 Cooldown: |cffffcc0060s|r
-Area of effect (burn): |cffffcc00250|r
+Range: |cffffcc00900|r
+Area of effect: |cffffcc00250|r (flames)
 Duration: |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r (warglaives), |cffffcc00air & ground|r (burn)
-Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
+Targets: |cffffcc00ground only!|r (warglaives), |cffffcc00air & ground|r (flames)
+Damage type: |cffffcc00normal|r (warglaives), |cffffcc00spell|r (flames)`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly shows = new Map<number, Show[]>();

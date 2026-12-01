@@ -19,9 +19,9 @@ export class LongRifle extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I00Y");
   public readonly description = (
     level: number,
-  ) => `Fire off a long rifle, dealing damage based on distance to the target.
+  ) => `A rifleman appears near your hero and fires one long shot at an enemy. The farther away the target, the harder it hits.
 
-Damage: |cffffcc0075 - 750|r
+Damage: |cffffcc00300 - 750|r
 Cooldown: |cffffcc005s|r
 Range: |cffffcc001500|r
 Targets: |cffffcc00air & ground|r

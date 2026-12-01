@@ -18,12 +18,12 @@ export class WarStomp extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05H");
   public readonly description = (
     level: number,
-  ) => `Stomps the ground, hurting and stunning every enemy unit around your hero.
+  ) => `Stomps the ground, hurting and stunning every enemy ground unit around your hero.
 
-Damage: |cffffcc0090|r
+Damage: |cffffcc00100|r
+Stun duration: |cffffcc001.5s|r
 Cooldown: |cffffcc004s|r
 Area of effect: |cffffcc00300|r
-Stun duration: |cffffcc001.5s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 

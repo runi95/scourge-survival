@@ -19,10 +19,12 @@ export class Shockwave extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I002");
   public readonly description = (
     level: number,
-  ) => `Sends 2 shockwaves in opposite directions.
+  ) => `Sends 2 shockwaves out from your hero in opposite directions, hurting every enemy in their path.
 
 Damage: |cffffcc0050|r
 Cooldown: |cffffcc002.5s|r
+Distance: |cffffcc001000|r
+Area of effect: |cffffcc00150|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

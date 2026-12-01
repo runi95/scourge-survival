@@ -18,16 +18,17 @@ export class OrbOfVenom extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0F8");
   public readonly description = (
     level: number,
-  ) => `Fires an orb of venom at a random enemy unit within range, preferring one that isn't poisoned yet. The venom keeps eating away at it, but can't kill it: it leaves the enemy at 1 life for your other weapons to finish off. Mechanical units can't be poisoned.
+  ) => `Fires an orb of venom at a random nearby enemy that isn't poisoned yet. The poison can't kill: it leaves the enemy at 1 life for your other weapons.
 
-Damage: |cffffcc0050 + 20 per second for 6s|r
+Damage: |cffffcc0050|r
+Poison: |cffffcc0030 per second|r
 Cooldown: |cffffcc001.5s|r
 Range: |cffffcc00600|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00magic (orb) + poison|r`;
+Duration: |cffffcc006s|r
+Targets: |cffffcc00air & ground|r (poison: not mechanical)
+Damage type: |cffffcc00magic|r (orb)`;
 
   private readonly timers = new Map<number, Timer>();
-  // Carries a real Orb of Venom (I0F9): the orb only poisons from its own item
   private readonly dummyUnitId: number = FourCC("u02W");
   private readonly venomBuffId: number = FourCC("BIpb");
 
@@ -39,7 +40,7 @@ Damage type: |cffffcc00magic (orb) + poison|r`;
     weaponIndex: number,
   ): void {
     const fire = () => {
-      // Mechanical units can't be poisoned
+      // Enemies not poisoned yet go first; mechanical ones never are
       const fresh: Unit[] = [];
       const poisoned: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);

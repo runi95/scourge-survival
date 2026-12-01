@@ -18,9 +18,9 @@ export class HealingWard extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0GA");
   public readonly description = (
     _level: number,
-  ) => `Every 30 seconds a healing ward is put down at your hero for 20 seconds. It heals your hero and your other units around it.
+  ) => `Puts down a healing ward at your hero that heals your hero and your other units around it.
 
-Healing: |cffffcc002% of maximum life per second|r
+Healing: |cffffcc0030 per second|r
 Cooldown: |cffffcc0030s|r
 Area of effect: |cffffcc00600|r
 Duration: |cffffcc0020s|r

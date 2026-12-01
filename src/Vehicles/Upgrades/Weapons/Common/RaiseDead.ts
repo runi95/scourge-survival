@@ -22,12 +22,12 @@ export class RaiseDead extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05K");
   public readonly description = (
     level: number,
-  ) => `Raises a Skeleton Warrior next to your hero every 10 seconds that fights by your side.
+  ) => `Raises a Skeleton Warrior near your hero that fights for you.
 
-Damage: |cffffcc0026 - 42|r
+Damage: |cffffcc0024 - 40|r
 Cooldown: |cffffcc0010s|r
-Health: |cffffcc00200|r
 Duration: |cffffcc0020s|r
+Health: |cffffcc00250|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 

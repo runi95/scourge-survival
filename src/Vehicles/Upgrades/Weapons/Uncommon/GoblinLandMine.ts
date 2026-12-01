@@ -16,13 +16,15 @@ export class GoblinLandMine extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I003");
   public readonly description = (
     level: number,
-  ) => `Places Goblin Land Mines underneath your hero.
+  ) => `Drops a Goblin Land Mine under your hero. It blows up when an enemy steps on it, hurting every enemy ground unit nearby.
 
-Damage: |cffffcc00150|r
-Cooldown: |cffffcc003s|r
+Damage: |cffffcc0070|r (within 100), |cffffcc0025|r (within 300)
+Arming time: |cffffcc004s|r
+Cooldown: |cffffcc004s|r
+Area of effect: |cffffcc00300|r
+Duration: |cffffcc00180s|r
 Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00spell|r
-Mine activation delay: |cffffcc004s|r`;
+Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly landMineUnitTypeId: number = FourCC("n005");

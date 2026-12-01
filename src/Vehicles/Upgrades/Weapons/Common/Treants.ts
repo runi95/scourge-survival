@@ -20,12 +20,12 @@ export class Treants extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05N");
   public readonly description = (
     level: number,
-  ) => `Summons 2 Treants every 20 seconds that fight by your side.
+  ) => `Summons 2 Treants near your hero that fight for you.
 
-Damage: |cffffcc0015 - 17|r
-Cooldown: |cffffcc0020s|r
-Health: |cffffcc00300|r
+Damage: |cffffcc0041 - 43|r
+Cooldown: |cffffcc0022s|r
 Duration: |cffffcc0015s|r
+Health: |cffffcc00300|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 

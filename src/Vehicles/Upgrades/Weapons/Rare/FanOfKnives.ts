@@ -19,9 +19,9 @@ export class FanOfKnives extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05R");
   public readonly description = (
     level: number,
-  ) => `Flings a fan of knives at every enemy unit around your hero.
+  ) => `Flings knives at every enemy around your hero.
 
-Damage: |cffffcc0075|r
+Damage: |cffffcc00105|r
 Cooldown: |cffffcc003s|r
 Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r

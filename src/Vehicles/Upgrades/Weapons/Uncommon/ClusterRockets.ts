@@ -19,14 +19,15 @@ export class ClusterRockets extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I00N");
   public readonly description = (
     level: number,
-  ) => `Sends Cluster Rockets firing off in a random area at a random direction.
+  ) => `Fires a volley of rockets at a random spot near your hero, hurting and stunning the enemies there.
 
-Damage: |cffffcc006 x 17.5 (max 210)|r
+Damage: |cffffcc004 x 45|r (over 1s)
+Stun duration: |cffffcc001s|r
 Cooldown: |cffffcc005s|r
+Range: |cffffcc00400|r
 Area of effect: |cffffcc00300|r
 Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-Effect: stuns for |cffffcc001s|r`;
+Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

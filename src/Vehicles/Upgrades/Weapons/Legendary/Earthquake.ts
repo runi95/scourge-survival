@@ -24,9 +24,9 @@ export class Earthquake extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0FB");
   public readonly description = (
     _level: number,
-  ) => `Every 20 seconds the ground splits under the largest group of enemy ground units near your hero, or somewhere near your hero when there are none. For 8 seconds it shakes, slowing every enemy ground unit on it and damaging them every second.
+  ) => `Splits the ground under the largest group of enemy ground units near your hero, slowing and hurting every enemy ground unit on it.
 
-Damage: |cffffcc0060 per second|r
+Damage: |cffffcc0065 per second|r
 Slow: |cffffcc00-75% movement speed|r
 Cooldown: |cffffcc0020s|r
 Range: |cffffcc00900|r

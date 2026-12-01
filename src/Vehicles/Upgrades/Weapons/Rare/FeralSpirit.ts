@@ -20,13 +20,13 @@ export class FeralSpirit extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05I");
   public readonly description = (
     level: number,
-  ) => `Summons 2 Spirit Wolves every 30 seconds that fight by your side. Their attacks sometimes deal critical damage.
+  ) => `Summons 2 Spirit Wolves near your hero that fight for you. Their bites sometimes deal double damage.
 
-Damage: |cffffcc0016 - 17|r
-Critical strike: |cffffcc0015% chance for x2 damage|r
+Damage: |cffffcc0046 - 47|r
+Critical strike: |cffffcc0020% chance for 2x damage|r
 Cooldown: |cffffcc0030s|r
+Duration: |cffffcc0020s|r
 Health: |cffffcc00350|r
-Duration: |cffffcc0025s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 

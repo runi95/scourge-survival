@@ -21,12 +21,13 @@ export class WaterElemental extends WeaponUpgrade {
   public readonly cost = 250;
   public readonly description = (
     level: number,
-  ) => `Spawns a static Water Elemental that attacks nearby enemy units within range.
+  ) => `Summons a Water Elemental near your hero that stays where it is and attacks nearby enemies.
 
-Damage: |cffffcc028 - 35|r
-Cooldown (attack): |cffffcc000.5s|r
-Cooldown (summon): |cffffcc0016s|r
+Damage: |cffffcc0032 - 40|r
+Cooldown: |cffffcc0016s|r
 Range: |cffffcc00500|r
+Duration: |cffffcc0012s|r
+Health: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 

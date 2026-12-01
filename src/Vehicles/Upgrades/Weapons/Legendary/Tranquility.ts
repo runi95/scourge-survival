@@ -19,9 +19,9 @@ export class Tranquility extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0FC");
   public readonly description = (
     _level: number,
-  ) => `Every 40 seconds a rain of light falls around your hero for 12 seconds, healing your hero and your other units in it.
+  ) => `A rain of light falls around your hero, healing your hero and your other units in it.
 
-Healing: |cffffcc0025 per second|r
+Healing: |cffffcc00100 per second|r
 Cooldown: |cffffcc0040s|r
 Area of effect: |cffffcc00800|r
 Duration: |cffffcc0012s|r

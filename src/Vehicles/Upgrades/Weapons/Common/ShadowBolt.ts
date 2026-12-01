@@ -20,9 +20,10 @@ export class ShadowBolt extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05J");
   public readonly description = (
     level: number,
-  ) => `Fires a bolt of shadow at a random enemy unit within range.
+  ) => `Fires a shadow bolt at a random nearby enemy. Each bolt marks its target, and every mark makes the next bolts hit it harder.
 
-Damage: |cffffcc0020 - 24|r
+Damage: |cffffcc0030 - 34|r
+Mark: |cffffcc00+10% damage per mark|r (up to 10, until it dies)
 Cooldown: |cffffcc001.5s|r
 Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r

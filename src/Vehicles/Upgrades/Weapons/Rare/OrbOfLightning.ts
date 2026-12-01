@@ -20,12 +20,13 @@ export class OrbOfLightning extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0F6");
   public readonly description = (
     level: number,
-  ) => `Hurls a ball of lightning at a random enemy unit within range, preferring one that isn't purged yet. The lightning purges it: it loses its buffs and stops in its tracks, then slowly picks up speed again.
+  ) => `Hurls a ball of lightning at a random nearby enemy that isn't purged yet. It loses its buffs and stops in its tracks, then slowly picks up speed again.
 
-Damage: |cffffcc00100|r
-Purge: |cffffcc00stopped for 1s, then slowed for 3s|r
+Damage: |cffffcc00150|r
+Purge: |cffffcc00stopped for 1s, then slowed|r
 Cooldown: |cffffcc001.5s|r
 Range: |cffffcc00600|r
+Duration: |cffffcc004s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00magic|r`;
 

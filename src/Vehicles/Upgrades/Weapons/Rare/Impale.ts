@@ -19,13 +19,13 @@ export class Impale extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I001");
   public readonly description = (
     level: number,
-  ) => `Impales the ground in a random direction, hurting and stunning enemy units that are hit.
+  ) => `Impales the ground in a random direction, throwing the enemy ground units in the line into the air and stunning them.
 
-Damage: |cffffcc0075|r
+Damage: |cffffcc00150|r
+Stun duration: |cffffcc003s|r
 Cooldown: |cffffcc001.5s|r
 Range: |cffffcc00400|r
-Stun duration: |cffffcc001s|r
-Targets: |cffffcc00ground only!|r
+Targets: |cffffcc00ground only!|r (not mechanical)
 Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();

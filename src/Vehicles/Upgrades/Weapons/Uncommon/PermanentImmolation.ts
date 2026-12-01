@@ -18,10 +18,11 @@ export class PermanentImmolation extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I005");
   public readonly description = (
     level: number,
-  ) => `Engulfs your hero in flames that deal damage to nearby enemy units.
+  ) => `Engulfs your hero in flames that burn the enemies around it.
 
-Damage: |cffffcc0010|r
-Cooldown: |cffffcc001s|r
+Damage: |cffffcc0025|r
+Cooldown: |cffffcc000.75s|r
+Area of effect: |cffffcc00220|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

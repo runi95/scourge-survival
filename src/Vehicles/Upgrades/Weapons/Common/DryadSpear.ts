@@ -19,12 +19,14 @@ export class DryadSpear extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05O");
   public readonly description = (
     level: number,
-  ) => `Throws a poisoned spear at a random enemy unit within range, slowing it.
+  ) => `Throws a poisoned spear at a random nearby enemy. The poison hurts and slows it for a moment.
 
 Damage: |cffffcc0015|r
-Slow: |cffffcc00-25% movement speed for 2s|r
+Poison: |cffffcc0010 per second|r
+Slow: |cffffcc00-25% movement and attack speed|r
 Cooldown: |cffffcc001.4s|r
 Range: |cffffcc00600|r
+Duration: |cffffcc002s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 

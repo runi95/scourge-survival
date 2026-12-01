@@ -18,13 +18,13 @@ export class Tornado extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I00X");
   public readonly description = (
     level: number,
-  ) => `Summons a fierce tornado that slows enemy units' movement, randomly tosses enemy ground units into the air and damages all nearby enemies.
+  ) => `Summons a tornado that drifts near your hero, hurting and slowing the enemies around it and tossing enemy ground units into the air.
 
-Damage: |cffffcc0025 - 180|r
-Cooldown (damage): |cffffcc001s|r
-Cooldown (summon): |cffffcc0016s|r
-Area of Effect (damage): |cffffcc00500|r
-Area of Effect (cyclone): |cffffcc00275|r
+Damage: |cffffcc0090 per second|r (within 125), |cffffcc0030 per second|r (within 500)
+Slow: |cffffcc00-60% movement speed|r (within 600)
+Toss: |cffffcc004s|r (the nearest ground enemy within 275, every 3s)
+Cooldown: |cffffcc0016s|r
+Duration: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

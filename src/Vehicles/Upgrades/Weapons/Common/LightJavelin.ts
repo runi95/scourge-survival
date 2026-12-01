@@ -17,9 +17,9 @@ export class LightJavelin extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I02M");
   public readonly description = (
     level: number,
-  ) => `Throws a light javelin at nearby enemey unit.
+  ) => `Throws a javelin at a nearby enemy.
 
-Damage: |cffffcc0019 - 23|r
+Damage: |cffffcc0035 - 39|r
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00450|r
 Targets: |cffffcc00air & ground|r

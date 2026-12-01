@@ -17,9 +17,9 @@ export class SpiritTower extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I02K");
   public readonly description = (
     level: number,
-  ) => `Fires a spirit missile at a random enemy unit within range.
+  ) => `Fires a spirit missile at a nearby enemy.
 
-Damage: |cffffcc0010 - 14|r
+Damage: |cffffcc009 - 12|r
 Cooldown: |cffffcc000.25s|r
 Range: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r

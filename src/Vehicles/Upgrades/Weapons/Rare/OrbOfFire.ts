@@ -17,12 +17,12 @@ export class OrbOfFire extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I00V");
   public readonly description = (
     level: number,
-  ) => `Shoots a fireball with splash damage at a random enemy unit within range.
+  ) => `Shoots a fireball at a nearby enemy ground unit that also hurts the enemy ground units around it.
 
 Damage: |cffffcc00100|r
-Cooldown: |cffffcc001.5s|r
-Area of Effect (splash): |cffffcc00125|r
+Cooldown: |cffffcc002.5s|r
 Range: |cffffcc00500|r
+Area of effect: |cffffcc00125|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00magic|r`;
 

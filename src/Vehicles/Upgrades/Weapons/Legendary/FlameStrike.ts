@@ -23,11 +23,11 @@ export class FlameStrike extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I035");
   public readonly description = (
     _level: number,
-  ) => `Calls down a pillar of fire every 10 seconds on the largest group of enemy ground units near your hero. The ground keeps burning for a moment after.
+  ) => `Calls down a pillar of fire on the largest group of enemy ground units near your hero. The ground keeps burning for a moment after.
 
-Damage: |cffffcc0055 every 0.33s for 2.67s, then 30 per second|r
-Maximum damage: |cffffcc00200 every 0.33s, shared by the enemies in it|r
-Cooldown: |cffffcc0010s|r
+Damage: |cffffcc0045 every 0.33s|r (pillar, 2.67s), |cffffcc0020 per second|r (burning ground)
+Damage cap: |cffffcc00200 per hit|r (shared by the enemies in it)
+Cooldown: |cffffcc0014s|r
 Range: |cffffcc00700|r
 Area of effect: |cffffcc00200|r
 Duration: |cffffcc004s|r

@@ -17,7 +17,7 @@ export class Cannon extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I000");
   public readonly description = (
     level: number,
-  ) => `Fires a rocket at a random enemy unit within range.
+  ) => `Fires a cannonball at a random nearby enemy.
 
 Damage: |cffffcc0025|r
 Cooldown: |cffffcc001s|r

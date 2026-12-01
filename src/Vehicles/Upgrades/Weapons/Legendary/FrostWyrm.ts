@@ -20,15 +20,15 @@ export class FrostWyrm extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05M");
   public readonly description = (
     level: number,
-  ) => `Summons a Frost Wyrm every 60 seconds that fights by your side. Its frozen breath hits every enemy around its target and slows them.
+  ) => `Summons a Frost Wyrm near your hero that fights for you. Its frost attacks slow enemies, and on the ground they splash around the target.
 
-Damage: |cffffcc0093 - 115|r
-Slow: |cffffcc00-50% movement and attack speed for 10s|r
+Damage: |cffffcc00320 - 342|r (ground), |cffffcc0084 - 94|r (air)
+Slow: |cffffcc00-50% movement and -25% attack speed|r (10s)
 Cooldown: |cffffcc0060s|r
-Area of effect: |cffffcc00200|r
-Health: |cffffcc001350|r
+Area of effect: |cffffcc00200|r (ground splash)
 Duration: |cffffcc0045s|r
-Targets: |cffffcc00ground only!|r
+Health: |cffffcc001350|r
+Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00magic|r`;
 
   private readonly timers = new Map<number, Timer>();

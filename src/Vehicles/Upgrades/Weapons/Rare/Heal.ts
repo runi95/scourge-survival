@@ -19,12 +19,12 @@ export class Heal extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0GD");
   public readonly description = (
     _level: number,
-  ) => `Every 2 seconds heals the most hurt of your units near your hero, your hero included.
+  ) => `Heals your most hurt unit near your hero, your hero included.
 
-Healing: |cffffcc0075|r
+Healing: |cffffcc00160|r
 Cooldown: |cffffcc002s|r
 Range: |cffffcc00800|r
-Targets: |cffffcc00your units|r`;
+Targets: |cffffcc00your units|r (not mechanical)`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitTypeId: number = FourCC("u000");

@@ -31,15 +31,15 @@ export class Blademaster extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0FA");
   public readonly description = (
     _level: number,
-  ) => `Every 35 seconds a Blademaster comes Wind Walking from behind the largest group of enemy ground units near your hero and strikes one of them, then casts Mirror Image. He and his three images cut into them for 20 seconds, their blows sometimes striking for four times their damage.
+  ) => `A Blademaster comes out of Wind Walk to strike the largest group of enemy ground units near your hero, then casts Mirror Image and fights on with his images.
 
-Damage: |cffffcc00100 - 110|r (Blademaster), |cffffcc0025 - 28|r (images)
-Backstab: |cffffcc00100|r more damage on his first strike out of Wind Walk
-Critical strike: |cffffcc0025%|r chance for |cffffcc004x|r damage
+Damage: |cffffcc00125 - 135|r (Blademaster), |cffffcc0031 - 34|r (images)
+Backstab: |cffffcc00+100 damage|r (first strike)
+Critical strike: |cffffcc0025% chance for 2x damage|r
 Images: |cffffcc003|r
 Cooldown: |cffffcc0035s|r
 Range: |cffffcc00900|r
-Duration: |cffffcc0020s|r
+Duration: |cffffcc0021s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 

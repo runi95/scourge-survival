@@ -20,12 +20,13 @@ export class ShadowStrike extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05Q");
   public readonly description = (
     level: number,
-  ) => `Throws a poisoned dagger at a random enemy unit within range. The poison keeps hurting and slowing it.
+  ) => `Throws a poisoned dagger at a random nearby enemy. The poison keeps hurting and slowing it.
 
-Damage: |cffffcc00100 + 30 every 3s for 9s|r
-Slow: |cffffcc00-50% movement speed for 9s|r
+Damage: |cffffcc00110|r, then |cffffcc0040 every 3s|r (poison)
+Slow: |cffffcc00-50% movement speed|r
 Cooldown: |cffffcc003s|r
 Range: |cffffcc00700|r
+Duration: |cffffcc009s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 

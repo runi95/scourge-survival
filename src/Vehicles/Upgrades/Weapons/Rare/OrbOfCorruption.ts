@@ -20,12 +20,13 @@ export class OrbOfCorruption extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I0F7");
   public readonly description = (
     level: number,
-  ) => `Fires an orb of corruption at a random enemy unit within range, preferring one that isn't corrupted yet. The corruption eats away at its armor, so all your weapons hurt it more.
+  ) => `Fires an orb of corruption at a random nearby enemy that isn't corrupted yet. The corruption lowers its armor, so all your weapons hurt it more.
 
-Damage: |cffffcc0075|r
-Armor: |cffffcc00-5 for 6s|r
+Damage: |cffffcc00130|r
+Armor: |cffffcc00-5|r
 Cooldown: |cffffcc001.5s|r
 Range: |cffffcc00600|r
+Duration: |cffffcc006s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00magic|r`;
 

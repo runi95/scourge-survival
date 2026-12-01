@@ -22,17 +22,17 @@ export class Inferno extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I06U");
   public readonly description = (
     _level: number,
-  ) => `Calls an Infernal down from the sky every 30 seconds onto the largest group of enemy ground units near your hero, stunning them. The Infernal fights by your side for 60 seconds and burns every enemy around it.
+  ) => `Calls an Infernal down on the largest group of enemy ground units near your hero, stunning them. It fights for you and burns every enemy around it.
 
-Damage: |cffffcc00200 (impact) + 49 - 60 (attack) + 15/s (burn)|r
-Stun: |cffffcc001.5s|r
+Damage: |cffffcc00100|r (impact), |cffffcc0029 - 40|r (Infernal), |cffffcc0015 per second|r (burn)
+Stun duration: |cffffcc001.5s|r
 Cooldown: |cffffcc0030s|r
 Range: |cffffcc00900|r
 Area of effect: |cffffcc00250|r
-Health: |cffffcc001500|r
 Duration: |cffffcc0060s|r
-Targets: |cffffcc00ground only! (impact, attack), air & ground (burn)|r
-Damage type: |cffffcc00chaos (attack) + spell (impact, burn)|r`;
+Health: |cffffcc001500|r
+Targets: |cffffcc00ground only!|r (impact, Infernal), |cffffcc00air & ground|r (burn)
+Damage type: |cffffcc00spell|r (impact, burn), |cffffcc00chaos|r (Infernal)`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

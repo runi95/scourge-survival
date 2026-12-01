@@ -19,12 +19,13 @@ export class ThunderClap extends WeaponUpgrade {
   public readonly itemTypeId = FourCC("I05C");
   public readonly description = (
     level: number,
-  ) => `Slams the ground around your hero, hurting and slowing every enemy unit nearby.
+  ) => `Slams the ground, hurting and slowing every enemy ground unit around your hero.
 
-Damage: |cffffcc0060|r
-Slow: |cffffcc00-50% movement and attack speed for 3s|r
-Cooldown: |cffffcc003s|r
+Damage: |cffffcc0080|r
+Slow: |cffffcc00-50% movement and attack speed|r
+Cooldown: |cffffcc007s|r
 Area of effect: |cffffcc00300|r
+Duration: |cffffcc003s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 
