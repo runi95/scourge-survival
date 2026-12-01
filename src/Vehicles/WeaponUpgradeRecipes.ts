@@ -50,7 +50,7 @@ export const weaponRecipes = [
   new Recipes.CarrionBeetleNest(),
   new Recipes.DeathCoil(),
   new Recipes.FrostNovaBarrage(),
-  new Recipes.AncientOfWind(),
+  new Recipes.EyeOfTheStorm(),
   new Recipes.Starfall(),
   new Recipes.Pyre(),
   new Recipes.ImpalingCross(),

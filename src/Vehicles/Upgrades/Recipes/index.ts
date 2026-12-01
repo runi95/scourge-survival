@@ -45,7 +45,7 @@ export * from "./Crypt";
 export * from "./CarrionBeetleNest";
 export * from "./DeathCoil";
 export * from "./FrostNovaBarrage";
-export * from "./AncientOfWind";
+export * from "./EyeOfTheStorm";
 export * from "./Starfall";
 export * from "./Pyre";
 export * from "./ImpalingCross";

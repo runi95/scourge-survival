@@ -4945,73 +4945,69 @@ Skeleton Warrior
 }
 
 STRING 1570
-// Items: I04G (Ancient of Wind), Tip (Tooltip - Basic)
+// Items: I04G (Eye of the Storm), Tip (Tooltip - Basic)
 {
-Purchase Ancient of Wind
+Purchase Eye of the Storm
 }
 
 STRING 1571
-// Items: I04G (Ancient of Wind), Description (Description)
+// Items: I04G (Eye of the Storm), Description (Description)
 {
-An uprooted Ancient of Wind follows your hero and pounds enemies with slow, heavy blows. If it falls, another is uprooted 60 seconds later.
+A storm rises around your hero and carries the enemies it catches round and round, while in its calm eye your units heal.
 }
 
 STRING 1572
-// Items: I04G (Ancient of Wind), Ubertip (Tooltip - Extended)
+// Items: I04G (Eye of the Storm), Ubertip (Tooltip - Extended)
 {
-An uprooted Ancient of Wind follows your hero and pounds enemies with slow, heavy blows. If it falls, another is uprooted 60 seconds later.
-}
-
-STRING 1573
-// Units: e000 (Ancient of Wind), Name (Name)
-{
-Ancient of Wind
+A storm rises around your hero and carries the enemies it catches round and round, while in its calm eye your units heal.
 }
 
 STRING 1574
-// Items: I04H (Ancient of Wind), Tip (Tooltip - Basic)
+// Items: I04H (Eye of the Storm), Tip (Tooltip - Basic)
 {
-Purchase Ancient of Wind
+Purchase Eye of the Storm
 }
 
 STRING 1575
-// Items: I04H (Ancient of Wind), Ubertip (Tooltip - Extended)
+// Items: I04H (Eye of the Storm), Ubertip (Tooltip - Extended)
 {
-An uprooted Ancient of Wind follows your hero and pounds enemy ground units with slow, heavy blows. It stays until it is killed, and never strays far from your hero. If it falls, another is uprooted next to your hero 60 seconds later.
+Every 18 seconds a storm rises around your hero for 10 seconds and moves with it. Its winds sweep out from your hero and catch every enemy unit they meet, and every enemy unit that comes near them after that, up to 12 at a time. Caught enemies are carried round your hero in the winds, unable to act and hurt every second, until the storm dies down and drops them. In the calm eye of the storm a gentle rain heals your hero and your units, more for every enemy caught in the winds.
 
-Damage: |cffffcc00750 - 758|r
-Cooldown (attack): |cffffcc002.5s|r
-Cooldown (after death): |cffffcc0060s|r
-Health: |cffffcc00900|r
-Leash: |cffffcc001000|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r
+Damage: |cffffcc0080|r per second
+Healing: |cffffcc0012|r per second for every enemy caught
+Cooldown: |cffffcc0018s|r
+Duration: |cffffcc0010s|r
+Area of effect: |cffffcc00500|r
+Enemies caught: up to |cffffcc0012|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
 }
 
 STRING 1576
-// Items: I04H (Ancient of Wind), Description (Description)
+// Items: I04H (Eye of the Storm), Description (Description)
 {
-An uprooted Ancient of Wind follows your hero and pounds enemy ground units with slow, heavy blows. It stays until it is killed, and never strays far from your hero. If it falls, another is uprooted next to your hero 60 seconds later.
+Every 18 seconds a storm rises around your hero for 10 seconds and moves with it. Its winds sweep out from your hero and catch every enemy unit they meet, and every enemy unit that comes near them after that, up to 12 at a time. Caught enemies are carried round your hero in the winds, unable to act and hurt every second, until the storm dies down and drops them. In the calm eye of the storm a gentle rain heals your hero and your units, more for every enemy caught in the winds.
 
-Damage: |cffffcc00750 - 758|r
-Cooldown (attack): |cffffcc002.5s|r
-Cooldown (after death): |cffffcc0060s|r
-Health: |cffffcc00900|r
-Leash: |cffffcc001000|r
-Targets: |cffffcc00ground only!|r
-Damage type: |cffffcc00normal|r
+Damage: |cffffcc0080|r per second
+Healing: |cffffcc0012|r per second for every enemy caught
+Cooldown: |cffffcc0018s|r
+Duration: |cffffcc0010s|r
+Area of effect: |cffffcc00500|r
+Enemies caught: up to |cffffcc0012|r
+Targets: |cffffcc00air & ground|r
+Damage type: |cffffcc00spell|r
 }
 
 STRING 1577
-// Items: I04G (Ancient of Wind), Name (Name)
+// Items: I04G (Eye of the Storm), Name (Name)
 {
-Ancient of Wind
+Eye of the Storm
 }
 
 STRING 1578
-// Items: I04H (Ancient of Wind), Name (Name)
+// Items: I04H (Eye of the Storm), Name (Name)
 {
-Ancient of Wind
+Eye of the Storm
 }
 
 STRING 1588
