@@ -175,7 +175,6 @@ export class VehicleUpgradeSystem {
     this.menu.setFocus(false);
   }
 
-  // Local: hidden until the player has chosen their hero
   public setMenuVisible(visible: boolean): void {
     this.menu.setVisible(visible);
   }
@@ -441,7 +440,7 @@ export class VehicleUpgradeSystem {
         AddSpecialEffectTarget(effect.model, vehicle.unit.handle, "origin"),
       );
 
-      // 3D at the vehicle, with the same range as the spell sounds it replaces
+      // Distances match the spell sounds it replaces
       const sound = Sound.create(
         effect.sound,
         false,

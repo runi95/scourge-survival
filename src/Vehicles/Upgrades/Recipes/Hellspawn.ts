@@ -9,9 +9,8 @@ const MULT = Math.PI / 180;
 
 interface Spawn {
   unit: Unit | undefined;
-  // Seconds until a fallen one crashes back down
+  // back and falling are countdowns in seconds
   back: number;
-  // Its stone while it falls, and the seconds until it lands
   stone: Effect | undefined;
   falling: number;
   x: number;
@@ -23,14 +22,6 @@ interface Brood {
   timer: Timer;
 }
 
-// 3 Hellspawn (n026: the Inferno's Infernal n024 at 0.65 scale, 800 life,
-// 29 - 40 chaos every 1 s) for as long as the item is held, a fallen one back
-// 15 s later. Each comes down as the Inferno's falling stone (InfernalBirth
-// art) 200 from the hero, a third of the way round from the others, and rises
-// out of it 1 s later. Like the Quilbeasts, one more than 600 from the hero is
-// sent back to it and an idle one more than 300 away attack-moves to it. Each
-// burns enemy units within 200 for 30 a second (an AreaBurn, so the three
-// burns add up; its Permanent Immolation, A06G, only shows the fire)
 export class Hellspawn extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I0FG");
@@ -72,8 +63,7 @@ export class Hellspawn extends WeaponUpgradeRecipe {
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
-            // (counted down from the next tick: it falls as the icon's
-            // cooldown ends)
+            // Counted from the next tick, so it ends with the icon's cooldown
             return;
           }
           if (spawn.stone != null) {
@@ -113,8 +103,7 @@ export class Hellspawn extends WeaponUpgradeRecipe {
     for (const spawn of brood.spawns) {
       const { unit } = spawn;
       if (unit != null && unit.isAlive()) unit.kill();
-      // Fallen since the last tick: its 15 s on the icon, as the tick would
-      // have put it, to be kept through the drop
+      // Fell since the last tick: its wait goes on the icon to last through the drop
       else if (unit != null) {
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
@@ -144,6 +133,7 @@ export class Hellspawn extends WeaponUpgradeRecipe {
     unit.setAnimation("birth");
     unit.queueAnimation("stand");
     spawn.unit = unit;
+    // Native immolation never stacks; n026's A06G only shows the fire
     AreaBurn.start({
       source: unit,
       around: unit,

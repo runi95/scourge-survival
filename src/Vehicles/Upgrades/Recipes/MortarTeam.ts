@@ -9,7 +9,6 @@ const MULT = Math.PI / 180;
 
 interface Team {
   unit: Unit | undefined;
-  // Seconds until a fallen one is back
   back: number;
   timer: Timer;
 }
@@ -48,8 +47,7 @@ export class MortarTeam extends WeaponUpgradeRecipe {
             weaponDummyAbilityIds[weaponIndex],
             this.cooldown,
           );
-          // (counted down from the next tick: back as the icon's cooldown
-          // ends)
+          // Counted from the next tick, so it ends with the icon's cooldown
           return;
         }
         team.back -= 0.5;
@@ -57,7 +55,7 @@ export class MortarTeam extends WeaponUpgradeRecipe {
         return;
       }
 
-      // A longer leash than the other summons: it shells from afar
+      // A longer leash than other summons: it shells from afar
       const dx = unit.x - hero.x;
       const dy = unit.y - hero.y;
       if (dx * dx + dy * dy > 1200 * 1200) {
@@ -83,8 +81,7 @@ export class MortarTeam extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(team.timer);
     const { unit } = team;
     if (unit != null && unit.isAlive()) unit.kill();
-    // Fallen since the last tick: its 15 s on the icon, as the tick would have
-    // put it, to be kept through the drop
+    // Fell since the last tick: its wait goes on the icon to last through the drop
     else if (unit != null) {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -93,7 +90,6 @@ export class MortarTeam extends WeaponUpgradeRecipe {
     }
   }
 
-  // 300 from the hero, in a random direction
   private summon(hero: Unit, owner: MapPlayer, team: Team) {
     const radians = RandomNumberGenerator.random(0, 359) * MULT;
     team.unit = Unit.create(

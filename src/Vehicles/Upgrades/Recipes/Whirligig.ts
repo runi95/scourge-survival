@@ -13,7 +13,6 @@ interface Javelin {
   dx: number;
   dy: number;
   step: number;
-  // Who it passes through, and at which step
   hits: { unit: Unit; step: number }[];
 }
 
@@ -23,7 +22,6 @@ interface Mill {
   y: number;
   degrees: number;
   step: number;
-  // Gone once its 3 rounds are over; its javelins still fly on
   done: boolean;
   javelins: Javelin[];
   spin: Timer;
@@ -66,7 +64,6 @@ export class Whirligig extends WeaponUpgradeRecipe {
       );
       effect.scale = 0.5;
       effect.setYaw(start * MULT);
-      // Its only sequence: the spin
       this.spin(hero, owner, effect, x, y, start);
     };
     build();
@@ -108,8 +105,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
     mill.spin.start(0.05, true, () => {
       if (!mill.done) {
         mill.step++;
-        // 3 rounds of 40 steps. Only the javelins go round; the model spins
-        // by its own animation
+        // 3 rounds of 40 steps; the model spins by its own animation
         mill.degrees = (mill.degrees + 9) % 360;
         if (mill.step % 2 === 0) this.throwBoth(mill, owner);
         if (mill.step === 120) {
@@ -141,7 +137,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
           );
         }
         if (javelin.step < 14) continue;
-        // Without the sound of its landing, ten times a second
+        // Without its landing sound
         javelin.effect.setAlpha(0);
         javelin.effect.setTimeScale(0);
         javelin.effect.destroy();

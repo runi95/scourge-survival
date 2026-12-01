@@ -38,11 +38,10 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    // 0.25 s ticks between spears: the cooldown's worth while the hero moves,
-    // half that once it has stood still, a quarter after that
+    // Intervals are counted in 0.25 s ticks
     const moving = this.cooldown / 0.25;
     this.itemIntervals.set(itemId, moving);
-    // (so that the first tick, at once, throws)
+    // So the first tick throws
     this.itemIterations.set(itemId, moving - 1);
 
     const tick = () => {
@@ -57,8 +56,6 @@ Damage type: |cffffcc00piercing|r`;
       this.itemIterations.set(itemId, 0);
 
       const { x, y } = vehicle.unit;
-      // (none at the first throw: it has nothing to compare with and stays at
-      // the slowest rate)
       const pos = this.unitPositions.get(itemId);
       if (pos == null) {
         this.unitPositions.set(itemId, [x, y]);

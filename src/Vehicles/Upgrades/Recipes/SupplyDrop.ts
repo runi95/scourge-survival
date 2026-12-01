@@ -10,7 +10,6 @@ const MULT = Math.PI / 180;
 
 interface Gryphon {
   unit: Unit | undefined;
-  // Seconds until a fallen one is back
   back: number;
 }
 
@@ -18,11 +17,9 @@ interface Crate {
   effect: Effect;
   x: number;
   y: number;
-  // The circle of runes it landed in: blue ones turn green one by one,
-  // clockwise from the top, while the hero waits next to the crate
   runes: Effect[];
   green: number;
-  // 0.1 s ticks the hero has waited on the next rune
+  // 0.1 s ticks on the next rune
   waited: number;
 }
 
@@ -72,7 +69,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
     }
     // The first plane comes at the next wave
     this.waves.set(itemId, GameMap.PLAYER_WAVES[owner.id]);
-    // (the gryphon comes at once)
     const gryphon: Gryphon = { unit: undefined, back: 0 };
     this.gryphons.set(itemId, gryphon);
 
@@ -80,7 +76,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
       const { unit } = gryphon;
       if (unit == null || !unit.isAlive()) {
         if (unit != null) {
-          // (back a cooldown after the tick that saw it fall)
           gryphon.unit = undefined;
           gryphon.back = this.cooldown;
           hero.startAbilityCooldown(
@@ -122,8 +117,7 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
         crate.waited++;
         if (crate.waited < 5) continue;
         crate.waited = 0;
-        // Hidden at once: the rune's Death keeps it fully visible for 2 s,
-        // over the green one
+        // Hidden at once: its Death stays fully visible for 2 s
         const blue = crate.runes[crate.green];
         blue.setAlpha(0);
         blue.setTimeScale(0);
@@ -156,16 +150,14 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
     for (const t of this.timers.get(itemId) ?? []) TimerUtils.releaseTimer(t);
     this.timers.delete(itemId);
     this.waves.delete(itemId);
-    // A living gryphon goes with the item and is back as soon as it is picked
-    // up again (its icon shows no cooldown)
+    // A living gryphon is back at once on the next pickup, no cooldown
     const gryphon = this.gryphons.get(itemId);
     this.gryphons.delete(itemId);
     if (gryphon?.unit == null) return;
     if (gryphon.unit.isAlive()) {
       gryphon.unit.kill();
     } else {
-      // Fallen since the last tick: its 10 s on the icon, as the tick would
-      // have put it, to be kept through the drop
+      // Fell since the last tick: its wait goes on the icon to last through the drop
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -185,8 +177,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
     return Unit.create(owner, this.gryphonUnitTypeId, x, y, hero.facing);
   }
 
-  // The plane: across the player's area in a straight line over a free spot,
-  // dropping the crate there
   private fly(owner: MapPlayer, crates: Crate[]): void {
     const area = GameMap.PLAYER_AREAS[owner.id];
     const first = RandomNumberGenerator.random(0, 9);
@@ -227,7 +217,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
       flown = Math.min(length, flown + 18);
       plane.x = startX + flown * cos;
       plane.y = startY + flown * sin;
-      // In and out of sight over its first and last 300
       plane.setVertexColor(
         255,
         255,
@@ -280,7 +269,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
     });
   }
 
-  // How far (x, y) is from the edge of the area going along (cos, sin)
   private edge(
     area: Rectangle,
     x: number,
@@ -296,8 +284,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
     return distance;
   }
 
-  // Rune i of 12, clockwise from the top, 150 from the crate's centre and
-  // turned to face away from it
   private rune(x: number, y: number, i: number, model: string): Effect {
     const radians = (90 - 30 * i) * MULT;
     const rune = Effect.create(
@@ -310,7 +296,6 @@ export class SupplyDrop extends WeaponUpgradeRecipe {
     return rune;
   }
 
-  // The next level of a random research not done yet
   private research(owner: MapPlayer): void {
     const open = this.researches.filter(
       (r) => owner.getTechCount(r.id, true) < 5,

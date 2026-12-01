@@ -15,14 +15,10 @@ interface Cloud {
   at: Point;
   effects: Effect[];
   age: number;
-  // When each enemy was last struck, in the cloud's age
+  // In the cloud's age
   struck: Map<Unit, number>;
 }
 
-// Every 15 seconds a smoke bomb (350 around where it fell, 8 s). Enemies inside
-// deal half damage (SmokeBombDamageEvent), and every 0.5 s a dagger (A05A:
-// 200 + 30 every 3s for 9s, -50% movement speed) strikes a random one of them
-// that hasn't been struck by this cloud in the last 4 s
 export class SmokeBomb extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I0E4");
@@ -67,8 +63,6 @@ export class SmokeBomb extends WeaponUpgradeRecipe {
           this.clear(cloud);
           continue;
         }
-        // Fresh puffs every second, so the smoke stays thick for as long as
-        // it works
         if (cloud.age % 1 === 0) this.billow(cloud);
         this.strike(owner, cloud);
       }
@@ -92,7 +86,7 @@ export class SmokeBomb extends WeaponUpgradeRecipe {
 
   private drop(owner: MapPlayer, x: number, y: number): Cloud {
     Effect.create("Abilities/Weapons/Mortar/MortarMissile.mdl", x, y).destroy();
-    // From inside the smoke the daggers see everyone in it
+    // Dummy casts are refused on targets out of sight
     const sight = FogModifier.create(
       owner,
       FOG_OF_WAR_VISIBLE,

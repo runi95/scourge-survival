@@ -7,10 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Tranquility that also burns: on purchase and every 40 seconds a dummy
-// at the hero channels Tranquility (A06E) for 12 s, healing the hero and the
-// player's other units within 800 of where the hero stood 25 a second. Every
-// second the rain also sears every enemy unit in it for 120, from the hero
 export class CorruptedTranquility extends WeaponUpgradeRecipe {
   public readonly cooldown = 40;
   public readonly itemTypeId = FourCC("I0FQ");
@@ -83,7 +79,6 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The enemy units within 800 of (x, y)
   private enemies(x: number, y: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

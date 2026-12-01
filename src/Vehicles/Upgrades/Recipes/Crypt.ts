@@ -30,8 +30,6 @@ export class Crypt extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Seconds since the crypt rose, at each 5 s tick: a new one once that is
-    // the cooldown (the first at once)
     this.itemSeconds.set(itemId, this.cooldown);
 
     const tick = () => {

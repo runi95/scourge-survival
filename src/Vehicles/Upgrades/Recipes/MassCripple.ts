@@ -8,11 +8,6 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Cripple's cast (A03P) at 3 different enemy units within 600 of the hero
-// every 2 seconds, enemies that are not crippled yet first; fewer when there
-// are fewer enemies. As with Cripple, once the Cripple can be seen on an enemy
-// the hero deals it 150, 25 every 0.5 s (the first at once), for as long as it
-// lives
 export class MassCripple extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0F4");
@@ -76,9 +71,8 @@ export class MassCripple extends WeaponUpgradeRecipe {
     cripple();
   }
 
-  // The 150 once the Cripple is on the target, so that it never dies before
-  // the spell shows: looked for every 0.1 s, given up after 1 s without it
-  // (the cast refused)
+  // Waits for the buff so the target never dies before the spell shows;
+  // none after 1 s means the cast was refused
   private wither(hero: Unit, target: Unit) {
     let waited = 0;
     let dealt = 0;
@@ -91,7 +85,7 @@ export class MassCripple extends WeaponUpgradeRecipe {
       dealt++;
       hero.damageTarget(
         target.handle,
-        25, // x6
+        25,
         false,
         false,
         ATTACK_TYPE_NORMAL,

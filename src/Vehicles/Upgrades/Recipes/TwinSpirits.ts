@@ -6,10 +6,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 interface Wolf {
   unit: Unit | undefined;
-  // Fallen and turned into an ethereal wolf (o00E) for a while
   ethereal: boolean;
-  // Seconds until it is back: a killed one by the hero, an ethereal one as a
-  // Spirit Wolf
+  // Seconds until back, killed or ethereal
   back: number;
 }
 
@@ -18,12 +16,6 @@ interface Pack {
   timer: Timer;
 }
 
-// 2 Spirit Wolves (o00D) for as long as the item is held. A wolf that falls
-// doesn't die (A060, Phoenix): it turns into an ethereal wolf (o00E: no
-// attack, the player can move it) and 10 seconds later back into a Spirit
-// Wolf. An ethereal wolf that is killed is back by the hero 10 seconds
-// later. Wolves more than 800 from the hero are sent back to it. The icon's
-// cooldown is a killed wolf's wait; an ethereal one's goes on it at a drop
 export class TwinSpirits extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I09C");
@@ -59,8 +51,7 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
-            // (counted down from the next tick: back as the icon's cooldown
-            // ends)
+            // Counted from the next tick, so it ends with the icon's cooldown
             return;
           }
           wolf.back -= 0.5;
@@ -69,7 +60,7 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
         }
 
         if (unit.typeId == this.etherealUnitTypeId) {
-          // Not on the icon: it hasn't died. Counted for a drop (A060's 10 s)
+          // Not on the icon (it hasn't died), but counted for a drop
           if (!wolf.ethereal) {
             wolf.ethereal = true;
             wolf.back = 10;
@@ -100,23 +91,21 @@ export class TwinSpirits extends WeaponUpgradeRecipe {
     this.packs.delete(itemId);
     if (pack == null) return;
     TimerUtils.releaseTimer(pack.timer);
-    // The longest wait for a wolf, put on the icon to be kept through the drop
     let wait = 0;
     for (const wolf of pack.wolves) {
       const { unit } = wolf;
       if (unit == null) continue;
-      // Killed since the last tick: its 10 s, as the tick would have put it
+      // Killed since the last tick
       if (!unit.isAlive()) {
         wait = this.cooldown;
         continue;
       }
-      // Ethereal: what is left until it would be back, so a drop and pickup
-      // can't bring it back sooner (10 s if it turned since the last tick)
+      // So a drop and pickup can't bring it back sooner
       if (unit.typeId == this.etherealUnitTypeId) {
         wait = Math.max(wait, wolf.ethereal ? wolf.back : 10);
       }
-      // Removed, not killed: a Spirit Wolf killed turns ethereal (A060), and
-      // in game one killed with A060 taken away first stays at 1 HP, undying
+      // Removed: a killed one turns ethereal (A060), and in game one killed
+      // with A060 taken away first stays at 1 HP
       Effect.create(
         "Abilities/Spells/Orc/FeralSpirit/feralspirittarget.mdl",
         unit.x,

@@ -7,11 +7,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every 3 seconds a searing arrow (1200 a second) at where a random enemy
-// unit within 700 stands, ground units first: 70 to every enemy within 150
-// of where it lands. It leaves briars there for 6 s: a dummy with A05U
-// (-40% movement speed to enemy ground units within 200), and every 0.5 s 10
-// to every enemy ground unit within 200
 export class BriarPatch extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0EC");

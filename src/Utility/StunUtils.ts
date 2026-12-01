@@ -5,12 +5,11 @@ import { MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import type { Timer } from "w3ts";
 
-// Objects copied from Eternal-TD, where this file comes from
 const dummyUnitTypeId: number = FourCC("u000");
 const timedLifeBuffId: number = FourCC("BTLF");
-// Permafrost: 50% slow cast by a dummy when a unit thaws
+// Permafrost: slow cast when a unit thaws
 const permafrostAbilityId: number = FourCC("A02C");
-// "Stunned" and "Frozen" markers (Sphere) that only show the stun stars or ice
+// Markers that only show the stun stars and the ice
 const stunAbilityId: number = FourCC("A02A");
 const freezeAbilityId: number = FourCC("A02B");
 export class StunUtils {
@@ -23,15 +22,8 @@ export class StunUtils {
     FrozenUnit
   >();
 
-  // Static only class
   protected constructor() {}
 
-  /**
-   * Stun a unit for a certain amount of time
-   *
-   * @param u - The unit to stun
-   * @param duration - The duration (in seconds) to stun the unit for
-   */
   public static stunUnit(u: unit, duration: number): void {
     const handleId: number = GetHandleIdBJ(u);
     if (this.FROZEN_UNITS_MAP.has(handleId)) {
@@ -61,13 +53,6 @@ export class StunUtils {
     }
   }
 
-  /**
-   * Freeze a unit for a certain amount of time.
-   * Any frozen unit overrides stun.
-   *
-   * @param u - The unit to freeze
-   * @param duration - The duration (in seconds) to freeze the unit for
-   */
   public static freezeUnit(
     u: Unit,
     duration: number,

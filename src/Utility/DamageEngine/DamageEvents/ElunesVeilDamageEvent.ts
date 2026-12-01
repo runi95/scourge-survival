@@ -15,7 +15,6 @@ export class ElunesVeilDamageEvent implements DamageEvent {
     if (vehicle.unit == null) return;
     if (vehicle.unit.handle !== damageInstance.target) return;
 
-    // Night is 18:00 to 6:00
     const timeOfDay = GetFloatGameState(GAME_STATE_TIME_OF_DAY);
     if (timeOfDay >= 6 && timeOfDay < 18) return;
 

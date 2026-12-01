@@ -8,10 +8,6 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
 const MULT = Math.PI / 180;
 
-// Every 4 seconds a ring of 12 short impales (A064: 120 long, 240) around the
-// hero: each runs from one corner of a 12-sided ring 232 from the hero to the
-// next, so together they hit every enemy ground unit about 125 to 325 from
-// the hero (an enemy is impaled once per ring)
 export class ImpalingRing extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0A6");

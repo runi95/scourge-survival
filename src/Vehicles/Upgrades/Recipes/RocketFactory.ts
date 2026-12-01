@@ -25,8 +25,7 @@ export class RocketFactory extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    // Seconds until the next charge (the first tick, at once, counts too: a
-    // charge every 2 s as before)
+    // Seconds until the next charge; the immediate first tick counts too
     let recharge = 2;
     const tick = () => {
       const { charges } = item;

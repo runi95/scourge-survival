@@ -11,7 +11,6 @@ export class Spawner {
   private readonly scoreboard: Scoreboard;
   private readonly vehicleUpgradeSystem: VehicleUpgradeSystem;
 
-  // By player id: every player has waves of their own
   private readonly waveTimers: (Timer | undefined)[] = [];
   private isWaveTimerPaused = false;
   private readonly positionTimer: Timer;
@@ -35,7 +34,6 @@ export class Spawner {
     this.attackTimer = TimerUtils.newTimer();
   }
 
-  // A creep died and no longer counts towards finishing the wave
   private removeCreep(creepUnit: unit): void {
     const creepPlayerId = GetPlayerId(GetOwningPlayer(creepUnit));
     const playerId = creepPlayerId - 9;
@@ -57,7 +55,6 @@ export class Spawner {
 
     if (newPlayerCreepCount > 0 || this.runningPortals[playerId] !== 0) return;
 
-    // The last wave is over once all of it is dead
     if (GameMap.PLAYER_WAVES[playerId] >= GameMap.WAVES.length) {
       if (this.completed[playerId] || GameMap.IS_PLAYER_DEFEATED[playerId])
         return;
@@ -79,13 +76,6 @@ export class Spawner {
   }
 
   public initializeAI() {
-    // for (let i = 0; i < GameMap.ONLINE_PLAYER_ID_LIST.length; i++) {
-    //   StartCampaignAI(
-    //     Player(GameMap.ONLINE_PLAYER_ID_LIST[i] + 9),
-    //     "war3mapImported/scourge.ai"
-    //   );
-    // }
-
     this.deathTrigger.addAction(() => {
       const dyingUnit = GetTriggerUnit();
       if (dyingUnit == null) return;
@@ -161,7 +151,6 @@ export class Spawner {
     });
   }
 
-  // When the player has chosen a difficulty
   public startFirstWave(playerId: number) {
     const t: Timer = TimerUtils.newTimer();
     this.waveTimers[playerId] = t;
@@ -343,11 +332,6 @@ export class Spawner {
         } else {
           this.runningPortals[playerId]--;
         }
-
-        // } else {
-        //   for (let i = 0; i < GameMap.ONLINE_PLAYER_ID_LIST.length; i++) {
-        //     CommandAI(Player(GameMap.ONLINE_PLAYER_ID_LIST[i] + 9), 0, 0);
-        //   }
       }
     });
   }

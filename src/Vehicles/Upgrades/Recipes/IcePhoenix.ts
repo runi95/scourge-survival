@@ -8,28 +8,14 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 
 interface Flight {
   phoenix: Unit | undefined;
-  // Phoenix's own clock: 2 s steps, a phoenix at 0, gone at 23, again at 30
+  // 2 s steps: a phoenix at 0, gone at 23, again at 30
   step: number;
   timer: Timer;
-  // Frost Fire: the unit riding under the phoenix while it is out, and the
-  // timer that keeps it there
+  // Unseen unit kept under the phoenix that attacks as its Frost Fire
   rider: Unit | undefined;
   ride: Timer | undefined;
 }
 
-// Blizzard + Phoenix: Phoenix in ice, as strong as two. On purchase and every
-// 60 s after, an Ice Phoenix (h00M: war3mapImported/IcePhoenix.mdx,
-// invulnerable, 121 - 135 magic splash every 1.4 s, range 600, its missile
-// the Frost Wyrm's, Afrc: Frost Attack slowing what it hits) appears within
-// 250 of the hero. Every 2 s it attack-moves to a spot within 250 of the hero
-// (moves there when it is 1000 or more away); it is killed after 46 s, as
-// Phoenix's. Instead of Phoenix Fire it has Frost Fire: an unseen unit
-// (h00N: the dummy's no model, Locust, invulnerable, flying) rides under it,
-// at its flying height, kept there every 0.1 s, and attacks on its own:
-// frost bolts (the Frost Tower's missile) at 45 - 55 every 0.5 s, range 600,
-// air and ground, splashing (75 / 125 / 175 at 100 / 50 / 25%), with Frost
-// Attack (Afrc) slowing everything they hit, splash too. It goes when the
-// phoenix does
 export class IcePhoenix extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0G0");
@@ -125,7 +111,6 @@ export class IcePhoenix extends WeaponUpgradeRecipe {
     this.land(flight);
   }
 
-  // Its time is up: the phoenix dies and its rider goes
   private land(flight: Flight): void {
     if (flight.ride != null) {
       TimerUtils.releaseTimer(flight.ride);

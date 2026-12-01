@@ -77,7 +77,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
       ground: true,
     });
 
-    // The previous whirlpool has expired by now, so its pulses stop with it
+    // The previous whirlpool has expired by now
     this.stopPulses(itemId);
     const pulseTimer = TimerUtils.newTimer();
     this.pulseTimers.set(itemId, pulseTimer);
@@ -107,7 +107,6 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     );
   }
 
-  // Every friendly unit within the whirlpool that is hurt gets 25 life back
   private heal(whirlpool: Unit, owner: MapPlayer): void {
     const at = Point.create(whirlpool.x, whirlpool.y);
     const grp: Group = Group.fromRange(400, at);

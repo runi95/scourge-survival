@@ -8,24 +8,16 @@ import { StunUtils } from "../../../Utility/StunUtils";
 
 interface Hammer {
   timer: Timer;
-  // Flying to its target, or lying where it fell; neither while the hero holds it
   missile: Effect | undefined;
   fire: Effect | undefined;
   target: Unit | undefined;
   x: number;
   y: number;
-  // Seconds until the next throw
   wait: number;
-  // Ticks (0.05 s) it has lain
+  // 0.05 s ticks
   lain: number;
 }
 
-// The hero has one red-hot hammer. It throws it at once, and again every 10
-// seconds (1000 a second), at the enemy within 700 with the most enemies
-// within 200 of it: 150 and a 2 s stun, and 100 to every other enemy within
-// 200. The hammer lies where it fell and burns every enemy within 200 of it
-// twice a second, 30 a second + 10 for every second it has lain. After 5
-// seconds it flies back
 export class MoltenHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 9;
   public readonly itemTypeId = FourCC("I06W");
@@ -48,7 +40,6 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
       target: undefined,
       x: 0,
       y: 0,
-      // (thrown at once)
       wait: 0,
       lain: 0,
     };
@@ -102,12 +93,10 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
       }
 
       hammer.lain++;
-      // 5 seconds; the hero then holds it until the cooldown is over
       if (hammer.lain >= 100) {
         this.quench(hammer);
         return;
       }
-      // Twice a second
       if (hammer.lain % 10 != 0) return;
       this.burn(
         hero,
@@ -144,7 +133,6 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
     hammer.target = undefined;
   }
 
-  // The enemy with the most enemies within 200 of it
   private thickest(hero: Unit, owner: MapPlayer): Unit | undefined {
     const enemies: Unit[] = [];
     const grp = Group.fromRange(700, hero.point);
@@ -184,7 +172,6 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
       hammer.x,
       hammer.y,
     ).destroy();
-    // It lies on the ground with its head down, in flames
     hammer.missile.z = 30;
     hammer.missile.setPitch(-1.2);
     hammer.missile.scale = 1.5;

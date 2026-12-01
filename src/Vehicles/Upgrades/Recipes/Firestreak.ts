@@ -16,11 +16,6 @@ interface Streak {
   fires: Effect[];
 }
 
-// Every 2 seconds a rocket-propelled arrow streaks from the hero to the
-// farthest enemy within 900 and hits it. Its exhaust leaves the whole flight
-// line burning for 6 seconds: every enemy unit within 150 of the line burns
-// for 12 a second, or 24 when the hero paid 8 mana for the shot. An enemy in
-// several streaks burns only in the hottest
 export class Firestreak extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I0CY");
@@ -52,7 +47,6 @@ export class Firestreak extends WeaponUpgradeRecipe {
       const target = this.farthest(hero, owner);
       if (target == null) return;
 
-      // Only spend mana when there is something to shoot at
       let damage = 3;
       if (hero.mana >= 8) {
         hero.mana -= 8;
@@ -105,7 +99,7 @@ export class Firestreak extends WeaponUpgradeRecipe {
 
     for (const streak of this.itemStreaks.get(itemId) ?? []) {
       for (const e of streak.fires) e.destroy();
-      // Streaks still being laid stop growing
+      // Ends streaks still being laid
       streak.length = 0;
     }
     this.itemStreaks.delete(itemId);
@@ -134,8 +128,6 @@ export class Firestreak extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // The arrow flies at 1500 a second, setting the ground alight behind it
-  // every 100, and hits its target for 20 when it gets there
   private launch(
     hero: Unit,
     owner: MapPlayer,
@@ -203,8 +195,6 @@ export class Firestreak extends WeaponUpgradeRecipe {
     });
   }
 
-  // Every enemy unit within 150 of the burnt part of the line, 4 times a
-  // second, keeping the hottest streak each enemy stands in
   private burn(owner: MapPlayer, streak: Streak, heat: Map<Unit, number>) {
     if (streak.burnt <= 0) return;
 

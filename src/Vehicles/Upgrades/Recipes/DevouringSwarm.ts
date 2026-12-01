@@ -5,12 +5,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 
-// Locust Swarm with larger locusts: on purchase and every 40 seconds a dummy
-// at the hero casts Devouring Swarm (A06H, Locust Swarm A02G with u02Z): 20
-// Devouring Locusts (u02Z: Locust Swarm's u00R at 1.7 scale, more damage a
-// bite, ground only) feed on enemies within 800 of it for 15 s. The dummy is
-// put back on the hero every 0.5 s and dies 1 s after the swarm. Every bite
-// heals the hero for half its damage (LocustSwarmDamageEvent)
 export class DevouringSwarm extends WeaponUpgradeRecipe {
   public readonly cooldown = 40;
   public readonly itemTypeId = FourCC("I0FK");
@@ -19,6 +13,7 @@ export class DevouringSwarm extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitTypeId: number = FourCC("u000");
+  // Summons u02Z, whose bites heal the hero in LocustSwarmDamageEvent
   private readonly swarmAbilityId: number = FourCC("A06H");
 
   public onAcquire(

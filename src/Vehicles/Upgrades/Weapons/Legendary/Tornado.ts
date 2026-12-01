@@ -76,9 +76,7 @@ Damage type: |cffffcc00spell|r`;
     const { x, y } = vehicle.unit;
     const tornado = Unit.create(owner, this.tornadoUnitTypeId, x, y);
     tornado.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
-    // Every second of its 10, 60 to enemy units within 125 of it and 20 out
-    // to 650 (an AreaBurn, so overlapping tornadoes add up; its damage aura,
-    // A001, deals nothing)
+    // AreaBurn, so tornadoes stack; its aura (A001) deals nothing
     AreaBurn.start({
       source: tornado,
       around: tornado,

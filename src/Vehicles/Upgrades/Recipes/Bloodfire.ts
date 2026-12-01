@@ -5,17 +5,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Group } from "../../../Utility/Group";
 
-// Flame Strike + Flame Strike, the Blood Mage's blood magic: every 3 s, once
-// an enemy ground unit is within 800 of the hero (looked for every second),
-// a pillar of blood-red fire (war3mapImported/Bloodfire.mdx: the game's Flame
-// Strike, its whole effect in Birth, 7.2 s, the pillar striking at 1.03 s)
-// comes down on the enemy ground unit within 800 with the most enemy ground
-// units within 200 of it. It costs the hero 3% of its current life (set, not
-// dealt: it never kills, and nothing gives it back). When the pillar strikes,
-// every enemy ground unit within 200 takes 150 x (1 + 2 x the share of its
-// life the hero is missing, the cost paid): 150 at full life, 300 at half,
-// up to 450; then the ground burns them for 30 a second for 4 s. All from the
-// hero
 export class Bloodfire extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0G4");
@@ -31,7 +20,6 @@ export class Bloodfire extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // Seconds until the next pillar may come
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -49,7 +37,6 @@ export class Bloodfire extends WeaponUpgradeRecipe {
       );
       wait = this.cooldown - 1;
 
-      // The price, then how hot it burns for it
       hero.life = hero.life * 0.97;
       const missing = 1 - hero.life / hero.maxLife;
       const heat = 1 + 2 * Math.min(1, Math.max(0, missing));
@@ -74,8 +61,7 @@ export class Bloodfire extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The pillar at (x, y): it strikes at 1 s for damage, the ground burns at
-  // 2, 3, 4 and 5 s, the effect is gone at 7.5 s
+  // Timed to the model: its pillar strikes at 1.03 s, its Birth lasts 7.2 s
   private pillar(
     vehicle: Vehicle,
     owner: MapPlayer,
@@ -119,8 +105,6 @@ export class Bloodfire extends WeaponUpgradeRecipe {
     }
   }
 
-  // The enemy ground unit within 800 with the most enemy ground units within
-  // 200 of it, or undefined when there is none
   private largestGroup(
     x: number,
     y: number,
@@ -144,7 +128,6 @@ export class Bloodfire extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

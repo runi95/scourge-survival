@@ -1,5 +1,5 @@
-// One namespace import: a named import per recipe would give the bundled
-// module two Lua locals each, and Lua allows 200 per function
+// One import: a named import per recipe adds two Lua locals to the bundled
+// module, and Lua allows 200 per function
 import * as Recipes from "./Upgrades/Recipes/index";
 
 export const weaponRecipes = [

@@ -5,10 +5,8 @@ import { VehicleUpgrade } from "./VehicleUpgrade";
 export interface WeaponUpgradeI {
   readonly itemTypeId: number;
   readonly cooldown: number;
-  // Every weapon acts at once in onAcquire (fires, summons, casts) and starts
-  // its cooldown on its icon (weaponDummyAbilityIds[weaponIndex]). At a drop
-  // WeaponUpgradeSystem keeps what is left on the icon after onDrop, and at
-  // the next pickup shows it again and calls onAcquire once it is over
+  // Acts at once and puts its cooldown on weaponDummyAbilityIds[weaponIndex];
+  // after a drop it is called once the kept cooldown is over
   onAcquire(
     vehicle: Vehicle,
     owner: MapPlayer,
@@ -30,7 +28,6 @@ export abstract class WeaponUpgrade
   extends VehicleUpgrade
   implements WeaponUpgradeI
 {
-  // Required
   public readonly isWeapon: boolean = true;
   public abstract readonly itemTypeId: number;
   public abstract readonly cooldown: number;

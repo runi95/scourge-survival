@@ -7,7 +7,6 @@ export abstract class CreepUpgrade {
   public abstract readonly icon: string;
   public readonly maxLevel: number = 10;
 
-  // For the scourge of one player, whose wave it is
   public apply(_level: number, scourgePlayer: MapPlayer): void {
     scourgePlayer.addTechResearched(this.upgradeTypeId, 1);
   }

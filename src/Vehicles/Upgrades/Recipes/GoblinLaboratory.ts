@@ -28,7 +28,6 @@ export class GoblinLaboratory extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    // A laboratory at once and every cooldown
     const tick = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],

@@ -42,15 +42,13 @@ export class SteamRockets extends WeaponUpgradeRecipe {
       const ty = y + 400 * Math.sin(radians);
       dummy.issueOrderAt("clusterrockets", tx, ty);
 
-      // The steam rises once the rockets have landed
+      // After the rockets land
       const burst: Timer = TimerUtils.newTimer();
       burst.start(2, false, () => {
         TimerUtils.releaseTimer(burst);
         const steam = Unit.create(owner, this.steamUnitId, tx, ty);
         steam.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 3);
-        // Scalding: 25 a second to enemy units within 300, 3 times (an
-        // AreaBurn, so overlapping clouds add up; the steam unit's Permanent
-        // Immolation, A03Y, only shows it)
+        // AreaBurn, since native area damage never stacks; A03Y is only art
         AreaBurn.start({
           source: steam,
           around: steam,

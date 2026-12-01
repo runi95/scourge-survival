@@ -5,16 +5,12 @@ import type { ExtendedDamageInstance } from "../DamageEventController";
 export interface Burning {
   unit: Unit;
   playerId: number;
-  // Seconds of burning left
   left: number;
   effect: Effect;
 }
 
-// Heat Seekers' fireballs (see HeatSeekers.ts) set every enemy they hit on
-// fire for 5 seconds
 export class HeatSeekersDamageEvent implements DamageEvent {
   private readonly fireballUnitTypeId = FourCC("u02P");
-  // Burning scourge units by handle id
   public static readonly BURNING = new Map<number, Burning>();
 
   public event(damageInstance: ExtendedDamageInstance): void {

@@ -10,14 +10,10 @@ const MULT = Math.PI / 180;
 
 interface Pack {
   wolves: Unit[];
-  // The wolf whose turn it is to howl
   turn: number;
   timers: Timer[];
 }
 
-// Every 30 seconds 2 wolves (o004: 46 - 47, 15% x2 crit, 25 s). Every 2 seconds
-// one of them, in turns, sends a shockwave (A05P: 80, 1000 long) through the
-// other, or through the hero when it is alone
 export class PackHowl extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I07Y");
@@ -46,7 +42,7 @@ export class PackHowl extends WeaponUpgradeRecipe {
         this.cooldown,
       );
       const start = RandomNumberGenerator.random(0, 359);
-      // On either side of the hero, so the first howl runs past it
+      // Opposite sides, so the first howl runs past the hero
       for (let i = 0; i < 2; i++) {
         const radians = (start + 180 * i) * MULT;
         const x = hero.x + 250 * Math.cos(radians);

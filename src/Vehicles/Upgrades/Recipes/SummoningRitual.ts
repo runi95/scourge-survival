@@ -12,7 +12,6 @@ const MULT = Math.PI / 180;
 
 interface Ritual {
   timer: Timer;
-  // The pentagram being drawn, and its timer (the summon, then its end)
   circle: Effect | undefined;
   step: Timer | undefined;
   infernals: Unit[];
@@ -93,7 +92,6 @@ export class SummoningRitual extends WeaponUpgradeRecipe {
     }
   }
 
-  // The pentagram fades (its Death) and its timer stops
   private finish(ritual: Ritual): void {
     if (ritual.step != null) {
       TimerUtils.releaseTimer(ritual.step);
@@ -103,8 +101,6 @@ export class SummoningRitual extends WeaponUpgradeRecipe {
     ritual.circle = undefined;
   }
 
-  // The enemy ground unit within 900 with the most enemy ground units within
-  // 250 of it, or a spot 200 from the hero when there is none
   private aim(hero: Unit, owner: MapPlayer): [number, number] {
     const enemies: Unit[] = [];
     const grp = Group.fromRange(900, hero.point);

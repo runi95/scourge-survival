@@ -1,8 +1,5 @@
-// Files in the player's Documents/Warcraft III/CustomMapData. The game only
-// writes preload files, which it runs as JASS when they are read, so the data
-// breaks out of its Preload string into a call that keeps it in an ability's
-// tooltip. Both are local: call them for one player, then sync what was read
-// (BlzSendSyncData) before game state depends on it
+// The game runs preload files as JASS: the data escapes Preload's string into
+// an ability tooltip. Local to one player: sync reads before using them
 const ABILITY_ID = FourCC("Amls");
 
 export function writeFile(fileName: string, data: string): void {

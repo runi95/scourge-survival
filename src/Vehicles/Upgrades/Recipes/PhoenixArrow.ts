@@ -97,7 +97,6 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
       }
       TimerUtils.releaseTimer(t);
       const { x: ax, y: ay } = missile;
-      // Its death is the hit
       missile.destroy();
       if (!target.isAlive()) return;
       hero.damageTarget(
@@ -111,7 +110,6 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
       );
       if (target.isAlive()) return;
 
-      // Reborn from the ashes
       Effect.create(
         "Abilities/Spells/Other/Incinerate/FireLordDeathExplode.mdl",
         ax,

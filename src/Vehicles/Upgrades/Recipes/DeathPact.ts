@@ -11,10 +11,6 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// A Skeleton Warrior (u01A: 26 - 42, 200 life) next to the hero every 4
-// seconds, for 20 seconds. 0.25 s before its time runs out it is sacrificed:
-// a cripple (A03P: 3 s) and 90 for every enemy unit within 250 of it, and the
-// hero is healed for half the life it had left
 export class DeathPact extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0BE");

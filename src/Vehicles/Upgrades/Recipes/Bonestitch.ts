@@ -83,7 +83,6 @@ export class Bonestitch extends WeaponUpgradeRecipe {
     return from[RandomNumberGenerator.random(0, from.length - 1)];
   }
 
-  // The cursed enemies in the order the spikes reach them
   private seam(hero: Unit, owner: MapPlayer): Unit[] {
     const cursed: Unit[] = [];
     const grp = Group.fromRange(800, hero.point);

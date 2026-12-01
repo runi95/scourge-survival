@@ -16,7 +16,7 @@ export class TwinStrike extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A01D");
-  // Every Shadow Strike ability (all AEsh based) applies this buff.
+  // Every AEsh-based Shadow Strike applies it
   private readonly poisonBuffId: number = FourCC("BEsh");
 
   public onAcquire(
@@ -32,9 +32,7 @@ export class TwinStrike extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      // Enemies already poisoned by any Shadow Strike weapon are only struck
-      // when there are not enough unpoisoned ones, since a new strike would
-      // just restart their poison.
+      // A new strike only restarts poison, so poisoned enemies come last
       const unpoisoned: Unit[] = [];
       const poisoned: Unit[] = [];
       const grp = Group.fromRange(700, vehicle.unit.point);

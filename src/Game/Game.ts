@@ -46,7 +46,6 @@ export class Game {
   private readonly spawner: Spawner;
   private readonly abilities: Abilities;
   private readonly damageEventController: DamageEventController;
-  // By player id, so a replaced hero (-race) can be registered too
   private readonly vehicleDeathTriggers: Trigger[] = [];
   private readonly creepAbilityController: CreepAbilityController;
   private readonly creepUpgrades = new CreepUpgrades();
@@ -125,31 +124,31 @@ export class Game {
   public start(): void {
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-14336.0, 6144.0, -6400.0, 14080.0),
-    ); // Red
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-5120.0, 6144.0, 2816.0, 14080.0),
-    ); // Blue
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(4096.0, 6144.0, 12032.0, 14080.0),
-    ); // Teal
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-14336.0, -3072.0, -6400.0, 4864.0),
-    ); // Purple
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-5120.0, -3072.0, 2816.0, 4864.0),
-    ); // Yellow
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(4096.0, -3072.0, 12032.0, 4864.0),
-    ); // Orange
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-14336.0, -12416.0, -6400.0, -4480.0),
-    ); // Green
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(-5120.0, -12416.0, 2816.0, -4480.0),
-    ); // Pink
+    );
     GameMap.PLAYER_AREAS.push(
       Rectangle.create(4096.0, -12416.0, 12032.0, -4480.0),
-    ); // Grey
+    );
 
     const playerLeavesTrig: Trigger = Trigger.create();
     playerLeavesTrig.addAction(() => {
@@ -220,7 +219,6 @@ export class Game {
 
         player.setState(PLAYER_STATE_RESOURCE_GOLD, 500);
 
-        // The hero comes once the player has chosen it (deploy)
         const [x, y] = this.heroStart(i);
         PanCameraToTimedForPlayer(player.handle, x, y, 0);
 
@@ -256,7 +254,6 @@ export class Game {
     this.gameSetupSystem.show();
   }
 
-  // Without the intro the hero starts where the transport would take it
   private heroStart(playerId: number): [number, number] {
     const area = GameMap.PLAYER_AREAS[playerId];
     return DEV_SKIP_INTRO === true
@@ -264,8 +261,6 @@ export class Game {
       : [area.minX + 700, area.maxY - 700];
   }
 
-  // The player has chosen their hero and difficulty: the hero arrives and
-  // their first wave starts
   private deploy(playerId: number, heroIndex: number): void {
     const player = MapPlayer.fromIndex(playerId);
     const vehicle = GameMap.PLAYER_VEHICLES[playerId];
@@ -274,7 +269,7 @@ export class Game {
     const [x, y] = this.heroStart(playerId);
     const vehicleUnit = this.createHero(player, hero, x, y, 315.0);
     vehicle.unit = vehicleUnit;
-    // (arriving in its transport, its starting weapon starts as it lands)
+    // Before the starting weapon, which then waits for the landing
     if (DEV_SKIP_INTRO !== true) vehicle.isArriving = true;
     this.giveStartingWeapon(vehicleUnit, hero);
     GameMap.PLAYER_HEROES[playerId] = hero;
@@ -319,14 +314,12 @@ export class Game {
     return vehicleUnit;
   }
 
-  // Once the vehicle has the hero: a weapon fires as it is picked up
+  // After vehicle.unit is set: a weapon fires as it is picked up
   private giveStartingWeapon(vehicleUnit: Unit, hero: HeroSetup): void {
     if (hero.startingWeapon == null) return;
     vehicleUnit.addItemById(hero.startingWeapon.itemTypeId);
   }
 
-  // The hero arrives in its race's transport, which loses life over time and
-  // lets the hero out where it dies
   private startIntro(
     player: MapPlayer,
     playerIndex: number,
@@ -409,8 +402,6 @@ export class Game {
     print(`${GetPlayerName(hero.owner.handle)} is now playing ${race}.`);
   }
 
-  // A new hero in the old one's place, starting over: no items or upgrades
-  // but its starting weapon, at the old one's level
   private replaceHero(playerId: number, setup: HeroSetup): Unit {
     const vehicle = GameMap.PLAYER_VEHICLES[playerId];
     const oldHero = vehicle.unit;

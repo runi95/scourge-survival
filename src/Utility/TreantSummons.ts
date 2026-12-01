@@ -10,8 +10,6 @@ export class TreantSummons {
     return (this.FELWOOD_MAP.get(owner.id) ?? 0) > 0;
   }
 
-  // A Treant of the given type, or a Corrupted Treant while the owner holds a
-  // Felwood
   public static create(
     owner: MapPlayer,
     x: number,

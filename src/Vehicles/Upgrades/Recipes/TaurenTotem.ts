@@ -6,7 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 interface Tauren {
   unit: Unit | undefined;
-  // Seconds until a fallen one is back
   back: number;
 }
 
@@ -15,11 +14,6 @@ interface Herd {
   timer: Timer;
 }
 
-// Pocket Factory + Shockwave: 2 Tauren (o00B) for as long as the item is held,
-// as Twin Spirits keeps its wolves. Each comes with Feral Spirit's art 150 to
-// the hero's left or right; one that falls is back there 15 s later (the
-// item's cooldown shows the wait). Tauren more than 800 from the hero are sent
-// back to it
 export class TaurenTotem extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I07I");
@@ -54,8 +48,7 @@ export class TaurenTotem extends WeaponUpgradeRecipe {
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
-            // (counted down from the next tick: back as the icon's cooldown
-            // ends)
+            // Counted from the next tick, so it ends with the icon's cooldown
             return;
           }
           tauren.back -= 0.5;
@@ -91,8 +84,7 @@ export class TaurenTotem extends WeaponUpgradeRecipe {
         unit.kill();
         continue;
       }
-      // Fallen since the last tick: its 15 s on the icon, as the tick would
-      // have put it, to be kept through the drop
+      // Fell since the last tick: its wait goes on the icon to last through the drop
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,

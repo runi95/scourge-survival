@@ -38,8 +38,7 @@ export class Sanctuary extends WeaponUpgradeRecipe {
       dummy.addAbility(this.auraAbilityId);
       if (!dummy.issueImmediateOrder(OrderId.Tranquility)) return;
 
-      // The rings at 400 across, lowered so they lie on the ground (they
-      // float 16 up at scale 1, so 58 at this scale)
+      // The model floats above the ground at this scale
       const rings = Effect.create(
         "Abilities/Spells/Human/Brilliance/Brilliance.mdl",
         x,
@@ -54,7 +53,7 @@ export class Sanctuary extends WeaponUpgradeRecipe {
       end.start(12, false, () => {
         TimerUtils.releaseTimer(end);
         rings.destroy();
-        // (the mana with them: the dummy itself lives a second longer)
+        // The dummy lives a second longer
         dummy.removeAbility(this.auraAbilityId);
       });
     };

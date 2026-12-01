@@ -8,9 +8,6 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// A crack of ice spikes races towards the largest group and forks every 120,
-// 40 degrees to either side, 3 times: cracks spreading out like in a frozen
-// lake. Every enemy ground unit a crack runs through is tossed and chilled
 export class Fracture extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I0B8");
@@ -60,7 +57,6 @@ export class Fracture extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // One 120 long stretch; it forks at its end while it has forks left
   private crack(
     owner: MapPlayer,
     x: number,
@@ -86,7 +82,6 @@ export class Fracture extends WeaponUpgradeRecipe {
     });
   }
 
-  // Every enemy ground unit within 100 of the stretch
   private chill(
     owner: MapPlayer,
     ax: number,

@@ -11,10 +11,6 @@ interface Launcher {
   rockets: Timer;
 }
 
-// Every 1.5 seconds a fireball (u02P: 100, 125 splash, air & ground) that
-// sets every enemy it hits on fire for 5 s (HeatSeekersDamageEvent). Every
-// 0.5 seconds a homing rocket (u02Q: 25) at every burning enemy within 900 of the
-// hero
 export class HeatSeekers extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I058");
@@ -24,7 +20,6 @@ export class HeatSeekers extends WeaponUpgradeRecipe {
   private readonly launchers = new Map<number, Launcher>();
   private readonly fireballUnitId: number = FourCC("u02P");
   private readonly rocketUnitId: number = FourCC("u02Q");
-  // Only one timer burns the fires down, however many own the weapon
   private burnTimer: Timer | undefined;
 
   public onAcquire(

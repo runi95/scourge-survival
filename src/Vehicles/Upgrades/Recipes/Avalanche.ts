@@ -6,10 +6,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// A ball of ice rolls in from beyond the largest group, through it and past
-// the hero. Every enemy ground unit it rolls over is chilled and makes it
-// bigger, and at the end it bursts in a Frost Nova that hurts more the
-// bigger it grew
 export class Avalanche extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0AI");
@@ -37,7 +33,6 @@ export class Avalanche extends WeaponUpgradeRecipe {
       const target = this.largestGroup(vehicle.unit, owner);
       if (target == null) return;
 
-      // From 200 beyond it, through it, past the hero to 300 behind it
       const { x, y } = vehicle.unit;
       const angle = Math.atan2(target.y - y, target.x - x);
       const distance =
@@ -71,8 +66,6 @@ export class Avalanche extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // 30 every 0.05 seconds; it catches what is within 100 of it, 15 more for
-  // every enemy in it
   private roll(
     owner: MapPlayer,
     x: number,
@@ -162,7 +155,6 @@ export class Avalanche extends WeaponUpgradeRecipe {
       );
     });
     grp.destroy();
-    // The nova's own blast and chill, on whatever is left at the end
     if (novaTarget?.isAlive()) dummy.issueTargetOrder("frostnova", novaTarget);
   }
 

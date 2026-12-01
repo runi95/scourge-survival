@@ -35,7 +35,6 @@ export class Avatar extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const form: Form = {
-      // (the first slam at once)
       slam: 0,
       left: 0,
       avatarSlams: 0,
@@ -64,8 +63,7 @@ export class Avatar extends WeaponUpgradeRecipe {
           startCooldown(1);
           return;
         }
-        // The last Avatar slam: a second later it starts over (its whole wait
-        // on the icon now, so that a drop in that second keeps it)
+        // Whole wait on the icon now, so a drop in the next second keeps it
         form.slam = 0;
         form.left = 1 + this.cooldown;
         startCooldown(form.left);
@@ -90,7 +88,6 @@ export class Avatar extends WeaponUpgradeRecipe {
         return;
       }
 
-      // 30 seconds in (22 after a pickup, whose first slam is at once)
       this.grow(form, hero);
       this.clap(hero, owner, this.avatarClapAbilityId);
       form.avatarSlams = 4;

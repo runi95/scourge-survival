@@ -53,7 +53,6 @@ export class Tunneler extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // Through the ground after the target, leaving a trail of dust
   private tunnel(hero: Unit, owner: MapPlayer, target: Unit) {
     let x = hero.x;
     let y = hero.y;
@@ -115,7 +114,6 @@ export class Tunneler extends WeaponUpgradeRecipe {
     }
   }
 
-  // The visible enemy units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

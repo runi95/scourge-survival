@@ -41,7 +41,6 @@ Damage type: |cffffcc00siege|r`;
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    // (the first ones come at once)
     this.itemIterations.set(itemId, 0);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
@@ -83,7 +82,7 @@ Damage type: |cffffcc00siege|r`;
 
         return;
       } else if (iterations >= this.cooldown / 2 - 1) {
-        // (2 s ticks: the next one, a cooldown after the last, summons)
+        // 2 s ticks: the next one is a cooldown after the last summon
         this.itemIterations.set(itemId, 0);
       } else if (iterations > 23) {
         return;

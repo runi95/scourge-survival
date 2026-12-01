@@ -9,18 +9,12 @@ import { Group } from "../../../Utility/Group";
 
 interface Hunt {
   busy: boolean;
-  // Seconds until new spikes can set out
   wait: number;
   weaponIndex: number;
   timer: Timer;
   tick: (this: void) => void;
 }
 
-// Sends spikes burrowing after the enemy ground unit farthest from the hero
-// anywhere in the player's area. They curve to follow it, impaling every enemy
-// on their way (70), and erupt under it once they catch up (105 to what they
-// toss, 175 more to the prey). New spikes set out 2 seconds after the last
-// ones erupted
 export class NerubianAmbush extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I04Y");
@@ -28,8 +22,7 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I04O"), FourCC("I001")];
 
   private readonly hunts = new Map<number, Hunt>();
-  // Items whose spikes are on their way: they keep going when the item is
-  // dropped, and a hunt of the item picked up again waits for them
+  // Spikes keep going through a drop; a re-pickup waits for them
   private readonly burrowing = new Set<number>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly impaleAbilityId: number = FourCC("A00A");
@@ -79,13 +72,12 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
       this.burrowing.add(itemId);
       this.burrow(vehicle.unit, owner, prey, () => {
         this.burrowing.delete(itemId);
-        // (the hunt of the item as it is now: it may have been dropped, and
-        // picked up again into another slot, while they burrowed)
+        // The item may have been dropped and picked up again meanwhile
         const now = this.hunts.get(itemId);
         if (now == null) return;
         now.busy = false;
         now.wait = this.cooldown;
-        // (its ticks from now on, so that the wait ends with the cooldown)
+        // Restarted so the wait ends with the icon's cooldown
         now.timer.start(0.25, true, now.tick);
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[now.weaponIndex],
@@ -108,8 +100,6 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(hunt.timer);
   }
 
-  // The spikes' head moves 90 every 0.1 seconds towards where the prey is
-  // now
   private burrow(
     hero: Unit,
     owner: MapPlayer,
@@ -164,7 +154,6 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
       TimerUtils.releaseTimer(t);
       at.destroy();
       done();
-      // They erupt under the prey, tossing it and what stands behind it
       const dummy = Unit.create(
         owner,
         this.dummyUnitId,

@@ -2,14 +2,9 @@ import { Effect, Point, Trigger, Unit } from "w3ts";
 import { TimerUtils } from "../../Utility/TimerUtils";
 import { GameMap } from "../../Game/GameMap";
 
-// When a Crazed Ghoul casts Rockfall (A01Q, every 20 s), for 10 s every 2.5 s
-// sand starts falling onto the spot where its player's hero stands: 2 s later
-// a boulder lands there, 600 damage to the hero if it is still within 160 of
-// the spot. A cast while one lasts does nothing
 export class Rockfall {
   private readonly rockfallTrig: Trigger;
   private readonly rockfallAbilityId = FourCC("A01Q");
-  // For the ground's height under a falling boulder
   private readonly at = Point.create(0, 0);
   private readonly falling: boolean[] = [];
 
@@ -43,8 +38,6 @@ export class Rockfall {
     this.rockfallTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
   }
 
-  // Sand trickles down where the hero stands; 1.4 s later a boulder starts
-  // falling from 900 above the spot and lands 0.6 s after that
   private rockfall(caster: Unit, playerId: number) {
     const hero = GameMap.PLAYER_VEHICLES[playerId].unit;
     if (hero == null || !hero.isAlive()) return;
@@ -69,7 +62,6 @@ export class Rockfall {
       t.start(0.03, true, () => {
         step++;
         if (step < 20) {
-          // Speeding up as it falls
           const f = step / 20;
           boulder.z = ground + 900 - 900 * f * f;
           return;
@@ -77,7 +69,7 @@ export class Rockfall {
 
         TimerUtils.releaseTimer(t);
         sand.destroy();
-        // Its impact (Death) at a size that matches the damage radius
+        // Destroy plays its Death: scaled to the damage radius
         boulder.scale = 1.2;
         boulder.destroy();
         const stomp = Effect.create(

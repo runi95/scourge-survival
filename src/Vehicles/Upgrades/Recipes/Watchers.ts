@@ -25,8 +25,6 @@ export class Watchers extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // The Watchers left in the burst and when the next burst may begin, on
-    // the item's own clock
     let left = 3;
     let next = 0;
     let elapsed = 0;
@@ -37,7 +35,6 @@ export class Watchers extends WeaponUpgradeRecipe {
       const target = this.pickTarget(owner);
       if (target == null) return;
 
-      // (the burst's first strike starts the cooldown)
       const hero = vehicle.unit;
       if (left === 3) {
         next = elapsed + this.cooldown;
@@ -71,7 +68,6 @@ export class Watchers extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // A random enemy unit in the player's area, alive and seen by the player
   private pickTarget(owner: MapPlayer): Unit | undefined {
     const enemies: Unit[] = [];
     const grp = Group.fromRectOfPlayer(
@@ -90,9 +86,6 @@ export class Watchers extends WeaponUpgradeRecipe {
     return enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
   }
 
-  // A Watcher steps out of the shadows behind the enemy and stabs it in the
-  // back with a poisoned dagger (A07C: 420, then 80 every 3 seconds for 9
-  // seconds, a fading slow), then fades
   private strike(owner: MapPlayer, hero: Unit, target: Unit): void {
     const angle = Math.atan2(target.y - hero.y, target.x - hero.x);
     const x = target.x + 60 * Math.cos(angle);

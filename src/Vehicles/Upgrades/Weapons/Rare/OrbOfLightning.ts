@@ -41,7 +41,6 @@ Damage type: |cffffcc00magic|r`;
     weaponIndex: number,
   ): void {
     const hurl = () => {
-      // Enemies that are not purged yet go first
       const fresh: Unit[] = [];
       const purged: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);

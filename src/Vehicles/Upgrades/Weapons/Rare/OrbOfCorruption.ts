@@ -9,9 +9,6 @@ import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
-// Every 1.5 seconds an orb of corruption (u02V: 75, air & ground) at a random
-// enemy unit within 600, one not corrupted yet if it can. Its orb (A068, an
-// Orb of Corruption) takes 5 armor off every unit it hits for 6 seconds
 export class OrbOfCorruption extends WeaponUpgrade {
   public readonly name = "Orb of Corruption";
   public readonly rarity = VehicleUpgradeRarity.RARE;
@@ -44,7 +41,6 @@ Damage type: |cffffcc00magic|r`;
     weaponIndex: number,
   ): void {
     const fire = () => {
-      // Enemies that are not corrupted yet go first
       const fresh: Unit[] = [];
       const corrupted: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);

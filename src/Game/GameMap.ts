@@ -47,13 +47,11 @@ export class GameMap {
     new Vehicle(),
     new Vehicle(),
   ];
-  // By player id: how many waves each player has started
+  // Waves started, by player id
   public static readonly PLAYER_WAVES: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
   public static readonly PLAYER_RACES: Race[] = [];
   public static readonly PLAYER_DIFFICULTIES: Difficulty[] = [];
-  // By player id: the hero they chose, once they have
   public static readonly PLAYER_HEROES: HeroSetup[] = [];
-  // By player id: survived every wave
   public static readonly IS_PLAYER_VICTORIOUS: boolean[] = [];
   public static readonly REMAINING_PLAYER_CREEPS: Map<number, Creep>[] = [];
   public static readonly REMAINING_PLAYER_CREEPS_COUNT: Map<number, number> =
@@ -62,17 +60,15 @@ export class GameMap {
 }
 
 export enum CREEP_TYPE {
-  SKELETON_WARRIOR = FourCC("u001"), // Appears wave 1
-  GIANT_SKELETON_WARRIOR = FourCC("u00F"), // Appears wave 3
-  SKELETAL_MAGE = FourCC("u002"), // Appears wave 4
-  MEAT_WAGON = FourCC("u004"), // Appears wave 5
-  ANCIENT_SKELETAL_MAGE = FourCC("u00I"), // Appears wave 6
-  GHOUL = FourCC("u003"), // Appears wave 7
-  CRAZED_GHOUL = FourCC("u00J"), // Appears wave 9
-  NECROMANCER = FourCC("u005"), // Appears wave 10
-  DEATHLESS_NECROMANCER = FourCC("u00K"), // Appears wave 12
-  GARGOYLE = FourCC("u007"), // Appears wave 13
-  // SHADE = FourCC("u00E"), // Appears wave 16
-  // ABOMINATION = FourCC("u008"), // Appears wave 19
-  FROST_WYRM = FourCC("u006"), // Appears wave 15
+  SKELETON_WARRIOR = FourCC("u001"),
+  GIANT_SKELETON_WARRIOR = FourCC("u00F"),
+  SKELETAL_MAGE = FourCC("u002"),
+  MEAT_WAGON = FourCC("u004"),
+  ANCIENT_SKELETAL_MAGE = FourCC("u00I"),
+  GHOUL = FourCC("u003"),
+  CRAZED_GHOUL = FourCC("u00J"),
+  NECROMANCER = FourCC("u005"),
+  DEATHLESS_NECROMANCER = FourCC("u00K"),
+  GARGOYLE = FourCC("u007"),
+  FROST_WYRM = FourCC("u006"),
 }

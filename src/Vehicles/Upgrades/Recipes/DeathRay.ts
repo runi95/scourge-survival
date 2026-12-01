@@ -8,9 +8,6 @@ import { Group } from "../../../Utility/Group";
 
 const MULT = Math.PI / 180;
 
-// A goblin ray of shadow, 600 long, sweeps 90 degrees across the largest
-// group in 1.5 seconds. It hurts and curses every enemy it crosses, like
-// Shadow Bolt does, 10% harder for every curse already on it
 export class DeathRay extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0BQ");
@@ -19,7 +16,7 @@ export class DeathRay extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
-  // The Shadow Bolt curse: its level is how many curses an enemy carries
+  // Shadow Bolt curse; its level is the number of curses
   private readonly curseAbilityId: number = FourCC("A016");
 
   public onAcquire(
@@ -60,8 +57,6 @@ export class DeathRay extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // From 45 degrees to one side of the middle to 45 to the other, 6 every
-  // 0.1 seconds, from wherever the hero is
   private sweep(owner: MapPlayer, hero: Unit, middle: number): void {
     let angle = middle - 45 * MULT;
     const ray = AddLightningEx(

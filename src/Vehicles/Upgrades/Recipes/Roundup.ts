@@ -9,16 +9,11 @@ import { StunUtils } from "../../../Utility/StunUtils";
 interface Haul {
   unit: Unit;
   rope: lightning;
-  // Where it is hauled from, relative to the hero
+  // Start offset from the hero
   dx: number;
   dy: number;
 }
 
-// Every 4 seconds lassos 3 enemy units within 800: flyers first, then the
-// ground units farthest from the hero (at least 300 away), and hauls them in
-// over 0.6 s to 130 from it. As they land (at once when there are none) the
-// hero stomps: 120 to every enemy ground unit within 300 and the hauled ones
-// (flyers too), all stunned for 1.5 s
 export class Roundup extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I096");
@@ -46,7 +41,7 @@ export class Roundup extends WeaponUpgradeRecipe {
         if (!u.isEnemy(owner)) return;
         if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
 
-        // Flyers first, wherever they are
+        // Flyers first, at any distance
         const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
         if (u.isUnitType(UNIT_TYPE_FLYING)) far.push({ unit: u, d: d + 1e9 });
         else if (d >= 300 * 300) far.push({ unit: u, d });
@@ -103,7 +98,6 @@ export class Roundup extends WeaponUpgradeRecipe {
     const t = TimerUtils.newTimer();
     t.start(0.03, true, () => {
       step++;
-      // 20 steps from where it was to 130 from the hero
       const f = step / 20;
       for (const haul of hauls) {
         const d = Math.sqrt(haul.dx * haul.dx + haul.dy * haul.dy);
@@ -122,7 +116,7 @@ export class Roundup extends WeaponUpgradeRecipe {
       for (const haul of hauls) {
         DestroyLightning(haul.rope);
         BlzPauseUnitEx(haul.unit.handle, false);
-        // Back onto ground it can stand on
+        // setPosition moves it onto pathable ground
         if (haul.unit.isAlive())
           haul.unit.setPosition(haul.unit.x, haul.unit.y);
       }

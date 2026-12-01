@@ -62,7 +62,6 @@ export class CreepAbilityController {
     });
   }
 
-  // Every hero, as it is created
   public registerVehicle(vehicleUnit: Unit): void {
     this.attackTrigger.registerUnitEvent(vehicleUnit, EVENT_UNIT_ATTACKED);
   }

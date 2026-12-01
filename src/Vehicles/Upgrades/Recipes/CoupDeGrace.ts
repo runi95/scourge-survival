@@ -8,7 +8,7 @@ import { Group } from "../../../Utility/Group";
 import { CoupDeGraceDamageEvent } from "../../../Utility/DamageEngine/DamageEvents/CoupDeGraceDamageEvent";
 
 interface Hunt {
-  // Every enemy a spear poisoned, and seconds left of its poison
+  // Seconds of poison left
   poisoned: Map<Unit, number>;
   timers: Timer[];
 }
@@ -63,8 +63,7 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      // Poisoned enemies by their share of life, everyone else after them
-      // by distance
+      // Poisoned first, by share of life; the rest after them by distance
       const target = this.pick(hero, owner, (u, d) =>
         hunt.poisoned.has(u) ? u.life / u.maxLife - 2 : d,
       );
@@ -96,8 +95,6 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
     hunt.poisoned.clear();
   }
 
-  // Hands the thrower's first hit to `struck`, and forgets a throw that
-  // never lands
   private watch(thrower: Unit, struck: (u: Unit) => void) {
     const id = thrower.id;
     CoupDeGraceDamageEvent.THROWN.set(id, struck);
@@ -110,8 +107,7 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
     });
   }
 
-  // Once the dagger's hit has landed: a spear-poisoned enemy left below 40%
-  // of its life takes 200 more
+  // Deferred until the dagger's damage has landed
   private cull(hero: Unit, hunt: Hunt, struck: Unit) {
     const t = TimerUtils.newTimer();
     t.start(0, false, () => {
@@ -135,7 +131,7 @@ export class CoupDeGrace extends WeaponUpgradeRecipe {
     });
   }
 
-  // The visible enemy within 600 with the lowest score (d: squared distance)
+  // d is the squared distance
   private pick(
     hero: Unit,
     owner: MapPlayer,

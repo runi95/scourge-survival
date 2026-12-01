@@ -53,12 +53,6 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     this.close(itemId);
   }
 
-  // A vortex 400 around where the hero stands, for 10 s. Enemy ground units
-  // in it keep moving under their own orders, but are swept round it
-  // clockwise (240 a second near the middle, 80 at the edge, at most 3
-  // radians a second) and drawn in (60 a second), so a unit that walks fast
-  // enough gets through. Every 0.25 s it hurts each of them, the more the
-  // closer to the middle: 160 a second there, 20 at the edge.
   private open(vehicle: Vehicle, owner: MapPlayer, itemId: number) {
     this.close(itemId);
 
@@ -88,7 +82,7 @@ export class VortexTrap extends WeaponUpgradeRecipe {
           const inward = Math.min(60 * step, r);
           const nx = u.x + around * uy - inward * ux;
           const ny = u.y - around * ux - inward * uy;
-          // (IsTerrainPathable is true where it is not)
+          // IsTerrainPathable is true where it is not pathable
           if (!IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY)) {
             u.x = nx;
             u.y = ny;
@@ -117,7 +111,6 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     this.vortices.delete(itemId);
     if (vortex == null) return;
     TimerUtils.releaseTimer(vortex.timer);
-    // (plays its Death)
     vortex.effect.destroy();
   }
 

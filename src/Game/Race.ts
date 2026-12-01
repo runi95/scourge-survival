@@ -14,7 +14,7 @@ export interface HeroSetup {
   startingWeapon?: { itemTypeId: number; upgradeName: string };
 }
 
-// A race's heroes are offered in this order, the first one picked by default
+// Heroes are offered in this order, the first picked by default
 export interface RaceSetup {
   transportUnitTypeId: number;
   heroes: HeroSetup[];
@@ -68,7 +68,6 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
   },
 };
 
-// The most heroes any race has: the selection frame has this many slots
 export const MAX_HEROES = Math.max(
   ...[Race.HUMAN, Race.ORC, Race.UNDEAD, Race.NIGHT_ELF].map(
     (race) => RACE_SETUPS[race].heroes.length,

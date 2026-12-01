@@ -6,11 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// Every 1.5 seconds the hero shoots the nearest enemy unit within 1000 with a
-// storm-charged bullet (2000 a second): 150 + 300 x distance / 1000 (the
-// distance when it is fired), stunned for 1 s and knocked 300 straight away
-// from the hero over 0.3 s (stopped by cliffs). An enemy that keeps coming
-// back is shot from farther away every time
 export class StoppingPower extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I070");
@@ -123,7 +118,6 @@ export class StoppingPower extends WeaponUpgradeRecipe {
     });
   }
 
-  // 300 straight away from the hero, 30 every 0.03 s
   private knock(hero: Unit, target: Unit) {
     const angle = Atan2(target.y - hero.y, target.x - hero.x);
     const sx = 30 * Math.cos(angle);
@@ -136,7 +130,6 @@ export class StoppingPower extends WeaponUpgradeRecipe {
       left--;
       const x = target.x + sx;
       const y = target.y + sy;
-      // A cliff stops a ground unit
       const blocked =
         !flying && IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY);
       if (left < 0 || blocked || !target.isAlive()) {

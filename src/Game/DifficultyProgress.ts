@@ -1,7 +1,5 @@
 import { readFile, writeFile } from "../Utility/FileIO";
 
-// The hardest difficulty a player has completed (an index into DIFFICULTIES,
-// -1 for none), kept between games. Local to the player it is read for
 const FILE_NAME = "ScourgeSurvival\\Progress.pld";
 
 // Ties the file to the player's name, so it cannot just be edited or copied

@@ -17,7 +17,7 @@ export class Maypole extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly rootsAbilityId: number = FourCC("A046");
-  // The trees of the map: Lordaeron Summer Tree Wall and Cityscape Tree
+  // Lordaeron Summer Tree Wall and Cityscape Tree
   private readonly treeTypeId: number = FourCC("LTlt");
   private readonly cityTreeTypeId: number = FourCC("YTct");
 
@@ -44,7 +44,6 @@ export class Maypole extends WeaponUpgradeRecipe {
       });
       grp.destroy();
 
-      // Without enemies close by it whirls around the hero instead
       let anchor = hero;
       let most = 0;
       for (const u of enemies) {
@@ -89,7 +88,6 @@ export class Maypole extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The living tree nearest that spot, within 1600 of it
   private nearestTree(x: number, y: number): destructable | undefined {
     let tree: destructable | undefined;
     let nearest = 0;
@@ -149,7 +147,6 @@ export class Maypole extends WeaponUpgradeRecipe {
       step++;
       const f = step / 200;
       const degrees = end - 360 * turns * (1 - f);
-      // Out from the tree over the first tenth of its flight
       const radius = length * Math.min(1, f * 10);
       const x = tx + radius * Math.cos(degrees * MULT);
       const y = ty + radius * Math.sin(degrees * MULT);
@@ -157,7 +154,6 @@ export class Maypole extends WeaponUpgradeRecipe {
       rocket.y = y;
       rocket.setYaw((degrees + 90) * MULT);
       MoveLightningEx(vine, false, tx, ty, 150, x, y, 60);
-      // A new turn: everyone can be struck again
       if (Math.floor(turns * f) != turn) {
         turn = Math.floor(turns * f);
         hit = new Set<Unit>();
@@ -195,7 +191,6 @@ export class Maypole extends WeaponUpgradeRecipe {
     });
   }
 
-  // The wound-up vine tangles everyone it wrapped
   private tangle(hero: Unit, owner: MapPlayer, wrapped: Set<Unit>) {
     for (const u of wrapped) {
       if (!u.isAlive()) continue;

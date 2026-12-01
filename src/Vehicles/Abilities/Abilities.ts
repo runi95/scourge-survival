@@ -39,7 +39,6 @@ export class Abilities {
     this.abilities.push(new UnholyFrenzy());
     this.abilities.push(new FaerieFire());
 
-    // Race hero abilities
     this.abilities.push(new Overdrive());
     this.abilities.push(new ArtilleryStrike());
     this.abilities.push(new SheepOMatic());

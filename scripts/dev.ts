@@ -11,7 +11,6 @@ function main(): void {
     );
   }
 
-  // Create definitions file for generated globals
   const luaFile = `${config.mapPath}/war3map.lua`;
   const contents = fs.readFileSync(luaFile, "utf8");
   const parser = new War3TSTLHelper(contents);

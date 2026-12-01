@@ -23,7 +23,6 @@ export class AntiMagicShell {
       t.start(10, false, () => {
         TimerUtils.releaseTimer(t);
         AntiMagicShellDamageEvent.UNIT_ID[ownerId] = null;
-        // effect.destroy();
         triggeringUnit.removeAbility(this.antiMagicShellEffectAbilityId);
       });
     });

@@ -8,7 +8,6 @@ import { Group } from "../../../Utility/Group";
 interface Fire {
   x: number;
   y: number;
-  // Seconds it keeps burning
   left: number;
   effect: Effect;
 }
@@ -21,10 +20,6 @@ interface Blaze {
   timer: Timer;
 }
 
-// Flames: 40 a second to every enemy within 220 of the hero. An enemy that
-// dies within 220 of the hero, or within 200 of one of its pyres, leaves a
-// pyre where it fell for 5 seconds, up to 8 at a time: 30 a second to every
-// enemy within 200 of it
 export class Pyre extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I04M");

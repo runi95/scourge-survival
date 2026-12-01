@@ -6,10 +6,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Every 2 seconds a black arrow (u02A) is shot at the weakest enemy within
-// 600. The arrow unit has Black Arrow (A063, ACbk: no mana cost, autocast on
-// by default), so an enemy that dies within 5 seconds of being hit rises as a
-// Dark Minion (u01A) for 20 seconds
 export class BlackArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I0AG");
@@ -17,6 +13,7 @@ export class BlackArrow extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I05J"), FourCC("I05K")];
 
   private readonly timers = new Map<number, Timer>();
+  // Has Black Arrow (A063, autocast): enemies it kills rise as Dark Minions
   private readonly arrowUnitTypeId: number = FourCC("u02A");
 
   public onAcquire(

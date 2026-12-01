@@ -7,8 +7,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every 2 seconds an enhanced javelin (u013: 100, piercing) is thrown at a
-// random enemy unit within 600
 export class EnhancedJavelin extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
   public readonly itemTypeId = FourCC("I03L");

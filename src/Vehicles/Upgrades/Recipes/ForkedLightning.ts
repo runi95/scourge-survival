@@ -63,8 +63,6 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The enemy within 700 whose cone holds the most enemies (the nearest of
-  // those that tie)
   private aim(hero: Unit, owner: MapPlayer): Unit | undefined {
     const enemies: Unit[] = [];
     const grp = Group.fromRange(900, hero.point);

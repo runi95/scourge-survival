@@ -8,11 +8,6 @@ const SYNC_PREFIX = "ssprogress";
 const HERO_ICON_SIZE = 0.04;
 const HERO_SPACING = 0.06;
 
-// Every player picks a hero of their race and a difficulty for their own
-// scourge when the game starts. Picking the difficulty sends the hero off and
-// starts their first wave. A difficulty unlocks once the one before it has
-// been completed, which is saved for the player's next games. With the lobby's
-// "Random Hero" option on, the hero is rolled instead of picked
 export class GameSetupSystem {
   private readonly menu: Frame;
   private readonly heroIcons: Frame[] = [];
@@ -23,10 +18,9 @@ export class GameSetupSystem {
   private readonly buttons: Frame[] = [];
   private readonly descriptions: Frame[] = [];
   private readonly waiting = new Set<number>();
-  // By player id: the hero picked, an index into their race's heroes
+  // Index into the player's race's heroes
   private readonly heroes: number[] = [];
-  // By player id: the hardest difficulty completed (an index into
-  // DIFFICULTIES), synced from the player's file
+  // Hardest difficulty completed, an index into DIFFICULTIES
   private readonly completed: number[] = [];
   private readonly onChosen: (
     this: void,
@@ -60,10 +54,8 @@ export class GameSetupSystem {
     );
     this.heroTitle.setText("|cffffcc00Choose your hero|r");
 
-    // As many slots as the race with the most heroes, filled in for the
-    // local player's race
     for (let i = 0; i < MAX_HEROES; i++) {
-      // (a copy for the click: TSTL loops share one i)
+      // A copy for the click: TSTL loops share one i
       const heroIndex = i;
       const icon = Frame.createType("heroIcon", this.menu, i, "BACKDROP", "");
       icon.setSize(HERO_ICON_SIZE, HERO_ICON_SIZE);
@@ -84,8 +76,7 @@ export class GameSetupSystem {
       trig.triggerRegisterFrameEvent(button, FRAMEEVENT_CONTROL_CLICK);
     }
 
-    // The glow of a selected button. A sprite draws from its bottom left
-    // corner, so it sits on the icon's
+    // A sprite draws from its bottom left corner
     this.heroHighlight = Frame.createType(
       "heroHighlight",
       this.menu,
@@ -199,7 +190,6 @@ export class GameSetupSystem {
     }
   }
 
-  // Unlocked difficulties only, unless forced (the -difficulty command)
   public choose(playerId: number, difficulty: Difficulty, force = false): void {
     if (!this.waiting.has(playerId)) return;
     if (!force && !this.isUnlocked(playerId, DIFFICULTIES.indexOf(difficulty)))
@@ -224,7 +214,6 @@ export class GameSetupSystem {
     this.onChosen(playerId, this.heroes[playerId]);
   }
 
-  // The player has survived every wave: the next difficulty unlocks
   public complete(playerId: number): void {
     const difficulty = GameMap.PLAYER_DIFFICULTIES[playerId];
     if (difficulty == null) return;
@@ -253,7 +242,6 @@ export class GameSetupSystem {
     }
   }
 
-  // Back to Easy only, in this game and the player's next ones
   public resetProgress(playerId: number): void {
     this.completed[playerId] = -1;
     if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
@@ -279,14 +267,12 @@ export class GameSetupSystem {
     return index <= (this.completed[playerId] ?? -1) + 1;
   }
 
-  // The local player's race's heroes, centred, the picked one highlighted
   private refreshHeroes(): void {
     const localPlayerId = GetPlayerId(GetLocalPlayer());
     const setups = this.heroSetups(localPlayerId);
     for (let i = 0; i < MAX_HEROES; i++) {
       const icon = this.heroIcons[i];
       const setup = setups[i];
-      // A rolled hero is the only one shown
       const only = this.randomHeroes && i === this.heroes[localPlayerId];
       icon.visible = setup != null && (!this.randomHeroes || only);
       if (!icon.visible) continue;
@@ -313,7 +299,6 @@ export class GameSetupSystem {
     );
   }
 
-  // The local player's locks
   private refreshLocks(): void {
     const localPlayerId = GetPlayerId(GetLocalPlayer());
     for (let i = 0; i < DIFFICULTIES.length; i++) {

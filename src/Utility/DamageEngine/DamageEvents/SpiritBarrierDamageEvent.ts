@@ -2,21 +2,17 @@ import { DamageEvent } from "../DamageEvent";
 import type { ExtendedDamageInstance } from "../DamageEventController";
 
 export interface SpiritBarrierState {
-  // What is left of it
   life: number;
-  // Seconds since an enemy last hurt the hero
+  // Seconds since the hero was last hurt
   calm: number;
-  // A blow broke it since its weapon last looked
+  // Broke since the weapon's last tick
   broken: boolean;
-  // Damage it has soaked up and not yet sent out as lightning arcs
+  // Absorbed damage not yet sent out as arcs
   stored: number;
 }
 
-// Spirit Barrier's shield (see SpiritBarrier.ts): the damage a scourge unit
-// deals to a hero holding one goes into its barriers instead, the first one
-// it got until that breaks, then the next
 export class SpiritBarrierDamageEvent implements DamageEvent {
-  // Every held Spirit Barrier by its hero's handle id, in the order they came
+  // By hero handle id, oldest first
   public static readonly BARRIERS = new Map<number, SpiritBarrierState[]>();
 
   public event(damageInstance: ExtendedDamageInstance): void {

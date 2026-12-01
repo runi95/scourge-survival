@@ -7,10 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// A ring of 12 shadow bolts forms 450 around the largest group and closes in
-// on it from every side, cursing every enemy it passes through like Shadow
-// Bolt does. Where the bolts meet, their cold bursts in a Frost Nova that
-// hurts every enemy 20% more for every curse it carries
 export class Implosion extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0AU");
@@ -20,7 +16,6 @@ export class Implosion extends WeaponUpgradeRecipe {
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly frostNovaAbilityId: number = FourCC("A03B");
-  // The Shadow Bolt curse: its level is how many curses an enemy carries
   private readonly curseAbilityId: number = FourCC("A016");
 
   public onAcquire(
@@ -59,7 +54,6 @@ export class Implosion extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The bolts fly 30 inwards every 0.05 seconds, 0.75 seconds in all
   private implode(owner: MapPlayer, cx: number, cy: number): void {
     const bolts: Effect[] = [];
     const pierced: Set<number>[] = [];
@@ -145,7 +139,7 @@ export class Implosion extends WeaponUpgradeRecipe {
       nearestDistance = distance;
     });
     grp.destroy();
-    // The nova's own chill, from the enemy nearest the middle
+    // Cast only for the nova's chill
     if (nearest?.isAlive()) {
       dummy.addAbility(this.frostNovaAbilityId);
       dummy.issueTargetOrder(OrderId.Frostnova, nearest);

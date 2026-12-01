@@ -7,14 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// The Firelord's Volcano, cast by a dummy at the hero on the enemy ground
-// unit within 900 with the most enemy ground units within 650 (its area) of
-// it: A06J, the game's ANvc as it is (8 eruptions 5 s apart, so 40 s, each
-// raining rocks that stun for 2 s) with 300 a rock instead of 100, an area of
-// 650 instead of 500 with 4 rings of rocks instead of 3 (as dense), and only
-// enemies hit (the game's own would hurt the hero too). On
-// pickup, and again once the last one has gone out; with no enemy ground
-// unit in range it tries again every second
 export class Volcano extends WeaponUpgradeRecipe {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I0FO");
@@ -32,7 +24,6 @@ export class Volcano extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // Seconds until the volcano out now has gone out
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -59,7 +50,7 @@ export class Volcano extends WeaponUpgradeRecipe {
         }
       }
 
-      // (channelled for its 40 s: the dummy outlives it)
+      // Outlives the 40 s channel
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 42);
       dummy.addAbility(this.volcanoAbilityId);
@@ -90,7 +81,6 @@ export class Volcano extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

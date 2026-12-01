@@ -11,17 +11,10 @@ interface Wrath {
   hero: Unit;
   struck: (this: void, attacker: Unit) => void;
   spirits: Effect[];
-  // The enemy that hit the hero last
   attacker: Unit | undefined;
   timers: Timer[];
 }
 
-// Every attack an enemy lands on the hero tears a vengeful spirit loose, up
-// to 10, circling the hero (RetributionDamageEvent). Every 3 seconds they
-// all fly out as one carrion swarm (A044: 800 long, 100 to 300 wide) at the
-// enemy that hit the hero last (or the nearest enemy within 700 when that one
-// is gone or more than 900 away): 90 + 8 per spirit to every enemy unit in
-// its way. With no enemy to fly at, the spirits wait
 export class Retribution extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0C4");
@@ -62,7 +55,6 @@ export class Retribution extends WeaponUpgradeRecipe {
     held.push(wrath.struck);
     RetributionDamageEvent.HEROES.set(hero.id, held);
 
-    // The spirits circle the hero
     let turn = 0;
     const circles = TimerUtils.newTimer();
     circles.start(0.05, true, () => {

@@ -10,10 +10,6 @@ import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
-// Every 2 s a dummy casts Cripple (A03P: -50% movement and attack speed for
-// 3 s) on an enemy unit within 600, those not crippled yet first. Once the
-// Cripple can be seen on it, the hero deals it 150 over the 3 s, 25 every
-// 0.5 s (the first at once), for as long as it lives
 export class Cripple extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.RARE;
   public readonly race = Race.UNDEAD;
@@ -45,7 +41,6 @@ Damage type: |cffffcc00spell|r`;
     weaponIndex: number,
   ): void {
     const cripple = () => {
-      // Enemies that are not crippled yet go first
       const fresh: Unit[] = [];
       const crippled: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
@@ -84,9 +79,8 @@ Damage type: |cffffcc00spell|r`;
     cripple();
   }
 
-  // The 150 once the Cripple is on the target, so that it never dies before
-  // the spell shows: looked for every 0.1 s, given up after 1 s without it
-  // (the cast refused)
+  // Waits for the buff so the target can't die before Cripple shows; none
+  // after 1 s means the cast was refused
   private wither(hero: Unit, target: Unit) {
     let waited = 0;
     let dealt = 0;
@@ -99,7 +93,7 @@ Damage type: |cffffcc00spell|r`;
       dealt++;
       hero.damageTarget(
         target.handle,
-        30, // x6
+        30,
         false,
         false,
         ATTACK_TYPE_NORMAL,

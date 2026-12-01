@@ -18,7 +18,6 @@ interface Wave {
 
 interface Tide {
   timer: Timer;
-  // The wave still rolling, if any (4.2 s of every 30)
   wave: Wave | undefined;
   elementals: Unit[];
 }
@@ -76,9 +75,6 @@ export class TidalWave extends WeaponUpgradeRecipe {
     tide.elementals.length = 0;
   }
 
-  // From 900 behind the hero, through it and on towards the largest group of
-  // enemy units within 1200 (the way the hero faces when there are none):
-  // 2100 at 500 a second, 1600 wide
   private roll(hero: Unit, owner: MapPlayer, tide: Tide) {
     if (tide.wave != null) this.ebb(tide);
 
@@ -92,7 +88,6 @@ export class TidalWave extends WeaponUpgradeRecipe {
     const sx = hero.x - 900 * dx;
     const sy = hero.y - 900 * dy;
 
-    // 7 smaller waves side by side, every other one a little behind
     const segments: Effect[] = [];
     for (let i = 0; i < 7; i++) {
       const lateral = -675 + 225 * i;
@@ -130,7 +125,6 @@ export class TidalWave extends WeaponUpgradeRecipe {
         segment.setPosition(x, y, wave.at.z);
       });
 
-      // Every enemy unit the front passes over, once
       wave.at.setPosition(fx, fy);
       const grp = Group.fromRange(850, wave.at);
       grp.for((u) => {
@@ -161,7 +155,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
       });
       grp.destroy();
 
-      // A Tidal Elemental every 300, in the water behind the front
+      // Every 300 travelled
       if (ticks % 12 === 0) this.rise(owner, tide, sx, sy, dx, dy, d, angle);
 
       if (ticks >= 84) this.ebb(tide);
@@ -213,7 +207,6 @@ export class TidalWave extends WeaponUpgradeRecipe {
     wave.at.destroy();
   }
 
-  // The enemy unit within 1200 of the hero with the most others within 300
   private largestGroup(hero: Unit, owner: MapPlayer): Unit | undefined {
     const enemies: Unit[] = [];
     const grp = Group.fromRange(1200, hero.point);

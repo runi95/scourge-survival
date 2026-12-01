@@ -7,15 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Heal + Heal: on purchase and every 6 seconds a dummy at the hero casts Holy
-// Light (A06T, the Paladin's: 400 healed, or half of it, 200, as damage to an
-// undead enemy) on, in turn:
-// - the player's unit within 800 of the hero missing the most life (the hero
-//   too; not undead or mechanical ones, which Holy Light can't heal)
-// - with none hurt, the nearest enemy undead unit within 800 that isn't
-//   magic immune
-// - with neither, the hero: the game refuses Holy Light on a unit at full
-//   life, so only its light is shown on it
 export class HolyLight extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I0GE");
@@ -41,6 +32,7 @@ export class HolyLight extends WeaponUpgradeRecipe {
       );
 
       const target = this.mostHurt(hero, owner) ?? this.undead(hero, owner);
+      // Holy Light is refused on a unit at full life: show only its light
       if (target == null) {
         Effect.createAttachment(
           "Abilities/Spells/Human/HolyBolt/HolyBoltSpecialArt.mdl",
@@ -74,8 +66,6 @@ export class HolyLight extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The player's unit within 800 of the hero missing the most life, of those
-  // Holy Light heals (not undead, not mechanical), or undefined
   private mostHurt(hero: Unit, owner: MapPlayer): Unit | undefined {
     let best: Unit | undefined;
     let most = 1;
@@ -100,8 +90,6 @@ export class HolyLight extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // The nearest visible enemy undead unit within 800 of the hero that isn't
-  // magic immune, or undefined
   private undead(hero: Unit, owner: MapPlayer): Unit | undefined {
     let best: Unit | undefined;
     let nearest = 800 * 800;

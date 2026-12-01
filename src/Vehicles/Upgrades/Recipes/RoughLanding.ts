@@ -8,12 +8,6 @@ import { Group } from "../../../Utility/Group";
 import { Globals } from "../../../Utility/Globals";
 import { TreantSummons } from "../../../Utility/TreantSummons";
 
-// Every 5 seconds a goblin rocket with a Treant riding on it, aimed at where
-// a random visible enemy unit within 1000 of the hero stands. It starts 800
-// from the hero on the side away from that spot and flies there 1000 a
-// second, over the hero. Where it lands it explodes: 180 to every enemy
-// within 250, and the Treant (e003: 41 - 43) is left there with half of its
-// 300 life, for 15 s
 export class RoughLanding extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I0EM");
@@ -71,7 +65,6 @@ export class RoughLanding extends WeaponUpgradeRecipe {
   }
 
   private launch(hero: Unit, owner: MapPlayer, tx: number, ty: number) {
-    // 800 from the hero, on the side away from the target
     const away = Atan2(hero.y - ty, hero.x - tx);
     const sx = hero.x + 800 * Math.cos(away);
     const sy = hero.y + 800 * Math.sin(away);
@@ -104,7 +97,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
       const f = step / steps;
       const x = sx + (tx - sx) * f;
       const y = sy + (ty - sy) * f;
-      // Level flight, coming down over the last fifth
+      // Descends over the last fifth
       const z = 220 * Math.min(1, (1 - f) * 5);
       rocket.x = x;
       rocket.y = y;
@@ -115,9 +108,8 @@ export class RoughLanding extends WeaponUpgradeRecipe {
       if (step < steps) return;
 
       TimerUtils.releaseTimer(t);
-      // Its death is the explosion
       rocket.destroy();
-      // Without the Treant model's death and its sound
+      // Hides the death animation and its sound
       rider.setAlpha(0);
       rider.setTimeScale(0);
       rider.destroy();

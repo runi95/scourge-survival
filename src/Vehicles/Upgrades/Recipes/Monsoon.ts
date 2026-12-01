@@ -8,11 +8,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 interface Storm {
-  // A batch of bolts every 5 s while the storm lasts
   timer: Timer;
-  // Batches still striking
   bolts: Timer[];
-  // In the middle of the player's area, with the Monsoon aura
   dummy: Unit;
   rain: weathereffect;
 }
@@ -62,9 +59,6 @@ export class Monsoon extends WeaponUpgradeRecipe {
     this.calm(itemId);
   }
 
-  // A storm over the player's area for 60 s: heavy rain, a dummy in the
-  // middle whose Monsoon aura (A07E: 4500 around it) makes every friendly
-  // unit move 20% and attack 25% faster, and a batch of lightning every 5 s
   private rise(vehicle: Vehicle, owner: MapPlayer, itemId: number) {
     this.calm(itemId);
 
@@ -86,7 +80,6 @@ export class Monsoon extends WeaponUpgradeRecipe {
     };
     this.storms.set(itemId, storm);
 
-    // 12 batches, at 0 to 55 s
     let batches = 0;
     const batch = () => {
       batches++;
@@ -100,8 +93,6 @@ export class Monsoon extends WeaponUpgradeRecipe {
     batch();
   }
 
-  // 6 bolts 0.2 s apart, each on a random enemy unit in the player's area
-  // (a lone enemy takes them all): 425
   private strike(vehicle: Vehicle, owner: MapPlayer, storm: Storm) {
     const area = GameMap.PLAYER_AREAS[owner.id];
     const scourgePlayer = MapPlayer.fromIndex(owner.id + 9);

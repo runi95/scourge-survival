@@ -3,7 +3,6 @@ export class RandomNumberGenerator {
   private static readonly c: number = 12345;
   private static seed = 1;
 
-  // Static only class
   protected constructor() {}
 
   public static setSeed(seed: number): void {

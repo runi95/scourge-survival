@@ -79,7 +79,7 @@ Damage type: |cffffcc00piercing|r`;
         this.itemWaterElementalMap.delete(itemId);
         return;
       } else if (iterations >= this.cooldown / 2 - 1) {
-        // (2 s ticks: the next one, a cooldown after the last, summons)
+        // 2 s ticks: the next one is a cooldown after the last summon
         this.itemIterations.set(itemId, 0);
       }
     };

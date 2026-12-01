@@ -23,7 +23,6 @@ export class BladeDance extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // Seconds until the next chain may start
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -61,7 +60,6 @@ export class BladeDance extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // 10 strikes 0.6 s apart, each at the next target
   private chain(vehicle: Vehicle, owner: MapPlayer, first: Unit): void {
     let strikes = 0;
     let target: Unit | undefined = first;
@@ -83,7 +81,6 @@ export class BladeDance extends WeaponUpgradeRecipe {
         TimerUtils.releaseTimer(t);
         return;
       }
-      // (chosen now, struck in 0.6 s: the one struck may still be alive)
       t.start(0.6, false, () => {
         const hero = vehicle.unit;
         target =
@@ -95,8 +92,6 @@ export class BladeDance extends WeaponUpgradeRecipe {
     next();
   }
 
-  // One strike at prey, in twentieths of a second (see above); returns where
-  // the sword lands
   private strike(
     vehicle: Vehicle,
     owner: MapPlayer,
@@ -114,7 +109,7 @@ export class BladeDance extends WeaponUpgradeRecipe {
     const unit = Unit.create(owner, this.blademasterUnitTypeId, bx, by, facing);
     unit.acquireRange = 0;
     unit.setVertexColor(255, 255, 255, 0);
-    // (exactly there: placing him would step him around the units in the way)
+    // Set directly: a placed unit steps around units in the way
     unit.x = bx;
     unit.y = by;
     if (height > 0) {
@@ -127,7 +122,6 @@ export class BladeDance extends WeaponUpgradeRecipe {
     unit.queueAnimation("stand");
     unit.setTimeScale(1.5);
 
-    // The bolt from the last strike to here
     if (fromX != null && fromY != null) {
       const ground = Point.create(fromX, fromY);
       const z1 = ground.z + 60;
@@ -186,7 +180,6 @@ export class BladeDance extends WeaponUpgradeRecipe {
     return units[RandomNumberGenerator.random(0, units.length - 1)];
   }
 
-  // The visible enemy units within range of (x, y), air and ground
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

@@ -36,7 +36,7 @@ export class Scattergun extends WeaponUpgradeRecipe {
         return;
       }
 
-      // (ticks of 0.5 s: a cooldown's worth from one rifleman to the next)
+      // Ticks of 0.5 s
       this.itemIterations.set(itemId, (iterations + 1) % (this.cooldown / 0.5));
       if (iterations === 0) {
         const { x, y } = vehicle.unit;

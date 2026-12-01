@@ -19,8 +19,8 @@ export class Group extends grp.Group {
     );
   }
 
-  // Not GetUnitsInRangeOfLocAll: it calls DestroyBoolExpr(null), which breaks
-  // every event registered with a null filter (TriggerRegisterAnyUnitEventBJ)
+  // Not GetUnitsInRangeOfLocAll: its DestroyBoolExpr(null) breaks every event
+  // registered with a null filter
   public static fromRange(radius: number, point: Point): Group {
     const g = CreateGroup();
     GroupEnumUnitsInRangeOfLoc(g, point.handle, radius, null);

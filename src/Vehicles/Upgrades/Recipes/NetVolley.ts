@@ -57,8 +57,7 @@ export class NetVolley extends WeaponUpgradeRecipe {
           dummy.issueTargetOrder("ensnare", target);
         }
 
-        // The net flies at 1500 a second (Ensnare's missile speed), so the
-        // damage waits until about when it lands
+        // Ensnare's missile speed: damage waits until the net lands
         const flight =
           Math.sqrt((target.x - hx) ** 2 + (target.y - hy) ** 2) / 1500;
         const hit = TimerUtils.newTimer();

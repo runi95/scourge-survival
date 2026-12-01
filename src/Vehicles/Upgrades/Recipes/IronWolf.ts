@@ -17,11 +17,6 @@ interface Pack {
   timers: Timer[];
 }
 
-// One wolf (o005: 50, 15% x2 crit, 800 life) by the hero until it is
-// destroyed. Every kill of its own adds 4 damage, 40 life and 1.5% size, up
-// to 30 kills. When it dies it blows up (100 + 10 per kill to every enemy
-// ground unit within 300) and a new one comes 10 seconds later with half its
-// kills
 export class IronWolf extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I07O");
@@ -57,7 +52,6 @@ export class IronWolf extends WeaponUpgradeRecipe {
     const pack: Pack = { vehicle, owner, weaponIndex, kills: 0, timers: [] };
     this.packs.set(itemId, pack);
 
-    // It keeps up with the hero
     const heel = TimerUtils.newTimer();
     heel.start(1, true, () => {
       const wolf = pack.wolf;
@@ -123,7 +117,6 @@ export class IronWolf extends WeaponUpgradeRecipe {
     ).destroy();
   }
 
-  // It blows up, and a new one comes with half its kills
   private fall(pack: Pack) {
     const wolf = pack.wolf;
     pack.wolf = undefined;

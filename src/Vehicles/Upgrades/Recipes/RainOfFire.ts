@@ -8,13 +8,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { SpellWaves } from "../../../Utility/SpellWaves";
 
-// Every 12 seconds a dummy at the hero casts Rain of Fire (A05V, ANrf) on the
-// enemy unit within 800 with the most enemy units within 250 of it, or on a
-// random point within 800 when there is no such enemy: 4 waves, 1 s apart,
-// each landing 0.9 s after it starts for 160 to every enemy unit within 250,
-// and every enemy hit burning for 40 a second till 3 s after the last wave
-// that hit it (SpellWaves, so overlapping Rains of Fire add up; the ability
-// deals nothing and only shows the fire)
 export class RainOfFire extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I06K");

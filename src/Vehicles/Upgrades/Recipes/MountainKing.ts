@@ -8,20 +8,15 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
 interface Show {
-  // Undefined until he arrives
   unit: Unit | undefined;
-  // The hero he came to help: he fights the enemies around it
   hero: Unit;
-  // Where he arrives, facing the enemies he came for
   x: number;
   y: number;
   facing: number;
-  // The light he arrives in, until it fades
   arrival: Effect | undefined;
   timer: Timer;
   // Tenths of a second since the teleport began
   tick: number;
-  // Ticks of his last Storm Bolt and Thunder Clap
   bolt: number;
   clap: number;
 }
@@ -46,7 +41,6 @@ export class MountainKing extends WeaponUpgradeRecipe {
     const shows: Show[] = [];
     this.shows.set(itemId, shows);
 
-    // Seconds until the next Mountain King may come
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -180,7 +174,6 @@ export class MountainKing extends WeaponUpgradeRecipe {
       ) {
         // Thrown
       } else if (order === 0) {
-        // Idle, after a cast too: at once back to fighting
         const next = this.largestGroup(hero.x, hero.y, 900, owner);
         if (next != null) unit.issueOrderAt(OrderId.Attack, next.x, next.y);
       }
@@ -201,7 +194,6 @@ export class MountainKing extends WeaponUpgradeRecipe {
     if (tick >= 226) this.end(show, shows);
   }
 
-  // A Storm Bolt at a random enemy unit within 600 of him: whether he throws
   private stormBolt(show: Show, owner: MapPlayer): boolean {
     const { unit } = show;
     const enemies = this.enemies(unit.x, unit.y, 600, owner, true);
@@ -220,8 +212,6 @@ export class MountainKing extends WeaponUpgradeRecipe {
     if (i >= 0) shows.splice(i, 1);
   }
 
-  // The enemy ground unit within range of (x, y) with the most enemy ground
-  // units within 300 of it, or undefined when there is none
   private largestGroup(
     x: number,
     y: number,
@@ -246,7 +236,6 @@ export class MountainKing extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // The visible enemy units within range of (x, y), ground only unless air
   private enemies(
     x: number,
     y: number,

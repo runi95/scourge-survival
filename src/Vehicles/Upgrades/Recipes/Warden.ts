@@ -7,11 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// A Warden fights by the hero's side, and comes again 10 seconds after she
-// falls. Every 3 seconds she blinks into the largest enemy group within 800
-// of the hero and whirls poisoned knives around her, cutting, poisoning and
-// slowing every enemy within 300. Whenever her knives kill, she blinks on to
-// the next group at once
 export class Warden extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0EY");
@@ -63,7 +58,7 @@ export class Warden extends WeaponUpgradeRecipe {
           this.cooldown,
         );
       }
-      // (counted from the tick that put her wait on the icon: back as it ends)
+      // Counted from the tick that started the icon's cooldown
       if (fallen <= this.cooldown) return;
       fallen = 0;
       summon();
@@ -89,8 +84,7 @@ export class Warden extends WeaponUpgradeRecipe {
       warden.kill();
       return;
     }
-    // Fallen since the last tick (her wait is not on the icon yet): her 10 s
-    // on the icon, as the tick would have put it, to be kept through the drop
+    // Fell since the last tick: its wait goes on the icon to last through the drop
     const abilityId = weaponDummyAbilityIds[weaponIndex];
     if (vehicle.unit.getAbilityCooldownRemaining(abilityId) <= 0) {
       vehicle.unit.startAbilityCooldown(abilityId, this.cooldown);
@@ -113,8 +107,6 @@ export class Warden extends WeaponUpgradeRecipe {
     return enemies;
   }
 
-  // Blinks into the largest group within 800 of the hero and whirls her
-  // knives there; a kill sends her on to the next group, up to `left` blinks
   private hunt(warden: Unit, hero: Unit, left: number): void {
     const { owner } = warden;
     const enemies = this.enemiesAround(owner, hero.x, hero.y, 800);
@@ -132,7 +124,6 @@ export class Warden extends WeaponUpgradeRecipe {
       bestCount = count;
     }
     if (best == null) {
-      // Nothing to hunt: she keeps close to the hero
       const dx = hero.x - warden.x;
       const dy = hero.y - warden.y;
       if (dx * dx + dy * dy > 500 * 500) {

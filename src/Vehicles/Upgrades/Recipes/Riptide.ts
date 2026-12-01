@@ -11,18 +11,11 @@ const MULT = Math.PI / 180;
 
 interface Tide {
   elemental: Unit | undefined;
-  // Seconds until the next elemental, and until its next slam
   next: number;
   slam: number;
   timer: Timer;
 }
 
-// Every 15 seconds a Water Elemental (h002, the base weapon's, 14 s) on
-// walkable ground 250 from the hero. Every 4 seconds it slams: a ring rolls
-// out from it 500 a second to 500. Every enemy ground unit the ring reaches
-// takes 40 and is carried along on the ring (as far as the ground is
-// walkable); where it breaks every carried
-// enemy takes 40 more and is slowed by 50% for 3 s (A05L)
 export class Riptide extends WeaponUpgradeRecipe {
   public readonly cooldown = 15;
   public readonly itemTypeId = FourCC("I06E");
@@ -108,7 +101,7 @@ export class Riptide extends WeaponUpgradeRecipe {
       cx,
       cy,
     ).destroy();
-    // Everything on the ring, and the angle it rides it at
+    // Unit -> its angle on the ring
     const carried = new Map<Unit, number>();
     let radius = 0;
 
@@ -142,7 +135,7 @@ export class Riptide extends WeaponUpgradeRecipe {
         if (!u.isAlive()) return;
         const x = cx + radius * Math.cos(radians);
         const y = cy + radius * Math.sin(radians);
-        // Washed up against a cliff, it stays there
+        // IsTerrainPathable is true where it is not pathable
         if (IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) return;
         u.x = x;
         u.y = y;

@@ -28,10 +28,7 @@ export class Tremor extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // 0.25 s ticks between shockwaves: the cooldown's worth while the hero
-    // moves, half that once it has stood still, a quarter after that (the
-    // first shockwave at once: no position to compare with yet, so it counts
-    // as moved)
+    // 0.25 s ticks; starting one short fires the first shockwave at once
     const moving = this.cooldown / 0.25;
     this.itemIntervals.set(itemId, moving);
     this.itemIterations.set(itemId, moving - 1);

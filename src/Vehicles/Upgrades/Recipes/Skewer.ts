@@ -44,7 +44,6 @@ export class Skewer extends WeaponUpgradeRecipe {
       grp.destroy();
       if (enemies.length === 0) return;
 
-      // The line towards each enemy, and the enemies 100 wide along it
       const { x, y } = hero;
       let best: Unit[] = [];
       let bestRadians = 0;

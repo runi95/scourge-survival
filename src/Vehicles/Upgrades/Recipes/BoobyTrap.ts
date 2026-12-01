@@ -17,10 +17,6 @@ interface Trap {
   timer: Timer;
 }
 
-// The hero is booby-trapped: an attack an enemy lands on it sets the charge
-// off (BoobyTrapDamageEvent): 110 to every enemy unit within 300 of the hero,
-// each crippled (A03P: -50% movement speed, slower and weaker attacks, 3 s).
-// It re-arms 2.5 seconds later; a blow before then does nothing
 export class BoobyTrap extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I050");
@@ -56,7 +52,7 @@ export class BoobyTrap extends WeaponUpgradeRecipe {
       }
       if (!watch.struck) return;
       watch.struck = false;
-      // (re-armed on the tick its cooldown ends)
+      // Re-armed on the tick its cooldown ends
       rearm = Math.round(this.cooldown / 0.1) - 1;
       const hero = vehicle.unit;
       hero.startAbilityCooldown(

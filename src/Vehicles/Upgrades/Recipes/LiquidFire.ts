@@ -7,10 +7,9 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
 interface Trail {
-  // Its patches still burning
   patches: Unit[];
   burn: Timer;
-  // Dropped: it burns on until its last patch is out
+  // After a drop the burn runs on until the last patch is out
   dropped: boolean;
 }
 
@@ -49,7 +48,6 @@ export class LiquidFire extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      // (none yet at the first tick, at once: a patch wherever the hero is)
       const unitPosition = this.unitPositions.get(itemId);
       if (unitPosition == null) {
         this.unitPositions.set(itemId, [x, y]);

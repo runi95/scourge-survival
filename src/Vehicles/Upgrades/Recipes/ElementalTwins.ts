@@ -31,8 +31,7 @@ export class ElementalTwins extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    // Seconds since the elementals came, from 0 (at once) up to a cooldown;
-    // they are forgotten 12 s in, before their 14 s are over
+    // Forgotten at 12 s, before their 14 s timed life ends
     this.itemSeconds.set(itemId, 0);
     const tick = () => {
       const seconds = this.itemSeconds.get(itemId);

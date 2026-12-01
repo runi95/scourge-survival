@@ -29,8 +29,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Ticks of 4 s from one forge to the next (so that the first tick, at
-    // once, builds one)
+    // Ticks of 4 s between forges
     const ticks = this.cooldown / 4;
     this.itemIterations.set(itemId, ticks - 1);
 

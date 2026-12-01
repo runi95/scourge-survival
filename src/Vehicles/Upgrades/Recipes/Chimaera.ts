@@ -11,7 +11,7 @@ const MULT = Math.PI / 180;
 
 interface Beast {
   unit: Unit;
-  // Seconds of venom left on every enemy spat on
+  // Seconds of venom left per enemy
   venom: Map<Unit, number>;
   timers: Timer[];
 }
@@ -41,7 +41,7 @@ export class Chimaera extends WeaponUpgradeRecipe {
     };
     this.beasts.set(itemId, beast);
 
-    // Its own spot by the hero, so that several don't fly on top of each other
+    // A spot per weapon slot, so several don't stack
     const radians = 60 * weaponIndex * MULT;
     const offsetX = 300 * Math.cos(radians);
     const offsetY = 300 * Math.sin(radians);

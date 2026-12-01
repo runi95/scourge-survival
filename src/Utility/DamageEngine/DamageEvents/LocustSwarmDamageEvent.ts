@@ -4,8 +4,6 @@ import type { ExtendedDamageInstance } from "../DamageEventController";
 
 const HEAL_FACTOR = 0.5;
 
-// Heals the owner's hero for part of every Locust Swarm bite (see
-// LocustSwarm.ts), and every Devouring Swarm bite (DevouringSwarm.ts)
 export class LocustSwarmDamageEvent implements DamageEvent {
   private readonly locustUnitTypeId = FourCC("u00R");
   private readonly devouringLocustUnitTypeId = FourCC("u02Z");

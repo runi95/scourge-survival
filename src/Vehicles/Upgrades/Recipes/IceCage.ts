@@ -67,7 +67,6 @@ export class IceCage extends WeaponUpgradeRecipe {
       spike.destroy();
     }
 
-    // Which side of the ring each enemy was on, by handle id
     const inside = new Map<number, boolean>();
     const impaled = new Set<number>();
     const center = Point.create(x, y);
@@ -121,7 +120,6 @@ export class IceCage extends WeaponUpgradeRecipe {
     });
   }
 
-  // Every enemy is impaled by a cage at most once
   private impale(dummy: Unit, u: Unit, impaled: Set<number>): void {
     if (impaled.has(u.id)) return;
     impaled.add(u.id);
@@ -151,7 +149,6 @@ export class IceCage extends WeaponUpgradeRecipe {
     return true;
   }
 
-  // The middle of the largest group
   private largestGroup(
     source: Unit,
     owner: MapPlayer,

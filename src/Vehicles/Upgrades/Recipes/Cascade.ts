@@ -15,11 +15,6 @@ interface Flood {
   leash: Timer;
 }
 
-// Every 30 seconds a great Water Elemental (h00H: 900 life, 70 - 80 a
-// second, 20 s) by the hero. When it dies or its time runs out it splits into
-// 2 Water Elementals (h00I: 450 life, 38 - 44, 15 s), and each of those into
-// 2 lesser ones (h00J: 225 life, 20 - 24, 15 s). Elementals more than 700
-// from the hero are sent back to it
 export class Cascade extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I064");

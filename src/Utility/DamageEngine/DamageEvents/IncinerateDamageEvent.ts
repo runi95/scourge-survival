@@ -3,17 +3,13 @@ import { DamageEvent } from "../DamageEvent";
 import type { ExtendedDamageInstance } from "../DamageEventController";
 
 export interface Fire {
-  // Rockets that hit it, up to 10
   stacks: number;
   playerId: number;
   effect: Effect;
 }
 
-// Incinerate's rockets (see Incinerate.ts): 10 more for every rocket that hit
-// the target before, up to 100 more
 export class IncinerateDamageEvent implements DamageEvent {
   private readonly rocketUnitTypeId = FourCC("u00Q");
-  // Incinerated scourge units by handle id
   public static readonly FIRES = new Map<number, Fire>();
 
   public static ignite(target: Unit, playerId: number, stacks: number): void {

@@ -29,8 +29,7 @@ export class MachineGunner extends WeaponUpgradeRecipe {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
 
-    // Seconds since the gunner came, from 0 (at once) up to a cooldown; he is
-    // forgotten 12 s in, before his 14 s are over
+    // Forgotten at 12 s, before his 14 s timed life is over
     this.itemSeconds.set(itemId, 0);
     const tick = () => {
       const seconds = this.itemSeconds.get(itemId);

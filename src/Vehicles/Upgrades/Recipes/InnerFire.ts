@@ -7,14 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Heal + Orb of Fire: on purchase and every 3 seconds one of the player's
-// units within 800 of the hero (not mechanical ones) is chosen: one without
-// Inner Fire first, the most hurt of them; else the most hurt; else the hero.
-// Two dummies at the hero cast on it at once: Inner Fire (A06X, the
-// Priest's: 25% more attack damage and 5 armor for 30 s) and Heal (A06Y, the
-// Heal weapon's at 150; it costs 1 mana and the dummy is left 1, as Heal is
-// an order that goes on healing till its target is whole). The game refuses
-// Heal on a unit at full life, so a whole one only gets the Inner Fire
 export class InnerFire extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0GG");
@@ -50,8 +42,7 @@ export class InnerFire extends WeaponUpgradeRecipe {
       const heal = Unit.create(owner, this.dummyUnitTypeId, hero.x, hero.y);
       heal.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
       heal.addAbility(this.healAbilityId);
-      // (the order would go on healing till the target is whole: mana for
-      // one heal)
+      // Heal keeps casting till the target is whole: mana for one cast
       heal.mana = 1;
       heal.issueTargetOrder(OrderId.Heal, target);
     };
@@ -74,9 +65,6 @@ export class InnerFire extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // Of the player's units within 800 of the hero (not mechanical), one
-  // without Inner Fire first, the most hurt of them; else the most hurt;
-  // with nobody else the hero
   private choose(hero: Unit, owner: MapPlayer): Unit {
     let best: Unit = hero;
     let bestScore = -1;

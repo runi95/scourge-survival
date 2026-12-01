@@ -9,15 +9,12 @@ import { AreaBurn } from "../../../Utility/AreaBurn";
 
 interface Show {
   unit: Unit;
-  // The hero he came to help: he fights the enemies around it
   hero: Unit;
   timer: Timer;
   // Tenths of a second since he appeared
   tick: number;
-  // Whether he has been in his demon form, and when he started to leave
   demon: boolean;
   leaving: number | undefined;
-  // His Immolation's burn (his demon form's in it), once it is on
   burn: AreaBurn | undefined;
 }
 
@@ -42,7 +39,6 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
     const shows: Show[] = [];
     this.shows.set(itemId, shows);
 
-    // Seconds until the next Illidan may come
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -90,7 +86,6 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
 
   private appear(owner: MapPlayer, hero: Unit, target: Unit, shows: Show[]) {
     const { x, y } = target;
-    // Facing the hero he came to help
     const facing = Math.atan2(hero.y - y, hero.x - x) * bj_RADTODEG;
     Effect.create(
       "Abilities/Spells/Demon/DarkPortal/DarkPortalTarget.mdl",
@@ -142,7 +137,6 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
     }
     if (tick === 118) unit.issueImmediateOrder(OrderId.Metamorphosis);
 
-    // In his demon form, and back from it
     const type = unit.typeId;
     if (!show.demon && type === this.demonUnitTypeId) {
       show.demon = true;
@@ -150,7 +144,7 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
       show.burn?.stop();
       show.burn = this.burn(unit, 300, 200);
     } else if ((show.demon && type === this.illidanUnitTypeId) || tick >= 420) {
-      // Back from his demon form his Immolation is out
+      // Leaving demon form turns Immolation off
       if (type === this.illidanUnitTypeId) show.burn?.stop();
       show.leaving = tick;
       unit.issueImmediateOrder(OrderId.Stop);
@@ -158,7 +152,6 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
       return;
     }
 
-    // Fighting: every second, idle ones sent at the enemies round the hero
     if (tick > 18 && tick % 10 === 0) {
       const dx = unit.x - hero.x;
       const dy = unit.y - hero.y;
@@ -190,8 +183,6 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
     });
   }
 
-  // The enemy ground unit within range of (x, y) with the most enemy ground
-  // units within 300 of it, or undefined when there is none
   private largestGroup(
     x: number,
     y: number,
@@ -216,7 +207,6 @@ export class Metamorphosis extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

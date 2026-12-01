@@ -66,8 +66,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("ensnare", target);
 
-      // The net flies at 1500 a second (Ensnare's missile speed), so the
-      // damage waits until about when it lands
+      // Ensnare's missile speed: damage waits until the net lands
       const flight =
         Math.sqrt((target.x - x) ** 2 + (target.y - y) ** 2) / 1500;
       const hit = TimerUtils.newTimer();

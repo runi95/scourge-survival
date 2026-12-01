@@ -31,9 +31,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
 
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Seconds until the next dive is due: one at once, then a cooldown after
-    // each, or as soon as an enemy comes once it is due. (A countdown: the
-    // game's float % is inexact, 5.0 % 3.0 is 1.9999999)
+    // A countdown, not %: the game's float % is inexact (5.0 % 3.0 = 1.9999999)
     let wait = 0;
     const tick = () => {
       wait -= 2;

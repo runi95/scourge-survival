@@ -13,7 +13,6 @@ export type PortalWave = {
 export type Wave = {
   bonusUpgrades?: CreepUpgrade[];
   portals: [PortalWave[], PortalWave[]];
-  // When the wave starts for one player
   before?: (
     vehicleUpgradeSystem: VehicleUpgradeSystem,
     playerId: number,

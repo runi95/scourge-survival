@@ -34,10 +34,8 @@ export class ShadowBoltDamageEvent implements DamageEvent {
       SetUnitAbilityLevel(target, this.curseAbilityId, level + 1);
   }
 
-  // The mark's skull is A016's art, not a buff's: a dead unit keeps its
-  // abilities, so the skull would stay on the corpse till it decays. Taken
-  // off as the unit dies, the skull plays its Death and is gone (made on the
-  // first mark: triggers made as the map loads stop firing)
+  // The skull is A016's art and a corpse keeps its abilities: removed at
+  // death. Made on first mark: triggers made at map load stop firing
   private registerDeaths(): void {
     if (this.deathTrigger != null) return;
     this.deathTrigger = Trigger.create();

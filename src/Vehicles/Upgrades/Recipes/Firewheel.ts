@@ -7,22 +7,16 @@ import { Group } from "../../../Utility/Group";
 const MULT = Math.PI / 180;
 
 interface Wheel {
-  // 3 spokes of 5 fireballs each, 80 - 400 out
   spokes: Effect[][];
-  // Where the first spoke points, in degrees
+  // Degrees
   angle: number;
-  // When each spoke last scorched an enemy, and how long each enemy still
-  // burns
+  // Wheel time of each spoke's last scorch, and seconds left burning
   scorched: Map<Unit, number>[];
   burning: Map<Unit, number>;
   time: number;
   timer: Timer;
 }
 
-// 3 spokes of fire, 400 long and 120 degrees apart, wheel round the hero, a
-// turn every 3 cooldowns (3 s): a spoke past every enemy each cooldown. An
-// enemy a spoke sweeps over (within 400 of the hero) is scorched for 40 and
-// set alight: 10 twice a second for 2 s, started again by the next spoke
 export class Firewheel extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0CI");
@@ -64,7 +58,7 @@ export class Firewheel extends WeaponUpgradeRecipe {
     wheel.timer.start(0.05, true, () => {
       const hero = vehicle.unit;
       wheel.time += 0.05;
-      // (6 degrees a 0.05 s tick at a cooldown of 1: 120 a cooldown)
+      // 120 degrees a cooldown
       wheel.angle = (wheel.angle + 6 / this.cooldown) % 360;
       wheel.spokes.forEach((spoke, i) => {
         const radians = (wheel.angle + 120 * i) * MULT;

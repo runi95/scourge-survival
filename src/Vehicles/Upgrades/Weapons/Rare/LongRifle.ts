@@ -42,9 +42,8 @@ Damage type: |cffffcc00piercing|r`;
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Seconds since the rifleman came: he goes at 3, the next one's spot is
-    // picked a second before he comes, a cooldown after the last (so that the
-    // first two ticks, at once, pick a spot and put the rifleman there)
+    // Seconds since the rifleman came; starts so the first two ticks pick a
+    // spot and place him
     this.itemIterations.set(itemId, this.cooldown - 2);
     const tick = () => {
       const last = this.itemIterations.get(itemId);

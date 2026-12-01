@@ -60,7 +60,6 @@ export class Commands {
         if (GetLocalPlayer() === this.player.handle) {
           const amount: number = parseInt(args[0]);
           if (!amount) {
-            // player.sendMessage(Util.ColourString(COLOUR_CODES[COLOUR.RED], 'Invalid Amount'));
             return;
           }
           SetCameraField(CAMERA_FIELD_TARGET_DISTANCE, amount, 1);
@@ -170,7 +169,6 @@ export class Commands {
             print(ability);
             if (ability == null) continue;
 
-            // abilities.push(FourCCToString(BlzGetAbilityId(ability)));
             abilities.push(BlzGetAbilityId(ability));
           }
 
@@ -241,7 +239,7 @@ export class Commands {
           const vehicle = GameMap.PLAYER_VEHICLES[this.player.id];
           if (vehicle.unit == null) return;
 
-          // In front of the hero, so the hero's own model doesn't hide it
+          // In front, so the hero's model doesn't hide it
           const facing = vehicle.unit.facing * bj_DEGTORAD;
           const x = vehicle.unit.x + 250 * Math.cos(facing);
           const y = vehicle.unit.y + 250 * Math.sin(facing);
@@ -250,8 +248,7 @@ export class Commands {
 
           const scale = scaleArg != null ? Number(scaleArg) : 1;
           effect.scale = scale > 0 ? scale : 1;
-          // Above the ground, for flying models (one setPosition: setting
-          // x or y afterwards would drop it back to the ground)
+          // One setPosition: setting x or y afterwards drops the height
           const height = heightArg != null ? Number(heightArg) : 0;
           if (height > 0) {
             const ground = Point.create(x, y);

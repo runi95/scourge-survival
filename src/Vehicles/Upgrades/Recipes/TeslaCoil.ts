@@ -64,7 +64,7 @@ export class TeslaCoil extends WeaponUpgradeRecipe {
     const teslaCoil = Unit.create(owner, this.teslaCoilUnitTypeId, x, y);
     teslaCoil.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 60);
 
-    // Like the Pocket Factory, the coil outlives the item being dropped
+    // The coil outlives a drop
     const zapTimer = TimerUtils.newTimer();
     zapTimer.start(3, true, () => {
       if (!teslaCoil.isAlive()) {

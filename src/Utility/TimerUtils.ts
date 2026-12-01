@@ -3,15 +3,12 @@ import { Timer } from "w3ts";
 import type { Node } from "./Node";
 
 export class TimerUtils {
-  // Settings
   private static readonly QUANTITY = 256;
   private static readonly MAX_SIZE = 8190;
 
-  // Globals
   private static readonly TIMER_QUEUE: LinkedList<Timer> =
     new LinkedList<Timer>();
 
-  // Static only class
   protected constructor() {}
 
   static {

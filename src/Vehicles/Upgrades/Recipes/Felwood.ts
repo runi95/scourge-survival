@@ -34,7 +34,6 @@ export class Felwood extends WeaponUpgradeRecipe {
       );
 
       const { x, y } = vehicle.unit;
-      // Earlier Treants can still be up
       const treants = (this.itemTreants.get(itemId) ?? []).filter((t) =>
         t.isAlive(),
       );

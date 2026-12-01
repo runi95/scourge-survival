@@ -55,7 +55,6 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
 
-    // Its burn and its flings end with it
     const cyclone = this.cyclones.get(itemId);
     this.cyclones.delete(itemId);
     if (cyclone != null && cyclone.isAlive()) cyclone.kill();
@@ -72,8 +71,6 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     cyclone.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 45);
     cyclone.issueTargetOrder("move", vehicle.unit);
     this.cyclones.set(itemId, cyclone);
-    // The Tornado's burn: every second while it lives, 90 to enemy units
-    // within 125 of it and 30 out to 500
     AreaBurn.start({
       source: cyclone,
       around: cyclone,

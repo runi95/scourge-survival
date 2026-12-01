@@ -5,10 +5,8 @@ export interface BoobyTrapWatch {
   struck: boolean;
 }
 
-// Booby Trap's trigger (see BoobyTrap.ts): an attack a scourge unit lands on
-// a hero holding it
 export class BoobyTrapDamageEvent implements DamageEvent {
-  // Every held Booby Trap by its hero's handle id
+  // By hero handle id
   public static readonly WATCHES = new Map<number, BoobyTrapWatch[]>();
 
   public event(damageInstance: ExtendedDamageInstance): void {

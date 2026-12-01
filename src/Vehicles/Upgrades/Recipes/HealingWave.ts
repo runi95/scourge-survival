@@ -7,13 +7,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
 
-// Healing Ward + Healing Ward, the Shadow Hunter's wave instead of the Witch
-// Doctor's ward: every 5 s, once the hero or another of the player's units
-// within 900 of it is hurt (looked for every second), a dummy at the hero
-// casts Healing Wave (A06R, the game's AOhw: 300, then 15% less on each of 3
-// more jumps, each to the most hurt unit within 600 of the last) on the one
-// of them missing the most life. It heals wherever the hero goes, where the
-// ward has to be stood by
 export class HealingWave extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I0GB");
@@ -31,7 +24,6 @@ export class HealingWave extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // Seconds until the next wave may come
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -73,8 +65,6 @@ export class HealingWave extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The hero or the player's other unit within 900 of it missing the most
-  // life, or undefined when none of them is hurt
   private mostHurt(hero: Unit, owner: MapPlayer): Unit | undefined {
     let best: Unit | undefined;
     let most = 1;

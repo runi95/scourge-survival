@@ -7,7 +7,6 @@ import { Group } from "../../../Utility/Group";
 
 interface Dance {
   timer: Timer;
-  // The totem standing now, where and at what level, and the dance's seconds
   totem: Unit | undefined;
   x: number;
   y: number;
@@ -15,15 +14,6 @@ interface Dance {
   seconds: number;
 }
 
-// Healing Ward + War Stomp: on pickup and every 40 s a War Totem (o00H: the
-// Tauren Totem's model at 0.45 scale, invulnerable) is put down at the hero
-// for 30 s. The dance builds: level 1 at first, a level more every 3 s, and
-// from 12 s on level 5 till it ends. Each step is a beat, a War Stomp on the
-// totem bigger with every level: 20n to the enemy ground units within 120 +
-// 30n of it at level n. At level n the player's units within 700 of the totem
-// are healed (A06V, the Healing Ward's aura: 10, 20, 30, 40 and 60 a second)
-// and their attacks deal 6n% more damage (A06W, War Drums: to 30%; its War
-// Dance buff shows on them)
 export class WarDance extends WeaponUpgradeRecipe {
   public readonly cooldown = 40;
   public readonly itemTypeId = FourCC("I08Y");
@@ -91,14 +81,13 @@ export class WarDance extends WeaponUpgradeRecipe {
     this.end(dance);
     const totem = Unit.create(owner, this.totemUnitTypeId, hero.x, hero.y, 270);
     dance.totem = totem;
-    // (where it was put: beside the hero, whose own collision is in the way)
+    // The hero's collision pushes it aside
     dance.x = totem.x;
     dance.y = totem.y;
     dance.level = 1;
     this.beat(owner, hero, dance);
   }
 
-  // A level more: the healing up and the drums' damage with it
   private raise(owner: MapPlayer, hero: Unit, dance: Dance): void {
     dance.level++;
     dance.totem.setAbilityLevel(this.healAbilityId, dance.level);
@@ -106,9 +95,7 @@ export class WarDance extends WeaponUpgradeRecipe {
     this.beat(owner, hero, dance);
   }
 
-  // The dance's beat: a War Stomp on the totem, bigger as it builds, 20 a
-  // level to the enemy ground units it reaches (120 + 30 a level, the art's
-  // size)
+  // Reach matches the stomp art's size
   private beat(owner: MapPlayer, hero: Unit, dance: Dance): void {
     const { x, y, level } = dance;
     const stomp = Effect.create(

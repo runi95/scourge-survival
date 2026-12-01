@@ -31,8 +31,8 @@ export class WrathOfElune {
     });
     trig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_EFFECT);
 
-    // A newly learned level starts with its own target type, mana cost and
-    // icon, so an active Wrath of Elune has to be switched over to it
+    // A new level comes with its own target type, mana cost and icon: an
+    // active Wrath of Elune must be switched over
     const learnTrig = Trigger.create();
     learnTrig.addAction(() => {
       if (GetLearnedSkill() !== this.wrathOfEluneAbilityId) return;
@@ -99,7 +99,6 @@ export class WrathOfElune {
       }
       caster.mana -= 10;
 
-      // Night is 18:00 to 6:00
       const timeOfDay = GetFloatGameState(GAME_STATE_TIME_OF_DAY);
       const isNight = timeOfDay < 6 || timeOfDay >= 18;
       const damage =

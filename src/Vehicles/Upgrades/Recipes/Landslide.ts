@@ -6,12 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 
-// Every 2.5 seconds a boulder at the farthest enemy ground unit within 800. It
-// flies at 900 a second to where that enemy stood and lands there, whether it is
-// still there or not: 59 - 60 to every enemy ground unit within 50 of it, half
-// that within 100 and a quarter within 150. Then it rolls back 1100 towards and
-// past the hero at 600 a second; every enemy ground unit within 150 of its path
-// takes 90, once per boulder
 export class Landslide extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I08E");
@@ -74,7 +68,6 @@ export class Landslide extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // In an arc to where the enemy stood, then down and rolling
   private lob(hero: Unit, owner: MapPlayer, tx: number, ty: number) {
     const sx = hero.x;
     const sy = hero.y;
@@ -133,7 +126,6 @@ export class Landslide extends WeaponUpgradeRecipe {
     at.destroy();
   }
 
-  // From where it landed, back towards the hero and past it
   private roll(hero: Unit, owner: MapPlayer, x: number, y: number) {
     const radians = Atan2(hero.y - y, hero.x - x);
     const ca = Math.cos(radians);

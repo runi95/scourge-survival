@@ -6,9 +6,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 interface Beast {
   unit: Unit | undefined;
-  // Seconds until a fallen one is back
   back: number;
-  // Where it stood half a second ago, and for how long it has stood there
+  // Position 0.5 s ago, and seconds it has stood there
   x: number;
   y: number;
   still: number;
@@ -53,8 +52,7 @@ export class Quilbeasts extends WeaponUpgradeRecipe {
               weaponDummyAbilityIds[weaponIndex],
               this.cooldown,
             );
-            // (counted down from the next tick: back as the icon's cooldown
-            // ends)
+            // Counted from the next tick, so it ends with the icon's cooldown
             return;
           }
           beast.back -= 0.5;
@@ -100,8 +98,7 @@ export class Quilbeasts extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(pack.timer);
     for (const { unit } of pack.beasts) {
       if (unit != null && unit.isAlive()) unit.kill();
-      // Fallen since the last tick: its 10 s on the icon, as the tick would
-      // have put it, to be kept through the drop
+      // Fell since the last tick: its wait goes on the icon to last through the drop
       else if (unit != null) {
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],

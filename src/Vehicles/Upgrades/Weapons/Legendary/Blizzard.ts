@@ -11,10 +11,6 @@ import { Group } from "../../../../Utility/Group";
 import { SpellWaves } from "../../../../Utility/SpellWaves";
 import { Race } from "../../../../Game/Race";
 
-// Every 8 s a dummy at the hero casts Blizzard (A041) on a random enemy unit
-// within 800: 3 waves, 1 s apart, each landing 0.9 s after it starts for 150
-// to every enemy unit within 200 (SpellWaves, so overlapping Blizzards add
-// up; the ability deals nothing and only shows the waves)
 export class Blizzard extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
   public readonly race = Race.HUMAN;

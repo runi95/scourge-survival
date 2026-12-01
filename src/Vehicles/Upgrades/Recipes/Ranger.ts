@@ -6,14 +6,10 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 
 interface Post {
   unit: Unit | undefined;
-  // Seconds until a fallen one is back
   back: number;
   timer: Timer;
 }
 
-// A Ranger (e00A) fights by the hero for as long as the item is held, a fallen
-// one back 10 s later. Like the Quilbeasts, it runs back to the hero once more
-// than 600 from it, and walks back to it fighting when idle more than 300 away
 export class Ranger extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0F0");
@@ -48,8 +44,7 @@ export class Ranger extends WeaponUpgradeRecipe {
             weaponDummyAbilityIds[weaponIndex],
             this.cooldown,
           );
-          // (counted down from the next tick: back as the icon's cooldown
-          // ends)
+          // Counted from the next tick, so it ends with the icon's cooldown
           return;
         }
         post.back -= 0.5;
@@ -82,8 +77,7 @@ export class Ranger extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(post.timer);
     const { unit } = post;
     if (unit != null && unit.isAlive()) unit.kill();
-    // Fallen since the last tick: its 10 s on the icon, as the tick would have
-    // put it, to be kept through the drop
+    // Fell since the last tick: its wait goes on the icon to last through the drop
     else if (unit != null) {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],

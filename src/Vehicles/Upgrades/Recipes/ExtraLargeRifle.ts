@@ -28,9 +28,7 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Seconds since the rifleman last blinked in: where the next blinks in
-    // is marked a second before the cooldown is over, and he is gone 3 s
-    // after he came (the first mark at once, so he blinks in 1 s later)
+    // Seconds since the rifleman blinked in; his spot is marked 1 s ahead
     this.itemIterations.set(itemId, this.cooldown - 1);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
@@ -76,7 +74,6 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
           this.itemRiflemanMap.delete(itemId);
         }
       }
-      // (the last tick before the cooldown is over)
       if (iterations + 1 >= this.cooldown) {
         const { x, y } = vehicle.unit;
 

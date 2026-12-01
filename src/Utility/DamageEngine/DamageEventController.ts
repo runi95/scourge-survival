@@ -53,9 +53,6 @@ export class DamageEventController {
       return d;
     });
 
-    // Pre damage events
-
-    // On damage events
     DamageEngine.register(
       new LongRifleDamageEvent(),
       DamageEventType.OnDamageEvent,
@@ -125,7 +122,6 @@ export class DamageEventController {
       DamageEventType.OnDamageEvent,
     );
 
-    // After damage events
     DamageEngine.register(
       new HeatSeekersDamageEvent(),
       DamageEventType.AfterDamageEvent,

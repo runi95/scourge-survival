@@ -11,17 +11,12 @@ const MULT = Math.PI / 180;
 interface Patch {
   center: Point | undefined;
   nettles: Effect[];
-  // Where each enemy ground unit in the nettles stood at the last look, by
-  // handle id
+  // Position at the last look, by handle id. A step stings at most 60, so a
+  // knockback isn't a walk
   walkers: Map<number, { x: number; y: number }>;
   timers: Timer[];
 }
 
-// Every 10 seconds a ring of nettles springs up 250 to 550 around the hero,
-// where the last ring withers. Every 0.1 s each enemy ground unit in the ring
-// is stung 1 for every unit of distance it walked since the last look (at
-// most 60 a look, so a knockback isn't a walk). An enemy's first look in the
-// ring only marks where it stood, and one that leaves it is forgotten
 export class StingingNettles extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0E8");

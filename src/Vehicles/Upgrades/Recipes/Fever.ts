@@ -7,13 +7,11 @@ import { Group } from "../../../Utility/Group";
 
 interface Fevered {
   unit: Unit;
-  // Damage of its next burn, and seconds until it wears off
+  // Next burn's damage, and seconds until it wears off
   burn: number;
   left: number;
 }
 
-// Every enemy within 220 of the hero has a fever, and keeps it for 4 s after
-// it leaves. A fever burns every second for 20, 10 more each time, up to 60
 export class Fever extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I0DY");
@@ -49,7 +47,6 @@ export class Fever extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      // Everyone in the flames keeps a fever
       const grp = Group.fromRange(220, hero.point);
       grp.for((u) => {
         if (!u.isAlive()) return;

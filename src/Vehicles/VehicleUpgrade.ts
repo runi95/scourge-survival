@@ -4,7 +4,6 @@ import { VehicleUpgradeRarity } from "./VehicleUpgradeRarity";
 import type { Race } from "../Game/Race";
 
 export abstract class VehicleUpgrade {
-  // Required
   public readonly name: string = this.constructor.name;
   public readonly maxLevel: number | null = null;
   public readonly isWeapon: boolean = false;
@@ -14,7 +13,6 @@ export abstract class VehicleUpgrade {
   public abstract readonly description: (level: number) => string;
   public abstract applyUpgrade(vehicle: Vehicle): void;
 
-  // Optional
   public readonly race?: Race = undefined;
   public readonly newUnitTypeId?: number = undefined;
   public readonly newUnitSkinTypeId?: number = undefined;

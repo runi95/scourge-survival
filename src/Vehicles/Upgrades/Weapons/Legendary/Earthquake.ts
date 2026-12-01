@@ -63,8 +63,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.addAbility(this.earthquakeAbilityId);
       if (!dummy.issueOrderAt(OrderId.Earthquake, x, y)) return;
 
-      // Earthquake itself only hurts buildings: enemy ground units within 300
-      // take 60 from the hero, at once and then every second, 8 times
+      // Earthquake itself only hurts buildings
       AreaBurn.start({
         source: hero,
         x,
@@ -95,7 +94,6 @@ Damage type: |cffffcc00spell|r`;
     TimerUtils.releaseTimer(t);
   }
 
-  // The enemy with the most enemies within 300 of it
   private largestGroup(enemies: Unit[]) {
     let target = enemies[0];
     let most = 0;
@@ -114,8 +112,6 @@ Damage type: |cffffcc00spell|r`;
     return { x: target.x, y: target.y };
   }
 
-  // A random spot on walkable ground within 900 of the hero, in the player's
-  // own area; the hero's own spot if 20 tries find none
   private randomSpot(hero: Unit, owner: MapPlayer) {
     const area = GameMap.PLAYER_AREAS[owner.id];
     for (let i = 0; i < 20; i++) {
@@ -128,7 +124,7 @@ Damage type: |cffffcc00spell|r`;
         (x < area.minX || x > area.maxX || y < area.minY || y > area.maxY)
       )
         continue;
-      // (true where it is not walkable)
+      // True where it is not walkable
       if (IsTerrainPathable(x, y, PATHING_TYPE_WALKABILITY)) continue;
 
       return { x, y };
@@ -136,7 +132,6 @@ Damage type: |cffffcc00spell|r`;
     return { x: hero.x, y: hero.y };
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

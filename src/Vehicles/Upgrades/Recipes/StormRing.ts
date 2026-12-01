@@ -9,20 +9,14 @@ import { StunUtils } from "../../../Utility/StunUtils";
 const MULT = Math.PI / 180;
 
 interface Ring {
-  // A hammer that has struck is undefined until it is back, and the ticks
-  // (0.05 s) until it is
+  // A struck hammer is undefined until back, in 0.05 s ticks
   hammers: (Effect | undefined)[];
   back: number[];
-  // Where the first hammer is on the circle, in degrees
+  // Of the first hammer, in degrees
   angle: number;
   timer: Timer;
 }
 
-// 3 storm hammers fly round the hero 450 out, 120 degrees apart, a turn every
-// 4 seconds. The first enemy within 90 of a hammer takes 150 and a 1.5 s
-// stun, and the hammer bursts in a thunderclap: 100 to every other enemy
-// within 250 of it. A hammer that has struck is back in its place on the
-// circle 4 seconds later
 export class StormRing extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I05W");
@@ -73,7 +67,6 @@ export class StormRing extends WeaponUpgradeRecipe {
         if (struck == null) continue;
         hammer.destroy();
         ring.hammers[i] = undefined;
-        // (back on the tick its cooldown ends)
         ring.back[i] = Math.round(this.cooldown / 0.05);
         hero.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
@@ -99,7 +92,6 @@ export class StormRing extends WeaponUpgradeRecipe {
     for (let i = 0; i < 3; i++) ring.hammers[i]?.destroy();
   }
 
-  // The enemy nearest the hammer that it touches
   private first(owner: MapPlayer, x: number, y: number): Unit | undefined {
     let struck: Unit | undefined;
     let nearest = 0;

@@ -14,10 +14,6 @@ interface Pod {
   armedAge: number;
 }
 
-// Leaves a seed pod under the hero every 3 seconds, armed 2 seconds later. A
-// pod an enemy ground unit comes within 175 of bursts for 120 on every enemy
-// ground unit within 200. A pod nobody steps on for 8 seconds takes root and
-// wakes as a Treant (e003, 15 s)
 export class Wildseed extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0DS");
@@ -47,7 +43,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      // A pod under the hero arms after 2 seconds
       pods.push(this.plant(vehicle.unit.x, vehicle.unit.y, 2));
     };
     const place: Timer = TimerUtils.newTimer();
@@ -120,7 +115,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
     return touched;
   }
 
-  // The pod bursts for 120 on every enemy ground unit within 200
   private burst(owner: MapPlayer, pod: Pod): void {
     pod.effect.destroy();
     Effect.create(
@@ -152,7 +146,6 @@ export class Wildseed extends WeaponUpgradeRecipe {
     grp.destroy();
   }
 
-  // An untouched pod wakes as a Treant for 15 seconds
   private sprout(owner: MapPlayer, pod: Pod): Unit {
     pod.effect.destroy();
     Effect.create(

@@ -26,7 +26,6 @@ export class Earthsplitter extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // Seconds until the next quake may come
     let wait = 0;
     const quake = () => {
       if (wait > 0) {
@@ -110,10 +109,8 @@ export class Earthsplitter extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The Blademaster's leap at prey, in twentieths of a second (see above)
   private strike(vehicle: Vehicle, owner: MapPlayer, prey: Unit): void {
     const radians = RandomNumberGenerator.random(0, 359) * (Math.PI / 180);
-    // Where his sword lands, and where he stands to land it there
     const { x, y } = prey;
     const bx = x + 90 * Math.cos(radians);
     const by = y + 90 * Math.sin(radians);
@@ -122,7 +119,7 @@ export class Earthsplitter extends WeaponUpgradeRecipe {
     const unit = Unit.create(owner, this.blademasterUnitTypeId, bx, by, facing);
     unit.acquireRange = 0;
     unit.setVertexColor(255, 255, 255, 0);
-    // (exactly there: placing him would step him around the units in the way)
+    // Set directly: a placed unit steps around units in the way
     unit.x = bx;
     unit.y = by;
     unit.setAnimation("attack slam");
@@ -170,7 +167,6 @@ export class Earthsplitter extends WeaponUpgradeRecipe {
     });
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

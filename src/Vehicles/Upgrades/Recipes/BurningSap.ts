@@ -16,17 +16,12 @@ interface Puddle {
 }
 
 interface Grove {
-  // Enemies dripping sap, by handle id: seconds left and since the last drop
+  // By handle id; left and drop in seconds
   dripping: Map<number, { unit: Unit; left: number; drop: number }>;
   puddles: Puddle[];
   timers: Timer[];
 }
 
-// Every 4 seconds a sap-tipped spear (1000 a second) at a random enemy unit
-// within 700, one not dripping if it can: 30, slowed by 25% for 6 s (A05Y).
-// For 6 s it drips a puddle of burning sap every 0.75 s where it is, each
-// burning 2.5 s: every 0.5 s 15 to every enemy ground unit within 120 of one
-// (once, however many it stands in)
 export class BurningSap extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0D0");
@@ -165,7 +160,7 @@ export class BurningSap extends WeaponUpgradeRecipe {
     missile.z = 80;
     const t = TimerUtils.newTimer();
     t.start(0.03, true, () => {
-      // 1000 a second, following its target
+      // 1000 a second
       const dx = target.x - missile.x;
       const dy = target.y - missile.y;
       const d = Math.sqrt(dx * dx + dy * dy);

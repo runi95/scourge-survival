@@ -58,7 +58,6 @@ Damage type: |cffffcc00piercing|r`;
         this.cooldown,
       );
 
-      // Only spend mana when there is something to shoot at
       if (enemies.length === 0) return;
 
       let unitId = this.arrowUnitId;

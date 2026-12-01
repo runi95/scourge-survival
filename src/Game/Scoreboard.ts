@@ -3,13 +3,11 @@ import { GameMap } from "./GameMap";
 import { DIFFICULTY_SETUPS } from "./Difficulty";
 import { TimerUtils } from "../Utility/TimerUtils";
 
-// The multiboard's rows are 0.013 high and 0.001 apart (the game lays them
-// out itself; its frame definitions have no row height)
+// The game lays out multiboard rows 0.013 high and 0.001 apart
 const ROW_HEIGHT = 0.014;
 const ICON_SPACING = 0.0175;
-// Player, hero, difficulty, wave and weapons: the first row's widths make
-// the board's width, wide enough for a column of upgrade icons for every
-// wave. A row's items start 0.001 in and 0.001 apart
+// Player, hero, difficulty, wave, weapons; in all wide enough for an upgrade
+// icon column per wave. A row's items start 0.001 in and 0.001 apart
 const COLUMN_WIDTHS = [0.1, 0.08, 0.055, 0.04, 0.09];
 const WEAPON_COLUMN = 4;
 const WEAPON_SLOTS = 6;
@@ -19,13 +17,10 @@ const UPGRADE_ROWS = 4;
 const GOLD = "|cffffcc00";
 const GREY = "|cff808080";
 
-// One multiboard (the game shows only one): every player, the hero they
-// chose, their difficulty, the wave they are on and their weapons (icons
-// with the weapon's tooltip on hover), then the scourge's upgrades by wave
 export class Scoreboard {
   private readonly upgradeFrames: Frame[][] = [];
   private readonly textFrames: Frame[][] = [];
-  // By the player's row, then weapon slot
+  // By player row, then weapon slot
   private readonly weaponFrames: Frame[][] = [];
   private readonly weaponTextFrames: Frame[][] = [];
   private multiBoard: multiboard;
@@ -40,7 +35,7 @@ export class Scoreboard {
 
   private create(): void {
     const players = GameMap.ONLINE_PLAYER_ID_LIST;
-    // Header, a row a player, the upgrades' label, then their icons
+    // Header, a row per player, the upgrades' label, then their icons
     const upgradeLabelRow = 1 + players.length;
     const rows = upgradeLabelRow + 1 + UPGRADE_ROWS;
 
@@ -148,7 +143,6 @@ export class Scoreboard {
     }
   }
 
-  // The players' rows
   private refresh(): void {
     const players = GameMap.ONLINE_PLAYER_ID_LIST;
     for (let k = 0; k < players.length; k++) {
@@ -204,7 +198,6 @@ export class Scoreboard {
     }
   }
 
-  // An icon with a tooltip on hover: the icon, and the tooltip's text
   private createIcon(parent: Frame): [Frame, Frame] {
     const icon = Frame.createType("iconFrame", parent, 0, "BACKDROP", "");
     const hover = Frame.createType("UpgradeHoverFrame", icon, 0, "FRAME", "");
@@ -237,7 +230,6 @@ export class Scoreboard {
     MultiboardReleaseItem(item);
   }
 
-  // Shows the player the upgrades of a wave they have reached
   public unlockWaveUpgrade(playerId: number, waveIndex: number) {
     if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
     if (this.upgradeFrames.length - 1 < waveIndex) return;

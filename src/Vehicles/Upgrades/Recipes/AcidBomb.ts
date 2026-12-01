@@ -6,11 +6,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Orb of Corruption + Orb of Corruption, the corruption grown into the Goblin
-// Alchemist's Acid Bomb. Every 5 seconds a flask of acid is lobbed at the
-// heart of the largest group within 800 that isn't doused yet. Every enemy
-// within 250 of where it lands loses 4 armor, is slowed by 25% and burns for
-// 15 a second (25 the one hit) for 6 seconds
 export class AcidBomb extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0DI");
@@ -39,7 +34,7 @@ export class AcidBomb extends WeaponUpgradeRecipe {
       if (target == null) return;
 
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
-      // It outlives the acid, which burns in its name
+      // Outlives the acid, whose burn is dealt in its name
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 9);
       dummy.addAbility(this.abilityId);
       dummy.issueTargetOrder("acidbomb", target);
@@ -63,8 +58,7 @@ export class AcidBomb extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The enemy within 800 of the hero with the most undoused enemies within
-  // 250 of it; doused enemies only count when nobody is undoused
+  // Doused enemies count 0.01: they only decide when nobody is undoused
   private largestGroup(hero: Unit, owner: MapPlayer): Unit | undefined {
     const enemies: Unit[] = [];
     const grp = Group.fromRange(800, hero.point);

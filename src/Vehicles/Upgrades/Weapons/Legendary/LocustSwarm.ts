@@ -7,12 +7,6 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
 
-// At pickup and every 40 seconds a dummy at the hero casts Locust Swarm
-// (A02G): 20 locusts (u00R: 69 a bite, ground only) feed on enemies within
-// 800 of it for 15 s. The dummy is put back on the hero every 0.5 s, as the
-// locusts swarm round their caster, and dies 1 s after the swarm. Every bite
-// heals the hero for half its damage (LocustSwarmDamageEvent): the ability's
-// own damage return would heal the dummy, so it is off
 export class LocustSwarm extends WeaponUpgrade {
   public readonly name = "Locust Swarm";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -37,6 +31,7 @@ Damage type: |cffffcc00spell|r`;
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitTypeId: number = FourCC("u000");
+  // Damage return off (it would heal the dummy); LocustSwarmDamageEvent heals
   private readonly locustSwarmAbilityId: number = FourCC("A02G");
 
   public onAcquire(
@@ -86,6 +81,7 @@ Damage type: |cffffcc00spell|r`;
         return;
       }
 
+      // The locusts swarm round their caster
       dummy.x = vehicle.unit.x;
       dummy.y = vehicle.unit.y;
     });

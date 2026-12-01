@@ -8,10 +8,6 @@ import { TreantSummons } from "../../../Utility/TreantSummons";
 
 const MULT = Math.PI / 180;
 
-// A Treant (e003: 41 - 43, 300 life) next to the hero every 20 seconds, for
-// 10 s. Whenever a unit of the hero's player whose type has the Summoned
-// classification dies, killed or at the end of its time, a fan of splinters
-// bursts from it (A065, Fan of Knives: 240 to every enemy unit within 300)
 export class Splinters extends WeaponUpgradeRecipe {
   public readonly cooldown = 20;
   public readonly itemTypeId = FourCC("I0EE");
@@ -19,7 +15,6 @@ export class Splinters extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I05R"), FourCC("I05R")];
 
   private readonly timers = new Map<number, Timer>();
-  // The players holding one, by item
   private readonly holders = new Map<number, MapPlayer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly fanAbilityId: number = FourCC("A065");
@@ -30,9 +25,7 @@ export class Splinters extends WeaponUpgradeRecipe {
     trig.addAction(() => {
       if (this.holders.size == 0) return;
       const dying = Unit.fromEvent();
-      // The unit type's own classification: IsUnitType is true for any unit
-      // with timed life (the game sets the summoned bit with it), dummies
-      // and mines too
+      // IsUnitType SUMMONED is true for anything with timed life, dummies too
       if (!IsUnitIdType(dying.typeId, UNIT_TYPE_SUMMONED)) return;
 
       const owner = GetOwningPlayer(dying.handle);

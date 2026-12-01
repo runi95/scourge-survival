@@ -6,11 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// Every 7 seconds a boulder that comes down 1.5 s later on the enemy within
-// 1200 with the most enemies within 300 of it (where it stood at the
-// launch): 250 to every enemy unit in the middle, down to 100 at 400, a 1 s
-// stun within 150, and every enemy ground unit within 400 thrown 150 outward
-// over 0.3 s
 export class Payload extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I08I");

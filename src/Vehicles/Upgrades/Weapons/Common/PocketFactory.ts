@@ -42,8 +42,7 @@ Duration: |cffffcc0060s (factory) + 12s (goblin)|r`;
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // 2 s ticks: a factory every cooldown / 2 of them (so that the first
-    // tick, at once, spawns one)
+    // 2 s ticks; starts on the last one so the first tick spawns
     const ticks = this.cooldown / 2;
     this.itemIterations.set(itemId, ticks - 1);
 

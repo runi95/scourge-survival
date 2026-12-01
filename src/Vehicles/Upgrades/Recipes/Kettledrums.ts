@@ -8,7 +8,7 @@ import { Group } from "../../../Utility/Group";
 
 interface Drum {
   unit: Unit;
-  // Seconds until it can boom again (the first time: until it is armed)
+  // Seconds until it can boom; at first, until it is armed
   rest: number;
   beats: number;
 }
@@ -18,11 +18,6 @@ interface Band {
   timers: Timer[];
 }
 
-// Every 10 seconds a drum (n017, 30 s) under the hero. Armed 2 s later, it
-// booms when an enemy ground unit is within 220, at most every 1.5 s: beat n
-// (0 - 3) does 10 + 10n to every enemy ground unit within 200 + 25n and slows
-// it by 50% for 3 s (A05L); the fifth beat does 60 within 300 and the drum
-// is gone
 export class Kettledrums extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I07E");

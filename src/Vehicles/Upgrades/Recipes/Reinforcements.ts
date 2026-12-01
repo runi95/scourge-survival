@@ -12,28 +12,18 @@ const MULT = Math.PI / 180;
 
 interface Toughened {
   unit: Unit;
-  // The life and armor it was given, taken back if the item goes
+  // Max life added
   life: number;
 }
 
 interface Squad {
   timer: Timer;
-  // Seconds into the 8 s cycle
   second: number;
   riflemen: Unit[];
-  // The player's summoned units toughened by this item, by handle id
+  // By handle id
   toughened: Map<number, Toughened>;
 }
 
-// Heal + Long Rifle: on purchase and every 8 s a Rifleman (h00P: the game's
-// Rifleman, summoned, 24 - 30 every 1.4 s, with long rifles: range 700) blinks in 150 - 300 from
-// the hero (Long Rifle's blink) and fights for 40 s, at most 5 at once.
-// They are leashed like the other summons: one more than 600 from the hero
-// is sent back to it, an idle one more than 300 away attack-moves to it.
-// While the item is held every summoned unit of the player's (by its type's
-// classification, so no dummies), these Riflemen too, is toughened once:
-// +50% of its most life (its life too) and +5 armor, both taken back if the
-// item is dropped. Checked every 0.5 s
 export class Reinforcements extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I0GI");
@@ -104,7 +94,6 @@ export class Reinforcements extends WeaponUpgradeRecipe {
     for (const u of squad.riflemen) {
       if (u.isAlive()) u.kill();
     }
-    // The toughening goes with the item
     for (const t of squad.toughened.values()) {
       if (!t.unit.isAlive()) continue;
       t.unit.maxLife = t.unit.maxLife - t.life;
@@ -113,7 +102,6 @@ export class Reinforcements extends WeaponUpgradeRecipe {
     squad.toughened.clear();
   }
 
-  // A Rifleman blinks in near the hero
   private call(owner: MapPlayer, hero: Unit, squad: Squad): void {
     const radians = RandomNumberGenerator.random(0, 359) * MULT;
     const distance = RandomNumberGenerator.random(150, 300);
@@ -135,7 +123,6 @@ export class Reinforcements extends WeaponUpgradeRecipe {
     squad.riflemen.push(rifleman);
   }
 
-  // Every summoned unit of the player's not toughened yet: +50% life, +5 armor
   private toughen(owner: MapPlayer, squad: Squad): void {
     for (const [id, t] of squad.toughened) {
       if (!t.unit.isAlive()) squad.toughened.delete(id);
@@ -146,6 +133,7 @@ export class Reinforcements extends WeaponUpgradeRecipe {
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (squad.toughened.has(u.id)) return;
+      // Not IsUnitType: timed life makes dummies count as summoned
       if (!IsUnitIdType(u.typeId, UNIT_TYPE_SUMMONED)) return;
 
       const life = Math.floor(u.maxLife * 0.5);

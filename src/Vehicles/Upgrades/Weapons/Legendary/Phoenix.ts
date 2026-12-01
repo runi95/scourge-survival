@@ -79,7 +79,7 @@ Damage type: |cffffcc00magic|r`;
 
         return;
       } else if (iterations >= this.cooldown / 2 - 1) {
-        // (2 s ticks: the next one, a cooldown after the last, summons)
+        // 2 s ticks: the next one is a cooldown after the last summon
         this.itemIterations.set(itemId, 0);
       } else if (iterations > 15) {
         return;

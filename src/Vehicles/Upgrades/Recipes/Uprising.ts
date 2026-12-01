@@ -16,10 +16,6 @@ interface Grave {
   timer: Timer;
 }
 
-// The item's charges are its stacks, 1 to start with. Every enemy killed by
-// one of the player's units adds a stack, up to 3. Every 5 seconds as many
-// Skeleton Warriors (u01A: 300 life, 20 s) as there are stacks rise around
-// the hero, and the stacks go back to 1
 export class Uprising extends WeaponUpgradeRecipe {
   public readonly cooldown = 9;
   public readonly itemTypeId = FourCC("I0A4");
@@ -69,8 +65,7 @@ export class Uprising extends WeaponUpgradeRecipe {
       const count = Math.max(1, item.charges);
       item.charges = 1;
       grave.skeletons = grave.skeletons.filter((s) => s.isAlive());
-      // Side by side on the nearest enemy's side (or behind the hero), so they
-      // never box the hero in
+      // On the enemy's side, so they never box the hero in
       const center = this.nearestEnemyAngle(hero, owner) ?? hero.facing + 180;
       for (let i = 0; i < count; i++) {
         const radians = (center + 35 * (i - (count - 1) / 2)) * MULT;
@@ -108,7 +103,7 @@ export class Uprising extends WeaponUpgradeRecipe {
     }
   }
 
-  // Degrees from the hero to the nearest ground enemy within 1000
+  // In degrees
   private nearestEnemyAngle(hero: Unit, owner: MapPlayer): number | undefined {
     const at = hero.point;
     const grp = Group.fromRange(1000, at);

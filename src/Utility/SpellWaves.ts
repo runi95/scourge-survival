@@ -3,20 +3,15 @@ import { AreaBurn } from "./AreaBurn";
 import { TimerUtils } from "./TimerUtils";
 
 export interface Waves {
-  // How many, and the seconds between their starts: the ability's Number of
-  // Waves (Hbz1) and Casting Time (acas)
+  // The ability's Number of Waves (Hbz1) and Casting Time (acas)
   count: number;
   every: number;
-  // What a wave deals to every enemy unit within its radius (the ability's
-  // area, to the edge of a unit's collision) as it lands
   damage: number;
   radius: number;
   air: boolean;
   ground: boolean;
-  // Rain of Fire's burn: every unit a wave hits burns for `damage` a second,
-  // 0.01 s after the hit and then every second, till `duration` seconds after
-  // the last wave that hit it (Hbz5, and the ability's Duration). It shows
-  // the game's burn art (BNrd's), which the ability gives nobody at Hbz5 0
+  // Rain of Fire's Hbz5 and Duration. The burn art is added by script: the
+  // ability shows none at Hbz5 0
   burn?: { damage: number; duration: number };
 }
 
@@ -29,25 +24,16 @@ interface Cast {
 
 interface Burning {
   unit: Unit;
-  // Seconds after the effect: its first tick and when it goes out
+  // Seconds after the cast's effect
   from: number;
   until: number;
 }
 
-// Blizzard's and Rain of Fire's waves dealt by script on the game's own
-// schedule, so that overlapping casts add up: each of the game's waves gives
-// the units it hits a buff (for the Casting Time less 0.01 s) that keeps every
-// other cast of the ability off them. A dummy casts the ability for its art,
-// its damage 0. From the cast's effect, wave k starts k Casting Times later
-// and lands 0.9 s after it starts; a broken channel starts no more waves,
-// though those started still land. Rain of Fire's burn ticks 0.01 s after
-// each wave lands, every second, 3 s past the last (2.0.1, recorded)
+// Dealt by script so overlapping casts add up: a game wave's buff shields its
+// targets from other casts. A wave lands 0.9 s after it starts (2.0.1)
 export class SpellWaves {
   private static trigger: Trigger | undefined;
-  // By the dummy's handle id, till its effect
   private static readonly casts = new Map<number, Cast>();
-  // The burn art on burning units by handle id, one however many casts burn
-  // a unit, with how many do
   private static readonly fires = new Map<
     number,
     { effect: Effect; casts: number }
@@ -78,7 +64,6 @@ export class SpellWaves {
     fire.effect.destroy();
   }
 
-  // Orders the dummy to cast at (x, y); false when it refuses
   public static cast(
     dummy: Unit,
     order: number,
@@ -93,8 +78,7 @@ export class SpellWaves {
     return false;
   }
 
-  // Made on the first cast: a trigger made while the script loads stops
-  // firing in game
+  // Made on first cast: triggers made at map load stop firing
   private static listen() {
     if (SpellWaves.trigger != null) return;
     SpellWaves.trigger = Trigger.create();
@@ -140,7 +124,6 @@ export class SpellWaves {
         burning.delete(id);
         SpellWaves.douse(id);
       }
-      // Out: a later wave that hits starts it again
       if (burning.size === 0) {
         TimerUtils.releaseTimer(burnTimer);
         burnTimer = undefined;

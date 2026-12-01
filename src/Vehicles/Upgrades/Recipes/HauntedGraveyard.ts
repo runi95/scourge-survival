@@ -34,7 +34,6 @@ export class HauntedGraveyard extends WeaponUpgradeRecipe {
       );
 
       const { x, y } = vehicle.unit;
-      // Earlier skeletons can still be up
       const skeletons = (this.itemSkeletons.get(itemId) ?? []).filter((s) =>
         s.isAlive(),
       );
@@ -79,7 +78,7 @@ export class HauntedGraveyard extends WeaponUpgradeRecipe {
       if (skeleton.isAlive()) skeleton.kill();
     }
 
-    // After its own skeletons have fallen, so they fall in the model they had
+    // After the kills, so the skeletons die in the model they had
     SkeletonWarriors.removeGraveyard(owner);
   }
 }

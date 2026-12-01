@@ -6,9 +6,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { GameMap } from "../../../Game/GameMap";
 
-// Awakens a Mountain Giant by the hero, and again 10 seconds after it falls.
-// Every 8 seconds it taunts every enemy within 500 into attacking it for 4
-// seconds, and its uprooted tree hits every enemy around its target
 export class MountainGiant extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I0C8");
@@ -47,7 +44,6 @@ export class MountainGiant extends WeaponUpgradeRecipe {
       if (giant != null && giant.isAlive()) {
         if (elapsed % 8 === 0) this.taunt(giant);
         if (elapsed % 8 === 4) this.release(giant);
-        // It keeps up with the hero between taunts
         if (elapsed % 8 >= 4) this.follow(giant, vehicle.unit);
         return;
       }
@@ -55,15 +51,14 @@ export class MountainGiant extends WeaponUpgradeRecipe {
       fallen++;
       if (fallen === 1) {
         this.release(giant);
-        // (seen to have fallen: nothing left for onDrop to do with it)
+        // Seen fallen: nothing left for onDrop to do with it
         this.giants.delete(itemId);
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,
         );
       }
-      // (fallen is 1 on the tick the icon starts, so it is back a cooldown
-      // after that)
+      // fallen is 1 when the icon starts, so it is back a cooldown later
       if (fallen <= this.cooldown) return;
       fallen = 0;
       awaken();
@@ -89,8 +84,7 @@ export class MountainGiant extends WeaponUpgradeRecipe {
     if (giant.isAlive()) {
       giant.kill();
     } else {
-      // Fallen since the last tick: its 10 s on the icon, as the tick would
-      // have put it, to be kept through the drop
+      // Fell since the last tick: its wait goes on the icon to last through the drop
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -117,7 +111,6 @@ export class MountainGiant extends WeaponUpgradeRecipe {
     }
   }
 
-  // Sends the creeps it taunted back after the hero
   private release(giant: Unit): void {
     const playerId = giant.owner.id;
     const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];

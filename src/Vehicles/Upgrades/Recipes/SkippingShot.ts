@@ -6,10 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// Every 1.5 seconds a shot at the nearest enemy within 600. It lands where
-// the target stood and skips on 3 times along the line from the hero, 200
-// further each time, every skip a lower arc. Every landing does 65 to every
-// enemy within 120 and stuns it for 0.75 s
 export class SkippingShot extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I062");
@@ -81,7 +77,6 @@ export class SkippingShot extends WeaponUpgradeRecipe {
       hero.y,
     );
     shot.setYaw(radians);
-    // The landings: the target's spot, then 3 skips 200 apart
     let fromX = hero.x;
     let fromY = hero.y;
     let landing = 0;
@@ -97,7 +92,6 @@ export class SkippingShot extends WeaponUpgradeRecipe {
       const f = step / steps;
       shot.x = fromX + (toX - fromX) * f;
       shot.y = fromY + (toY - fromY) * f;
-      // Every skip a lower arc
       shot.z = 30 + 4 * (240 - 60 * landing) * f * (1 - f);
       if (step < steps) return;
 

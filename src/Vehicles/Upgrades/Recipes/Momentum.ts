@@ -50,7 +50,7 @@ export class Momentum extends WeaponUpgradeRecipe {
       run.y = y;
       const moved = Math.sqrt(dx * dx + dy * dy);
       if (moved < 1) return;
-      // Moved by something else than its legs
+      // Moved by something other than its legs
       if (moved > 100) return;
       run.dx += dx;
       run.dy += dy;
@@ -66,7 +66,6 @@ export class Momentum extends WeaponUpgradeRecipe {
       );
       const distance = Math.sqrt(run.dx * run.dx + run.dy * run.dy);
       const javelins = Math.min(10, 2 + Math.floor(distance / 200));
-      // Facing somewhere else since it stopped
       const radians = distance < 200 ? hero.facing * MULT : run.radians;
       run.dx = 0;
       run.dy = 0;
@@ -159,7 +158,7 @@ export class Momentum extends WeaponUpgradeRecipe {
       if (step < 14) return;
       TimerUtils.releaseTimer(t);
       for (const javelin of flying) {
-        // Without the sound of their landing, all at once
+        // Hidden and frozen first: destroyed without their landing sound
         javelin.effect.setAlpha(0);
         javelin.effect.setTimeScale(0);
         javelin.effect.destroy();

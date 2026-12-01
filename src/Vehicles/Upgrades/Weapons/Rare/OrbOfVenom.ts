@@ -8,12 +8,6 @@ import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 
-// Every 1.5 seconds an orb of venom (u02W: 50, air & ground) at a random enemy
-// unit within 600, one not poisoned yet if it can. The dummy carries a real
-// Orb of Venom (I0F9: A06B with its poison A06A), since the game's orb only
-// poisons with the poison on its own item: 20 a second for 6 s, renewed by
-// another orb, never killing and not on mechanical units. The dummy stays
-// for 8 s, as the poison stops being its damage once its source is gone
 export class OrbOfVenom extends WeaponUpgrade {
   public readonly name = "Orb of Venom";
   public readonly rarity = VehicleUpgradeRarity.RARE;
@@ -33,6 +27,7 @@ Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00magic (orb) + poison|r`;
 
   private readonly timers = new Map<number, Timer>();
+  // Carries a real Orb of Venom (I0F9): the orb only poisons from its own item
   private readonly dummyUnitId: number = FourCC("u02W");
   private readonly venomBuffId: number = FourCC("BIpb");
 
@@ -44,7 +39,7 @@ Damage type: |cffffcc00magic (orb) + poison|r`;
     weaponIndex: number,
   ): void {
     const fire = () => {
-      // Enemies that are not poisoned yet go first; mechanical ones never are
+      // Mechanical units can't be poisoned
       const fresh: Unit[] = [];
       const poisoned: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
@@ -77,6 +72,7 @@ Damage type: |cffffcc00magic (orb) + poison|r`;
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.issueTargetOrder("attack", target);
 
+      // Kept 8 s: the poison deals no damage once its source is gone
       const cleanup = TimerUtils.newTimer();
       cleanup.start(8, false, () => {
         dummy.destroy();

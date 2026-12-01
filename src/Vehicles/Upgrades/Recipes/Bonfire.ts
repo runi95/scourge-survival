@@ -13,11 +13,10 @@ interface Fire {
   flame: Effect | undefined;
   x: number;
   y: number;
-  // 0 is unlit, 3 is as big as it gets
+  // 0 is unlit, 3 the biggest
   stage: number;
-  // Seconds until the next stoking, or until it burns out at stage 3
+  // Seconds to the next stoking, or to burning out at stage 3
   left: number;
-  // Stokings in a row the hero wasn't close for
   missed: number;
 }
 
@@ -33,7 +32,6 @@ export class Bonfire extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I005"), FourCC("I05P")];
 
   private readonly pits = new Map<number, Pit>();
-  // The flame of each lit stage: the same fire in red (ours), orange and blue
   private readonly flames: { model: string; scale: number }[] = [
     { model: "war3mapImported/BonfireFlameRed.mdx", scale: 0.45 },
     {
@@ -100,7 +98,6 @@ export class Bonfire extends WeaponUpgradeRecipe {
       const fire = pit.fire;
       fire.left--;
       if (fire.left <= 0) {
-        // Burned out
         if (fire.stage === 3) {
           build();
           return;
@@ -113,7 +110,6 @@ export class Bonfire extends WeaponUpgradeRecipe {
         } else {
           fire.missed++;
           fire.left = this.cooldown;
-          // Left behind for good: the hero gets a new one
           if (fire.missed >= 3) {
             build();
             return;

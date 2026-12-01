@@ -3,49 +3,39 @@ import { Group } from "./Group";
 import { TimerUtils } from "./TimerUtils";
 
 export interface Ring {
-  // To the edge of a unit's collision, as the game's own areas reach
+  // To the edge of a unit's collision, like the game's own areas
   radius: number;
   damage: number;
 }
 
 export interface AreaHit {
-  // Deals the damage (spell damage, as the game's burns): its owner's enemies
-  // are hit
   source: Unit;
   x: number;
   y: number;
-  // A unit takes the damage of the smallest ring that holds it; smallest first
+  // Smallest first: a unit takes the first ring that holds it
   rings: Ring[];
   air: boolean;
   ground: boolean;
-  // The most one hit deals in all, shared evenly by the units it reaches
-  // (Flame Strike's Hfs6)
+  // Most one hit deals in all, shared evenly by the units it reaches
   cap?: number;
 }
 
 export interface AreaBurnOptions {
   source: Unit;
-  // The middle: a unit, followed for as long as it lives, or a fixed point
   around?: Unit;
   x?: number;
   y?: number;
   rings: Ring[];
-  // Seconds between ticks; the first comes at once
+  // Seconds; the first tick comes at once
   every: number;
-  // How many ticks; without, it burns until stopped or `around` is gone
   ticks?: number;
   air: boolean;
   ground: boolean;
   cap?: number;
 }
 
-// Area damage every few seconds, for weapons whose burns must add up. The
-// game's own lingering area damage (Immolation, Permanent Immolation, the
-// Tornado's damage aura, Flame Strike, Blizzard, ...) skips a unit still
-// under the buff of its last hit, so overlapping copies of one weapon, or
-// several of its summons, hurt a unit no more than one of them does. Each
-// AreaBurn deals its own damage, so they add up; the abilities stay for their
-// looks, with their damage set to 0
+// The game's lingering area damage skips units still under its last hit's
+// buff, so overlapping copies never stack; these do. Abilities keep only art
 export class AreaBurn {
   private timer: Timer | undefined;
   private done = 0;
@@ -60,15 +50,13 @@ export class AreaBurn {
     return burn;
   }
 
-  // One hit: the enemy units it reaches, each with its ring's damage (or its
-  // share of the cap); returns them
   public static hit(hit: AreaHit): Unit[] {
     const { source, x, y, rings, air, ground, cap } = hit;
     const owner = source.owner;
     const units: Unit[] = [];
     const amounts: number[] = [];
     const at = Point.create(x, y);
-    // Wider than the widest ring: a big unit is reached by its edge
+    // +150: a big unit is reached by its edge
     const grp = Group.fromRange(rings[rings.length - 1].radius + 150, at);
     grp.for((u) => {
       if (!u.isAlive()) return;

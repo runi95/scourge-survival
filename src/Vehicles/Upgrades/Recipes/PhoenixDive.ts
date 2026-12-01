@@ -11,7 +11,6 @@ import { SpellFlames } from "../../../Utility/SpellFlames";
 
 interface Flight {
   phoenix: Unit | undefined;
-  // Seconds into the 12 s cycle
   second: number;
   timer: Timer;
 }
@@ -99,7 +98,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     flight.phoenix?.destroy();
   }
 
-  // The phoenix's last flight, in steps of 0.025 s: 16 climbing, 24 diving
   private dive(vehicle: Vehicle, owner: MapPlayer, phoenix: Unit): void {
     const ground = Point.create(phoenix.x, phoenix.y);
     const x0 = phoenix.x;
@@ -117,7 +115,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
         : phoenix.facing * bj_DEGTORAD;
     phoenix.destroy();
 
-    // The pillar to meet it
     const dummy = Unit.create(owner, this.dummyUnitTypeId, tx, ty);
     dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
     dummy.addAbility(this.flameStrikeAbilityId);
@@ -140,7 +137,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     bird.setPosition(x0, y0, z0);
     bird.setOrientation(yaw, 0, 0);
 
-    // The climb's top, a little back from the target
     const x1 = x0 - 60 * Math.cos(yaw);
     const y1 = y0 - 60 * Math.sin(yaw);
     const z1 = z0 + 250;
@@ -152,7 +148,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     t.start(0.025, true, () => {
       step++;
       if (step <= 16) {
-        // Up, slowing, nose up
         const k = step / 16;
         const ease = 1 - (1 - k) * (1 - k);
         bird.setPosition(
@@ -164,7 +159,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
         return;
       }
       if (step < 40) {
-        // Down, faster and faster, nose first
         const k = (step - 16) / 24;
         const ease = k * k;
         bird.setPosition(
@@ -199,8 +193,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     });
   }
 
-  // The enemy ground unit within 800 of (x, y) with the most enemy ground
-  // units within 200 of it; without one any enemy unit's spot
   private largestGroup(
     x: number,
     y: number,
@@ -224,7 +216,6 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     return best ?? this.enemies(x, y, 800, owner, true)[0];
   }
 
-  // The visible enemy units within range of (x, y), flying ones only with air
   private enemies(
     x: number,
     y: number,

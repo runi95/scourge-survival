@@ -94,7 +94,6 @@ export class Shatter extends WeaponUpgradeRecipe {
       const target =
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
 
-      // Everything the nova slows can shatter for its 3 seconds
       const nova = ++this.novaCount;
       const hit: number[] = [];
       const area = Group.fromRange(200, target.point);

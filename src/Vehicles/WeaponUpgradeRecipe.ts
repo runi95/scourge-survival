@@ -3,7 +3,6 @@ import { Vehicle } from "./Vehicle";
 import { WeaponUpgradeI } from "./WeaponUpgrade";
 
 export abstract class WeaponUpgradeRecipe implements WeaponUpgradeI {
-  // Required
   public readonly isWeapon: boolean = true;
   public abstract readonly recipe: number[];
   public abstract readonly merchantItemTypeId: number;

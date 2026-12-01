@@ -10,10 +10,8 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 interface Zone {
   stake: Unit | undefined;
   outline: Effect | undefined;
-  // Ticks each enemy unit has been seen in the kill zone since it last came
-  // in; a netted one stays at 5 until it has left
+  // 0.4 s ticks each enemy has been in the zone; stays at 5 once netted
   seen: Map<unit, number>;
-  // Seconds the current kill zone has left
   left: number;
   timers: Timer[];
 }
@@ -57,9 +55,8 @@ export class KillZone extends WeaponUpgradeRecipe {
       zone.stake = stake;
       zone.left = 20;
 
-      // The kill zone is round the stake, wherever it was put. Command Aura's
-      // ring (its flames reach 78 out, 16 up) scaled 5.8 to the zone's 450 at
-      // half speed, lowered 77 to keep it on the ground
+      // Command Aura's ring (78 out, 16 up) scaled to the zone's 450, lowered
+      // 77 to sit on the ground
       const at = Point.create(stake.x, stake.y);
       const outline = Effect.create(
         "Abilities/Spells/Orc/CommandAura/CommandAura.mdl",
@@ -113,7 +110,7 @@ export class KillZone extends WeaponUpgradeRecipe {
     if (zone.stake != null) zone.stake.kill();
     zone.stake = undefined;
     if (zone.outline != null) {
-      // Command Aura has no Death to hide it, but no particles either
+      // No Death sequence to fade it; with no particles, alpha 0 hides it
       zone.outline.setAlpha(0);
       zone.outline.setTimeScale(0);
       zone.outline.destroy();
@@ -122,9 +119,6 @@ export class KillZone extends WeaponUpgradeRecipe {
     zone.seen.clear();
   }
 
-  // Every enemy unit spotted in the kill zone for 5 ticks (2 s) is netted
-  // from the ranging stake, flying units too, and only once until it has
-  // left the zone entirely
   private watch(zone: Zone, stake: Unit, owner: MapPlayer) {
     const inside = new Set<unit>();
     for (const u of this.enemies(stake.x, stake.y, 450, owner, true)) {
@@ -147,7 +141,6 @@ export class KillZone extends WeaponUpgradeRecipe {
     for (const u of left) zone.seen.delete(u);
   }
 
-  // A boulder falls onto the spot
   private drop(hero: Unit, owner: MapPlayer, x: number, y: number) {
     const fall = Effect.create(
       "Abilities/Weapons/DemolisherMissile/DemolisherMissile.mdl",

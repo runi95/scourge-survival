@@ -17,12 +17,6 @@ interface Held {
   timer: Timer;
 }
 
-// A barrier of up to 999 (the item's charges) takes the damage scourge units
-// deal to the hero (SpiritBarrierDamageEvent). Every 100 it soaks up goes
-// out as a thin arc of lightning (75) at an enemy within 600 of the hero.
-// When it breaks it bursts (250 and a purge to every enemy within 400) and is
-// whole again once its cooldown is over, hit or not. A damaged one mends 40 a
-// second once nothing has hurt the hero for 5 s
 export class SpiritBarrier extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I0GO");
@@ -30,7 +24,7 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
   public readonly recipe: number[] = [FourCC("I0F6"), FourCC("I0GA")];
 
   private readonly held = new Map<number, Held>();
-  // The bubble round each hero with a barrier left, by the hero's handle id
+  // By hero handle id
   private readonly bubbles = new Map<number, Effect>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly purgeAbilityId: number = FourCC("A071");
@@ -43,9 +37,8 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const heroId = vehicle.unit.id;
-    // What was left of it at a drop (the item's user data, + 1; a new item's
-    // 0). One dropped broken is whole: WeaponUpgradeSystem has waited out the
-    // rest of its cooldown before this
+    // Life left at the drop, + 1 (a new item's user data is 0). One dropped
+    // broken is whole: WeaponUpgradeSystem has waited out its cooldown
     const kept = item.userData - 1;
     const barrier: SpiritBarrierState = {
       life: kept > 0 ? kept : 999,
@@ -58,7 +51,7 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     SpiritBarrierDamageEvent.BARRIERS.set(heroId, barriers);
     item.charges = Math.ceil(barrier.life);
 
-    // Ticks until a broken barrier is whole again
+    // 0.1 s ticks until whole again
     let recharge = 0;
     const timer = TimerUtils.newTimer();
     this.held.set(itemId, { barrier, heroId, timer });
@@ -82,8 +75,7 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
         recharge--;
         if (recharge === 0) barrier.life = 999;
       } else {
-        // (calm is 0.1 on the tick after a blow, so the wait is over once it
-        // is past 5; half a tick more for the sums' rounding)
+        // Calm is 0.1 on the tick after a blow; the extra 0.05 is float rounding
         barrier.calm += 0.1;
         if (barrier.calm > 5.05 && barrier.life < 999) {
           barrier.life = Math.min(999, barrier.life + 4);
@@ -109,8 +101,7 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     this.held.delete(itemId);
     TimerUtils.releaseTimer(held.timer);
     const { barrier } = held;
-    // Broken since the last tick: it bursts, and its cooldown goes on the
-    // icon for WeaponUpgradeSystem to keep through the drop
+    // Broke since the last tick, which would have burst it
     if (barrier.broken) {
       barrier.broken = false;
       this.burst(vehicle.unit, owner);
@@ -131,10 +122,8 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     this.showBubble(vehicle.unit, held.heroId);
   }
 
-  // The bubble while the hero's barriers have anything left, as clear as
-  // they are strong. SpiritBarrier.mdx is Mana Shield's caster art with a
-  // Death sequence (the game's has none, so a destroyed one stood on): gone
-  // as soon as it is destroyed
+  // SpiritBarrier.mdx is Mana Shield's art with a Death sequence: the game's
+  // has none and lingers after destroy
   private showBubble(hero: Unit, heroId: number): void {
     let life = 0;
     for (const b of SpiritBarrierDamageEvent.BARRIERS.get(heroId) ?? []) {
@@ -159,8 +148,6 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     bubble.setAlpha(Math.round(70 + 185 * Math.min(1, life / 999)));
   }
 
-  // The lightning in a broken barrier bursts out at every enemy around the
-  // hero
   private burst(hero: Unit, owner: MapPlayer): void {
     const { x, y } = hero;
     Effect.create(
@@ -218,8 +205,6 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     });
   }
 
-  // A thin arc of the lightning the barrier soaked up: 75 to a random
-  // visible enemy unit within 600 of the hero
   private arc(hero: Unit, owner: MapPlayer): void {
     const enemies = this.enemiesAround(hero, owner, 600);
     if (enemies.length === 0) return;
@@ -261,7 +246,6 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
     });
   }
 
-  // The visible enemy units within range of the hero
   private enemiesAround(hero: Unit, owner: MapPlayer, range: number): Unit[] {
     const enemies: Unit[] = [];
     const at = Point.create(hero.x, hero.y);

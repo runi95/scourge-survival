@@ -5,10 +5,6 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// 30 shells, shown as the item's charges. While any are left the hero fires
-// one every 0.5 seconds at the nearest enemy unit within 700: 35 to every
-// enemy within 150 of where it lands. The last shell starts a 10 second
-// cooldown, after which the dump is back at 30
 export class AmmoDump extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I01H");
@@ -24,8 +20,7 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // (shells left when it was dropped stay on the item; one dropped with
-    // none was restocking, which WeaponUpgradeSystem waits out)
+    // At 0 charges it was restocking, which WeaponUpgradeSystem waits out
     if (item.charges < 1) item.charges = 30;
     const restock = TimerUtils.newTimer();
     const cannon = TimerUtils.newTimer();
@@ -84,7 +79,6 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     return target;
   }
 
-  // An arcing shell from the hero to where the target stands now
   private fire(hero: Unit, owner: MapPlayer, target: Unit) {
     const sx = hero.x;
     const sy = hero.y;

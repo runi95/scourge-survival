@@ -6,19 +6,12 @@ import { TimerUtils } from "../../TimerUtils";
 
 interface Burn {
   unit: Unit;
-  // Hits since it caught fire, up to 10
   stacks: number;
-  // Seconds of burning left
   left: number;
-  // Whose hero the burn's damage comes from
   playerId: number;
   effect: Effect;
 }
 
-// An Infernal Wyrm's breath (see InfernalWyrm.ts) sets every enemy it hits on
-// fire. The fire burns every second for 20 for every hit, up to 10 hits, and
-// goes out 5 s after the last hit. Burning enemies by handle id, all ticked by
-// one timer that runs while anything burns
 export class InfernalWyrmDamageEvent implements DamageEvent {
   private static readonly burns = new Map<number, Burn>();
   private static timer: Timer | undefined;

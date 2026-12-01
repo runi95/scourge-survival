@@ -9,11 +9,6 @@ import { Group } from "../../../Utility/Group";
 import { SpellWaves } from "../../../Utility/SpellWaves";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
-// Blizzard + Blizzard: every 8 s a dummy at the hero casts Blizzard (A01I) on
-// a random enemy unit within 800: 3 waves, 1 s apart, each landing 0.9 s
-// after it starts for 350 to every enemy unit within 200 (SpellWaves, so
-// overlapping Blizzards add up; the ability deals nothing and only shows the
-// waves)
 export class IntenseBlizzard extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
   public readonly itemTypeId = FourCC("I012");
@@ -59,6 +54,7 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
       dummy.addAbility(this.abilityId);
+      // Native Blizzard damage never stacks; A01I only shows the waves
       SpellWaves.cast(dummy, OrderId.Blizzard, target.x, target.y, {
         count: 3,
         every: 1,

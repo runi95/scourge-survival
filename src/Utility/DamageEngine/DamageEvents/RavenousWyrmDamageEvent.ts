@@ -4,8 +4,6 @@ import { DamageEvent } from "../DamageEvent";
 import type { ExtendedDamageInstance } from "../DamageEventController";
 import { Globals } from "../../Globals";
 
-// A Ravenous Wyrm's breath (see RavenousWyrm.ts) cripples every enemy it
-// hits that is not crippled yet
 export class RavenousWyrmDamageEvent implements DamageEvent {
   private readonly wyrmUnitTypeId = FourCC("u02D");
   private readonly dummyUnitTypeId = FourCC("u000");

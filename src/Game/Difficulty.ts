@@ -16,7 +16,7 @@ export const DIFFICULTIES = [
 export interface DifficultySetup {
   color: string;
   description: string;
-  // Handicaps of the player's scourge: its creeps' life and damage
+  // Handicaps of the player's scourge
   life: number;
   damage: number;
 }

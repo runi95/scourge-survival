@@ -14,19 +14,10 @@ interface Tide {
   back: number;
   // Seconds until the next surge
   surge: number;
-  // Breaking: hidden and on its way as a wave
   breaking: boolean;
   timer: Timer;
 }
 
-// A Water Elemental (h002: 27 - 43 every 0.5 s, 450 life, static) by the hero
-// for as long as the item is held, risen again 10 s after it falls. Every 5
-// seconds the hero throws a storm hammer (1500 a second) at the enemy unit
-// within 800 of it farthest from the elemental, and the elemental breaks into
-// a wave and surges after it (900 a second): every enemy ground unit within
-// 120 of the wave is swept along with it. Where the hammer lands its target
-// takes 150 and is stunned for 1.5 s; the wave crashes there, every enemy it
-// swept along takes 100 and is stunned for 1 s, and the elemental rises there
 export class Breaker extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I06G");
@@ -43,7 +34,6 @@ export class Breaker extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // (the first surge as soon as there is a target)
     const tide: Tide = {
       elemental: undefined,
       back: 0,
@@ -56,8 +46,7 @@ export class Breaker extends WeaponUpgradeRecipe {
 
     tide.timer.start(0.25, true, () => {
       const hero = vehicle.unit;
-      // (counted down while it surges and while it is down too: a surge every
-      // cooldown)
+      // Counted down while surging or fallen too: a surge every cooldown
       tide.surge -= 0.25;
       if (tide.breaking) return;
       const { elemental } = tide;
@@ -66,8 +55,7 @@ export class Breaker extends WeaponUpgradeRecipe {
           tide.elemental = undefined;
           tide.back = 10;
           hero.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 10);
-          // (counted down from the next tick: it rises as the icon's cooldown
-          // ends)
+          // Counted from the next tick: it rises as the icon's cooldown ends
           return;
         }
         tide.back -= 0.25;
@@ -105,8 +93,7 @@ export class Breaker extends WeaponUpgradeRecipe {
       elemental.show = true;
       elemental.kill();
     } else {
-      // Fallen since the last tick: its wait to rise again on the icon, as
-      // the tick would have put it, to be kept through the drop
+      // Fallen since the last tick: put its wait to rise on the icon
       vehicle.unit.startAbilityCooldown(weaponDummyAbilityIds[weaponIndex], 10);
     }
   }
@@ -186,8 +173,6 @@ export class Breaker extends WeaponUpgradeRecipe {
     });
   }
 
-  // The elemental hides and a wave runs from it to where the target is,
-  // carrying every enemy ground unit it reaches; then it rises there
   private surge(
     hero: Unit,
     owner: MapPlayer,
@@ -206,7 +191,6 @@ export class Breaker extends WeaponUpgradeRecipe {
     );
     const at = Point.create(x, y);
     const swept: Unit[] = [];
-    // Where the target was last seen alive
     let tx = target.x;
     let ty = target.y;
 
@@ -239,7 +223,6 @@ export class Breaker extends WeaponUpgradeRecipe {
         if (swept.indexOf(u) < 0) swept.push(u);
       });
       grp.destroy();
-      // The swept along ride the front of the wave
       swept.forEach((u, i) => {
         if (!u.isAlive()) return;
         const angle = ((i * 360) / Math.max(1, swept.length)) * MULT;

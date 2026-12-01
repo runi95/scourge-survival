@@ -28,7 +28,7 @@ export class FaerieFire {
       if (faerieFireLevel == null) return;
       if (faerieFireLevel < 1) return;
 
-      // The dummy can only target what its owner sees, and creeps spawn in the fog
+      // Dummies only target what their owner sees; creeps spawn in the fog
       const player = MapPlayer.fromIndex(creepPlayerId - 9);
       creep.shareVision(player, true);
       const dummy = Unit.create(player, this.dummyUnitId, creep.x, creep.y);

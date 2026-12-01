@@ -48,7 +48,6 @@ Damage type: |cffffcc00normal|r`;
       );
 
       const { x, y } = vehicle.unit;
-      // Earlier skeletons can still be up
       const skeletons = (this.itemSkeletons.get(itemId) ?? []).filter((s) =>
         s.isAlive(),
       );

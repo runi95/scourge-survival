@@ -10,7 +10,6 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 const MULT = Math.PI / 180;
 
 interface Pool {
-  // Distance from the crucible: the lava reaches it at that radius
   distance: number;
   x: number;
   y: number;
@@ -18,13 +17,6 @@ interface Pool {
   fire: Effect | undefined;
 }
 
-// Every 26 seconds (the first one as soon as the item is picked up) a
-// crucible (n00Q, 20 s) on walkable ground 150 from the hero. Lava spreads
-// around it, 30 further every second up to 400, and fire follows it 3 s (one
-// ring of pools) behind. The lava cools after 17 s and the fire burns out 3 s
-// later, 6 s before the next crucible. Every 0.5 s every enemy ground unit in
-// the lava takes 30 and every one in the fire 20 (50 in both). A crucible
-// that is destroyed takes its lava and fire with it
 export class Crucible extends WeaponUpgradeRecipe {
   public readonly cooldown = 26;
   public readonly itemTypeId = FourCC("I031");
@@ -79,8 +71,7 @@ export class Crucible extends WeaponUpgradeRecipe {
   }
 
   private pour(crucible: Unit, owner: MapPlayer, cx: number, cy: number) {
-    // Rings 90 apart (a step: 3 s), a pool about every 130 around each; the
-    // outer ring's flames reach about 400
+    // Rings 90 apart (3 s of spreading); the outer ring's flames reach ~400
     const pools: Pool[] = [
       { distance: 0, x: cx, y: cy, lava: undefined, fire: undefined },
     ];
@@ -109,7 +100,6 @@ export class Crucible extends WeaponUpgradeRecipe {
       const cooling = ticks === 170;
       const done = ticks >= 200;
       if (!done && !crucible.isAlive()) {
-        // Destroyed: nothing spreads or burns any more
         TimerUtils.releaseTimer(t);
         at.destroy();
         for (const pool of pools) {
@@ -163,8 +153,7 @@ export class Crucible extends WeaponUpgradeRecipe {
         });
         grp.destroy();
       }
-      // The lava model has no death animation, so the game leaves a destroyed
-      // one lying for seconds: fade it out over the last second and hide it
+      // No Death sequence, so destroyed lava lingers: fade it out and hide it
       if (ticks > 160 && molten) {
         for (const pool of pools) {
           if (pool.lava == null) continue;

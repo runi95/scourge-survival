@@ -54,7 +54,6 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // One leg at 1500 a second, hitting every enemy within 60 of the arrow
   private fly(
     hero: Unit,
     owner: MapPlayer,
@@ -111,7 +110,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
       });
       grp.destroy();
 
-      // A target that died on the way still has its spot to fly to
+      // A target that died on the way still has its spot
       if (step < left) return;
 
       TimerUtils.releaseTimer(t);
@@ -125,8 +124,6 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
     });
   }
 
-  // The nearest enemy it has not hit, only ahead of it (within 100 degrees of
-  // its flight) when it is ricocheting
   private nearest(
     owner: MapPlayer,
     x: number,

@@ -9,7 +9,7 @@ import { StunUtils } from "../../../Utility/StunUtils";
 
 interface Trap {
   unit: Unit;
-  // Seconds until it is armed, and throws left
+  // Seconds until armed
   arming: number;
   throws: number;
 }
@@ -19,12 +19,6 @@ interface Traps {
   timers: Timer[];
 }
 
-// Every 3 seconds a trap (n018, 30 s) under the hero, up to 5 (the oldest
-// goes). Armed 2 s later, it throws the nearest enemy ground unit within 220
-// in a 0.6 s arc onto the enemy within 700 of the trap farthest from it (or
-// 500 straight away from the hero): where it lands it and that enemy take
-// 100 and are stunned for 1.5 s. A trap throws 3 times, armed again 2 s after
-// each
 export class SpringTrap extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I07G");
@@ -34,7 +28,7 @@ export class SpringTrap extends WeaponUpgradeRecipe {
   private readonly sets = new Map<number, Traps>();
   private readonly trapUnitId: number = FourCC("n018");
   private readonly crowFormAbilityId: number = FourCC("Amrf");
-  // Enemies in the air, so no trap throws them again on the way
+  // Mid-throw, so no other trap throws them again
   private readonly flying = new Set<Unit>();
 
   public onAcquire(
@@ -131,7 +125,6 @@ export class SpringTrap extends WeaponUpgradeRecipe {
   }
 
   private hurl(hero: Unit, owner: MapPlayer, trap: Unit, prey: Unit) {
-    // The farthest enemy within 700 of the trap
     let target: Unit | undefined;
     let farthest = 0;
     const grp = Group.fromRange(700, trap.point);
@@ -179,7 +172,6 @@ export class SpringTrap extends WeaponUpgradeRecipe {
     t.start(0.05, true, () => {
       step++;
       const f = step / 12;
-      // Following a target that moves on
       if (target != null && target.isAlive()) {
         tx = target.x;
         ty = target.y;

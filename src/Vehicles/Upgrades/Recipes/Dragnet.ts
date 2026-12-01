@@ -9,10 +9,6 @@ import { StunUtils } from "../../../Utility/StunUtils";
 
 const MULT = Math.PI / 180;
 
-// Every 12 seconds (the first as soon as the item is picked up) a net at
-// every enemy unit within 400 of the hero (0.25 s flight): 60 and stunned for
-// 3 s. 2 seconds later, with the catch still held, 12 shockwaves (A05Z: 80,
-// 800 long, 150 wide) from the hero in all directions, 30 degrees apart
 export class Dragnet extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
   public readonly itemTypeId = FourCC("I080");
@@ -30,8 +26,6 @@ export class Dragnet extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // Seconds since the nets were thrown: again a cooldown after (the first
-    // tick, at once, throws them), the shockwaves at 2
     let seconds = this.cooldown - 1;
     const tick = () => {
       seconds++;
@@ -65,8 +59,6 @@ export class Dragnet extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // A net thrown at every enemy close by, all landing 0.25 s later: 60, a 3 s
-  // stun and the net over the unit while it lasts
   private nets(hero: Unit, owner: MapPlayer) {
     const thrown: { unit: Unit; net: Effect }[] = [];
     const grp = Group.fromRange(400, hero.point);

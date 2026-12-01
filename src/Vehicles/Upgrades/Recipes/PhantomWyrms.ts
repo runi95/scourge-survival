@@ -32,7 +32,7 @@ export class PhantomWyrms extends WeaponUpgradeRecipe {
       const { x, y } = vehicle.unit;
       for (let i = 0; i < 2; i++) {
         const wyrm = escort.wyrms[i];
-        // (they can't be harmed; this only puts back one something removed)
+        // They can't be harmed; this only replaces one something removed
         if (wyrm == null || !wyrm.isAlive()) {
           escort.wyrms[i] = this.summon(owner, x, y);
           continue;

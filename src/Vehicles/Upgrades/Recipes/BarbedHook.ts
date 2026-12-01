@@ -69,7 +69,6 @@ export class BarbedHook extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(t);
   }
 
-  // The spear flies at 1600 a second on its chain until it reaches the target
   private throwSpear(hero: Unit, owner: MapPlayer, target: Unit): void {
     let x = hero.x;
     let y = hero.y;
@@ -106,7 +105,6 @@ export class BarbedHook extends WeaponUpgradeRecipe {
     });
   }
 
-  // Drags the hooked enemy at 900 a second until it is 100 from the hero
   private reel(
     hero: Unit,
     owner: MapPlayer,

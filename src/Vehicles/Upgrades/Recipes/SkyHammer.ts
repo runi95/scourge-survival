@@ -6,12 +6,6 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 
-// 10 charges, shown as the item's charges. While any are left a hammer falls
-// every second on the nearest enemy within 600 of the hero and uses up one.
-// It hits as hard as the charges it had: 60 and a 0.2 s stun for every
-// charge, and half the damage and the stun to every other enemy within
-// 100 + 15 for every charge. The last charge starts a 30 second cooldown,
-// after which the hammer is back at 10
 export class SkyHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I07A");
@@ -27,8 +21,7 @@ export class SkyHammer extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    // (charges left when it was dropped stay on the item; one dropped with
-    // none was on its 30 s cooldown, which WeaponUpgradeSystem waits out)
+    // No charges: WeaponUpgradeSystem has waited out the cooldown
     if (item.charges < 1) item.charges = 10;
     const gather = TimerUtils.newTimer();
     const hammers = TimerUtils.newTimer();
@@ -88,7 +81,6 @@ export class SkyHammer extends WeaponUpgradeRecipe {
     return target;
   }
 
-  // Drops from 600 up onto the target in 0.3 s
   private fall(hero: Unit, owner: MapPlayer, target: Unit, charges: number) {
     const hammer = Effect.create(
       "Abilities/Spells/Human/StormBolt/StormBoltMissile.mdl",

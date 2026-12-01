@@ -11,31 +11,13 @@ import { AreaBurn } from "../../../../Utility/AreaBurn";
 
 interface Show {
   unit: Unit;
-  // The hero he came to help: he fights the enemies around it
   hero: Unit;
   timer: Timer;
-  // Tenths of a second since he appeared
+  // Tenths of a second
   tick: number;
-  // His Immolation's burn, once it is on
   burn: AreaBurn | undefined;
 }
 
-// On purchase and every 60 seconds Illidan (e00B: a Grunt with the TFT
-// Illidan's model, invulnerable and with Locust, 46 - 57 melee) comes to
-// fight in the middle of the largest group of enemy ground units near the
-// hero: on the enemy ground unit within 900 with the most enemy ground units
-// within 300 of it. With none in range he waits, looking again every second.
-// His show, in tenths of a second:
-//   0 - 6     fades in through a fel portal (Dark Portal's art)
-//   6 - 18    channels (Spell Channel)
-//   18        turns Immolation on and fights: 85 a second to every enemy
-//             unit within 250 (an AreaBurn, so two Illidans' burns add up;
-//             his Immolation, A06K, drains no mana and only shows the fire)
-//   218       dissipates, fading out over 1 s, and is removed
-// While he fights he is sent, whenever he is idle, to attack the largest
-// group within 900 of the hero, and back to the hero when he is more than
-// 900 from it. Illidan + Illidan makes Metamorphosis, where he also turns
-// into a demon
 export class Illidan extends WeaponUpgrade {
   public readonly name = "Illidan";
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -71,7 +53,6 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
     const shows: Show[] = [];
     this.shows.set(itemId, shows);
 
-    // Seconds until the next Illidan may come
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -119,7 +100,6 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
 
   private appear(owner: MapPlayer, hero: Unit, target: Unit, shows: Show[]) {
     const { x, y } = target;
-    // Facing the hero he came to help
     const facing = Math.atan2(hero.y - y, hero.x - x) * bj_RADTODEG;
     Effect.create(
       "Abilities/Spells/Demon/DarkPortal/DarkPortalTarget.mdl",
@@ -179,7 +159,6 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
       });
     }
 
-    // Fighting: every second, idle ones sent at the enemies round the hero
     if (tick > 18 && tick % 10 === 0) {
       const dx = unit.x - hero.x;
       const dy = unit.y - hero.y;
@@ -200,8 +179,6 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
     if (i >= 0) shows.splice(i, 1);
   }
 
-  // The enemy ground unit within range of (x, y) with the most enemy ground
-  // units within 300 of it, or undefined when there is none
   private largestGroup(
     x: number,
     y: number,
@@ -226,7 +203,6 @@ Damage type: |cffffcc00spell|r (burn), |cffffcc00normal|r (warglaives)`;
     return best;
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

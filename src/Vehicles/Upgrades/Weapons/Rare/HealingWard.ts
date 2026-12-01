@@ -7,11 +7,6 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
 
-// On purchase and every 30 seconds a Healing Ward (o00G: the Witch Doctor's
-// ward, invulnerable) is put down at the hero for 20 s. Its aura (A06Q, the
-// game's Healing Ward aura) heals the hero and the player's other units
-// within 600 of it 2% of their most life a second (not those at full life).
-// No damage: a way for the hero to heal (Bloodfire gives nothing back)
 export class HealingWard extends WeaponUpgrade {
   public readonly name = "Healing Ward";
   public readonly rarity = VehicleUpgradeRarity.RARE;

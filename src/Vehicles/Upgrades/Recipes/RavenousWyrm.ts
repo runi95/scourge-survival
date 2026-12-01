@@ -10,21 +10,15 @@ const MULT = Math.PI / 180;
 interface Lair {
   item: Item;
   wyrm: Unit | undefined;
-  // Its attacks' base damage and cooldowns before it ate anything
+  // Base attack damage and cooldowns, before any growth
   damage: number[];
   cooldown: number[];
-  // Seconds until a fallen one is back
   back: number;
   // Seconds since its last kill
   hunger: number;
   timer: Timer;
 }
 
-// A Ravenous Wyrm (u02D) for as long as the item is held, a fallen one back
-// 30 s later. Every enemy it kills makes it 10% bigger, stronger and faster
-// (its attacks), up to 10 times; the item's charges are its kills. 20 s
-// without a kill and it is back to its own size, strength and speed, and the
-// charges to 0. A wyrm more than 900 from the hero is sent back to it
 export class RavenousWyrm extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I0B0");
@@ -93,7 +87,7 @@ export class RavenousWyrm extends WeaponUpgradeRecipe {
             weaponDummyAbilityIds[weaponIndex],
             this.cooldown,
           );
-          // (counted down from the next tick: back as the icon's cooldown ends)
+          // Counted from the next tick, so it ends with the icon's cooldown
           return;
         }
         lair.back -= 0.5;
@@ -135,8 +129,7 @@ export class RavenousWyrm extends WeaponUpgradeRecipe {
     if (wyrm.isAlive()) {
       wyrm.kill();
     } else {
-      // Fallen since the last tick: its 30 s on the icon, as the tick would
-      // have put it, to be kept through the drop
+      // Fell since the last tick: its wait goes on the icon to last through the drop
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
@@ -161,9 +154,8 @@ export class RavenousWyrm extends WeaponUpgradeRecipe {
     lair.item.charges = 0;
   }
 
-  // Its size, damage and attack rate for the kills on the item's charges
-  // (fully fed, twice the damage twice as often: its attack's swing, 0.5 s
-  // to the hit and 0.55 s back, fits in the 1.5 s)
+  // Charges are kills. At 10 it attacks twice as often: the 1.05 s swing
+  // still fits in the 1.5 s cooldown
   private grow(lair: Lair) {
     const { wyrm } = lair;
     if (wyrm == null) return;

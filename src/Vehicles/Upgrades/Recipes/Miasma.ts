@@ -13,10 +13,6 @@ interface Storm {
   timer: Timer;
 }
 
-// A poisoned whirlwind drifts after the largest group within 900 of the hero
-// and spins every enemy within 250 of it every 0.5 seconds (40). Every 1.5
-// seconds everything in it is poisoned too (a Dryad spear from the dummy u01S:
-// 15 + 10 a second for 2s, -25% movement speed)
 export class Miasma extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I0ES");
@@ -48,14 +44,13 @@ export class Miasma extends WeaponUpgradeRecipe {
     };
     this.storms.set(itemId, storm);
 
-    // (the first tick, at once, spins and poisons and starts the icon)
+    // The first tick is 0: spin, poison and icon at once
     let ticks = -1;
     let goal: Unit | undefined;
     const tick = () => {
       ticks++;
       if (ticks % 10 === 1) goal = this.largestGroup(vehicle.unit, owner);
       if (goal != null && !goal.isAlive()) goal = undefined;
-      // Drifts at 250 a second after the group, back to the hero with none
       const gx = goal != null ? goal.x : vehicle.unit.x;
       const gy = goal != null ? goal.y : vehicle.unit.y;
       const dx = gx - storm.x;
@@ -68,7 +63,6 @@ export class Miasma extends WeaponUpgradeRecipe {
         storm.funnel.x = storm.x;
         storm.funnel.y = storm.y;
       }
-      // (0.1 s ticks: the icon again every cooldown)
       if (ticks % Math.round(this.cooldown / 0.1) === 0) {
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
@@ -97,8 +91,6 @@ export class Miasma extends WeaponUpgradeRecipe {
     storm.funnel.destroy();
   }
 
-  // The visible enemy within 900 of the hero with the most enemies within
-  // 300 of it
   private largestGroup(hero: Unit, owner: MapPlayer): Unit | undefined {
     const enemies: Unit[] = [];
     const grp = Group.fromRange(900, hero.point);
@@ -127,8 +119,6 @@ export class Miasma extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // Every enemy within 250 of the whirlwind is spun (40), and now and then
-  // poisoned
   private spin(
     vehicle: Vehicle,
     owner: MapPlayer,

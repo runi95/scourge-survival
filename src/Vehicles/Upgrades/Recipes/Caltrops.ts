@@ -19,9 +19,6 @@ interface Walker {
   slowed: number;
 }
 
-// Fans of knives whose knives stay strewn on the ground within 400 of where
-// they were flung, for 9 seconds. Nothing goes off: an enemy ground unit is
-// cut only while it walks through them, by how far it walks, and slowed
 export class Caltrops extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I0D6");
@@ -44,7 +41,6 @@ export class Caltrops extends WeaponUpgradeRecipe {
     const fields: Field[] = [];
     this.fields.set(itemId, fields);
     const walkers = new Map<number, Walker>();
-    // (the first fan at once)
     let elapsed = this.cooldown;
     let clock = 0;
 
@@ -99,7 +95,6 @@ export class Caltrops extends WeaponUpgradeRecipe {
     knife.destroy();
   }
 
-  // Flings the fan when an enemy is within 400 and strews its knives
   private fan(hero: Unit, owner: MapPlayer, fields: Field[]): boolean {
     let found = false;
     const grp = Group.fromRange(400, hero.point);
@@ -119,7 +114,6 @@ export class Caltrops extends WeaponUpgradeRecipe {
     dummy.addAbility(this.fanOfKnivesAbilityId);
     dummy.issueImmediateOrder("fanofknives");
 
-    // They fly out with the fan, land and lie still
     const knives: Effect[] = [];
     const landings: { x: number; y: number }[] = [];
     for (let i = 0; i < 12; i++) {
@@ -154,8 +148,6 @@ export class Caltrops extends WeaponUpgradeRecipe {
     return true;
   }
 
-  // Every enemy ground unit inside a field is cut 40 for every 100 it walked
-  // since the last check and slowed, at most once a second
   private cut(
     hero: Unit,
     owner: MapPlayer,
@@ -163,7 +155,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
     walkers: Map<number, Walker>,
     now: number,
   ): void {
-    // Units are watched from 100 outside the fields, so a step into one counts
+    // 100 beyond the fields, so a step into one counts
     const near = new Map<number, Unit>();
     const at = Point.create(0, 0);
     for (const field of fields) {

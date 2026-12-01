@@ -32,9 +32,6 @@ export class MassRifles extends WeaponUpgradeRecipe {
   ): void {
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    // Half-second ticks since the riflemen were last called in, from 0 (at
-    // once) up to a cooldown: their marks at ticks 0 - 2, the riflemen in at
-    // 2 - 4 and out at 7 - 9
     this.itemIterations.set(itemId, 0);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
@@ -48,7 +45,6 @@ export class MassRifles extends WeaponUpgradeRecipe {
         iterations + 1 >= this.cooldown / 0.5 ? 0 : iterations + 1,
       );
       if (iterations === 0) {
-        // The next riflemen are called in a cooldown after these
         vehicle.unit.startAbilityCooldown(
           weaponDummyAbilityIds[weaponIndex],
           this.cooldown,

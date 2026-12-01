@@ -8,16 +8,13 @@ import { Group } from "../../../Utility/Group";
 
 interface Show {
   unit: Unit;
-  // The hero he came to help: he fights the enemies around it
   hero: Unit;
-  // The enemy he Wind Walks up to strike, and where it was
   target: Unit;
   targetX: number;
   targetY: number;
-  // His Mirror Image's images, fighting beside him
   images: Unit[];
   timer: Timer;
-  // Tenths of a second since he appeared
+  // Tenths of a second since appearing
   tick: number;
 }
 
@@ -29,7 +26,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
 
   private readonly timers = new Map<number, Timer>();
   private readonly shows = new Map<number, Show[]>();
-  // Blademaster handle id -> his show, to give it his images as they appear
   private readonly showsByUnit = new Map<number, Show>();
   private readonly blademasterUnitTypeId: number = FourCC("o00F");
   private summonTrigger: Trigger;
@@ -45,7 +41,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     const shows: Show[] = [];
     this.shows.set(itemId, shows);
 
-    // Seconds until the next Blademaster may come
     let wait = 0;
     const tick = () => {
       if (wait > 0) {
@@ -91,8 +86,7 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     for (const show of [...shows]) this.end(show, shows);
   }
 
-  // Mirror Image's images are summoned: each joins its Blademaster's show
-  // (made on the first pickup: triggers made as the map loads stop firing)
+  // Made on first pickup: triggers made at map load stop firing
   private registerImages(): void {
     if (this.summonTrigger != null) return;
     this.summonTrigger = Trigger.create();
@@ -109,7 +103,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
 
   private appear(owner: MapPlayer, hero: Unit, target: Unit, shows: Show[]) {
     const { x, y } = this.spawnPoint(hero, target);
-    // Facing his target
     const facing = Math.atan2(target.y - y, target.x - x) * bj_RADTODEG;
     const unit = Unit.create(owner, this.blademasterUnitTypeId, x, y, facing);
     unit.acquireRange = 500;
@@ -127,15 +120,12 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     };
     shows.push(show);
     this.showsByUnit.set(unit.id, show);
-    // Wind Walk (first: cast after an order, it clears it), and on towards
-    // his target; the attack is ordered once he has faded out (step)
+    // Wind Walk first: cast after an order, it clears that order
     unit.issueImmediateOrder(OrderId.Windwalk);
     unit.issueOrderAt(OrderId.Move, target.x, target.y);
     show.timer.start(0.1, true, () => this.step(show, owner, shows));
   }
 
-  // 500 past the target on the far side from the hero, turning to either
-  // side when that ground is not walkable
   private spawnPoint(hero: Unit, target: Unit): { x: number; y: number } {
     const away = Math.atan2(target.y - hero.y, target.x - hero.x);
     for (const turn of [0, 30, -30, 60, -60, 90, -90]) {
@@ -154,11 +144,8 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     if (tick <= 3) {
       unit.setVertexColor(255, 255, 255, Math.floor((255 * tick) / 3));
     }
-    // Wind Walk's fade (0.6 s) over (turning invisible drops an attack
-    // order): he runs up to strike his target, then goes on to where it
-    // stood, in case it dies before he reaches it. A queued order is carried
-    // out first and the current one put back after it, so the attack-move
-    // is given first
+    // After Wind Walk's 0.6 s fade: turning invisible drops an attack order.
+    // A queued order runs before the current one, so the attack-move goes first
     if (tick === 7) {
       const { target } = show;
       if (target.isAlive()) {
@@ -170,15 +157,10 @@ export class Bladestorm extends WeaponUpgradeRecipe {
         BlzQueueTargetOrderById(unit.handle, OrderId.Attack, target.handle);
       }
     }
-    // Mirror Image, which ends his Wind Walk: he and his images step out
-    // 0.8 s later
+    // Ends Wind Walk; the images appear 0.8 s later
     if (tick === 20) unit.issueImmediateOrder(OrderId.Mirrorimage);
-    // Bladestorm, a little while after his images are out
     if (tick === 40) unit.issueImmediateOrder(OrderId.Whirlwind);
     const storming = tick >= 40 && tick < 120;
-    // Fighting: every second, each sent at the enemies round the hero when
-    // idle, and back to the hero when more than 900 from it; he, while his
-    // storm lasts, sent on through the largest group
     if (tick >= 30 && tick < 210 && tick % 10 === 0) {
       let next: Unit | undefined;
       let looked = false;
@@ -208,7 +190,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
       }
     }
     if (tick === 230) {
-      // His images vanish as he dissipates
       for (const image of show.images) if (image.isAlive()) image.kill();
       unit.setAnimation("dissipate");
     }
@@ -223,7 +204,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     if (tick >= 240) this.end(show, shows);
   }
 
-  // The Blademaster and his living images
   private fighters(show: Show): Unit[] {
     const fighters = [show.unit];
     for (const image of show.images) if (image.isAlive()) fighters.push(image);
@@ -239,8 +219,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     if (i >= 0) shows.splice(i, 1);
   }
 
-  // The enemy ground unit within range of (x, y) with the most enemy ground
-  // units within 300 of it, or undefined when there is none
   private largestGroup(
     x: number,
     y: number,
@@ -265,7 +243,6 @@ export class Bladestorm extends WeaponUpgradeRecipe {
     return best;
   }
 
-  // The visible enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);

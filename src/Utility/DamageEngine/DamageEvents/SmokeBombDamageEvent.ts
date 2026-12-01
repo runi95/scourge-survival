@@ -6,10 +6,7 @@ export interface SmokeCloud {
   y: number;
 }
 
-// Smoke Bomb's blindness (see SmokeBomb.ts): a scourge unit inside one of a
-// player's clouds deals half damage to that player's units
 export class SmokeBombDamageEvent implements DamageEvent {
-  // Clouds by player id
   public static readonly CLOUDS: SmokeCloud[][] = [];
 
   public event(damageInstance: ExtendedDamageInstance): void {

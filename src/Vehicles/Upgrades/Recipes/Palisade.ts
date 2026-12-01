@@ -135,7 +135,6 @@ export class Palisade extends WeaponUpgradeRecipe {
     this.lower(fort);
   }
 
-  // A new ring of spears replaces the last one
   private raise(fort: Fort, x: number, y: number, damage: number) {
     this.lower(fort);
     const spikes: Effect[] = [];
@@ -158,7 +157,6 @@ export class Palisade extends WeaponUpgradeRecipe {
     fort.ring = undefined;
   }
 
-  // The enemy ground units within range of (x, y)
   private enemies(x: number, y: number, range: number, owner: MapPlayer) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);
