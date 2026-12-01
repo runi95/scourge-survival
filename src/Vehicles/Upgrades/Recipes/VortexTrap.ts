@@ -1,32 +1,23 @@
-import { Effect, Item, MapPlayer, Point, Timer, Trigger, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
-import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
-import { StunUtils } from "../../../Utility/StunUtils";
 
-interface Victim {
-  unit: Unit;
-  startRadius: number;
-  endRadius: number;
-  angle: number;
+interface Vortex {
+  timer: Timer;
+  effect: Effect;
 }
 
 export class VortexTrap extends WeaponUpgradeRecipe {
-  public readonly cooldown = 5;
+  public readonly cooldown = 40;
   public readonly itemTypeId = FourCC("I01S");
   public readonly merchantItemTypeId = FourCC("I01T");
-  public readonly recipe: number[] = [];
+  public readonly recipe: number[] = [FourCC("I00X"), FourCC("I00X")];
 
   private readonly timers = new Map<number, Timer>();
-  // Trap handle id -> the timer that removes it when it expires untriggered
-  private readonly trapLifetimes = new Map<number, Timer>();
-  private readonly vortexTrapUnitTypeId: number = FourCC("n00F");
-  private readonly dummyUnitTypeId: number = FourCC("u000");
-  private readonly crowFormAbilityId: number = FourCC("Amrf");
-  private trapDeathTrigger: Trigger;
+  private readonly vortices = new Map<number, Vortex>();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -35,20 +26,18 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    this.registerTrapDeaths();
-    const lay = () => {
-      const { x, y } = vehicle.unit;
+    const open = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      this.placeTrap(owner, x, y);
+      this.open(vehicle, owner, itemId);
     };
 
     const t: Timer = TimerUtils.newTimer();
     this.timers.set(itemId, t);
-    t.start(this.cooldown, true, lay);
-    lay();
+    t.start(this.cooldown, true, open);
+    open();
   }
 
   public onDrop(
@@ -61,141 +50,75 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
+    this.close(itemId);
   }
 
-  // The trap uses the land mine's own Mine ability (A00E): once armed it kills
-  // itself when an enemy ground unit comes close. There is no death damage
-  // ability on it; its death sets off the vortex instead.
-  private registerTrapDeaths(): void {
-    if (this.trapDeathTrigger != null) return;
+  // A vortex 400 around where the hero stands, for 10 s. Enemy ground units
+  // in it keep moving under their own orders, but are swept round it
+  // clockwise (240 a second near the middle, 80 at the edge, at most 3
+  // radians a second) and drawn in (60 a second), so a unit that walks fast
+  // enough gets through. Every 0.25 s it hurts each of them, the more the
+  // closer to the middle: 160 a second there, 20 at the edge.
+  private open(vehicle: Vehicle, owner: MapPlayer, itemId: number) {
+    this.close(itemId);
 
-    this.trapDeathTrigger = Trigger.create();
-    this.trapDeathTrigger.registerAnyUnitEvent(EVENT_PLAYER_UNIT_DEATH);
-    this.trapDeathTrigger.addAction(() => {
-      const trap = Unit.fromEvent();
-      if (trap.typeId !== this.vortexTrapUnitTypeId) return;
+    const { x, y } = vehicle.unit;
+    const effect = Effect.create("war3mapImported/VortexTrap.mdx", x, y);
+    effect.playAnimation(ANIM_TYPE_BIRTH);
+    const vortex: Vortex = { timer: TimerUtils.newTimer(), effect };
+    this.vortices.set(itemId, vortex);
 
-      const lifetime = this.trapLifetimes.get(trap.id);
-      this.trapLifetimes.delete(trap.id);
-      if (lifetime != null) TimerUtils.releaseTimer(lifetime);
+    const step = 0.03125;
+    let ticks = 0;
+    vortex.timer.start(step, true, () => {
+      ticks++;
+      // Birth is 0.3 s long
+      if (ticks === 10) effect.playAnimation(ANIM_TYPE_STAND);
 
-      const { owner, x, y } = trap;
-      trap.destroy();
-      this.triggerTrap(owner, x, y);
+      for (const u of this.getEnemies(owner, x, y, 400)) {
+        const dx = u.x - x;
+        const dy = u.y - y;
+        const r = Math.sqrt(dx * dx + dy * dy);
+        const close = 1 - Math.min(r, 400) / 400;
+
+        if (r > 1) {
+          const ux = dx / r;
+          const uy = dy / r;
+          const around = Math.min(80 + 160 * close, 3 * r) * step;
+          const inward = Math.min(60 * step, r);
+          const nx = u.x + around * uy - inward * ux;
+          const ny = u.y - around * ux - inward * uy;
+          // (IsTerrainPathable is true where it is not)
+          if (!IsTerrainPathable(nx, ny, PATHING_TYPE_WALKABILITY)) {
+            u.x = nx;
+            u.y = ny;
+          }
+        }
+
+        if (ticks % 8 === 0) {
+          vehicle.unit.damageTarget(
+            u.handle,
+            (20 + 200 * close) * 0.25,
+            false,
+            false,
+            ATTACK_TYPE_NORMAL,
+            DAMAGE_TYPE_MAGIC,
+            WEAPON_TYPE_WHOKNOWS,
+          );
+        }
+      }
+
+      if (ticks >= 320) this.close(itemId);
     });
   }
 
-  private placeTrap(owner: MapPlayer, x: number, y: number): void {
-    const trap = Unit.create(owner, this.vortexTrapUnitTypeId, x, y);
-    const trapId = trap.id;
-    const t = TimerUtils.newTimer();
-    this.trapLifetimes.set(trapId, t);
-    t.start(180, false, () => {
-      this.trapLifetimes.delete(trapId);
-      TimerUtils.releaseTimer(t);
-      trap.destroy();
-    });
-  }
-
-  private triggerTrap(owner: MapPlayer, x: number, y: number): void {
-    const vortex = Effect.create("war3mapImported/VortexTrap.mdx", x, y);
-    vortex.playAnimation(ANIM_TYPE_BIRTH);
-    let opened = false;
-
-    const victims = this.getEnemies(owner, x, y, 400).map((u) =>
-      this.catchVictim(u, x, y),
-    );
-
-    let elapsed = 0;
-    const t = TimerUtils.newTimer();
-    t.start(0.03125, true, () => {
-      elapsed += 0.03125;
-      if (!opened && elapsed >= 0.3) {
-        opened = true;
-        vortex.playAnimation(ANIM_TYPE_STAND);
-      }
-
-      const progress = Math.min(1, elapsed / 1.2);
-      for (const victim of victims) {
-        this.pullVictim(victim, x, y, progress);
-      }
-
-      if (progress < 1) return;
-
-      TimerUtils.releaseTimer(t);
-      for (const victim of victims) {
-        this.releaseVictim(victim);
-      }
-      vortex.destroy();
-      this.detonate(owner, x, y);
-    });
-  }
-
-  private catchVictim(u: Unit, x: number, y: number): Victim {
-    const startRadius = Math.sqrt((u.x - x) ** 2 + (u.y - y) ** 2);
-    StunUtils.stunUnit(u.handle, 1.2);
-    if (u.addAbility(this.crowFormAbilityId)) {
-      u.removeAbility(this.crowFormAbilityId);
-    }
-
-    return {
-      unit: u,
-      startRadius,
-      endRadius: Math.min(startRadius, 25 + 35 * (startRadius / 400)),
-      angle: Math.atan2(u.y - y, u.x - x),
-    };
-  }
-
-  // Spirals the victim in: slow at first, then faster and faster (ease in),
-  // whirling around quicker the closer it gets, lifted off the ground on the
-  // way and dropped back down as the trap detonates
-  private pullVictim(
-    victim: Victim,
-    x: number,
-    y: number,
-    progress: number,
-  ): void {
-    const { unit } = victim;
-    if (!unit.isAlive()) return;
-
-    const eased = progress * progress;
-    const radius =
-      victim.endRadius + (victim.startRadius - victim.endRadius) * (1 - eased);
-    victim.angle += (-480 * 0.03125) / Math.max(radius, 80);
-
-    const newX = x + radius * Math.cos(victim.angle);
-    const newY = y + radius * Math.sin(victim.angle);
-    const facing = Math.atan2(newY - unit.y, newX - unit.x);
-    unit.x = newX;
-    unit.y = newY;
-    BlzSetUnitFacingEx(unit.handle, facing * bj_RADTODEG);
-    unit.setflyHeight(60 * Math.sin(Math.PI * progress), 0);
-  }
-
-  private releaseVictim(victim: Victim): void {
-    victim.unit.setflyHeight(victim.unit.defaultFlyHeight, 0);
-  }
-
-  private detonate(owner: MapPlayer, x: number, y: number): void {
-    Effect.create(
-      "Objects/Spawnmodels/Other/NeutralBuildingExplosion/NeutralBuildingExplosion.mdl",
-      x,
-      y,
-    ).destroy();
-
-    const dummy = Unit.create(owner, this.dummyUnitTypeId, x, y);
-    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    for (const u of this.getEnemies(owner, x, y, 250)) {
-      dummy.damageTarget(
-        u.handle,
-        300,
-        false,
-        false,
-        ATTACK_TYPE_NORMAL,
-        DAMAGE_TYPE_MAGIC,
-        WEAPON_TYPE_WHOKNOWS,
-      );
-    }
+  private close(itemId: number) {
+    const vortex = this.vortices.get(itemId);
+    this.vortices.delete(itemId);
+    if (vortex == null) return;
+    TimerUtils.releaseTimer(vortex.timer);
+    // (plays its Death)
+    vortex.effect.destroy();
   }
 
   private getEnemies(

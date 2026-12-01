@@ -10,7 +10,7 @@ import { TreantSummons } from "../../../Utility/TreantSummons";
 const MULT = Math.PI / 180;
 
 export class Felwood extends WeaponUpgradeRecipe {
-  public readonly cooldown = 15;
+  public readonly cooldown = 22;
   public readonly itemTypeId = FourCC("I0EK");
   public readonly merchantItemTypeId = FourCC("I0EL");
   public readonly recipe: number[] = [FourCC("I05N"), FourCC("I05O")];

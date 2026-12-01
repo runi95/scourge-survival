@@ -223,13 +223,13 @@ Purchase Monsoon
 STRING 100
 // Items: I004 (Monsoon), Description (Description)
 {
-Creates a permanent thunderstorm that strikes enemies with lightning every so often.
+Every 2 minutes a monsoon gathers over your island for 60 seconds. Its winds drive your units on, and its lightning strikes the enemies in batches.
 }
 
 STRING 101
 // Items: I004 (Monsoon), Ubertip (Tooltip - Extended)
 {
-Creates a permanent thunderstorm that strikes enemies with lightning every so often.
+Every 2 minutes a monsoon gathers over your island for 60 seconds. Its winds drive your units on, and its lightning strikes the enemies in batches.
 }
 
 STRING 110
@@ -1075,24 +1075,32 @@ Purchase Monsoon
 STRING 657
 // Items: I00W (Monsoon), Ubertip (Tooltip - Extended)
 {
-Creates a Monsoon that causes lighting to strike any random enemy. 
+Every 120 seconds a monsoon gathers over your island for 60 seconds. Its winds drive every friendly unit on the island on, making them move 20% and attack 25% faster, and every 5 seconds its lightning strikes 6 times, each bolt hitting a random enemy unit on the island.
 
-Damage: |cffffcc00375|r
-Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00global|r
-Targets: |cffffcc00air & ground|r
+Damage: |cffffcc00425|r per bolt
+Lightning: |cffffcc006|r bolts every |cffffcc005s|r while it lasts
+Movement speed: |cffffcc00+20%|r
+Attack speed: |cffffcc00+25%|r
+Cooldown: |cffffcc00120s|r
+Duration: |cffffcc0060s|r
+Area of effect: |cffffcc00your island|r
+Targets: |cffffcc00air & ground|r (lightning), |cffffcc00friendly units|r (winds)
 Damage type: |cffffcc00spell|r
 }
 
 STRING 658
 // Items: I00W (Monsoon), Description (Description)
 {
-Creates a Monsoon that causes lighting to strike any random enemy. 
+Every 120 seconds a monsoon gathers over your island for 60 seconds. Its winds drive every friendly unit on the island on, making them move 20% and attack 25% faster, and every 5 seconds its lightning strikes 6 times, each bolt hitting a random enemy unit on the island.
 
-Damage: |cffffcc00375|r
-Cooldown: |cffffcc003s|r
-Area of effect: |cffffcc00global|r
-Targets: |cffffcc00air & ground|r
+Damage: |cffffcc00425|r per bolt
+Lightning: |cffffcc006|r bolts every |cffffcc005s|r while it lasts
+Movement speed: |cffffcc00+20%|r
+Attack speed: |cffffcc00+25%|r
+Cooldown: |cffffcc00120s|r
+Duration: |cffffcc0060s|r
+Area of effect: |cffffcc00your island|r
+Targets: |cffffcc00air & ground|r (lightning), |cffffcc00friendly units|r (winds)
 Damage type: |cffffcc00spell|r
 }
 
@@ -1911,13 +1919,13 @@ Purchase Whirlpool
 STRING 843
 // Items: I01O (Whirlpool), Description (Description)
 {
-Summons a whirlpool that slows enemy units' movement, damages all nearby enemies and makes water erupt underneath them.
+Summons a whirlpool that heals your units in it, hurts the enemies in it, makes water erupt underneath them and slows every enemy around it.
 }
 
 STRING 844
 // Items: I01O (Whirlpool), Ubertip (Tooltip - Extended)
 {
-Summons a whirlpool that slows enemy units' movement, damages all nearby enemies and makes water erupt underneath them.
+Summons a whirlpool that heals your units in it, hurts the enemies in it, makes water erupt underneath them and slows every enemy around it.
 }
 
 STRING 845
@@ -1935,15 +1943,15 @@ Purchase Whirlpool
 STRING 847
 // Items: I01P (Whirlpool), Ubertip (Tooltip - Extended)
 {
-Summons a whirlpool that slows enemy units' movement and damages all nearby enemies. Every second water erupts underneath a random nearby enemy unit.
+Every 30 seconds summons a whirlpool where your hero stands for 20 seconds. Every second it heals every friendly unit in it, hurts every enemy unit in it and makes water erupt underneath a random enemy unit in it. Enemy units around it are slowed, further out than the whirlpool itself reaches.
 
-Damage: |cffffcc0025 - 180|r
-Damage (eruption): |cffffcc00150|r
-Cooldown (damage): |cffffcc001s|r
-Cooldown (eruption): |cffffcc001s|r
-Cooldown (summon): |cffffcc0014s|r
-Area of Effect (damage): |cffffcc00650|r
-Range (eruption): |cffffcc00650|r
+Healing: |cffffcc0025|r per second
+Damage: |cffffcc0060|r per second
+Damage (eruption): |cffffcc00150|r, |cffffcc001|r per second
+Movement speed (slow): |cffffcc00-60%|r
+Cooldown: |cffffcc0030s|r
+Duration: |cffffcc0020s|r
+Area of effect: |cffffcc00400|r (healing, damage, eruptions), |cffffcc00600|r (slow)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -1951,15 +1959,15 @@ Damage type: |cffffcc00spell|r
 STRING 848
 // Items: I01P (Whirlpool), Description (Description)
 {
-Summons a whirlpool that slows enemy units' movement and damages all nearby enemies. Every second water erupts underneath a random nearby enemy unit.
+Every 30 seconds summons a whirlpool where your hero stands for 20 seconds. Every second it heals every friendly unit in it, hurts every enemy unit in it and makes water erupt underneath a random enemy unit in it. Enemy units around it are slowed, further out than the whirlpool itself reaches.
 
-Damage: |cffffcc0025 - 180|r
-Damage (eruption): |cffffcc00150|r
-Cooldown (damage): |cffffcc001s|r
-Cooldown (eruption): |cffffcc001s|r
-Cooldown (summon): |cffffcc0014s|r
-Area of Effect (damage): |cffffcc00650|r
-Range (eruption): |cffffcc00650|r
+Healing: |cffffcc0025|r per second
+Damage: |cffffcc0060|r per second
+Damage (eruption): |cffffcc00150|r, |cffffcc001|r per second
+Movement speed (slow): |cffffcc00-60%|r
+Cooldown: |cffffcc0030s|r
+Duration: |cffffcc0020s|r
+Area of effect: |cffffcc00400|r (healing, damage, eruptions), |cffffcc00600|r (slow)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r
 }
@@ -2034,12 +2042,6 @@ STRING 857
 Tesla Coil
 }
 
-STRING 858
-// Units: n00F (Vortex Trap), Name (Name)
-{
-Vortex Trap
-}
-
 STRING 859
 // Items: I01S (Vortex Trap), Name (Name)
 {
@@ -2055,13 +2057,13 @@ Purchase Vortex Trap
 STRING 861
 // Items: I01S (Vortex Trap), Description (Description)
 {
-Places Vortex Traps underneath your hero that pull nearby enemies together before detonating.
+Every 20 seconds opens a vortex where your hero stands that sweeps enemies round and draws them in, hurting them more the closer they get to its middle.
 }
 
 STRING 862
 // Items: I01S (Vortex Trap), Ubertip (Tooltip - Extended)
 {
-Places Vortex Traps underneath your hero that pull nearby enemies together before detonating.
+Every 20 seconds opens a vortex where your hero stands that sweeps enemies round and draws them in, hurting them more the closer they get to its middle.
 }
 
 STRING 863
@@ -2079,29 +2081,27 @@ Purchase Vortex Trap
 STRING 865
 // Items: I01T (Vortex Trap), Ubertip (Tooltip - Extended)
 {
-Places a Vortex Trap underneath your hero every 5 seconds. When an enemy ground unit steps on it, the trap sucks all nearby enemy ground units into its center before it detonates.
+Every 20 seconds a vortex opens where your hero stands and spins there for 10 seconds. Enemy ground units in it are swept round and drawn towards its middle, and hurt for as long as they are inside, more the closer they are to the middle. They can still move: an enemy that walks fast enough gets through, a slow one is caught in it.
 
-Damage: |cffffcc00150|r
-Cooldown: |cffffcc005s|r
-Area of Effect (pull): |cffffcc00400|r
-Area of Effect (explosion): |cffffcc00250|r
+Damage: |cffffcc0020|r per second at the edge, up to |cffffcc00160|r in the middle
+Cooldown: |cffffcc0020s|r
+Duration: |cffffcc0010s|r
+Area of effect: |cffffcc00400|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
-Trap activation delay: |cffffcc004s|r
 }
 
 STRING 866
 // Items: I01T (Vortex Trap), Description (Description)
 {
-Places a Vortex Trap underneath your hero every 5 seconds. When an enemy ground unit steps on it, the trap sucks all nearby enemy ground units into its center before it detonates.
+Every 20 seconds a vortex opens where your hero stands and spins there for 10 seconds. Enemy ground units in it are swept round and drawn towards its middle, and hurt for as long as they are inside, more the closer they are to the middle. They can still move: an enemy that walks fast enough gets through, a slow one is caught in it.
 
-Damage: |cffffcc00150|r
-Cooldown: |cffffcc005s|r
-Area of Effect (pull): |cffffcc00400|r
-Area of Effect (explosion): |cffffcc00250|r
+Damage: |cffffcc0020|r per second at the edge, up to |cffffcc00160|r in the middle
+Cooldown: |cffffcc0020s|r
+Duration: |cffffcc0010s|r
+Area of effect: |cffffcc00400|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r
-Trap activation delay: |cffffcc004s|r
 }
 
 STRING 867
@@ -2131,13 +2131,13 @@ Purchase Tidal Wave
 STRING 873
 // Items: I01U (Tidal Wave), Description (Description)
 {
-A great wave that washes slowly across the battlefield, leaving Tidal Elementals behind in its wake.
+A great wave that washes swiftly across the battlefield, leaving Tidal Elementals behind in its wake.
 }
 
 STRING 874
 // Items: I01U (Tidal Wave), Ubertip (Tooltip - Extended)
 {
-A great wave that washes slowly across the battlefield, leaving Tidal Elementals behind in its wake.
+A great wave that washes swiftly across the battlefield, leaving Tidal Elementals behind in its wake.
 }
 
 STRING 876
@@ -2149,12 +2149,12 @@ Purchase Tidal Wave
 STRING 877
 // Items: I01V (Tidal Wave), Ubertip (Tooltip - Extended)
 {
-Every 12 seconds a great wave rolls in from behind your hero and washes slowly across the battlefield towards the largest group of enemy units nearby, hurting every enemy unit it passes over. As it goes, small Tidal Elementals rise from the water it leaves behind and attack enemy units within range for 8 seconds.
+Every 30 seconds a great wave rolls in from behind your hero and washes swiftly across the battlefield towards the largest group of enemy units nearby, hurting every enemy unit it passes over. As it goes, small Tidal Elementals rise from the water it leaves behind and attack enemy units within range for 20 seconds.
 
 Damage: |cffffcc00120|r (wave), |cffffcc0018 - 22|r (Tidal Elemental)
-Cooldown: |cffffcc0012s|r (wave), |cffffcc001s|r (attack)
-Wave: |cffffcc001600|r wide, |cffffcc002100|r long, |cffffcc00300|r per second
-Tidal Elementals: |cffffcc007|r per wave, |cffffcc008s|r each
+Cooldown: |cffffcc0030s|r (wave), |cffffcc001s|r (attack)
+Wave: |cffffcc001600|r wide, |cffffcc002100|r long, |cffffcc00500|r per second
+Tidal Elementals: |cffffcc007|r per wave, |cffffcc0020s|r each
 Range: |cffffcc00500|r (Tidal Elemental)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r (wave), |cffffcc00piercing|r (Tidal Elemental)
@@ -2163,12 +2163,12 @@ Damage type: |cffffcc00spell|r (wave), |cffffcc00piercing|r (Tidal Elemental)
 STRING 878
 // Items: I01V (Tidal Wave), Description (Description)
 {
-Every 12 seconds a great wave rolls in from behind your hero and washes slowly across the battlefield towards the largest group of enemy units nearby, hurting every enemy unit it passes over. As it goes, small Tidal Elementals rise from the water it leaves behind and attack enemy units within range for 8 seconds.
+Every 30 seconds a great wave rolls in from behind your hero and washes swiftly across the battlefield towards the largest group of enemy units nearby, hurting every enemy unit it passes over. As it goes, small Tidal Elementals rise from the water it leaves behind and attack enemy units within range for 20 seconds.
 
 Damage: |cffffcc00120|r (wave), |cffffcc0018 - 22|r (Tidal Elemental)
-Cooldown: |cffffcc0012s|r (wave), |cffffcc001s|r (attack)
-Wave: |cffffcc001600|r wide, |cffffcc002100|r long, |cffffcc00300|r per second
-Tidal Elementals: |cffffcc007|r per wave, |cffffcc008s|r each
+Cooldown: |cffffcc0030s|r (wave), |cffffcc001s|r (attack)
+Wave: |cffffcc001600|r wide, |cffffcc002100|r long, |cffffcc00500|r per second
+Tidal Elementals: |cffffcc007|r per wave, |cffffcc0020s|r each
 Range: |cffffcc00500|r (Tidal Elemental)
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r (wave), |cffffcc00piercing|r (Tidal Elemental)
@@ -4942,72 +4942,6 @@ STRING 1568
 // Units: u01A (Skeleton Warrior), Name (Name)
 {
 Skeleton Warrior
-}
-
-STRING 1570
-// Items: I04G (Eye of the Storm), Tip (Tooltip - Basic)
-{
-Purchase Eye of the Storm
-}
-
-STRING 1571
-// Items: I04G (Eye of the Storm), Description (Description)
-{
-A storm rises around your hero and carries the enemies it catches round and round, while in its calm eye your units heal.
-}
-
-STRING 1572
-// Items: I04G (Eye of the Storm), Ubertip (Tooltip - Extended)
-{
-A storm rises around your hero and carries the enemies it catches round and round, while in its calm eye your units heal.
-}
-
-STRING 1574
-// Items: I04H (Eye of the Storm), Tip (Tooltip - Basic)
-{
-Purchase Eye of the Storm
-}
-
-STRING 1575
-// Items: I04H (Eye of the Storm), Ubertip (Tooltip - Extended)
-{
-Every 18 seconds a storm rises around your hero for 10 seconds and moves with it. Its winds sweep out from your hero and catch every enemy unit they meet, and every enemy unit that comes near them after that, up to 12 at a time. Caught enemies are carried round your hero in the winds, unable to act and hurt every second, until the storm dies down and drops them. In the calm eye of the storm a gentle rain heals your hero and your units, more for every enemy caught in the winds.
-
-Damage: |cffffcc0080|r per second
-Healing: |cffffcc0012|r per second for every enemy caught
-Cooldown: |cffffcc0018s|r
-Duration: |cffffcc0010s|r
-Area of effect: |cffffcc00500|r
-Enemies caught: up to |cffffcc0012|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 1576
-// Items: I04H (Eye of the Storm), Description (Description)
-{
-Every 18 seconds a storm rises around your hero for 10 seconds and moves with it. Its winds sweep out from your hero and catch every enemy unit they meet, and every enemy unit that comes near them after that, up to 12 at a time. Caught enemies are carried round your hero in the winds, unable to act and hurt every second, until the storm dies down and drops them. In the calm eye of the storm a gentle rain heals your hero and your units, more for every enemy caught in the winds.
-
-Damage: |cffffcc0080|r per second
-Healing: |cffffcc0012|r per second for every enemy caught
-Cooldown: |cffffcc0018s|r
-Duration: |cffffcc0010s|r
-Area of effect: |cffffcc00500|r
-Enemies caught: up to |cffffcc0012|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00spell|r
-}
-
-STRING 1577
-// Items: I04G (Eye of the Storm), Name (Name)
-{
-Eye of the Storm
-}
-
-STRING 1578
-// Items: I04H (Eye of the Storm), Name (Name)
-{
-Eye of the Storm
 }
 
 STRING 1588
@@ -8909,13 +8843,13 @@ Purchase Kill Zone
 STRING 2450
 // Items: I08K (Kill Zone), Description (Description)
 {
-Plants a ranging stake underneath your hero that marks out a kill zone. Until it is gone, your catapult keeps dropping boulders on every enemy that walks into it.
+Plants a ranging stake underneath your hero that marks out a kill zone around it. Until it is gone, your catapult keeps dropping boulders on every enemy that walks into it, and every enemy that lingers in it is caught in a net.
 }
 
 STRING 2451
 // Items: I08K (Kill Zone), Ubertip (Tooltip - Extended)
 {
-Plants a ranging stake underneath your hero that marks out a kill zone. Until it is gone, your catapult keeps dropping boulders on every enemy that walks into it.
+Plants a ranging stake underneath your hero that marks out a kill zone around it. Until it is gone, your catapult keeps dropping boulders on every enemy that walks into it, and every enemy that lingers in it is caught in a net.
 }
 
 STRING 2452
@@ -8933,28 +8867,30 @@ Purchase Kill Zone
 STRING 2454
 // Items: I08L (Kill Zone), Ubertip (Tooltip - Extended)
 {
-Every 30 seconds plants a ranging stake underneath your hero, marking out a kill zone around it for 20 seconds. Your catapult, already ranged on the spot, keeps dropping boulders on the enemy ground units inside it until it is gone, crushing every enemy ground unit around where they land.
+Every 30 seconds plants a ranging stake underneath your hero, marking out a kill zone around it for 20 seconds. Your catapult, already ranged on the spot, keeps dropping boulders on the enemy ground units inside it until it is gone, crushing every enemy ground unit around where they land. Every enemy unit spotted inside it for 2 seconds is caught in a net and held in place; flying units are pulled to the ground. An enemy is only netted once, until it has left the kill zone.
 
 Damage: |cffffcc0045|r per boulder
 Boulders: |cffffcc001|r every |cffffcc000.4s|r
 Area of effect: |cffffcc00450|r (kill zone), |cffffcc00150|r (boulder)
 Cooldown: |cffffcc0030s|r
 Duration: |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r
+Net: after |cffffcc002s|r inside, holds |cffffcc002.5s|r (|cffffcc001.25s|r on heroes)
+Targets: |cffffcc00ground only!|r (boulders), |cffffcc00air & ground|r (nets)
 Damage type: |cffffcc00siege|r
 }
 
 STRING 2455
 // Items: I08L (Kill Zone), Description (Description)
 {
-Every 30 seconds plants a ranging stake underneath your hero, marking out a kill zone around it for 20 seconds. Your catapult, already ranged on the spot, keeps dropping boulders on the enemy ground units inside it until it is gone, crushing every enemy ground unit around where they land.
+Every 30 seconds plants a ranging stake underneath your hero, marking out a kill zone around it for 20 seconds. Your catapult, already ranged on the spot, keeps dropping boulders on the enemy ground units inside it until it is gone, crushing every enemy ground unit around where they land. Every enemy unit spotted inside it for 2 seconds is caught in a net and held in place; flying units are pulled to the ground. An enemy is only netted once, until it has left the kill zone.
 
 Damage: |cffffcc0045|r per boulder
 Boulders: |cffffcc001|r every |cffffcc000.4s|r
 Area of effect: |cffffcc00450|r (kill zone), |cffffcc00150|r (boulder)
 Cooldown: |cffffcc0030s|r
 Duration: |cffffcc0020s|r
-Targets: |cffffcc00ground only!|r
+Net: after |cffffcc002s|r inside, holds |cffffcc002.5s|r (|cffffcc001.25s|r on heroes)
+Targets: |cffffcc00ground only!|r (boulders), |cffffcc00air & ground|r (nets)
 Damage type: |cffffcc00siege|r
 }
 
@@ -9532,70 +9468,6 @@ STRING 2595
 // Items: I09J (Tunneler), Name (Name)
 {
 Tunneler
-}
-
-STRING 2613
-// Items: I09O (Tripwire), Tip (Tooltip - Basic)
-{
-Purchase Tripwire
-}
-
-STRING 2614
-// Items: I09O (Tripwire), Description (Description)
-{
-Strings net lines from thrown spears to your hero. Every enemy a line touches is speared and caught in the net.
-}
-
-STRING 2615
-// Items: I09O (Tripwire), Ubertip (Tooltip - Extended)
-{
-Strings net lines from thrown spears to your hero. Every enemy a line touches is speared and caught in the net.
-}
-
-STRING 2616
-// Items: I09O (Tripwire), Name (Name)
-{
-Tripwire
-}
-
-STRING 2617
-// Items: I09P (Tripwire), Tip (Tooltip - Basic)
-{
-Purchase Tripwire
-}
-
-STRING 2618
-// Items: I09P (Tripwire), Ubertip (Tooltip - Extended)
-{
-Every 3 seconds your hero hurls a spear past the largest group of enemy units within range. It sticks in the ground, and for 8 seconds a net line runs from it to your hero, following your hero wherever it goes. Every enemy unit the line touches is speared and caught in the net, held in place; flying units are pulled to the ground. A line catches each enemy only once, so walk round the spear to sweep it through the enemies chasing you. The spear is pulled out if your hero gets more than 1200 away from it.
-
-Damage: |cffffcc00180|r
-Net: |cffffcc002.5s|r
-Cooldown: |cffffcc003s|r
-Line: |cffffcc008s|r
-Range: |cffffcc00800|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r
-}
-
-STRING 2619
-// Items: I09P (Tripwire), Description (Description)
-{
-Every 3 seconds your hero hurls a spear past the largest group of enemy units within range. It sticks in the ground, and for 8 seconds a net line runs from it to your hero, following your hero wherever it goes. Every enemy unit the line touches is speared and caught in the net, held in place; flying units are pulled to the ground. A line catches each enemy only once, so walk round the spear to sweep it through the enemies chasing you. The spear is pulled out if your hero gets more than 1200 away from it.
-
-Damage: |cffffcc00180|r
-Net: |cffffcc002.5s|r
-Cooldown: |cffffcc003s|r
-Line: |cffffcc008s|r
-Range: |cffffcc00800|r
-Targets: |cffffcc00air & ground|r
-Damage type: |cffffcc00piercing|r
-}
-
-STRING 2620
-// Items: I09P (Tripwire), Name (Name)
-{
-Tripwire
 }
 
 STRING 2621
@@ -14920,12 +14792,6 @@ STRING 3642
 Corrupted Treant
 }
 
-STRING 3645
-// Units: e002 (Corrupted Treant), EditorSuffix (Name - Editor Suffix)
-{
-(Deadwood)
-}
-
 STRING 3646
 // Abilities: A05T (Forked Lightning Cone), Name (Name)
 {
@@ -17545,27 +17411,6 @@ STRING 4038
 Illidan
 }
 
-STRING 4039
-{
-Scourge Survival
-}
-
-STRING 4040
-{
-1-9
-}
-
-STRING 4041
-{
-Can you survive the Scourge onslaught?
-Or will you perish like the rest of them?
-}
-
-STRING 4042
-{
-Runi95#2202
-}
-
 STRING 4043
 // Abilities: A07A (Spirit Link), Tip (Tooltip - Normal)
 {
@@ -17785,38 +17630,146 @@ Felwood Poison
 }
 
 STRING 4078
-// Upgrades: R00F (Felwood), Name (Name)
+// Upgrades: R00F (Pulverize Damage Increase), Name (Name)
 {
 Felwood
 }
 
 STRING 4079
-// Upgrades: R00F (Felwood), Name (Name)
+// Upgrades: R00F (Pulverize Damage Increase), Name (Name)
 {
 Felwood
 }
 
 STRING 4080
-// Upgrades: R00F (Felwood), Name (Name)
+// Upgrades: R00F (Pulverize Damage Increase), Name (Name)
 {
 Felwood
 }
 
 STRING 4081
-// Upgrades: R00F (Felwood), Name (Name)
+// Upgrades: R00F (Pulverize Damage Increase), Name (Name)
 {
 Felwood
 }
 
 STRING 4082
-// Upgrades: R00F (Felwood), Name (Name)
+// Upgrades: R00F (Pulverize Damage Increase), Name (Name)
 {
 Felwood
 }
 
 STRING 4083
-// Upgrades: R00F (Felwood), Name (Name)
+// Upgrades: R00F (Pulverize Damage Increase), Name (Name)
 {
 Felwood
+}
+
+STRING 4084
+// Upgrades: R00F (Pulverize Damage Increase), effect1 (Effect 1)
+{
+rlev
+}
+
+STRING 4085
+// Abilities: A07D (Felwood Poison), Tip (Tooltip - Normal)
+{
+Slow Poison
+}
+
+STRING 4086
+// Abilities: A07D (Felwood Poison), Tip (Tooltip - Normal)
+{
+Slow Poison
+}
+
+STRING 4087
+// Abilities: A07D (Felwood Poison), Tip (Tooltip - Normal)
+{
+Slow Poison
+}
+
+STRING 4088
+// Abilities: A07D (Felwood Poison), Tip (Tooltip - Normal)
+{
+Slow Poison
+}
+
+STRING 4089
+// Abilities: A07D (Felwood Poison), Tip (Tooltip - Normal)
+{
+Slow Poison
+}
+
+STRING 4090
+// Abilities: A07D (Felwood Poison), Ubertip (Tooltip - Normal - Extended)
+{
+A poison attack that deals <A07D,DataA1> damage per second, and slows the target enemy's movement by <A07D,DataB1,%>% and attack by <A07D,DataC1,%>% for <A07D,Dur1> seconds.
+}
+
+STRING 4091
+// Abilities: A07D (Felwood Poison), Ubertip (Tooltip - Normal - Extended)
+{
+A poison attack that deals <A07D,DataA2> damage per second, and slows the target enemy's movement by <A07D,DataB2,%>% and attack by <A07D,DataC2,%>% for <A07D,Dur2> seconds.
+}
+
+STRING 4092
+// Abilities: A07D (Felwood Poison), Ubertip (Tooltip - Normal - Extended)
+{
+A poison attack that deals <A07D,DataA3> damage per second, and slows the target enemy's movement by <A07D,DataB3,%>% and attack by <A07D,DataC3,%>% for <A07D,Dur3> seconds.
+}
+
+STRING 4093
+// Abilities: A07D (Felwood Poison), Ubertip (Tooltip - Normal - Extended)
+{
+A poison attack that deals <A07D,DataA4> damage per second, and slows the target enemy's movement by <A07D,DataB4,%>% and attack by <A07D,DataC4,%>% for <A07D,Dur4> seconds.
+}
+
+STRING 4094
+// Abilities: A07D (Felwood Poison), Ubertip (Tooltip - Normal - Extended)
+{
+A poison attack that deals <A07D,DataA5> damage per second, and slows the target enemy's movement by <A07D,DataB5,%>% and attack by <A07D,DataC5,%>% for <A07D,Dur5> seconds.
+}
+
+STRING 4095
+// Abilities: A07D (Felwood Poison), Ubertip (Tooltip - Normal - Extended)
+{
+A poison attack that deals <A07D,DataA6> damage per second, and slows the target enemy's movement by <A07D,DataB6,%>% and attack by <A07D,DataC6,%>% for <A07D,Dur6> seconds.
+}
+
+STRING 4096
+// Upgrades: R00F (Pulverize Damage Increase), effect2 (Effect 2)
+{
+rhpx
+}
+
+STRING 4097
+// Upgrades: R00F (Pulverize Damage Increase), effect3 (Effect 3)
+{
+ratx
+}
+
+STRING 4098
+// Upgrades: R00F (Pulverize Damage Increase), effect4 (Effect 4)
+{
+rarm
+}
+
+STRING 4099
+// Abilities: A07E (Monsoon), Name (Name)
+{
+Monsoon
+}
+
+STRING 4100
+// Buffs/Effects: B00Y (), Buffubertip (Tooltip - Extended)
+{
+This unit is driven on by the monsoon's winds; it moves and attacks faster.
+}
+
+STRING 4101
+// Buffs/Effects: B00Y (), Bufftip (Tooltip)
+{
+Monsoon
 }
 

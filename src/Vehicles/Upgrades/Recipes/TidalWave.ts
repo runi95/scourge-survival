@@ -18,13 +18,13 @@ interface Wave {
 
 interface Tide {
   timer: Timer;
-  // The wave still rolling, if any (7 s of every 12)
+  // The wave still rolling, if any (4.2 s of every 30)
   wave: Wave | undefined;
   elementals: Unit[];
 }
 
 export class TidalWave extends WeaponUpgradeRecipe {
-  public readonly cooldown = 12;
+  public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I01U");
   public readonly merchantItemTypeId = FourCC("I01V");
   public readonly recipe: number[] = [FourCC("I00M"), FourCC("I00M")];
@@ -78,7 +78,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
 
   // From 900 behind the hero, through it and on towards the largest group of
   // enemy units within 1200 (the way the hero faces when there are none):
-  // 2100 at 300 a second, 1600 wide
+  // 2100 at 500 a second, 1600 wide
   private roll(hero: Unit, owner: MapPlayer, tide: Tide) {
     if (tide.wave != null) this.ebb(tide);
 
@@ -117,7 +117,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
     let ticks = 0;
     wave.timer.start(0.05, true, () => {
       ticks++;
-      const d = 15 * ticks;
+      const d = 25 * ticks;
       const fx = sx + d * dx;
       const fy = sy + d * dy;
 
@@ -151,7 +151,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
         ).destroy();
         hero.damageTarget(
           u.handle,
-          120,
+          150,
           false,
           false,
           ATTACK_TYPE_NORMAL,
@@ -161,10 +161,10 @@ export class TidalWave extends WeaponUpgradeRecipe {
       });
       grp.destroy();
 
-      // A Tidal Elemental every second, in the water behind the front
-      if (ticks % 20 === 0) this.rise(owner, tide, sx, sy, dx, dy, d, angle);
+      // A Tidal Elemental every 300, in the water behind the front
+      if (ticks % 12 === 0) this.rise(owner, tide, sx, sy, dx, dy, d, angle);
 
-      if (ticks >= 140) this.ebb(tide);
+      if (ticks >= 84) this.ebb(tide);
     });
   }
 
@@ -195,7 +195,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
       y,
       angle / MULT,
     );
-    elemental.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 8);
+    elemental.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
     elemental.setAnimation("birth");
     elemental.queueAnimation("stand");
     for (let i = tide.elementals.length - 1; i >= 0; i--) {

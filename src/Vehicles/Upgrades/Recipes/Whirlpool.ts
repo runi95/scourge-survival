@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
@@ -9,13 +9,13 @@ import { Group } from "../../../Utility/Group";
 import { AreaBurn } from "../../../Utility/AreaBurn";
 
 export class Whirlpool extends WeaponUpgradeRecipe {
-  public readonly cooldown = 14;
+  public readonly cooldown = 35;
   public readonly itemTypeId = FourCC("I01O");
   public readonly merchantItemTypeId = FourCC("I01P");
-  public readonly recipe: number[] = [FourCC("I00X"), FourCC("I00X")];
+  public readonly recipe: number[] = [FourCC("I00X"), FourCC("I0FC")];
 
   private readonly timers = new Map<number, Timer>();
-  private readonly geyserTimers = new Map<number, Timer>();
+  private readonly pulseTimers = new Map<number, Timer>();
   private readonly whirlpoolUnitTypeId: number = FourCC("n008");
   private readonly itemWhirlpoolMap = new Map<number, Unit>();
 
@@ -46,7 +46,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     const t = this.timers.get(itemId);
     this.timers.delete(itemId);
     TimerUtils.releaseTimer(t);
-    this.stopGeysers(itemId);
+    this.stopPulses(itemId);
 
     const whirlpool = this.itemWhirlpoolMap.get(itemId);
     if (whirlpool == null) return;
@@ -63,38 +63,43 @@ export class Whirlpool extends WeaponUpgradeRecipe {
   ) {
     const { x, y } = vehicle.unit;
     const whirlpool = Unit.create(owner, this.whirlpoolUnitTypeId, x, y);
-    whirlpool.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, this.cooldown);
+    whirlpool.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
     whirlpool.setAnimation("birth");
     whirlpool.queueAnimation("stand");
     this.itemWhirlpoolMap.set(itemId, whirlpool);
-    // Every second of its 10, 60 to enemy units within 125 of it and 20 out
-    // to 650 (an AreaBurn, so overlapping whirlpools add up; its damage aura,
-    // A075, deals nothing)
     AreaBurn.start({
       source: whirlpool,
       around: whirlpool,
-      rings: [
-        { radius: 125, damage: 90 },
-        { radius: 650, damage: 45 },
-      ],
+      rings: [{ radius: 400, damage: 30 }],
       every: 1,
-      ticks: 10,
+      ticks: 20,
       air: true,
       ground: true,
     });
 
-    // The previous whirlpool has expired by now, so its geysers stop with it
-    this.stopGeysers(itemId);
-    const geyserTimer = TimerUtils.newTimer();
-    this.geyserTimers.set(itemId, geyserTimer);
-    geyserTimer.start(1, true, () => {
-      if (!whirlpool.isAlive()) {
-        this.stopGeysers(itemId);
+    // The previous whirlpool has expired by now, so its pulses stop with it
+    this.stopPulses(itemId);
+    const pulseTimer = TimerUtils.newTimer();
+    this.pulseTimers.set(itemId, pulseTimer);
+    let pulses = 0;
+    let geyserTicks = 0;
+    const pulse = () => {
+      pulses++;
+      if (pulses > 20 || !whirlpool.isAlive()) {
+        this.stopPulses(itemId);
         return;
       }
 
-      this.eruptGeyser(whirlpool, owner);
-    });
+      this.heal(whirlpool, owner);
+      if (geyserTicks < 2) {
+        geyserTicks++;
+      } else {
+        geyserTicks = 0;
+        this.eruptGeyser(whirlpool, owner);
+      }
+    };
+    pulseTimer.start(1, true, pulse);
+    pulse();
 
     vehicle.unit.startAbilityCooldown(
       weaponDummyAbilityIds[weaponIndex],
@@ -102,9 +107,31 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     );
   }
 
+  // Every friendly unit within the whirlpool that is hurt gets 25 life back
+  private heal(whirlpool: Unit, owner: MapPlayer): void {
+    const at = Point.create(whirlpool.x, whirlpool.y);
+    const grp: Group = Group.fromRange(400, at);
+    grp.for((u) => {
+      if (!u.isAlive()) return;
+      if (!u.isAlly(owner)) return;
+      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (u.life >= u.maxLife) return;
+
+      u.life = u.life + 50;
+      Effect.createAttachment(
+        "Abilities/Spells/NightElf/Tranquility/TranquilityTarget.mdl",
+        u,
+        "origin",
+      ).destroy();
+    });
+    grp.destroy();
+    at.destroy();
+  }
+
   private eruptGeyser(whirlpool: Unit, owner: MapPlayer): void {
     const enemies: Unit[] = [];
-    const grp: Group = Group.fromRange(500, whirlpool.point);
+    const at = Point.create(whirlpool.x, whirlpool.y);
+    const grp: Group = Group.fromRange(400, at);
     grp.for((u) => {
       if (!u.isAlive()) return;
       if (!u.isVisible(owner)) return;
@@ -113,6 +140,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
       enemies.push(u);
     });
     grp.destroy();
+    at.destroy();
 
     if (enemies.length === 0) return;
 
@@ -124,7 +152,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     ).destroy();
     whirlpool.damageTarget(
       target.handle,
-      150,
+      100,
       false,
       false,
       ATTACK_TYPE_NORMAL,
@@ -133,11 +161,11 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     );
   }
 
-  private stopGeysers(itemId: number): void {
-    const geyserTimer = this.geyserTimers.get(itemId);
-    if (geyserTimer == null) return;
+  private stopPulses(itemId: number): void {
+    const pulseTimer = this.pulseTimers.get(itemId);
+    if (pulseTimer == null) return;
 
-    this.geyserTimers.delete(itemId);
-    TimerUtils.releaseTimer(geyserTimer);
+    this.pulseTimers.delete(itemId);
+    TimerUtils.releaseTimer(pulseTimer);
   }
 }

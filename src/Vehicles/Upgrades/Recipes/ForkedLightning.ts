@@ -6,15 +6,11 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 
-// Every 5 seconds a dummy at the hero casts Forked Lightning (A05T, ACfl:
-// 175 to the 5 enemies nearest the target in a cone 900 long, 125 to either
-// side at the caster and 300 at its end) at the enemy unit within 700 whose
-// cone holds the most enemy units
 export class ForkedLightning extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
   public readonly itemTypeId = FourCC("I03X");
   public readonly merchantItemTypeId = FourCC("I03Y");
-  public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I0FB")];
+  public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I00Q")];
 
   private readonly timers = new Map<number, Timer>();
   private readonly dummyUnitId: number = FourCC("u000");

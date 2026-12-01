@@ -1,6 +1,7 @@
 import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
+import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
@@ -8,24 +9,25 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 
 interface Zone {
   stake: Unit | undefined;
-  markers: Effect[];
+  outline: Effect | undefined;
+  // Ticks each enemy unit has been seen in the kill zone since it last came
+  // in; a netted one stays at 5 until it has left
+  seen: Map<unit, number>;
   // Seconds the current kill zone has left
   left: number;
   timers: Timer[];
 }
 
-// Every 30 seconds a ranging stake (n01T) under the hero marks a kill zone
-// 450 around it for 20 s, ringed by 8 small stakes. Every 0.4 s while it
-// lasts a boulder falls (0.4 s) on a random enemy ground unit in the zone: 45
-// to every enemy ground unit within 150 of where it lands
 export class KillZone extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I08K");
   public readonly merchantItemTypeId = FourCC("I08L");
-  public readonly recipe: number[] = [];
+  public readonly recipe: number[] = [FourCC("I05G"), FourCC("I02L")];
 
   private readonly zones = new Map<number, Zone>();
   private readonly stakeUnitId: number = FourCC("n01T");
+  private readonly dummyUnitId: number = FourCC("u000");
+  private readonly netAbilityId: number = FourCC("A042");
 
   public onAcquire(
     vehicle: Vehicle,
@@ -34,7 +36,13 @@ export class KillZone extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const zone: Zone = { stake: undefined, markers: [], left: 0, timers: [] };
+    const zone: Zone = {
+      stake: undefined,
+      outline: undefined,
+      seen: new Map(),
+      left: 0,
+      timers: [],
+    };
     this.zones.set(itemId, zone);
 
     const plant = () => {
@@ -45,18 +53,24 @@ export class KillZone extends WeaponUpgradeRecipe {
       );
       this.clear(zone);
       const { x, y } = hero;
-      zone.stake = Unit.create(owner, this.stakeUnitId, x, y, 270);
+      const stake = Unit.create(owner, this.stakeUnitId, x, y, 270);
+      zone.stake = stake;
       zone.left = 20;
-      for (let i = 0; i < 8; i++) {
-        const radians = (i * Math.PI) / 4;
-        const marker = Effect.create(
-          "units/orc/SentryWard/SentryWard.mdl",
-          x + 450 * Math.cos(radians),
-          y + 450 * Math.sin(radians),
-        );
-        marker.scale = 0.4;
-        zone.markers.push(marker);
-      }
+
+      // The kill zone is round the stake, wherever it was put. Command Aura's
+      // ring (its flames reach 78 out, 16 up) scaled 5.8 to the zone's 450 at
+      // half speed, lowered 77 to keep it on the ground
+      const at = Point.create(stake.x, stake.y);
+      const outline = Effect.create(
+        "Abilities/Spells/Orc/CommandAura/CommandAura.mdl",
+        stake.x,
+        stake.y,
+      );
+      outline.scale = 5.8;
+      outline.setTimeScale(0.5);
+      outline.setPosition(stake.x, stake.y, at.z - 77);
+      at.destroy();
+      zone.outline = outline;
     };
     plant();
     const plants = TimerUtils.newTimer();
@@ -71,6 +85,7 @@ export class KillZone extends WeaponUpgradeRecipe {
         this.clear(zone);
         return;
       }
+      this.watch(zone, stake, owner);
       const inside = this.enemies(stake.x, stake.y, 450, owner);
       if (inside.length === 0) return;
       const target = inside[RandomNumberGenerator.random(0, inside.length - 1)];
@@ -97,13 +112,39 @@ export class KillZone extends WeaponUpgradeRecipe {
   private clear(zone: Zone) {
     if (zone.stake != null) zone.stake.kill();
     zone.stake = undefined;
-    for (const marker of zone.markers) {
-      // Without the ward's death sound
-      marker.setAlpha(0);
-      marker.setTimeScale(0);
-      marker.destroy();
+    if (zone.outline != null) {
+      // Command Aura has no Death to hide it, but no particles either
+      zone.outline.setAlpha(0);
+      zone.outline.setTimeScale(0);
+      zone.outline.destroy();
     }
-    zone.markers.length = 0;
+    zone.outline = undefined;
+    zone.seen.clear();
+  }
+
+  // Every enemy unit spotted in the kill zone for 5 ticks (2 s) is netted
+  // from the ranging stake, flying units too, and only once until it has
+  // left the zone entirely
+  private watch(zone: Zone, stake: Unit, owner: MapPlayer) {
+    const inside = new Set<unit>();
+    for (const u of this.enemies(stake.x, stake.y, 450, owner, true)) {
+      inside.add(u.handle);
+      const seen = zone.seen.get(u.handle) ?? 0;
+      if (seen >= 5 || !u.isVisible(owner)) {
+        zone.seen.set(u.handle, seen);
+        continue;
+      }
+      zone.seen.set(u.handle, seen + 1);
+      if (seen + 1 < 5) continue;
+
+      const dummy = Unit.create(owner, this.dummyUnitId, stake.x, stake.y);
+      dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);
+      dummy.addAbility(this.netAbilityId);
+      dummy.issueTargetOrder("ensnare", u);
+    }
+    const left: unit[] = [];
+    for (const [u] of zone.seen) if (!inside.has(u)) left.push(u);
+    for (const u of left) zone.seen.delete(u);
   }
 
   // A boulder falls onto the spot
@@ -140,7 +181,13 @@ export class KillZone extends WeaponUpgradeRecipe {
     });
   }
 
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
+  private enemies(
+    x: number,
+    y: number,
+    range: number,
+    owner: MapPlayer,
+    flying = false,
+  ) {
     const enemies: Unit[] = [];
     const at = Point.create(x, y);
     const grp = Group.fromRange(range, at);
@@ -148,7 +195,7 @@ export class KillZone extends WeaponUpgradeRecipe {
       if (!u.isAlive()) return;
       if (!u.isEnemy(owner)) return;
       if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!flying && u.isUnitType(UNIT_TYPE_FLYING)) return;
 
       enemies.push(u);
     });
