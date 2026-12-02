@@ -90,7 +90,7 @@ export class Commands {
         const difficulty =
           args.length === 1 ? parseDifficulty(args[0]) : undefined;
         if (difficulty == null) {
-          print("Usage: -difficulty easy|normal|hard|nightmare");
+          print("Usage: -difficulty normal|hard|brutal|nightmare");
           return;
         }
         this.chooseDifficulty(difficulty);
