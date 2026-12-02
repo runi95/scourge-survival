@@ -270,8 +270,9 @@ export class GameSetupSystem {
       const icon = this.heroIcons[i];
       const setup = setups[i];
       const only = this.randomHeroes && i === this.heroes[localPlayerId];
-      icon.visible = setup != null && (!this.randomHeroes || only);
-      if (!icon.visible) continue;
+      const shown = setup != null && (!this.randomHeroes || only);
+      icon.visible = shown;
+      if (!shown) continue;
 
       icon.clearPoints();
       icon.setPoint(
