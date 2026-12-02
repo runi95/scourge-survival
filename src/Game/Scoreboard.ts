@@ -8,7 +8,7 @@ const ROW_HEIGHT = 0.014;
 const ICON_SPACING = 0.0175;
 // Player, hero, difficulty, wave, weapons; in all wide enough for an upgrade
 // icon column per wave. A row's items start 0.001 in and 0.001 apart
-const COLUMN_WIDTHS = [0.1, 0.08, 0.055, 0.04, 0.09];
+const COLUMN_WIDTHS = [0.1, 0.08, 0.07, 0.06, 0.09];
 const WEAPON_COLUMN = 4;
 const WEAPON_SLOTS = 6;
 const WEAPON_ICON_SIZE = 0.012;
