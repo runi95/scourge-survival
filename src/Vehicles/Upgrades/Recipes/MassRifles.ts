@@ -1,9 +1,9 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -13,7 +13,7 @@ export class MassRifles extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I02G");
   public readonly recipe: number[] = [FourCC("I00Y"), FourCC("I00Y")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly longRifleUnitTypeId: number = FourCC("u00O");
   private readonly itemRiflemanMap1 = new Map<number, Unit>();
   private readonly itemRiflemanMap2 = new Map<number, Unit>();
@@ -30,13 +30,11 @@ export class MassRifles extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     this.itemIterations.set(itemId, 0);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -86,7 +84,7 @@ export class MassRifles extends WeaponUpgradeRecipe {
         this.blinkOut(this.itemRiflemanMap3, itemId);
       }
     };
-    t.start(0.5, true, tick);
+    this.timers.start(itemId, 0.5, tick);
     tick();
   }
 
@@ -145,9 +143,7 @@ export class MassRifles extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
     this.itemToDestinationMap1.delete(itemId);
     this.itemToDestinationMap2.delete(itemId);

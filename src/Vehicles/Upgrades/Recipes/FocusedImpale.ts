@@ -1,10 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class FocusedImpale extends WeaponUpgradeRecipe {
   public readonly cooldown = 2;
@@ -12,7 +12,7 @@ export class FocusedImpale extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I017");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly impaleAbilityId: number = FourCC("A00A");
 
@@ -23,9 +23,6 @@ export class FocusedImpale extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     const impale = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
@@ -51,7 +48,7 @@ export class FocusedImpale extends WeaponUpgradeRecipe {
       });
       grp.destroy();
     };
-    t.start(this.cooldown, true, impale);
+    this.timers.start(itemId, this.cooldown, impale);
     impale();
   }
 
@@ -62,8 +59,6 @@ export class FocusedImpale extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

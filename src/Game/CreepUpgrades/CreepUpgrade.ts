@@ -7,7 +7,7 @@ export abstract class CreepUpgrade {
   public abstract readonly icon: string;
   public readonly maxLevel: number = 10;
 
-  public apply(_level: number, scourgePlayer: MapPlayer): void {
+  public apply(scourgePlayer: MapPlayer): void {
     scourgePlayer.addTechResearched(this.upgradeTypeId, 1);
   }
 }

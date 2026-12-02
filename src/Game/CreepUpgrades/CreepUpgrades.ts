@@ -5,12 +5,10 @@ import { Damage } from "./Damage";
 import { Health } from "./Health";
 import { HitPointRegeneration } from "./HitPointRegeneration";
 
-export class CreepUpgrades {
-  public readonly creepUpgradeTypes: CreepUpgrade[] = [
-    new Armor(),
-    new Damage(),
-    new Health(),
-    new AttackSpeed(),
-    new HitPointRegeneration(),
-  ];
-}
+export const creepUpgradeTypes: CreepUpgrade[] = [
+  new Armor(),
+  new Damage(),
+  new Health(),
+  new AttackSpeed(),
+  new HitPointRegeneration(),
+];

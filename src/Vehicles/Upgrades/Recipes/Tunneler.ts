@@ -1,11 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class Tunneler extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.25;
@@ -13,7 +14,7 @@ export class Tunneler extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I09J");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I02L")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -28,16 +29,14 @@ export class Tunneler extends WeaponUpgradeRecipe {
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
-      const enemies = this.enemies(hero.x, hero.y, 800, owner);
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 800);
       if (enemies.length === 0) return;
       const target =
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       this.tunnel(hero, owner, target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -48,9 +47,7 @@ export class Tunneler extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private tunnel(hero: Unit, owner: MapPlayer, target: Unit) {
@@ -100,7 +97,7 @@ export class Tunneler extends WeaponUpgradeRecipe {
       WEAPON_TYPE_WHOKNOWS,
     );
     if (target.isAlive()) StunUtils.stunUnit(target.handle, 1);
-    for (const u of this.enemies(x, y, 175, owner)) {
+    for (const u of enemiesInRange(owner, x, y, 175)) {
       if (u === target) continue;
       hero.damageTarget(
         u.handle,
@@ -112,22 +109,5 @@ export class Tunneler extends WeaponUpgradeRecipe {
         WEAPON_TYPE_WHOKNOWS,
       );
     }
-  }
-
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

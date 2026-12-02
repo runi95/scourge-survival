@@ -5,7 +5,8 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class IceHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
@@ -13,7 +14,7 @@ export class IceHammer extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I06T");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A04F");
   private readonly ability2Id: number = FourCC("A03B");
@@ -31,17 +32,12 @@ export class IceHammer extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(600, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        600,
+      );
 
       if (enemies.length === 0) return;
 
@@ -69,9 +65,7 @@ export class IceHammer extends WeaponUpgradeRecipe {
       }
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -82,8 +76,6 @@ export class IceHammer extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

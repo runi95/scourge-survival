@@ -3,12 +3,9 @@ import { GameMap } from "../../Game/GameMap";
 import { RandomNumberGenerator } from "../../Utility/RandomNumberGenerator";
 
 export class GlyphAbility {
-  public static PLAYER_ID_UNLOCKS: boolean[] = [];
-  private readonly runesTrig: Trigger;
-
   constructor() {
-    this.runesTrig = Trigger.create();
-    this.runesTrig.addAction(() => {
+    const runesTrig = Trigger.create();
+    runesTrig.addAction(() => {
       const killingUnit = GetKillingUnit();
       if (killingUnit == null) return;
 
@@ -19,8 +16,7 @@ export class GlyphAbility {
       const vehicle = GameMap.PLAYER_VEHICLES[playerId - 9];
       if (vehicle.unit == null) return;
 
-      const glyphLevel = vehicle.upgradeMap.get("Glyph");
-      if (glyphLevel == null) return;
+      const glyphLevel = vehicle.upgradeMap.get("Glyph") ?? 0;
       if (glyphLevel < 1) return;
 
       const rand = RandomNumberGenerator.random(1, 30);
@@ -38,10 +34,10 @@ export class GlyphAbility {
 
     for (let i = 0; i < GameMap.ONLINE_PLAYER_ID_LIST.length; i++) {
       const playerId = GameMap.ONLINE_PLAYER_ID_LIST[i];
-      this.runesTrig.registerPlayerUnitEvent(
+      runesTrig.registerPlayerUnitEvent(
         MapPlayer.fromIndex(playerId + 9),
         EVENT_PLAYER_UNIT_DEATH,
-        () => GlyphAbility.PLAYER_ID_UNLOCKS[playerId],
+        null,
       );
     }
   }

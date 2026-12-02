@@ -1,11 +1,11 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -17,9 +17,8 @@ export class LongRifle extends WeaponUpgrade {
   public readonly cost = 300;
   public readonly cooldown = 5;
   public readonly itemTypeId = FourCC("I00Y");
-  public readonly description = (
-    level: number,
-  ) => `A rifleman appears near your hero and fires one long shot at an enemy. The farther away the target, the harder it hits.
+  public readonly description =
+    () => `A rifleman appears near your hero and fires one long shot at an enemy. The farther away the target, the harder it hits.
 
 Damage: |cffffcc00300 - 750|r
 Cooldown: |cffffcc005s|r
@@ -27,7 +26,7 @@ Range: |cffffcc001500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly longRifleUnitTypeId: number = FourCC("u00O");
   private readonly itemRiflemanMap = new Map<number, Unit>();
   private readonly itemIterations = new Map<number, number>();
@@ -40,15 +39,13 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     // Seconds since the rifleman came; starts so the first two ticks pick a
     // spot and place him
     this.itemIterations.set(itemId, this.cooldown - 2);
     const tick = () => {
       const last = this.itemIterations.get(itemId);
       if (last == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -104,7 +101,7 @@ Damage type: |cffffcc00piercing|r`;
       }
     };
 
-    t.start(1, true, tick);
+    this.timers.start(itemId, 1, tick);
     tick();
     tick();
   }
@@ -116,9 +113,7 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
     this.itemToDestinationMap.delete(itemId);
 

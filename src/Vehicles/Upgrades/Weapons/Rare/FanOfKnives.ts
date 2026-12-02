@@ -1,5 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
@@ -7,6 +6,8 @@ import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { isTarget } from "../../../../Utility/Enemies";
 
 export class FanOfKnives extends WeaponUpgrade {
   public readonly name = "Fan of Knives";
@@ -17,9 +18,8 @@ export class FanOfKnives extends WeaponUpgrade {
   public readonly cost = 350;
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I05R");
-  public readonly description = (
-    level: number,
-  ) => `Flings knives at every enemy around your hero.
+  public readonly description =
+    () => `Flings knives at every enemy around your hero.
 
 Damage: |cffffcc00105|r
 Cooldown: |cffffcc003s|r
@@ -27,7 +27,7 @@ Area of effect: |cffffcc00400|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly fanOfKnivesAbilityId: number = FourCC("A048");
 
@@ -47,9 +47,7 @@ Damage type: |cffffcc00spell|r`;
       let found = false;
       const grp = Group.fromRange(400, vehicle.unit.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         found = true;
       });
@@ -63,9 +61,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.issueImmediateOrder("fanofknives");
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fling);
+    this.timers.start(itemId, this.cooldown, fling);
     fling();
   }
 
@@ -76,8 +72,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

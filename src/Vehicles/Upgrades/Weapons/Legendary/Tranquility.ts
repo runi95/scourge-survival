@@ -1,12 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class Tranquility extends WeaponUpgrade {
   public readonly name = "Tranquility";
@@ -27,7 +27,7 @@ Area of effect: |cffffcc00800|r
 Duration: |cffffcc0012s|r
 Targets: |cffffcc00your units|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly tranquilityAbilityId: number = FourCC("A06E");
 
@@ -52,9 +52,7 @@ Targets: |cffffcc00your units|r`;
       dummy.issueImmediateOrder(OrderId.Tranquility);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, rain);
+    this.timers.start(itemId, this.cooldown, rain);
     rain();
   }
 
@@ -65,8 +63,6 @@ Targets: |cffffcc00your units|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -7,6 +7,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { SmokeBombDamageEvent } from "../../../Utility/DamageEngine/DamageEvents/SmokeBombDamageEvent";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Cloud {
   x: number;
@@ -136,9 +137,7 @@ export class SmokeBomb extends WeaponUpgradeRecipe {
     const inside: Unit[] = [];
     const grp = Group.fromRange(350, cloud.at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
       const struck = cloud.struck.get(u);
       if (struck != null && cloud.age - struck < 4) return;
 

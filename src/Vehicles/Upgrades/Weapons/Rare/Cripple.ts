@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Vehicle } from "../../../Vehicle";
@@ -9,6 +9,8 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { isTarget } from "../../../../Utility/Enemies";
 
 export class Cripple extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.RARE;
@@ -17,9 +19,8 @@ export class Cripple extends WeaponUpgrade {
   public readonly cost = 300;
   public readonly cooldown = 2.25;
   public readonly itemTypeId = FourCC("I04O");
-  public readonly description = (
-    level: number,
-  ) => `Cripples a random nearby enemy that isn't crippled yet: it slows down, hits weaker and withers away.
+  public readonly description =
+    () => `Cripples a random nearby enemy that isn't crippled yet: it slows down, hits weaker and withers away.
 
 Damage: |cffffcc00180 over 2.5s|r
 Cripple: |cffffcc00-50% movement speed, attack speed and damage|r
@@ -29,7 +30,7 @@ Duration: |cffffcc003s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly crippleAbilityId: number = FourCC("A03P");
   private readonly crippleBuffId: number = FourCC("Bcri");
@@ -46,10 +47,7 @@ Damage type: |cffffcc00spell|r`;
       const crippled: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         if (u.getAbilityLevel(this.crippleBuffId) > 0) crippled.push(u);
         else fresh.push(u);
@@ -74,9 +72,7 @@ Damage type: |cffffcc00spell|r`;
       this.wither(vehicle.unit, target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, cripple);
+    this.timers.start(itemId, this.cooldown, cripple);
     cripple();
   }
 
@@ -120,8 +116,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

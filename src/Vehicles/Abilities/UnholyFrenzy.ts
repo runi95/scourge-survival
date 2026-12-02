@@ -3,15 +3,14 @@ import { Globals } from "../../Utility/Globals";
 import { OrderId } from "w3ts/globals/order";
 
 export class UnholyFrenzy {
-  private readonly unholyFrenzyTrig: Trigger;
   private readonly unholyFrenzyTrigAbilityId = FourCC("A019");
   private readonly unholyFrenzyAbilityId = FourCC("A01S");
 
   private readonly dummyUnitId: number = FourCC("u000");
 
   constructor() {
-    this.unholyFrenzyTrig = Trigger.create();
-    this.unholyFrenzyTrig.addAction(() => {
+    const unholyFrenzyTrig = Trigger.create();
+    unholyFrenzyTrig.addAction(() => {
       const ability = GetSpellAbilityId();
       if (ability !== this.unholyFrenzyTrigAbilityId) return;
 
@@ -29,6 +28,6 @@ export class UnholyFrenzy {
       IssueTargetOrderById(dummy, OrderId.Unholyfrenzy, triggeringUnit.handle);
     });
 
-    this.unholyFrenzyTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
+    unholyFrenzyTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
   }
 }

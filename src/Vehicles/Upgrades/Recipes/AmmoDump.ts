@@ -4,6 +4,7 @@ import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { enemiesInRange, isTarget, nearest } from "../../../Utility/Enemies";
 
 export class AmmoDump extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -27,7 +28,11 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     const shoot = () => {
       if (item.charges < 1) return;
       const hero = vehicle.unit;
-      const target = this.nearest(hero, owner);
+      const target = nearest(
+        enemiesInRange(owner, hero.x, hero.y, 700),
+        hero.x,
+        hero.y,
+      );
       if (target == null) return;
       this.fire(hero, owner, target);
       item.charges -= 1;
@@ -57,26 +62,6 @@ export class AmmoDump extends WeaponUpgradeRecipe {
     this.batteries.delete(itemId);
     if (timers == null) return;
     for (const t of timers) TimerUtils.releaseTimer(t);
-  }
-
-  private nearest(hero: Unit, owner: MapPlayer): Unit | undefined {
-    let target: Unit | undefined;
-    let nearest = 0;
-    const grp = Group.fromRange(700, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
-      if (target == null || d < nearest) {
-        target = u;
-        nearest = d;
-      }
-    });
-    grp.destroy();
-    return target;
   }
 
   private fire(hero: Unit, owner: MapPlayer, target: Unit) {
@@ -111,9 +96,7 @@ export class AmmoDump extends WeaponUpgradeRecipe {
       const at = Point.create(tx, ty);
       const grp = Group.fromRange(150, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hero.damageTarget(
           u.handle,

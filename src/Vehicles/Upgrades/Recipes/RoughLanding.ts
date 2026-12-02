@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
@@ -7,6 +7,8 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { Globals } from "../../../Utility/Globals";
 import { TreantSummons } from "../../../Utility/TreantSummons";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class RoughLanding extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
@@ -14,7 +16,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0EN");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -23,21 +25,9 @@ export class RoughLanding extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fire = () => {
       const hero = vehicle.unit;
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(1000, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 1000);
       if (enemies.length === 0) return;
 
       hero.startAbilityCooldown(
@@ -48,7 +38,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       this.launch(hero, owner, target.x, target.y);
     };
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -59,9 +49,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private launch(hero: Unit, owner: MapPlayer, tx: number, ty: number) {
@@ -122,9 +110,7 @@ export class RoughLanding extends WeaponUpgradeRecipe {
       const at = Point.create(tx, ty);
       const grp = Group.fromRange(250, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hero.damageTarget(
           u.handle,

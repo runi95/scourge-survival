@@ -1,9 +1,9 @@
-import { MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { MapPlayer, Sound, Timer, Trigger, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../Utility/TimerUtils";
 import { GameMap } from "./GameMap";
 import { Creep } from "./Creep";
-import { PortalWave } from "./Waves/index";
+import { PortalWave, Wave } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { VehicleUpgradeSystem } from "./VehicleUpgradeSystem";
 
@@ -20,7 +20,6 @@ export class Spawner {
   private readonly onComplete: (this: void, playerId: number) => void;
 
   private readonly deathTrigger = Trigger.create();
-  private readonly dummyUnitTypeId = FourCC("u000");
 
   constructor(
     scoreboard: Scoreboard,
@@ -34,19 +33,47 @@ export class Spawner {
     this.attackTimer = TimerUtils.newTimer();
   }
 
+  private giveFreeRerolls(playerId: number, wave: Wave): void {
+    this.vehicleUpgradeSystem.addFreeRerolls(playerId, wave.freeRerolls);
+
+    // Created for every player, so handles stay in step
+    const sound =
+      wave.sound != null
+        ? Sound.create(wave.sound, false, false, true, 10, 10, "DefaultEAXON")
+        : null;
+
+    if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
+
+    sound?.start();
+    if (wave.message != null) {
+      DisplayTextToPlayer(GetLocalPlayer(), 0, 0, wave.message);
+    }
+    DisplayTextToPlayer(
+      GetLocalPlayer(),
+      0,
+      0,
+      `Free rerolls: |cffffcc00+${wave.freeRerolls}|r`,
+    );
+
+    const playerArea = GameMap.PLAYER_AREAS[playerId];
+    PingMinimapEx(
+      playerArea.maxX - 640,
+      playerArea.minY + 640,
+      4,
+      255,
+      0,
+      0,
+      true,
+    );
+  }
+
   private removeCreep(creepUnit: unit): void {
     const creepPlayerId = GetPlayerId(GetOwningPlayer(creepUnit));
     const playerId = creepPlayerId - 9;
     const handleId = GetHandleId(creepUnit);
     const creeps = GameMap.REMAINING_PLAYER_CREEPS[creepPlayerId];
-    if (creeps == null || creeps.get(handleId) == null) return;
-    GameMap.REMAINING_PLAYER_CREEPS[creepPlayerId].delete(handleId);
-    const newPlayerCreepCount =
-      GameMap.REMAINING_PLAYER_CREEPS_COUNT.get(creepPlayerId) - 1;
-    GameMap.REMAINING_PLAYER_CREEPS_COUNT.set(
-      creepPlayerId,
-      newPlayerCreepCount,
-    );
+    if (creeps == null || !creeps.delete(handleId)) return;
+    const newPlayerCreepCount = creeps.size;
     SetPlayerState(
       Player(playerId),
       PLAYER_STATE_RESOURCE_FOOD_USED,
@@ -86,10 +113,6 @@ export class Spawner {
     for (let i = 0; i < GameMap.ONLINE_PLAYER_ID_LIST.length; i++) {
       GameMap.REMAINING_PLAYER_CREEPS[GameMap.ONLINE_PLAYER_ID_LIST[i] + 9] =
         new Map<number, Creep>();
-      GameMap.REMAINING_PLAYER_CREEPS_COUNT.set(
-        GameMap.ONLINE_PLAYER_ID_LIST[i] + 9,
-        0,
-      );
       this.deathTrigger.registerPlayerUnitEvent(
         MapPlayer.fromIndex(GameMap.ONLINE_PLAYER_ID_LIST[i] + 9),
         EVENT_PLAYER_UNIT_DEATH,
@@ -224,13 +247,11 @@ export class Spawner {
       );
     }
 
-    if (wave.before != null) {
-      wave.before(this.vehicleUpgradeSystem, playerId);
-    }
+    if (wave.freeRerolls != null) this.giveFreeRerolls(playerId, wave);
 
     const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
-    for (const { upgrade, level } of upgrades) {
-      upgrade.apply(level, scourgePlayer);
+    for (const { upgrade } of upgrades) {
+      upgrade.apply(scourgePlayer);
     }
 
     if (waveNumber > 1) {
@@ -307,10 +328,9 @@ export class Spawner {
       );
 
       const creep = new Creep(scourgeUnit, x, y, count);
-      GameMap.REMAINING_PLAYER_CREEPS[playerId + 9].set(scourgeUnit.id, creep);
-      const newCreepCount =
-        GameMap.REMAINING_PLAYER_CREEPS_COUNT.get(playerId + 9) + 1;
-      GameMap.REMAINING_PLAYER_CREEPS_COUNT.set(playerId + 9, newCreepCount);
+      const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];
+      creeps.set(scourgeUnit.id, creep);
+      const newCreepCount = creeps.size;
       SetPlayerState(
         Player(playerId),
         PLAYER_STATE_RESOURCE_FOOD_USED,

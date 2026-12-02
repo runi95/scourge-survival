@@ -1,10 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class MassShadowStrike extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
@@ -12,7 +13,7 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0EV");
   public readonly recipe: number[] = [FourCC("I05Q"), FourCC("I05R")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly strikeAbilityId: number = FourCC("A059");
   private readonly strikeBuffId: number = FourCC("BEsh");
@@ -24,18 +25,13 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const strike = () => {
       const hero = vehicle.unit;
       const fresh: Unit[] = [];
       const struck: Unit[] = [];
       const grp = Group.fromRange(700, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         if (u.getAbilityLevel(this.strikeBuffId) > 0) struck.push(u);
         else fresh.push(u);
@@ -62,7 +58,7 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
         dummy.issueTargetOrder("shadowstrike", target);
       }
     };
-    t.start(this.cooldown, true, strike);
+    this.timers.start(itemId, this.cooldown, strike);
     strike();
   }
 
@@ -73,8 +69,6 @@ export class MassShadowStrike extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -6,6 +6,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { RetributionDamageEvent } from "../../../Utility/DamageEngine/DamageEvents/RetributionDamageEvent";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Wrath {
   hero: Unit;
@@ -135,10 +136,7 @@ export class Retribution extends WeaponUpgradeRecipe {
     let best = 700 * 700;
     const grp = Group.fromRange(700, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (!u.isVisible(owner)) return;
+      if (!isTarget(u, owner)) return;
 
       const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
       if (d >= best) return;

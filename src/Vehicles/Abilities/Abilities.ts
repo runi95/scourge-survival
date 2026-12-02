@@ -25,34 +25,33 @@ import { CursedDoll } from "./CursedDoll";
 import { GatheringSorrow } from "./GatheringSorrow";
 
 export class Abilities {
-  private readonly abilities: unknown[] = [];
-
+  // Each sets up its own triggers
   public initialize() {
-    this.abilities.push(new ManaLeech());
-    this.abilities.push(new Runes());
-    this.abilities.push(new MagicSentry());
-    this.abilities.push(new GlyphAbility());
-    this.abilities.push(new Blizzard());
-    this.abilities.push(new AdeptTraining());
-    this.abilities.push(new AntiMagicShell());
-    this.abilities.push(new Rockfall());
-    this.abilities.push(new UnholyFrenzy());
-    this.abilities.push(new FaerieFire());
+    new ManaLeech();
+    new Runes();
+    new MagicSentry();
+    new GlyphAbility();
+    new Blizzard();
+    new AdeptTraining();
+    new AntiMagicShell();
+    new Rockfall();
+    new UnholyFrenzy();
+    new FaerieFire();
 
-    this.abilities.push(new Overdrive());
-    this.abilities.push(new ArtilleryStrike());
-    this.abilities.push(new SheepOMatic());
-    this.abilities.push(new BlinkDrive());
-    this.abilities.push(new BansheeShell());
-    this.abilities.push(new MoonGlaive());
-    this.abilities.push(new WrathOfElune());
-    this.abilities.push(new Wail());
-    this.abilities.push(new Stampede());
-    this.abilities.push(new Ironhide());
-    this.abilities.push(new Devour());
-    this.abilities.push(new Sentinel());
-    this.abilities.push(new SoulReap());
-    this.abilities.push(new CursedDoll());
-    this.abilities.push(new GatheringSorrow());
+    new Overdrive();
+    new ArtilleryStrike();
+    new SheepOMatic();
+    new BlinkDrive();
+    new BansheeShell();
+    new MoonGlaive();
+    new WrathOfElune();
+    new Wail();
+    new Stampede();
+    new Ironhide();
+    new Devour();
+    new Sentinel();
+    new SoulReap();
+    new CursedDoll();
+    new GatheringSorrow();
   }
 }

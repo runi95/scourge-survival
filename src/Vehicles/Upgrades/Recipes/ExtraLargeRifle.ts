@@ -1,9 +1,9 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -13,7 +13,7 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I02E");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly extraLargeRifleUnitTypeId: number = FourCC("u00U");
   private readonly itemRiflemanMap = new Map<number, Unit>();
   private readonly itemIterations = new Map<number, number>();
@@ -26,14 +26,12 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     // Seconds since the rifleman blinked in; his spot is marked 1 s ahead
     this.itemIterations.set(itemId, this.cooldown - 1);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -90,7 +88,7 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
         ).destroy();
       }
     };
-    t.start(1, true, tick);
+    this.timers.start(itemId, 1, tick);
     tick();
   }
 
@@ -101,9 +99,7 @@ export class ExtraLargeRifle extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
     this.itemToDestinationMap.delete(itemId);
 

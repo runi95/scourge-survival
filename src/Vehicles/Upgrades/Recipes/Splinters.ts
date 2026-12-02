@@ -1,10 +1,10 @@
-import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Effect, Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { TreantSummons } from "../../../Utility/TreantSummons";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +14,7 @@ export class Splinters extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0EF");
   public readonly recipe: number[] = [FourCC("I05R"), FourCC("I05R")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly holders = new Map<number, MapPlayer>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly fanAbilityId: number = FourCC("A065");
@@ -62,9 +62,7 @@ export class Splinters extends WeaponUpgradeRecipe {
       treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
     };
     summon();
-    const t = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, summon);
+    this.timers.start(itemId, this.cooldown, summon);
   }
 
   public onDrop(
@@ -75,9 +73,7 @@ export class Splinters extends WeaponUpgradeRecipe {
     _weaponIndex: number,
   ): void {
     this.holders.delete(itemId);
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private burst(owner: MapPlayer, x: number, y: number) {

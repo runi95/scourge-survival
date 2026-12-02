@@ -1,13 +1,13 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../../Utility/Enemies";
 
 export class StormBolt extends WeaponUpgrade {
   public readonly name = "Storm Bolt";
@@ -17,9 +17,8 @@ export class StormBolt extends WeaponUpgrade {
   public readonly cost = 250;
   public readonly cooldown = 3.25;
   public readonly itemTypeId = FourCC("I05D");
-  public readonly description = (
-    level: number,
-  ) => `Throws a hammer at a random nearby enemy, hurting and stunning it.
+  public readonly description =
+    () => `Throws a hammer at a random nearby enemy, hurting and stunning it.
 
 Damage: |cffffcc00200|r
 Stun duration: |cffffcc001s|r
@@ -28,7 +27,7 @@ Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A040");
 
@@ -40,17 +39,12 @@ Damage type: |cffffcc00spell|r`;
     weaponIndex: number,
   ): void {
     const bolt = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(600, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        600,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -68,9 +62,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.issueTargetOrder("thunderbolt", target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, bolt);
+    this.timers.start(itemId, this.cooldown, bolt);
     bolt();
   }
 
@@ -81,8 +73,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -3,6 +3,7 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -72,9 +73,7 @@ export class Firewheel extends WeaponUpgradeRecipe {
 
       const grp = Group.fromRange(400, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         const at = Atan2(u.y - hero.y, u.x - hero.x) / MULT;
         for (let i = 0; i < 3; i++) {

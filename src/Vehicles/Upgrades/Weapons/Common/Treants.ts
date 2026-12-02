@@ -1,13 +1,13 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
 import { TreantSummons } from "../../../../Utility/TreantSummons";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -18,9 +18,8 @@ export class Treants extends WeaponUpgrade {
   public readonly cost = 150;
   public readonly cooldown = 22;
   public readonly itemTypeId = FourCC("I05N");
-  public readonly description = (
-    level: number,
-  ) => `Summons 2 Treants near your hero that fight for you.
+  public readonly description =
+    () => `Summons 2 Treants near your hero that fight for you.
 
 Damage: |cffffcc0041 - 43|r
 Cooldown: |cffffcc0022s|r
@@ -29,7 +28,7 @@ Health: |cffffcc00300|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemTreants = new Map<number, Unit[]>();
 
   public onAcquire(
@@ -63,9 +62,7 @@ Damage type: |cffffcc00normal|r`;
       this.itemTreants.set(itemId, treants);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, summon);
+    this.timers.start(itemId, this.cooldown, summon);
     summon();
   }
 
@@ -76,9 +73,7 @@ Damage type: |cffffcc00normal|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const treants = this.itemTreants.get(itemId);
     this.itemTreants.delete(itemId);

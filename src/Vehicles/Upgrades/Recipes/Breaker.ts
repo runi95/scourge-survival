@@ -5,6 +5,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -114,10 +115,7 @@ export class Breaker extends WeaponUpgradeRecipe {
     let farthest = -1;
     const grp = Group.fromRange(800, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (!u.isVisible(owner)) return;
+      if (!isTarget(u, owner)) return;
 
       const d = (u.x - elemental.x) ** 2 + (u.y - elemental.y) ** 2;
       if (d <= farthest) return;
@@ -216,10 +214,7 @@ export class Breaker extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(120, at);
       grp.for((u) => {
         if (u === target) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
         if (swept.indexOf(u) < 0) swept.push(u);
       });
       grp.destroy();

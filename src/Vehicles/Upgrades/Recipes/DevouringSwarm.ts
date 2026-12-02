@@ -1,9 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class DevouringSwarm extends WeaponUpgradeRecipe {
   public readonly cooldown = 40;
@@ -11,7 +12,7 @@ export class DevouringSwarm extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0FL");
   public readonly recipe: number[] = [FourCC("I01Y"), FourCC("I01Y")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitTypeId: number = FourCC("u000");
   // Summons u02Z, whose bites heal the hero in LocustSwarmDamageEvent
   private readonly swarmAbilityId: number = FourCC("A06H");
@@ -31,9 +32,7 @@ export class DevouringSwarm extends WeaponUpgradeRecipe {
       this.releaseSwarm(vehicle, owner);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, release);
+    this.timers.start(itemId, this.cooldown, release);
     release();
   }
 
@@ -44,9 +43,7 @@ export class DevouringSwarm extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private releaseSwarm(vehicle: Vehicle, owner: MapPlayer): void {

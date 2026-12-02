@@ -1,10 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { Globals } from "../../../../Utility/Globals";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class GoblinLandMine extends WeaponUpgrade {
   public readonly name = "Goblin Land Mine";
@@ -14,9 +14,8 @@ export class GoblinLandMine extends WeaponUpgrade {
   public readonly cost = 200;
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I003");
-  public readonly description = (
-    level: number,
-  ) => `Drops a Goblin Land Mine under your hero. It blows up when an enemy steps on it, hurting every enemy ground unit nearby.
+  public readonly description =
+    () => `Drops a Goblin Land Mine under your hero. It blows up when an enemy steps on it, hurting every enemy ground unit nearby.
 
 Damage: |cffffcc0070|r (within 100), |cffffcc0025|r (within 300)
 Arming time: |cffffcc004s|r
@@ -26,7 +25,7 @@ Duration: |cffffcc00180s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly landMineUnitTypeId: number = FourCC("n005");
 
   public onAcquire(
@@ -46,9 +45,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, place);
+    this.timers.start(itemId, this.cooldown, place);
     place();
   }
 
@@ -59,8 +56,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

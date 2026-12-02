@@ -3,13 +3,12 @@ import { AntiMagicShellDamageEvent } from "../../Utility/DamageEngine/DamageEven
 import { TimerUtils } from "../../Utility/TimerUtils";
 
 export class AntiMagicShell {
-  private readonly antiMagicShellTrig: Trigger;
   private readonly antiMagicShellAbilityId = FourCC("A01N");
   private readonly antiMagicShellEffectAbilityId = FourCC("A01E");
 
   constructor() {
-    this.antiMagicShellTrig = Trigger.create();
-    this.antiMagicShellTrig.addAction(() => {
+    const antiMagicShellTrig = Trigger.create();
+    antiMagicShellTrig.addAction(() => {
       const ability = GetSpellAbilityId();
       if (ability !== this.antiMagicShellAbilityId) return;
 
@@ -27,6 +26,6 @@ export class AntiMagicShell {
       });
     });
 
-    this.antiMagicShellTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
+    antiMagicShellTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
   }
 }

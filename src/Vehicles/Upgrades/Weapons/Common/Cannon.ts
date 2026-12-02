@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class Cannon extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.COMMON;
@@ -15,9 +15,8 @@ export class Cannon extends WeaponUpgrade {
   public readonly cost = 100;
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I000");
-  public readonly description = (
-    level: number,
-  ) => `Fires a cannonball at a random nearby enemy.
+  public readonly description =
+    () => `Fires a cannonball at a random nearby enemy.
 
 Damage: |cffffcc0025|r
 Cooldown: |cffffcc001s|r
@@ -25,7 +24,7 @@ Range: |cffffcc00600|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u00L");
 
   public onAcquire(
@@ -45,9 +44,7 @@ Damage type: |cffffcc00siege|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -58,8 +55,6 @@ Damage type: |cffffcc00siege|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

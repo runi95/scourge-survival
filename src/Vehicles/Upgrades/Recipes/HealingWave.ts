@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Point, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class HealingWave extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
@@ -13,7 +13,7 @@ export class HealingWave extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0GC");
   public readonly recipe: number[] = [FourCC("I0GA"), FourCC("I0GA")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitTypeId: number = FourCC("u000");
   private readonly waveAbilityId: number = FourCC("A06R");
 
@@ -47,9 +47,7 @@ export class HealingWave extends WeaponUpgradeRecipe {
       wait = this.cooldown - 1;
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, tick);
+    this.timers.start(itemId, 1, tick);
     tick();
   }
 
@@ -60,9 +58,7 @@ export class HealingWave extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private mostHurt(hero: Unit, owner: MapPlayer): Unit | undefined {

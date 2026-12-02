@@ -1,13 +1,14 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { SkeletonWarriors } from "../../../Utility/SkeletonWarriors";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -17,7 +18,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0BF");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemSkeletons = new Map<
     number,
     { unit: Unit; age: number }[]
@@ -58,9 +59,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
     raise();
 
     let elapsed = 0;
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, () => {
+    this.timers.start(itemId, 0.25, () => {
       elapsed += 0.25;
       if (elapsed >= this.cooldown) {
         elapsed = 0;
@@ -87,8 +86,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    TimerUtils.releaseTimer(this.timers.get(itemId));
-    this.timers.delete(itemId);
+    this.timers.release(itemId);
 
     const skeletons = this.itemSkeletons.get(itemId);
     this.itemSkeletons.delete(itemId);
@@ -119,9 +117,7 @@ export class DeathPact extends WeaponUpgradeRecipe {
 
     const grp = Group.fromRange(250, skeleton.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);

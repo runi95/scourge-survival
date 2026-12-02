@@ -5,6 +5,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -122,9 +123,7 @@ export class Bonfire extends WeaponUpgradeRecipe {
       const at = Point.create(fire.x, fire.y);
       const grp = Group.fromRange(225 + 25 * fire.stage, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         Effect.createAttachment(
           "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",

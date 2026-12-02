@@ -1,4 +1,3 @@
-import { Timer } from "w3ts";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgrade } from "../../../VehicleUpgrade";
@@ -19,23 +18,16 @@ export class TrollRegeneration extends VehicleUpgrade {
       10,
     )} hit points per second while not moving`;
 
-  private readonly playerTimers: Timer[] = [];
-  private readonly playerUnitPosition: [number, number][] = [];
-
   public applyUpgrade(vehicle: Vehicle): void {
     if (vehicle.upgradeMap.get(this.name) !== 1) return;
 
-    const t: Timer = TimerUtils.newTimer();
-    const owner = vehicle.unit.owner;
-    const ownerId = owner.id;
-    this.playerTimers[ownerId] = t;
-    this.playerUnitPosition[ownerId] = [vehicle.unit.x, vehicle.unit.y];
-    t.start(1, true, () => {
+    let prevX = vehicle.unit.x;
+    let prevY = vehicle.unit.y;
+    TimerUtils.newTimer().start(1, true, () => {
       const { x, y } = vehicle.unit;
-      const [prevX, prevY] = this.playerUnitPosition[ownerId];
       if (prevX !== x || prevY !== y) {
-        this.playerUnitPosition[ownerId][0] = x;
-        this.playerUnitPosition[ownerId][1] = y;
+        prevX = x;
+        prevY = y;
         return;
       }
 

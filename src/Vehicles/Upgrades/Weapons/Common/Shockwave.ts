@@ -1,5 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
@@ -7,6 +6,7 @@ import { Globals } from "../../../../Utility/Globals";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -17,9 +17,8 @@ export class Shockwave extends WeaponUpgrade {
   public readonly cost = 150;
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I002");
-  public readonly description = (
-    level: number,
-  ) => `Sends 2 shockwaves out from your hero in opposite directions, hurting every enemy in their path.
+  public readonly description =
+    () => `Sends 2 shockwaves out from your hero in opposite directions, hurting every enemy in their path.
 
 Damage: |cffffcc0050|r
 Cooldown: |cffffcc002.5s|r
@@ -28,7 +27,7 @@ Area of effect: |cffffcc00150|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly shockwaveAbilityId: number = FourCC("A00B");
 
@@ -61,9 +60,7 @@ Damage type: |cffffcc00spell|r`;
       }
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, shockwave);
+    this.timers.start(itemId, this.cooldown, shockwave);
     shockwave();
   }
 
@@ -74,8 +71,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

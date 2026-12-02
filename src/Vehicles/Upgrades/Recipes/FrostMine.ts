@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class FrostMine extends WeaponUpgradeRecipe {
   public readonly cooldown = 6.5;
@@ -13,7 +13,7 @@ export class FrostMine extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0BL");
   public readonly recipe: number[] = [FourCC("I003"), FourCC("I041")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A03B");
   private readonly mineUnitTypeId: number = FourCC("n01E");
@@ -26,17 +26,10 @@ export class FrostMine extends WeaponUpgradeRecipe {
       if (mine.typeId !== this.mineUnitTypeId) return;
       const owner = mine.owner;
 
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(300, mine.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-        enemies.push(u);
+      const enemies = enemiesInRange(owner, mine.x, mine.y, 300, {
+        ground: true,
+        unseen: true,
       });
-      grp.destroy();
 
       if (enemies.length === 0) return;
 
@@ -75,9 +68,7 @@ export class FrostMine extends WeaponUpgradeRecipe {
       mine.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -88,8 +79,6 @@ export class FrostMine extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

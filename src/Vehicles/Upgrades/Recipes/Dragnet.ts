@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
@@ -6,6 +6,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { Globals } from "../../../Utility/Globals";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +17,7 @@ export class Dragnet extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I081");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly shockwaveAbilityId: number = FourCC("A05Z");
 
@@ -41,9 +43,7 @@ export class Dragnet extends WeaponUpgradeRecipe {
       }
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, tick);
+    this.timers.start(itemId, 1, tick);
     tick();
   }
 
@@ -54,19 +54,14 @@ export class Dragnet extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private nets(hero: Unit, owner: MapPlayer) {
     const thrown: { unit: Unit; net: Effect }[] = [];
     const grp = Group.fromRange(400, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner)) return;
 
       const net = Effect.create(
         "Abilities/Spells/Orc/Ensnare/EnsnareMissile.mdl",

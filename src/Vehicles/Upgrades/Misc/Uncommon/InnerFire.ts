@@ -27,6 +27,5 @@ Inner Fire increases attack damage by +${levelUpStr(
   public applyUpgrade(vehicle: Vehicle): void {
     if (vehicle.upgradeMap.get(this.name) !== 1) return;
     InnerFireDamageEvent.READY_INSTANCES++;
-    vehicle.cooldowns.set("Inner Fire", 0);
   }
 }

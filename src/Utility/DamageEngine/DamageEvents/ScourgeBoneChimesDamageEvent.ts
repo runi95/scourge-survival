@@ -16,10 +16,8 @@ export class ScourgeBoneChimesDamageEvent implements DamageEvent {
       GameMap.PLAYER_VEHICLES[damageInstance.sourceOwningPlayerId];
     if (vehicle.unit == null) return;
 
-    const scourgeBoneChimesLevel = vehicle.upgradeMap.get(
-      "Scourge Bone Chimes",
-    );
-    if (scourgeBoneChimesLevel == null) return;
+    const scourgeBoneChimesLevel =
+      vehicle.upgradeMap.get("Scourge Bone Chimes") ?? 0;
     if (scourgeBoneChimesLevel < 1) return;
 
     vehicle.unit.life = vehicle.unit.life + 0.12 * damageInstance.damage;

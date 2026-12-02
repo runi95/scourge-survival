@@ -1,11 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +16,7 @@ export class FrostRockets extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0AT");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly novaAbilityId: number = FourCC("A04T");
 
@@ -32,7 +33,12 @@ export class FrostRockets extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const enemies = this.enemiesAround(owner, vehicle.unit.point, 700);
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        700,
+      );
       if (enemies.length === 0) return;
 
       const target =
@@ -46,9 +52,7 @@ export class FrostRockets extends WeaponUpgradeRecipe {
       );
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -59,9 +63,7 @@ export class FrostRockets extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private fireRocket(
@@ -100,7 +102,7 @@ export class FrostRockets extends WeaponUpgradeRecipe {
     let novas = 0;
     const t = TimerUtils.newTimer();
     const nova = () => {
-      const enemies = this.enemiesAround(owner, center, 200);
+      const enemies = enemiesInRange(owner, center.x, center.y, 200);
       if (enemies.length === 0) {
         const radians = RandomNumberGenerator.random(0, 359) * MULT;
         const distance = RandomNumberGenerator.random(0, 200);
@@ -124,23 +126,5 @@ export class FrostRockets extends WeaponUpgradeRecipe {
     };
     nova();
     t.start(0.5, true, nova);
-  }
-
-  private enemiesAround(
-    owner: MapPlayer,
-    center: Point,
-    radius: number,
-  ): Unit[] {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(radius, center);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      enemies.push(u);
-    });
-    grp.destroy();
-    return enemies;
   }
 }

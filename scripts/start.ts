@@ -1,12 +1,9 @@
 import { execFile, execSync } from "child_process";
-import { logger, compileMap, ProjectConfigurationLoader } from "./utils";
+import { compileMap, loadConfig, logger } from "./utils";
 import * as path from "path";
 
 function main(): void {
-  const config = ProjectConfigurationLoader.load();
-  if (!config.mapPath) {
-    throw new Error("Unable to compile map without the 'mapPath' configured");
-  }
+  const config = loadConfig();
 
   const devRaces = ["human", "orc", "undead", "nightelf"];
   let luaPrelude = "";
@@ -25,16 +22,8 @@ function main(): void {
     luaPrelude += "DEV_SKIP_INTRO = true\n";
   }
 
-  compileMap(
-    config.mapPath,
-    config.outDir,
-    config.minifyScript,
-    config.saveAsFolder,
-    luaPrelude,
-  );
-
   const filename = path.resolve(
-    `${config.outDir}/${path.basename(config.mapPath)}`,
+    compileMap(config.mapPath, config.outDir, config.minifyScript, luaPrelude),
   );
 
   logger.info(`Launching map "${filename.replace(/\\/g, "/")}"...`);
@@ -71,7 +60,7 @@ function main(): void {
 
 try {
   main();
-} catch (err) {
+} catch (err: any) {
   logger.error(err.toString());
   process.exit(1);
 }

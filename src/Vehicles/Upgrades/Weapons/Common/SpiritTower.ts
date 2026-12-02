@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class SpiritTower extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.COMMON;
@@ -15,9 +15,7 @@ export class SpiritTower extends WeaponUpgrade {
   public readonly cost = 150;
   public readonly cooldown = 0.25;
   public readonly itemTypeId = FourCC("I02K");
-  public readonly description = (
-    level: number,
-  ) => `Fires a spirit missile at a nearby enemy.
+  public readonly description = () => `Fires a spirit missile at a nearby enemy.
 
 Damage: |cffffcc009 - 12|r
 Cooldown: |cffffcc000.25s|r
@@ -25,7 +23,7 @@ Range: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u00V");
 
   public onAcquire(
@@ -45,9 +43,7 @@ Damage type: |cffffcc00piercing|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -58,8 +54,6 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

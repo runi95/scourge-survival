@@ -1,5 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
@@ -8,6 +7,8 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { isTarget } from "../../../../Utility/Enemies";
 
 export class OrbOfCorruption extends WeaponUpgrade {
   public readonly name = "Orb of Corruption";
@@ -18,9 +19,8 @@ export class OrbOfCorruption extends WeaponUpgrade {
   public readonly cost = 400;
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I0F7");
-  public readonly description = (
-    level: number,
-  ) => `Fires an orb of corruption at a random nearby enemy that isn't corrupted yet. The corruption lowers its armor, so all your weapons hurt it more.
+  public readonly description =
+    () => `Fires an orb of corruption at a random nearby enemy that isn't corrupted yet. The corruption lowers its armor, so all your weapons hurt it more.
 
 Damage: |cffffcc00130|r
 Armor: |cffffcc00-5|r
@@ -30,7 +30,7 @@ Duration: |cffffcc006s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00magic|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u02V");
   private readonly corruptionBuffId: number = FourCC("BIcb");
 
@@ -46,10 +46,7 @@ Damage type: |cffffcc00magic|r`;
       const corrupted: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         if (u.getAbilityLevel(this.corruptionBuffId) > 0) corrupted.push(u);
         else fresh.push(u);
@@ -72,9 +69,7 @@ Damage type: |cffffcc00magic|r`;
       dummy.issueTargetOrder("attack", target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -85,8 +80,6 @@ Damage type: |cffffcc00magic|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

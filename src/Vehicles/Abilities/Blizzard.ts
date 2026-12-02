@@ -3,15 +3,13 @@ import { OrderId } from "w3ts/globals";
 import { Globals } from "../../Utility/Globals";
 
 export class Blizzard {
-  private readonly blizzardTrig: Trigger;
-
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly blizzardAbilityId = FourCC("A010");
   private readonly blizzardUnitTypeId = FourCC("u00B");
 
   constructor() {
-    this.blizzardTrig = Trigger.create();
-    this.blizzardTrig.addAction(() => {
+    const blizzardTrig = Trigger.create();
+    blizzardTrig.addAction(() => {
       const dyingUnit = Unit.fromEvent();
       const unitTypeId = dyingUnit.typeId;
       if (unitTypeId !== this.blizzardUnitTypeId) return;
@@ -23,7 +21,7 @@ export class Blizzard {
       IssuePointOrderById(dummy, OrderId.Blizzard, x, y);
     });
 
-    this.blizzardTrig.registerPlayerUnitEvent(
+    blizzardTrig.registerPlayerUnitEvent(
       MapPlayer.fromIndex(26),
       EVENT_PLAYER_UNIT_DEATH,
       undefined,

@@ -6,6 +6,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class Shatter extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
@@ -13,7 +15,7 @@ export class Shatter extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I04T");
   public readonly recipe: number[] = [FourCC("I041"), FourCC("I041")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly frostNovaAbilityId: number = FourCC("A03B");
   private readonly frozen = new Map<
@@ -37,10 +39,7 @@ export class Shatter extends WeaponUpgradeRecipe {
       let nearestDistance = 0;
       const grp = Group.fromRange(600, dying.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         const distance = (u.x - x) * (u.x - x) + (u.y - y) * (u.y - y);
         if (nearest != null && distance >= nearestDistance) return;
@@ -71,17 +70,12 @@ export class Shatter extends WeaponUpgradeRecipe {
     weaponIndex: number,
   ): void {
     const cast = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(600, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        600,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -98,9 +92,7 @@ export class Shatter extends WeaponUpgradeRecipe {
       const hit: number[] = [];
       const area = Group.fromRange(200, target.point);
       area.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hit.push(u.id);
         this.frozen.set(u.id, { nova, owner });
@@ -121,9 +113,7 @@ export class Shatter extends WeaponUpgradeRecipe {
       dummy.issueTargetOrder("frostnova", target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, cast);
+    this.timers.start(itemId, this.cooldown, cast);
     cast();
   }
 
@@ -134,8 +124,6 @@ export class Shatter extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -1,10 +1,11 @@
-import { Item, MapPlayer, Point, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Point, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Trap {
   unit: Unit;
@@ -17,7 +18,7 @@ export class NetTrap extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I03S");
   public readonly recipe: number[] = [FourCC("I05G"), FourCC("I003")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemTraps = new Map<number, Trap[]>();
   private readonly itemElapsed = new Map<number, number>();
   private readonly trapUnitTypeId: number = FourCC("n00U");
@@ -45,8 +46,6 @@ export class NetTrap extends WeaponUpgradeRecipe {
   ): void {
     const traps = this.itemTraps.get(itemId) ?? [];
     this.itemTraps.set(itemId, traps);
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const place = () => {
       const elapsed = (this.itemElapsed.get(itemId) ?? 0) + this.cooldown;
       this.itemElapsed.set(itemId, elapsed);
@@ -66,7 +65,7 @@ export class NetTrap extends WeaponUpgradeRecipe {
         placedAt: elapsed,
       });
     };
-    t.start(this.cooldown, true, place);
+    this.timers.start(itemId, this.cooldown, place);
     place();
   }
 
@@ -77,9 +76,7 @@ export class NetTrap extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const traps = this.itemTraps.get(itemId);
     this.itemTraps.delete(itemId);
@@ -95,9 +92,7 @@ export class NetTrap extends WeaponUpgradeRecipe {
     const loc = Point.create(x, y);
     const grp = Group.fromRange(300, loc);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       const dummy = Unit.create(owner, this.dummyUnitTypeId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 2);

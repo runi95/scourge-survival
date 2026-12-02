@@ -7,6 +7,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { GameMap } from "../../../Game/GameMap";
+import { densest, enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -78,7 +79,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
   private roll(hero: Unit, owner: MapPlayer, tide: Tide) {
     if (tide.wave != null) this.ebb(tide);
 
-    const target = this.largestGroup(hero, owner);
+    const target = densest(enemiesInRange(owner, hero.x, hero.y, 1200), 300);
     const angle =
       target == null
         ? hero.facing * MULT
@@ -128,9 +129,7 @@ export class TidalWave extends WeaponUpgradeRecipe {
       wave.at.setPosition(fx, fy);
       const grp = Group.fromRange(850, wave.at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
         if (hit.has(u.handle)) return;
         const along = (u.x - sx) * dx + (u.y - sy) * dy;
         const lateral = (u.y - sy) * dx - (u.x - sx) * dy;
@@ -205,35 +204,5 @@ export class TidalWave extends WeaponUpgradeRecipe {
     TimerUtils.releaseTimer(wave.timer);
     for (const segment of wave.segments) segment.destroy();
     wave.at.destroy();
-  }
-
-  private largestGroup(hero: Unit, owner: MapPlayer): Unit | undefined {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(1200, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-
-    let target: Unit | undefined;
-    let most = 0;
-    for (const u of enemies) {
-      let around = 0;
-      for (const v of enemies) {
-        const ox = v.x - u.x;
-        const oy = v.y - u.y;
-        if (ox * ox + oy * oy <= 300 * 300) around++;
-      }
-      if (around > most) {
-        target = u;
-        most = around;
-      }
-    }
-    return target;
   }
 }

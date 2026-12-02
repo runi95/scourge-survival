@@ -1,9 +1,10 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Fevered {
   unit: Unit;
@@ -18,7 +19,7 @@ export class Fever extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0DZ");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly flames = new Map<number, Effect>();
 
   public onAcquire(
@@ -38,8 +39,6 @@ export class Fever extends WeaponUpgradeRecipe {
     );
 
     const fevers = new Map<number, Fevered>();
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const tick = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
@@ -49,9 +48,7 @@ export class Fever extends WeaponUpgradeRecipe {
 
       const grp = Group.fromRange(220, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         const fevered = fevers.get(u.id);
         if (fevered != null) fevered.left = 4;
@@ -86,7 +83,7 @@ export class Fever extends WeaponUpgradeRecipe {
       }
       for (const id of cured) fevers.delete(id);
     };
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -97,9 +94,7 @@ export class Fever extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     this.flames.get(itemId)?.destroy();
     this.flames.delete(itemId);

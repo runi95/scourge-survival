@@ -3,198 +3,79 @@ import War3Map from "mdx-m3-viewer/dist/cjs/parsers/w3x/map";
 import { createLogger, format, transports } from "winston";
 import { createDiagnosticReporter, transpileProject } from "typescript-to-lua";
 import { DiagnosticCategory, ExitStatus } from "typescript";
-import { TextEncoder } from "util";
-import type { SourceFile } from "typescript";
-import type { Format } from "logform";
 import * as luamin from "luamin";
 import * as fs from "fs-extra";
 import * as path from "path";
 
-interface IConfigFile {
-  mapPath?: string;
-  outDir?: string;
-  saveAsFolder?: boolean;
-  minifyScript?: boolean;
+export interface ProjectConfiguration {
+  // Build
+  mapPath: string;
+  outDir: string;
+  minifyScript: boolean;
 
+  // Run
   gameExecutable?: string;
-  launchArgs?: string[];
+  launchArgs: string[];
   winePath?: string;
   winePrefix?: string;
-  launchEnv?: Record<string, string>;
   devRace?: string;
-  devSkipIntro?: boolean;
+  devSkipIntro: boolean;
 }
 
-export class ProjectConfigurationLoader {
-  private static PROJECT_CONFIG_FILE_NAME =
-    process.env.PROJECT_CONFIG_FILE_PATH || "project-config.json";
-  private static USER_CONFIG_FILE_NAME = "config.json";
-
-  // Build configuration
-  private _mapPath?: string;
-  private _outDir: string = "./dist";
-  private _saveAsFolder: boolean = false;
-  private _minifyScript: boolean = false;
-
-  // Run configuration
-  private _gameExecutable?: string;
-  private _winePath?: string;
-  private _winePrefix?: string;
-  private _launchEnv: Record<string, string> = {};
-  private _launchArgs: string[] = [];
-  private _devRace: string | undefined;
-  private _devSkipIntro: boolean = false;
-
-  private constructor() {}
-
-  public static load(): ProjectConfigurationLoader {
-    const configurationLoader = new ProjectConfigurationLoader();
-
-    try {
-      const projectConfigFile = fs.readFileSync(
-        ProjectConfigurationLoader.PROJECT_CONFIG_FILE_NAME,
-      );
-      const projectConfig = JSON.parse(projectConfigFile.toString());
-      configurationLoader.setConfigFromJSON(projectConfig);
-      logger.debug(
-        `${ProjectConfigurationLoader.PROJECT_CONFIG_FILE_NAME} loaded`,
-      );
-    } catch (err: any) {
-      if (err?.code === "ENOENT") {
-        logger.warn(
-          `Missing project configuration file: ${ProjectConfigurationLoader.PROJECT_CONFIG_FILE_NAME}`,
-        );
-      } else {
-        throw err;
-      }
-    }
-
-    try {
-      const configOverrideFile = fs.readFileSync(
-        ProjectConfigurationLoader.USER_CONFIG_FILE_NAME,
-      );
-      const configOverrides = JSON.parse(configOverrideFile.toString());
-      configurationLoader.setConfigFromJSON(configOverrides);
-      logger.debug(
-        `${ProjectConfigurationLoader.USER_CONFIG_FILE_NAME} loaded`,
-      );
-    } catch (err: any) {
-      if (err?.code === "ENOENT") {
-        logger.debug(
-          `User configuration file ${ProjectConfigurationLoader.USER_CONFIG_FILE_NAME} does not exist`,
-        );
-      } else {
-        throw err;
-      }
-    }
-
-    return configurationLoader;
-  }
-
-  private setConfigFromJSON(json: IConfigFile) {
-    if (json.mapPath) this._mapPath = json.mapPath;
-    if (json.outDir) this._outDir = json.outDir;
-    if (json.saveAsFolder) this._saveAsFolder = json.saveAsFolder;
-    if (json.minifyScript) this._minifyScript = json.minifyScript;
-    if (json.gameExecutable) this._gameExecutable = json.gameExecutable;
-    if (json.launchArgs) this._launchArgs = json.launchArgs;
-    if (json.winePath) this._winePath = json.winePath;
-    if (json.winePrefix) this._winePrefix = json.winePrefix;
-    if (json.launchEnv) this._launchEnv = json.launchEnv;
-    if (json.devRace) this._devRace = json.devRace;
-    if (json.devSkipIntro) this._devSkipIntro = json.devSkipIntro;
-  }
-
-  public get mapPath(): string | undefined {
-    return process.env.PROJECT_MAP_NAME ?? this._mapPath;
-  }
-
-  public get outDir(): string {
-    return process.env.PROJECT_OUT_DIR ?? this._outDir;
-  }
-
-  public get saveAsFolder(): boolean {
-    return process.env.PROJECT_SAVE_AS_FOLDER
-      ? process.env.PROJECT_SAVE_AS_FOLDER.toLowerCase() === "true" ||
-          process.env.PROJECT_SAVE_AS_FOLDER === "1"
-      : this._saveAsFolder;
-  }
-
-  public get devRace(): string | undefined {
-    return process.env.PROJECT_DEV_RACE ?? this._devRace;
-  }
-
-  public get devSkipIntro(): boolean {
-    return process.env.PROJECT_DEV_SKIP_INTRO
-      ? process.env.PROJECT_DEV_SKIP_INTRO.toLowerCase() === "true" ||
-          process.env.PROJECT_DEV_SKIP_INTRO === "1"
-      : this._devSkipIntro;
-  }
-
-  public get minifyScript(): boolean {
-    return process.env.PROJECT_MINIFY_SCRIPT
-      ? process.env.PROJECT_MINIFY_SCRIPT.toLowerCase() === "true" ||
-          process.env.PROJECT_MINIFY_SCRIPT === "1"
-      : this._minifyScript;
-  }
-
-  public get gameExecutable(): string | undefined {
-    return process.env.PROJECT_GAME_EXECUTABLE ?? this._gameExecutable;
-  }
-
-  public get launchArgs(): string[] {
-    return process.env.PROJECT_LAUNCH_ARGS_CSV
-      ? process.env.PROJECT_LAUNCH_ARGS_CSV.split(",")
-      : this._launchArgs;
-  }
-
-  public get winePath(): string | undefined {
-    return process.env.PROJECT_WINE_PATH ?? this._winePath;
-  }
-
-  public get winePrefix(): string | undefined {
-    return process.env.PROJECT_WINE_PREFIX ?? this._winePrefix;
-  }
-
-  /**
-   * Extra environment variables for the game process (e.g. GAMEID/PROTONPATH for umu-run).
-   */
-  public get launchEnv(): Record<string, string> {
-    return this._launchEnv;
+// The file's JSON, or {} when there is no such file
+function readJsonFile(fileName: string): Partial<ProjectConfiguration> {
+  try {
+    return JSON.parse(fs.readFileSync(fileName, "utf8"));
+  } catch (err: any) {
+    if (err?.code === "ENOENT") return {};
+    throw err;
   }
 }
 
-function getFilesInDirectory(dir: string): string[] {
-  const filePaths: string[] = [];
-  const walk = (dirPath: string) => {
-    const dirFiles = fs.readdirSync(dirPath);
-    for (const file of dirFiles) {
-      const filePath = path.join(dirPath, file);
-      const fileStat = fs.lstatSync(filePath);
-      if (fileStat.isDirectory()) {
-        walk(filePath);
-        continue;
-      }
+function envFlag(name: string): boolean | undefined {
+  const value = process.env[name];
+  if (!value) return undefined;
+  return value.toLowerCase() === "true" || value === "1";
+}
 
-      filePaths.push(filePath);
-    }
+// project-config.json, overridden by config.json, overridden by PROJECT_*
+// environment variables
+export function loadConfig(): ProjectConfiguration {
+  const env = process.env;
+  const json = {
+    ...readJsonFile(env.PROJECT_CONFIG_FILE_PATH || "project-config.json"),
+    ...readJsonFile("config.json"),
   };
-  walk(dir);
+  const mapPath = env.PROJECT_MAP_NAME ?? json.mapPath;
+  if (!mapPath) throw new Error("No 'mapPath' configured");
 
-  return filePaths;
+  return {
+    mapPath,
+    outDir: env.PROJECT_OUT_DIR ?? json.outDir ?? "./dist",
+    minifyScript:
+      envFlag("PROJECT_MINIFY_SCRIPT") ?? json.minifyScript ?? false,
+    gameExecutable: env.PROJECT_GAME_EXECUTABLE ?? json.gameExecutable,
+    launchArgs:
+      env.PROJECT_LAUNCH_ARGS_CSV?.split(",") ?? json.launchArgs ?? [],
+    winePath: env.PROJECT_WINE_PATH ?? json.winePath,
+    winePrefix: env.PROJECT_WINE_PREFIX ?? json.winePrefix,
+    devRace: env.PROJECT_DEV_RACE ?? json.devRace,
+    devSkipIntro:
+      envFlag("PROJECT_DEV_SKIP_INTRO") ?? json.devSkipIntro ?? false,
+  };
 }
 
 interface IMapFile {
   filePath: string;
   content: Uint8Array;
 }
+// Writes the map archive and returns its path
 export function compileMap(
   mapPath: string,
   outDir: string,
   minifyScript: boolean,
-  saveAsFolder: boolean,
   luaPrelude = "",
-): void {
+): string {
   logger.info(`Building "${mapPath}"...`);
   const war3mapLuaPath = `${mapPath}/war3map.lua`;
   if (fs.existsSync(`${mapPath}/war3map.j`))
@@ -207,10 +88,16 @@ export function compileMap(
     );
   const war3mapLua = fs.readFileSync(war3mapLuaPath);
 
-  const files: IMapFile[] = getFilesInDirectory(mapPath).map((filePath) => ({
-    filePath: path.relative(mapPath, filePath),
-    content: fs.readFileSync(filePath),
-  }));
+  const files: IMapFile[] = fs
+    .readdirSync(mapPath, { recursive: true, withFileTypes: true })
+    .filter((entry) => !entry.isDirectory())
+    .map((entry) => {
+      const filePath = path.join(entry.parentPath, entry.name);
+      return {
+        filePath: path.relative(mapPath, filePath),
+        content: fs.readFileSync(filePath),
+      };
+    });
 
   logger.info("Transpiling TypeScript to Lua...");
 
@@ -221,13 +108,7 @@ export function compileMap(
     {
       luaBundle: "war3map.lua",
     },
-    (
-      fileName: string,
-      data: string,
-      _writeByteOrderMark: boolean,
-      _onError?: unknown,
-      _sourceFiles?: readonly SourceFile[],
-    ) => {
+    (fileName: string, data: string) => {
       let mergedLuaFiles = luaPrelude + war3mapLua.toString("utf8") + data;
       if (minifyScript) {
         logger.info(`Minifying lua script...`);
@@ -253,94 +134,60 @@ export function compileMap(
     );
   }
 
-  createMapFromFiles(
-    `${outDir}/${path.basename(mapPath)}`,
-    files,
-    saveAsFolder,
-  );
+  const output = `${outDir}/${path.basename(mapPath)}`;
+  createMapFromFiles(output, files);
+  return output;
 }
 
-/**
- * Creates a w3x archive from a directory
- * @param output The output filename
- * @param dir The directory to create the archive from
- */
-export function createMapFromFiles(
-  output: string,
-  mapFiles: IMapFile[],
-  saveAsFolder: boolean,
-): void {
+// Writes the files to a w3x archive
+function createMapFromFiles(output: string, mapFiles: IMapFile[]): void {
   logger.info(`Saving map to "${output}"...`);
-  if (saveAsFolder) {
-    try {
-      const stat = fs.lstatSync(output);
-      if (!stat.isDirectory())
-        throw new Error(
-          `Unable to save map as dir over existing file with same name: "${output}"`,
-        );
-    } catch (err: any) {
-      if (err?.code === "ENOENT") {
-        fs.mkdirsSync(output);
-      } else {
-        throw err;
-      }
-    }
-
-    for (const mapFile of mapFiles) {
-      const buildFilePath = `${output}/${mapFile.filePath}`;
-      fs.mkdirsSync(path.dirname(buildFilePath));
-      fs.writeFileSync(buildFilePath, Buffer.from(mapFile.content));
-    }
-  } else {
-    try {
-      const stat = fs.lstatSync(output);
-      if (stat.isDirectory())
-        throw new Error(
-          `Unable to save map as file over existing dir with same name: "${output}"`,
-        );
-    } catch (err: any) {
-      if (err?.code === "ENOENT") {
-        fs.mkdirsSync(path.dirname(output));
-      } else {
-        throw err;
-      }
-    }
-
-    const map = new War3Map();
-    map.archive.resizeHashtable(mapFiles.length);
-    for (const mapFile of mapFiles) {
-      // MPQ names use backslashes; the game finds nothing in a subfolder
-      // stored as war3mapImported/Templates.toc
-      const imported = map.import(
-        mapFile.filePath.replace(/\//g, "\\"),
-        mapFile.content as unknown as ArrayBuffer,
+  try {
+    const stat = fs.lstatSync(output);
+    if (stat.isDirectory())
+      throw new Error(
+        `Unable to save map as file over existing dir with same name: "${output}"`,
       );
-      if (!imported) {
-        throw new Error(`Failed to import ${mapFile.filePath}`);
-      }
+  } catch (err: any) {
+    if (err?.code === "ENOENT") {
+      fs.mkdirsSync(path.dirname(output));
+    } else {
+      throw err;
     }
-
-    // Not map.save(): it parses war3map.w3i to decide on the pre-1.31 map
-    // header, and can't read the current format. Maps from 1.31 on need none.
-    const result = map.archive.save();
-    if (!result) {
-      throw new Error("Failed to save archive.");
-    }
-
-    fs.writeFileSync(output, new Uint8Array(result));
   }
+
+  const map = new War3Map();
+  map.archive.resizeHashtable(mapFiles.length);
+  for (const mapFile of mapFiles) {
+    // MPQ names use backslashes; the game finds nothing in a subfolder
+    // stored as war3mapImported/Templates.toc
+    const imported = map.import(
+      mapFile.filePath.replace(/\//g, "\\"),
+      mapFile.content as unknown as ArrayBuffer,
+    );
+    if (!imported) {
+      throw new Error(`Failed to import ${mapFile.filePath}`);
+    }
+  }
+
+  // Not map.save(): it parses war3map.w3i to decide on the pre-1.31 map
+  // header, and can't read the current format. Maps from 1.31 on need none.
+  const result = map.archive.save();
+  if (!result) {
+    throw new Error("Failed to save archive.");
+  }
+
+  fs.writeFileSync(output, new Uint8Array(result));
 }
 
 /**
  * Formatter for log messages.
  */
-const loggerFormatFunc: Format = format.printf(
-  ({ level, message, timestamp }) => {
-    return `[${
-      String(timestamp).replace("T", " ").split(".")[0]
-    }] ${level}: ${message}`;
-  },
-);
+const loggerFormatFunc = format.printf(({ level, message, timestamp }) => {
+  return `[${
+    String(timestamp).replace("T", " ").split(".")[0]
+  }] ${level}: ${message}`;
+});
 
 /**
  * The logger object.

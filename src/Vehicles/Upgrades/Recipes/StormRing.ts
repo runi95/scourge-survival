@@ -5,6 +5,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -98,9 +99,7 @@ export class StormRing extends WeaponUpgradeRecipe {
     const at = Point.create(x, y);
     const grp = Group.fromRange(90, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       const d = (u.x - x) ** 2 + (u.y - y) ** 2;
       if (struck == null || d < nearest) {
@@ -134,9 +133,7 @@ export class StormRing extends WeaponUpgradeRecipe {
     const at = Point.create(x, y);
     const grp = Group.fromRange(250, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       hero.damageTarget(
         u.handle,

@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
@@ -6,6 +6,7 @@ import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class LocustSwarm extends WeaponUpgrade {
   public readonly name = "Locust Swarm";
@@ -29,7 +30,7 @@ Duration: |cffffcc0015s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitTypeId: number = FourCC("u000");
   // Damage return off (it would heal the dummy); LocustSwarmDamageEvent heals
   private readonly locustSwarmAbilityId: number = FourCC("A02G");
@@ -49,9 +50,7 @@ Damage type: |cffffcc00spell|r`;
       this.releaseSwarm(vehicle, owner);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, release);
+    this.timers.start(itemId, this.cooldown, release);
     release();
   }
 
@@ -62,9 +61,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private releaseSwarm(vehicle: Vehicle, owner: MapPlayer): void {

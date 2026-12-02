@@ -1,12 +1,12 @@
-import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Effect, Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { SkeletonWarriors } from "../../../Utility/SkeletonWarriors";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -16,7 +16,7 @@ export class CorpseMine extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0A9");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly mineUnitTypeId: number = FourCC("n01D");
 
   public onInitialize(): void {
@@ -27,24 +27,15 @@ export class CorpseMine extends WeaponUpgradeRecipe {
       if (mine.typeId !== this.mineUnitTypeId) return;
       const owner = mine.owner;
 
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(300, mine.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-        enemies.push(u);
+      const enemies = enemiesInRange(owner, mine.x, mine.y, 300, {
+        ground: true,
+        unseen: true,
       });
-      grp.destroy();
 
       if (enemies.length === 0) return;
 
       const hx = mine.x;
       const hy = mine.y;
-      const target =
-        enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       for (let i = 0; i < 2; i++) {
         const radians = RandomNumberGenerator.random(0, 359) * MULT;
         const sx = hx + 80 * Math.cos(radians);
@@ -84,9 +75,7 @@ export class CorpseMine extends WeaponUpgradeRecipe {
       mine.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -97,8 +86,6 @@ export class CorpseMine extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

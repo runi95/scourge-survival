@@ -18,14 +18,6 @@ export class SlowAura extends VehicleUpgrade {
   private readonly slowAuraAilityId: number = FourCC("A01A");
 
   public applyUpgrade(vehicle: Vehicle): void {
-    const slowAuraLevel = vehicle.upgradeMap.get(this.name);
-    if (slowAuraLevel === 1) {
-      vehicle.unit.addAbility(this.slowAuraAilityId);
-      vehicle.unit.hideAbility(this.slowAuraAilityId, true);
-      // Kept through Metamorphosis
-      vehicle.unit.makeAbilityPermanent(true, this.slowAuraAilityId);
-    } else {
-      vehicle.unit.setAbilityLevel(this.slowAuraAilityId, slowAuraLevel);
-    }
+    this.levelHiddenAbility(vehicle, this.slowAuraAilityId);
   }
 }

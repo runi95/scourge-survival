@@ -1,5 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
@@ -7,6 +6,7 @@ import { Globals } from "../../../../Utility/Globals";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -17,9 +17,8 @@ export class Impale extends WeaponUpgrade {
   public readonly cost = 300;
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I001");
-  public readonly description = (
-    level: number,
-  ) => `Impales the ground in a random direction, throwing the enemy ground units in the line into the air and stunning them.
+  public readonly description =
+    () => `Impales the ground in a random direction, throwing the enemy ground units in the line into the air and stunning them.
 
 Damage: |cffffcc00150|r
 Stun duration: |cffffcc003s|r
@@ -28,7 +27,7 @@ Range: |cffffcc00400|r
 Targets: |cffffcc00ground only!|r (not mechanical)
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly impaleAbilityId: number = FourCC("A00A");
 
@@ -58,9 +57,7 @@ Damage type: |cffffcc00spell|r`;
       );
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, impale);
+    this.timers.start(itemId, this.cooldown, impale);
     impale();
   }
 
@@ -71,8 +68,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
@@ -7,6 +7,8 @@ import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { isTarget } from "../../../../Utility/Enemies";
 
 export class OrbOfVenom extends WeaponUpgrade {
   public readonly name = "Orb of Venom";
@@ -16,9 +18,8 @@ export class OrbOfVenom extends WeaponUpgrade {
   public readonly cost = 400;
   public readonly cooldown = 1.5;
   public readonly itemTypeId = FourCC("I0F8");
-  public readonly description = (
-    level: number,
-  ) => `Fires an orb of venom at a random nearby enemy that isn't poisoned yet. The poison can't kill: it leaves the enemy at 1 life for your other weapons.
+  public readonly description =
+    () => `Fires an orb of venom at a random nearby enemy that isn't poisoned yet. The poison can't kill: it leaves the enemy at 1 life for your other weapons.
 
 Damage: |cffffcc0050|r
 Poison: |cffffcc0030 per second|r
@@ -28,7 +29,7 @@ Duration: |cffffcc006s|r
 Targets: |cffffcc00air & ground|r (poison: not mechanical)
 Damage type: |cffffcc00magic|r (orb)`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u02W");
   private readonly venomBuffId: number = FourCC("BIpb");
 
@@ -45,10 +46,7 @@ Damage type: |cffffcc00magic|r (orb)`;
       const poisoned: Unit[] = [];
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         if (
           u.getAbilityLevel(this.venomBuffId) > 0 ||
@@ -81,9 +79,7 @@ Damage type: |cffffcc00magic|r (orb)`;
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -94,8 +90,6 @@ Damage type: |cffffcc00magic|r (orb)`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

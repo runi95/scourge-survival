@@ -5,6 +5,8 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Trail {
   patches: Unit[];
@@ -19,7 +21,7 @@ export class LiquidFire extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I01B");
   public readonly recipe: number[] = [FourCC("I005"), FourCC("I003")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly trails = new Map<number, Trail>();
   private readonly unitPositions = new Map<number, [number, number]>();
   private readonly dummyUnitId: number = FourCC("u00D");
@@ -31,9 +33,6 @@ export class LiquidFire extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     const trail: Trail = {
       patches: [],
       burn: TimerUtils.newTimer(),
@@ -64,7 +63,7 @@ export class LiquidFire extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
       trail.patches.push(dummy);
     };
-    t.start(this.cooldown, true, lay);
+    this.timers.start(itemId, this.cooldown, lay);
     lay();
   }
 
@@ -75,9 +74,7 @@ export class LiquidFire extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.unitPositions.delete(itemId);
 
     const trail = this.trails.get(itemId);
@@ -100,10 +97,7 @@ export class LiquidFire extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(125 + 150, at);
       grp.for((u) => {
         if (burned.has(u)) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
         if (u.isUnitType(UNIT_TYPE_MAGIC_IMMUNE)) return;
         if (!u.inRange(x, y, 125)) return;
 

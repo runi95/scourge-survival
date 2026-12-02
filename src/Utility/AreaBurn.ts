@@ -1,6 +1,7 @@
 import { Point, Timer, Unit } from "w3ts";
 import { Group } from "./Group";
 import { TimerUtils } from "./TimerUtils";
+import { isTarget } from "./Enemies";
 
 export interface Ring {
   // To the edge of a unit's collision, like the game's own areas
@@ -59,9 +60,7 @@ export class AreaBurn {
     // +150: a big unit is reached by its edge
     const grp = Group.fromRange(rings[rings.length - 1].radius + 150, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
       if (u.isUnitType(UNIT_TYPE_MAGIC_IMMUNE)) return;
       if (u.isUnitType(UNIT_TYPE_FLYING) ? !air : !ground) return;
 

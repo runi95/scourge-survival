@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { AreaBurn } from "../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +15,7 @@ export class Firestorm extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0CX");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly unitTypeId: number = FourCC("n01J");
 
   public onAcquire(
@@ -70,9 +70,7 @@ export class Firestorm extends WeaponUpgradeRecipe {
       }
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -83,8 +81,6 @@ export class Firestorm extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

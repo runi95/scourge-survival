@@ -1,11 +1,11 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
 import { TreantSummons } from "../../../Utility/TreantSummons";
+import { enemiesInRange, nearest } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -83,7 +83,14 @@ export class Bushwhack extends WeaponUpgradeRecipe {
         const sleeper = grove.sleepers[i];
         sleeper.drowsy -= 0.25;
         if (sleeper.drowsy > 0) continue;
-        const prey = this.nearest(owner, sleeper);
+        const prey = nearest(
+          enemiesInRange(owner, sleeper.x, sleeper.y, 300, {
+            ground: true,
+            unseen: true,
+          }),
+          sleeper.x,
+          sleeper.y,
+        );
         if (prey == null) continue;
         grove.sleepers.splice(i, 1);
         item.charges = grove.sleepers.length;
@@ -114,28 +121,6 @@ export class Bushwhack extends WeaponUpgradeRecipe {
     sleeper.tree.setAlpha(0);
     sleeper.tree.setTimeScale(0);
     sleeper.tree.destroy();
-  }
-
-  private nearest(owner: MapPlayer, sleeper: Sleeper): Unit | undefined {
-    let prey: Unit | undefined;
-    let nearest = 0;
-    const at = Point.create(sleeper.x, sleeper.y);
-    const grp = Group.fromRange(300, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      const d = (u.x - sleeper.x) ** 2 + (u.y - sleeper.y) ** 2;
-      if (prey == null || d < nearest) {
-        prey = u;
-        nearest = d;
-      }
-    });
-    grp.destroy();
-    at.destroy();
-    return prey;
   }
 
   private wake(owner: MapPlayer, sleeper: Sleeper, prey: Unit) {

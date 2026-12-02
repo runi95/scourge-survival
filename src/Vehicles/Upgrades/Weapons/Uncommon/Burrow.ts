@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class Burrow extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.UNCOMMON;
@@ -15,9 +15,8 @@ export class Burrow extends WeaponUpgrade {
   public readonly cost = 200;
   public readonly cooldown = 1;
   public readonly itemTypeId = FourCC("I02L");
-  public readonly description = (
-    level: number,
-  ) => `Throws spears at a nearby enemy, faster the longer your hero stands still.
+  public readonly description =
+    () => `Throws spears at a nearby enemy, faster the longer your hero stands still.
 
 Damage: |cffffcc0010 - 24|r
 Cooldown: |cffffcc001s|r (moving), |cffffcc000.5s|r, then |cffffcc000.25s|r (standing still)
@@ -25,7 +24,7 @@ Range: |cffffcc00800|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly unitPositions = new Map<number, [number, number]>();
   private readonly itemIntervals = new Map<number, number>();
   private readonly itemIterations = new Map<number, number>();
@@ -82,9 +81,7 @@ Damage type: |cffffcc00piercing|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, tick);
+    this.timers.start(itemId, 0.25, tick);
     tick();
   }
 
@@ -95,9 +92,7 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.unitPositions.delete(itemId);
     this.itemIntervals.delete(itemId);
     this.itemIterations.delete(itemId);

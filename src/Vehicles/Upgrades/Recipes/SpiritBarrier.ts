@@ -4,12 +4,12 @@ import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import {
   SpiritBarrierDamageEvent,
   SpiritBarrierState,
 } from "../../../Utility/DamageEngine/DamageEvents/SpiritBarrierDamageEvent";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 interface Held {
   barrier: SpiritBarrierState;
@@ -156,7 +156,7 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
       y,
     ).destroy();
 
-    const enemies = this.enemiesAround(hero, owner, 400);
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 400);
     const at = Point.create(x, y);
     const z = at.z + hero.getflyHeight() + 60;
 
@@ -206,7 +206,7 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
   }
 
   private arc(hero: Unit, owner: MapPlayer): void {
-    const enemies = this.enemiesAround(hero, owner, 600);
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 600);
     if (enemies.length === 0) return;
     const target = enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
 
@@ -244,22 +244,5 @@ export class SpiritBarrier extends WeaponUpgradeRecipe {
       TimerUtils.releaseTimer(fade);
       DestroyLightning(arc);
     });
-  }
-
-  private enemiesAround(hero: Unit, owner: MapPlayer, range: number): Unit[] {
-    const enemies: Unit[] = [];
-    const at = Point.create(hero.x, hero.y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

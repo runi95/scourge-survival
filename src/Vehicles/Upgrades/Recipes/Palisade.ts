@@ -1,10 +1,10 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -59,7 +59,11 @@ export class Palisade extends WeaponUpgradeRecipe {
         this.cooldown,
       );
       const { x, y } = hero;
-      if (this.enemies(x, y, 420, owner).length === 0) return;
+      if (
+        enemiesInRange(owner, x, y, 420, { ground: true, unseen: true })
+          .length === 0
+      )
+        return;
 
       const dummy = Unit.create(owner, this.dummyUnitId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
@@ -90,7 +94,10 @@ export class Palisade extends WeaponUpgradeRecipe {
         return;
       }
       const hero = vehicle.unit;
-      for (const u of this.enemies(ring.x, ring.y, 420, owner)) {
+      for (const u of enemiesInRange(owner, ring.x, ring.y, 420, {
+        ground: true,
+        unseen: true,
+      })) {
         if (ring.impaled.indexOf(u) >= 0) continue;
         const dx = u.x - ring.x;
         const dy = u.y - ring.y;
@@ -155,22 +162,5 @@ export class Palisade extends WeaponUpgradeRecipe {
     if (fort.ring == null) return;
     for (const spike of fort.ring.spikes) spike.destroy();
     fort.ring = undefined;
-  }
-
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

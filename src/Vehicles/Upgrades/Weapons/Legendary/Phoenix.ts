@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class Phoenix extends WeaponUpgrade {
   public readonly name = "Phoenix";
@@ -28,7 +28,7 @@ Duration: |cffffcc0030s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00magic|r (attack), |cffffcc00spell|r (Phoenix Fire)`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly phoenixUnitTypeId: number = FourCC("h005");
   private readonly playerPhoenix = new Map<number, Unit>();
   private readonly itemIterations = new Map<number, number>();
@@ -40,14 +40,11 @@ Damage type: |cffffcc00magic|r (attack), |cffffcc00spell|r (Phoenix Fire)`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     this.itemIterations.set(itemId, 0);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -105,7 +102,7 @@ Damage type: |cffffcc00magic|r (attack), |cffffcc00spell|r (Phoenix Fire)`;
       }
     };
 
-    t.start(2, true, tick);
+    this.timers.start(itemId, 2, tick);
     tick();
   }
 
@@ -116,9 +113,7 @@ Damage type: |cffffcc00magic|r (attack), |cffffcc00spell|r (Phoenix Fire)`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
 
     const phoenix = this.playerPhoenix.get(itemId);

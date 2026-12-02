@@ -1,10 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class FrostNovaBarrage extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
@@ -12,7 +12,7 @@ export class FrostNovaBarrage extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I04B");
   public readonly recipe: number[] = [FourCC("I041"), FourCC("I00N")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly frostNovaAbilityId: number = FourCC("A03F");
 
@@ -23,8 +23,6 @@ export class FrostNovaBarrage extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const barrage = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -49,7 +47,7 @@ export class FrostNovaBarrage extends WeaponUpgradeRecipe {
       });
       grp.destroy();
     };
-    t.start(this.cooldown, true, barrage);
+    this.timers.start(itemId, this.cooldown, barrage);
     barrage();
   }
 
@@ -60,8 +58,6 @@ export class FrostNovaBarrage extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

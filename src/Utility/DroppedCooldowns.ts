@@ -8,15 +8,11 @@ interface Dropped {
 // By item handle id, which survives a drop and pickup; the type check covers
 // a destroyed item's id going to a new item
 export class DroppedCooldowns {
-  private static readonly stores: DroppedCooldowns[] = [];
+  private static readonly dropped = new Map<number, Dropped>();
 
-  private readonly dropped = new Map<number, Dropped>();
+  protected constructor() {}
 
-  constructor() {
-    DroppedCooldowns.stores.push(this);
-  }
-
-  public keep(item: Item, left: number): void {
+  public static keep(item: Item, left: number): void {
     if (left <= 0) {
       this.dropped.delete(item.id);
       return;
@@ -24,7 +20,7 @@ export class DroppedCooldowns {
     this.dropped.set(item.id, { typeId: item.typeId, left });
   }
 
-  public take(item: Item): number {
+  public static take(item: Item): number {
     const dropped = this.dropped.get(item.id);
     if (dropped == null) return 0;
     this.dropped.delete(item.id);
@@ -32,6 +28,6 @@ export class DroppedCooldowns {
   }
 
   public static forget(itemId: number): void {
-    for (const store of DroppedCooldowns.stores) store.dropped.delete(itemId);
+    this.dropped.delete(itemId);
   }
 }

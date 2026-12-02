@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class OrbOfFire extends WeaponUpgrade {
   public readonly name = "Orb of Fire";
@@ -15,9 +15,8 @@ export class OrbOfFire extends WeaponUpgrade {
   public readonly cost = 400;
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I00V");
-  public readonly description = (
-    level: number,
-  ) => `Shoots a fireball at a nearby enemy ground unit that also hurts the enemy ground units around it.
+  public readonly description =
+    () => `Shoots a fireball at a nearby enemy ground unit that also hurts the enemy ground units around it.
 
 Damage: |cffffcc00100|r
 Cooldown: |cffffcc002.5s|r
@@ -26,7 +25,7 @@ Area of effect: |cffffcc00125|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00magic|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u00N");
 
   public onAcquire(
@@ -46,9 +45,7 @@ Damage type: |cffffcc00magic|r`;
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -59,8 +56,6 @@ Damage type: |cffffcc00magic|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

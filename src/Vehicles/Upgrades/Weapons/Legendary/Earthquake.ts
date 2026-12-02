@@ -1,16 +1,16 @@
-import { Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 import { GameMap } from "../../../../Game/GameMap";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { AreaBurn } from "../../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { densest, enemiesInRange } from "../../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -35,7 +35,7 @@ Duration: |cffffcc008s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly earthquakeAbilityId: number = FourCC("A06D");
 
@@ -53,11 +53,10 @@ Damage type: |cffffcc00spell|r`;
         this.cooldown,
       );
 
-      const enemies = this.enemies(hero.x, hero.y, 900, owner);
-      const { x, y } =
-        enemies.length > 0
-          ? this.largestGroup(enemies)
-          : this.randomSpot(hero, owner);
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 900, {
+        ground: true,
+      });
+      const { x, y } = densest(enemies, 300) ?? this.randomSpot(hero, owner);
       const dummy = Unit.create(owner, this.dummyUnitId, hero.x, hero.y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 10);
       dummy.addAbility(this.earthquakeAbilityId);
@@ -76,9 +75,7 @@ Damage type: |cffffcc00spell|r`;
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, quake);
+    this.timers.start(itemId, this.cooldown, quake);
     quake();
   }
 
@@ -89,27 +86,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-  }
-
-  private largestGroup(enemies: Unit[]) {
-    let target = enemies[0];
-    let most = 0;
-    for (const u of enemies) {
-      let around = 0;
-      for (const v of enemies) {
-        const dx = v.x - u.x;
-        const dy = v.y - u.y;
-        if (dx * dx + dy * dy <= 300 * 300) around++;
-      }
-      if (around > most) {
-        target = u;
-        most = around;
-      }
-    }
-    return { x: target.x, y: target.y };
+    this.timers.release(itemId);
   }
 
   private randomSpot(hero: Unit, owner: MapPlayer) {
@@ -130,23 +107,5 @@ Damage type: |cffffcc00spell|r`;
       return { x, y };
     }
     return { x: hero.x, y: hero.y };
-  }
-
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

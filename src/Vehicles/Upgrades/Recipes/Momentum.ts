@@ -3,7 +3,7 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -89,20 +89,6 @@ export class Momentum extends WeaponUpgradeRecipe {
     for (const t of run.timers) TimerUtils.releaseTimer(t);
   }
 
-  private enemies(hero: Unit, owner: MapPlayer, range: number): Unit[] {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(range, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    return enemies;
-  }
-
   private fling(
     hero: Unit,
     owner: MapPlayer,
@@ -110,7 +96,9 @@ export class Momentum extends WeaponUpgradeRecipe {
     javelins: number,
   ) {
     const { x, y } = hero;
-    const enemies = this.enemies(hero, owner, 800);
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 800, {
+      unseen: true,
+    });
     const flying: { effect: Effect; dx: number; dy: number }[] = [];
     const hits: { unit: Unit; step: number }[] = [];
     for (let i = 0; i < javelins; i++) {

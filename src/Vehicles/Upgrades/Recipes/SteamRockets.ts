@@ -6,6 +6,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { AreaBurn } from "../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +16,7 @@ export class SteamRockets extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I05B");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly steamUnitId: number = FourCC("u01O");
   private readonly clusterRocketsAbilityId: number = FourCC("A01B");
@@ -61,9 +62,7 @@ export class SteamRockets extends WeaponUpgradeRecipe {
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -74,8 +73,6 @@ export class SteamRockets extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

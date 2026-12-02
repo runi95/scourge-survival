@@ -6,6 +6,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +16,7 @@ export class DeathCoil extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I047");
   public readonly recipe: number[] = [FourCC("I02K"), FourCC("I02K")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly totemUnitTypeId: number = FourCC("u018");
 
   public onAcquire(
@@ -54,9 +55,7 @@ export class DeathCoil extends WeaponUpgradeRecipe {
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, raise);
+    this.timers.start(itemId, this.cooldown, raise);
     raise();
   }
 
@@ -67,8 +66,6 @@ export class DeathCoil extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

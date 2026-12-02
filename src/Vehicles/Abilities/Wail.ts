@@ -1,4 +1,4 @@
-import { Point, Trigger, Unit } from "w3ts";
+import { Trigger, Unit } from "w3ts";
 import { Group } from "../../Utility/Group";
 
 export class Wail {

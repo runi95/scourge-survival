@@ -5,7 +5,6 @@ import { Globals } from "../../Utility/Globals";
 import { TimerUtils } from "../../Utility/TimerUtils";
 
 export class FaerieFire {
-  private readonly faerieFireTrig: Trigger;
   private readonly faerieFireAbilityId = FourCC("A03M");
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly locustAbilityId: number = FourCC("Aloc");
@@ -14,8 +13,8 @@ export class FaerieFire {
     const map = CreateRegion();
     RegionAddRect(map, GetPlayableMapRect());
 
-    this.faerieFireTrig = Trigger.create();
-    this.faerieFireTrig.addAction(() => {
+    const faerieFireTrig = Trigger.create();
+    faerieFireTrig.addAction(() => {
       const creep = Unit.fromEvent();
       const creepPlayerId = creep.owner.id;
       if (creepPlayerId < 9 || creepPlayerId > 17) return;
@@ -24,8 +23,7 @@ export class FaerieFire {
       const vehicle = GameMap.PLAYER_VEHICLES[creepPlayerId - 9];
       if (vehicle.unit == null) return;
 
-      const faerieFireLevel = vehicle.upgradeMap.get("Faerie Fire");
-      if (faerieFireLevel == null) return;
+      const faerieFireLevel = vehicle.upgradeMap.get("Faerie Fire") ?? 0;
       if (faerieFireLevel < 1) return;
 
       // Dummies only target what their owner sees; creeps spawn in the fog
@@ -42,6 +40,6 @@ export class FaerieFire {
         creep.shareVision(player, false);
       });
     });
-    this.faerieFireTrig.registerEnterRegion(map, undefined);
+    faerieFireTrig.registerEnterRegion(map, undefined);
   }
 }

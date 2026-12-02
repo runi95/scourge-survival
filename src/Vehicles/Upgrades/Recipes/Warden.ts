@@ -1,11 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class Warden extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -13,7 +14,7 @@ export class Warden extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0EZ");
   public readonly recipe: number[] = [FourCC("I0F8"), FourCC("I05R")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly wardens = new Map<number, Unit>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly wardenUnitTypeId: number = FourCC("e005");
@@ -41,9 +42,7 @@ export class Warden extends WeaponUpgradeRecipe {
 
     let elapsed = 0;
     let fallen = 0;
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, () => {
+    this.timers.start(itemId, 1, () => {
       elapsed++;
       const warden = this.wardens.get(itemId);
       if (warden.isAlive()) {
@@ -73,9 +72,7 @@ export class Warden extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const warden = this.wardens.get(itemId);
     this.wardens.delete(itemId);
@@ -91,25 +88,11 @@ export class Warden extends WeaponUpgradeRecipe {
     }
   }
 
-  private enemiesAround(owner: MapPlayer, x: number, y: number, r: number) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(r, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
-  }
-
   private hunt(warden: Unit, hero: Unit, left: number): void {
     const { owner } = warden;
-    const enemies = this.enemiesAround(owner, hero.x, hero.y, 800);
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 800, {
+      unseen: true,
+    });
     let best: Unit | undefined;
     let bestCount = 0;
     for (const candidate of enemies) {
@@ -150,7 +133,9 @@ export class Warden extends WeaponUpgradeRecipe {
     ).destroy();
 
     let killed = false;
-    for (const u of this.enemiesAround(owner, warden.x, warden.y, 300)) {
+    for (const u of enemiesInRange(owner, warden.x, warden.y, 300, {
+      unseen: true,
+    })) {
       warden.damageTarget(
         u.handle,
         100,

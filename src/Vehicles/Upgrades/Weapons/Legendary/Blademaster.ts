@@ -1,12 +1,12 @@
-import { Item, MapPlayer, Point, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { densest, enemiesInRange } from "../../../../Utility/Enemies";
 
 interface Show {
   unit: Unit;
@@ -69,7 +69,10 @@ Damage type: |cffffcc00normal|r`;
       }
 
       const hero = vehicle.unit;
-      const target = this.largestGroup(hero.x, hero.y, 900, owner);
+      const target = densest(
+        enemiesInRange(owner, hero.x, hero.y, 900, { ground: true }),
+        300,
+      );
       if (target == null) return;
 
       hero.startAbilityCooldown(
@@ -189,7 +192,10 @@ Damage type: |cffffcc00normal|r`;
           u.issueOrderAt(OrderId.Move, hero.x, hero.y);
         } else if (u.currentOrder === 0) {
           if (!looked) {
-            next = this.largestGroup(hero.x, hero.y, 900, owner);
+            next = densest(
+              enemiesInRange(owner, hero.x, hero.y, 900, { ground: true }),
+              300,
+            );
             looked = true;
           }
           if (next != null) u.issueOrderAt(OrderId.Attack, next.x, next.y);
@@ -232,47 +238,5 @@ Damage type: |cffffcc00normal|r`;
     show.unit.destroy();
     const i = shows.indexOf(show);
     if (i >= 0) shows.splice(i, 1);
-  }
-
-  private largestGroup(
-    x: number,
-    y: number,
-    range: number,
-    owner: MapPlayer,
-  ): Unit | undefined {
-    const enemies = this.enemies(x, y, range, owner);
-    let best: Unit | undefined;
-    let most = 0;
-    for (const u of enemies) {
-      let around = 0;
-      for (const v of enemies) {
-        const dx = v.x - u.x;
-        const dy = v.y - u.y;
-        if (dx * dx + dy * dy <= 300 * 300) around++;
-      }
-      if (around > most) {
-        best = u;
-        most = around;
-      }
-    }
-    return best;
-  }
-
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

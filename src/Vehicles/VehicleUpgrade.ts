@@ -1,4 +1,3 @@
-import { VehicleAbility } from "./VehicleAbility";
 import { Vehicle } from "./Vehicle";
 import { VehicleUpgradeRarity } from "./VehicleUpgradeRarity";
 import type { Race } from "../Game/Race";
@@ -14,7 +13,17 @@ export abstract class VehicleUpgrade {
   public abstract applyUpgrade(vehicle: Vehicle): void;
 
   public readonly race?: Race = undefined;
-  public readonly newUnitTypeId?: number = undefined;
-  public readonly newUnitSkinTypeId?: number = undefined;
-  public readonly ability?: VehicleAbility = undefined;
+
+  // At level 1 adds the ability hidden, kept through Metamorphosis; after that
+  // raises it to the upgrade's level
+  protected levelHiddenAbility(vehicle: Vehicle, abilityId: number): void {
+    const level = vehicle.upgradeMap.get(this.name);
+    if (level === 1) {
+      vehicle.unit.addAbility(abilityId);
+      vehicle.unit.hideAbility(abilityId, true);
+      vehicle.unit.makeAbilityPermanent(true, abilityId);
+    } else {
+      vehicle.unit.setAbilityLevel(abilityId, level);
+    }
+  }
 }

@@ -6,8 +6,8 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
-import { Group } from "../../../Utility/Group";
 import { SpellFlames } from "../../../Utility/SpellFlames";
+import { densest, enemiesInRange } from "../../../Utility/Enemies";
 
 interface Flight {
   phoenix: Unit | undefined;
@@ -103,7 +103,9 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
     const x0 = phoenix.x;
     const y0 = phoenix.y;
     const z0 = ground.z + phoenix.getflyHeight();
-    const target = this.largestGroup(x0, y0, owner);
+    const target =
+      densest(enemiesInRange(owner, x0, y0, 800, { ground: true }), 200) ??
+      enemiesInRange(owner, x0, y0, 800)[0];
     const tx = target != null ? target.x : x0;
     const ty = target != null ? target.y : y0;
     ground.setPosition(tx, ty);
@@ -179,7 +181,7 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
         tx,
         ty,
       ).destroy();
-      for (const u of this.enemies(tx, ty, 250, owner, true)) {
+      for (const u of enemiesInRange(owner, tx, ty, 250)) {
         vehicle.unit.damageTarget(
           u.handle,
           450,
@@ -191,52 +193,5 @@ export class PhoenixDive extends WeaponUpgradeRecipe {
         );
       }
     });
-  }
-
-  private largestGroup(
-    x: number,
-    y: number,
-    owner: MapPlayer,
-  ): Unit | undefined {
-    const enemies = this.enemies(x, y, 800, owner, false);
-    let best: Unit | undefined;
-    let most = 0;
-    for (const u of enemies) {
-      let around = 0;
-      for (const v of enemies) {
-        const dx = v.x - u.x;
-        const dy = v.y - u.y;
-        if (dx * dx + dy * dy <= 200 * 200) around++;
-      }
-      if (around > most) {
-        best = u;
-        most = around;
-      }
-    }
-    return best ?? this.enemies(x, y, 800, owner, true)[0];
-  }
-
-  private enemies(
-    x: number,
-    y: number,
-    range: number,
-    owner: MapPlayer,
-    air: boolean,
-  ) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (!air && u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

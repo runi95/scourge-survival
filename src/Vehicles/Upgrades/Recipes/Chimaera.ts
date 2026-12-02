@@ -5,7 +5,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -101,23 +101,8 @@ export class Chimaera extends WeaponUpgradeRecipe {
     beast.unit.destroy();
   }
 
-  private enemiesAround(owner: MapPlayer, unit: Unit, range: number): Unit[] {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(range, unit.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    return enemies;
-  }
-
   private spitTarget(owner: MapPlayer, beast: Beast): Unit | undefined {
-    const enemies = this.enemiesAround(owner, beast.unit, 700);
+    const enemies = enemiesInRange(owner, beast.unit.x, beast.unit.y, 700);
     const clean = enemies.filter((u) => !beast.venom.has(u));
     const from = clean.length > 0 ? clean : enemies;
     if (from.length === 0) return undefined;
@@ -148,7 +133,7 @@ export class Chimaera extends WeaponUpgradeRecipe {
     beast.unit.queueAnimation("stand");
 
     const hits: { unit: Unit; step: number }[] = [];
-    for (const u of this.enemiesAround(owner, beast.unit, 800)) {
+    for (const u of enemiesInRange(owner, beast.unit.x, beast.unit.y, 800)) {
       const along = (u.x - x) * ca + (u.y - y) * sa;
       const across = -(u.x - x) * sa + (u.y - y) * ca;
       if (along < 0) continue;

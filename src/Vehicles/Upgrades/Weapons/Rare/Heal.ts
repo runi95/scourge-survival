@@ -1,13 +1,13 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class Heal extends WeaponUpgrade {
   public readonly name = "Heal";
@@ -26,7 +26,7 @@ Cooldown: |cffffcc002s|r
 Range: |cffffcc00800|r
 Targets: |cffffcc00your units|r (not mechanical)`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitTypeId: number = FourCC("u000");
   private readonly healAbilityId: number = FourCC("A06U");
   private readonly healBuffId: number = FourCC("Bhea");
@@ -73,9 +73,7 @@ Targets: |cffffcc00your units|r (not mechanical)`;
       dummy.issueTargetOrder(OrderId.Heal, target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, tick);
+    this.timers.start(itemId, 0.25, tick);
     tick();
   }
 
@@ -86,9 +84,7 @@ Targets: |cffffcc00your units|r (not mechanical)`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   // Also returns whether any unit is hurt, buffed ones included

@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { densest, enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class Avalanche extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
@@ -12,7 +14,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0AJ");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly chillAbilityId: number = FourCC("A04X");
   private readonly frostNovaAbilityId: number = FourCC("A03B");
@@ -30,7 +32,12 @@ export class Avalanche extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const target = this.largestGroup(vehicle.unit, owner);
+      const target = densest(
+        enemiesInRange(owner, vehicle.unit.x, vehicle.unit.y, 800, {
+          ground: true,
+        }),
+        250,
+      );
       if (target == null) return;
 
       const { x, y } = vehicle.unit;
@@ -48,9 +55,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
       );
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, avalanche);
+    this.timers.start(itemId, this.cooldown, avalanche);
     avalanche();
   }
 
@@ -61,9 +66,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private roll(
@@ -94,10 +97,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
       at.setPosition(x, y);
       const grp = Group.fromRange(100 + 15 * caught.size, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
         if (caught.has(u.id)) return;
 
         caught.add(u.id);
@@ -139,9 +139,7 @@ export class Avalanche extends WeaponUpgradeRecipe {
     let novaTarget: Unit | undefined;
     const grp = Group.fromRange(150 + 15 * size, dummy.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       novaTarget ??= u;
       dummy.damageTarget(
@@ -156,35 +154,5 @@ export class Avalanche extends WeaponUpgradeRecipe {
     });
     grp.destroy();
     if (novaTarget?.isAlive()) dummy.issueTargetOrder("frostnova", novaTarget);
-  }
-
-  private largestGroup(source: Unit, owner: MapPlayer): Unit | undefined {
-    const candidates: Unit[] = [];
-    const grp = Group.fromRange(800, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      candidates.push(u);
-    });
-    grp.destroy();
-
-    let best: Unit | undefined;
-    let bestCount = 0;
-    for (const candidate of candidates) {
-      let count = 0;
-      for (const other of candidates) {
-        const dx = other.x - candidate.x;
-        const dy = other.y - candidate.y;
-        if (dx * dx + dy * dy <= 250 * 250) count++;
-      }
-      if (count <= bestCount) continue;
-      best = candidate;
-      bestCount = count;
-    }
-    return best;
   }
 }

@@ -1,10 +1,11 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Exposure {
   seconds: number;
@@ -17,7 +18,7 @@ export class BitterCold extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0B3");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly chillAbilityId: number = FourCC("A04W");
   private readonly crippleAbilityId: number = FourCC("A03P");
@@ -31,16 +32,12 @@ export class BitterCold extends WeaponUpgradeRecipe {
     _weaponIndex: number,
   ): void {
     let exposures = new Map<number, Exposure>();
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, () => {
+    this.timers.start(itemId, this.cooldown, () => {
       const hero = vehicle.unit;
       const next = new Map<number, Exposure>();
       const grp = Group.fromRange(350, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         const exposure = exposures.get(u.id) ?? { seconds: 0, chilled: -3 };
         exposure.seconds += this.cooldown;
@@ -90,8 +87,6 @@ export class BitterCold extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -35,6 +35,11 @@ export class GameMap {
     "ff00781e",
     "ffa46f33",
   ];
+
+  // The player's name in their colour
+  public static coloredName(playerId: number): string {
+    return `|c${this.PLAYER_COLORS[playerId]}${GetPlayerName(Player(playerId))}|r`;
+  }
   public static readonly PLAYER_AREAS: Rectangle[] = [];
   public static readonly PLAYER_VEHICLES: Vehicle[] = [
     new Vehicle(),
@@ -54,8 +59,6 @@ export class GameMap {
   public static readonly PLAYER_HEROES: HeroSetup[] = [];
   public static readonly IS_PLAYER_VICTORIOUS: boolean[] = [];
   public static readonly REMAINING_PLAYER_CREEPS: Map<number, Creep>[] = [];
-  public static readonly REMAINING_PLAYER_CREEPS_COUNT: Map<number, number> =
-    new Map();
   public static readonly WAVES: WaveWithUpgrades[] = [];
 }
 

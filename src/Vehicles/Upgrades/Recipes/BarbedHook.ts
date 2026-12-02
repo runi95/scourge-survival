@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -6,6 +6,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class BarbedHook extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
@@ -13,7 +15,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0CF");
   public readonly recipe: number[] = [FourCC("I0F8"), FourCC("I0F8")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly slowAbilityId: number = FourCC("A054");
 
@@ -35,10 +37,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
       let farthestDistance = 0;
       const grp = Group.fromRange(800, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
         if (farthest != null && d <= farthestDistance) return;
@@ -51,9 +50,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
       this.throwSpear(hero, owner, farthest);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, hook);
+    this.timers.start(itemId, this.cooldown, hook);
     hook();
   }
 
@@ -64,9 +61,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private throwSpear(hero: Unit, owner: MapPlayer, target: Unit): void {
@@ -149,9 +144,7 @@ export class BarbedHook extends WeaponUpgradeRecipe {
       at.setPosition(x, y);
       const grp = Group.fromRange(150, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
         if (cut.has(u.id)) return;
 
         cut.add(u.id);

@@ -1,11 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class LonePrey extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.75;
@@ -13,7 +14,7 @@ export class LonePrey extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0DL");
   public readonly recipe: number[] = [FourCC("I04P"), FourCC("I05O")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly arrowAbilityId: number = FourCC("A05B");
   private readonly loneAbilityId: number = FourCC("A05C");
@@ -25,8 +26,6 @@ export class LonePrey extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const shoot = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
@@ -37,7 +36,7 @@ export class LonePrey extends WeaponUpgradeRecipe {
       const enemies: Unit[] = [];
       const grp = Group.fromRange(800, hero.point);
       grp.for((u) => {
-        if (this.isVictim(u, owner)) enemies.push(u);
+        if (isTarget(u, owner)) enemies.push(u);
       });
       grp.destroy();
       if (enemies.length === 0) return;
@@ -47,7 +46,7 @@ export class LonePrey extends WeaponUpgradeRecipe {
       let alone = true;
       const near = Group.fromRange(300, target.point);
       near.for((o) => {
-        if (o !== target && this.isVictim(o, owner)) alone = false;
+        if (o !== target && isTarget(o, owner)) alone = false;
       });
       near.destroy();
 
@@ -56,7 +55,7 @@ export class LonePrey extends WeaponUpgradeRecipe {
       dummy.addAbility(alone ? this.loneAbilityId : this.arrowAbilityId);
       dummy.issueTargetOrder("shadowstrike", target);
     };
-    t.start(this.cooldown, true, shoot);
+    this.timers.start(itemId, this.cooldown, shoot);
     shoot();
   }
 
@@ -67,17 +66,6 @@ export class LonePrey extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-  }
-
-  private isVictim(u: Unit, owner: MapPlayer): boolean {
-    return (
-      u.isAlive() &&
-      u.isVisible(owner) &&
-      u.isEnemy(owner) &&
-      !u.isUnitType(UNIT_TYPE_STRUCTURE)
-    );
+    this.timers.release(itemId);
   }
 }

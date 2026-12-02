@@ -4,6 +4,7 @@ import { TimerUtils } from "../../../Utility/TimerUtils";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Fire {
   x: number;
@@ -125,9 +126,7 @@ export class Pyre extends WeaponUpgradeRecipe {
     const at = Point.create(x, y);
     const grp = Group.fromRange(radius, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       Effect.createAttachment(
         "Abilities/Spells/NightElf/Immolation/ImmolationDamage.mdl",

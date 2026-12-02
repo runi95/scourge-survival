@@ -1,6 +1,5 @@
 {
   "mapPath": "maps/map.w3x",
   "outDir": "dist",
-  "saveAsFolder": false,
   "minifyScript": false
 }

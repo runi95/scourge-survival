@@ -4,8 +4,8 @@ import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 interface Zone {
   stake: Unit | undefined;
@@ -83,7 +83,10 @@ export class KillZone extends WeaponUpgradeRecipe {
         return;
       }
       this.watch(zone, stake, owner);
-      const inside = this.enemies(stake.x, stake.y, 450, owner);
+      const inside = enemiesInRange(owner, stake.x, stake.y, 450, {
+        ground: true,
+        unseen: true,
+      });
       if (inside.length === 0) return;
       const target = inside[RandomNumberGenerator.random(0, inside.length - 1)];
       this.drop(vehicle.unit, owner, target.x, target.y);
@@ -121,7 +124,9 @@ export class KillZone extends WeaponUpgradeRecipe {
 
   private watch(zone: Zone, stake: Unit, owner: MapPlayer) {
     const inside = new Set<unit>();
-    for (const u of this.enemies(stake.x, stake.y, 450, owner, true)) {
+    for (const u of enemiesInRange(owner, stake.x, stake.y, 450, {
+      unseen: true,
+    })) {
       inside.add(u.handle);
       const seen = zone.seen.get(u.handle) ?? 0;
       if (seen >= 5 || !u.isVisible(owner)) {
@@ -160,7 +165,10 @@ export class KillZone extends WeaponUpgradeRecipe {
       }
       TimerUtils.releaseTimer(t);
       fall.destroy();
-      for (const u of this.enemies(x, y, 150, owner)) {
+      for (const u of enemiesInRange(owner, x, y, 150, {
+        ground: true,
+        unseen: true,
+      })) {
         hero.damageTarget(
           u.handle,
           32,
@@ -172,28 +180,5 @@ export class KillZone extends WeaponUpgradeRecipe {
         );
       }
     });
-  }
-
-  private enemies(
-    x: number,
-    y: number,
-    range: number,
-    owner: MapPlayer,
-    flying = false,
-  ) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (!flying && u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

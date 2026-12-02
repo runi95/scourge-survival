@@ -1,12 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Globals } from "../../../../Utility/Globals";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class ChainLightning extends WeaponUpgrade {
   public readonly name = "Chain Lightning";
@@ -17,9 +17,8 @@ export class ChainLightning extends WeaponUpgrade {
   public readonly cost = 500;
   public readonly cooldown = 2.5;
   public readonly itemTypeId = FourCC("I00Q");
-  public readonly description = (
-    level: number,
-  ) => `Strikes a nearby enemy with lightning that jumps to the enemies near it, losing some damage with each jump.
+  public readonly description =
+    () => `Strikes a nearby enemy with lightning that jumps to the enemies near it, losing some damage with each jump.
 
 Damage: |cffffcc00125|r (-15% per jump)
 Enemies hit: |cffffcc004|r
@@ -29,7 +28,7 @@ Area of effect: |cffffcc00500|r (jump)
 Targets: |cffffcc00air & ground|r (not mechanical)
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly chainLightningAbilityId: number = FourCC("A000");
 
@@ -68,9 +67,7 @@ Damage type: |cffffcc00spell|r`;
       grp.destroy();
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, strike);
+    this.timers.start(itemId, this.cooldown, strike);
     strike();
   }
 
@@ -81,8 +78,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

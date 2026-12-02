@@ -10,6 +10,7 @@ import {
   vehicleUpgrades,
 } from "../Vehicles/VehicleUpgrades";
 import { VehicleUpgrade } from "../Vehicles/VehicleUpgrade";
+import { Vehicle } from "../Vehicles/Vehicle";
 import { VehicleUpgradeRarity } from "../Vehicles/VehicleUpgradeRarity";
 
 const REROLL_COST = 50;
@@ -144,18 +145,8 @@ export class VehicleUpgradeSystem {
     );
 
     for (let i = 0; i < 4; i++) {
-      const { icon, borderIcon, text, costColor, cost } =
-        this.getUpgradeData(i);
       const [upgradeIconFrame, upgradeIconBorderFrame, upgradeCostFrame] =
-        this.createUpgradeIconFrame(
-          this.menu,
-          -0.05 + i * 0.046875,
-          0.013,
-          costColor,
-          cost,
-          icon,
-          borderIcon,
-        );
+        this.createUpgradeIconFrame(this.menu, -0.05 + i * 0.046875, 0.013);
 
       this.upgradeIconFrames.push(upgradeIconFrame);
       this.upgradeIconBorderFrames.push(upgradeIconBorderFrame);
@@ -164,11 +155,12 @@ export class VehicleUpgradeSystem {
         this.createUpgradeButtonFrame(upgradeIconFrame);
       this.upgradeTextFrames.push(textFrame);
       this.createUpgradeButtonTrigger(buttonFrame, i);
-      textFrame.setText(text);
       this.purchaseFlashFrames.push(
         this.createPurchaseFlashFrame(this.menu, upgradeIconFrame),
       );
     }
+
+    this.refreshUpgradeIcons();
 
     Timer.create().start(0.02, true, () => this.updatePurchaseFlashes());
 
@@ -211,18 +203,10 @@ export class VehicleUpgradeSystem {
     cost = upgrade.cost;
     const vehicle = GameMap.PLAYER_VEHICLES[this.localPlayerId];
     const level = vehicle?.upgradeMap.get(upgrade.name) ?? 0;
-    if (upgrade.maxLevel != null) {
-      if (level >= upgrade.maxLevel) {
-        costColor = "|cFFC3DBFF";
-        cost = "MAX";
-      } else if (
-        upgrade.isWeapon &&
-        vehicle != null &&
-        vehicle.availableWeaponSlots < 1
-      ) {
-        costColor = "|cFFC3DBFF";
-        cost = "FULL";
-      }
+    const blocked = vehicle != null ? this.blocker(upgrade, vehicle) : null;
+    if (blocked != null) {
+      costColor = "|cFFC3DBFF";
+      cost = blocked;
     }
 
     switch (upgrade.rarity) {
@@ -245,6 +229,14 @@ export class VehicleUpgradeSystem {
       upgrade.description(level + 1);
 
     return { icon, borderIcon, text, costColor, cost };
+  }
+
+  // Why the vehicle can't buy the upgrade, if it can't
+  private blocker(upgrade: VehicleUpgrade, vehicle: Vehicle) {
+    const level = vehicle.upgradeMap.get(upgrade.name) ?? 0;
+    if (upgrade.maxLevel != null && level >= upgrade.maxLevel) return "MAX";
+    if (upgrade.isWeapon && vehicle.availableWeaponSlots < 1) return "FULL";
+    return null;
   }
 
   private refreshUpgradeIcon(iconIndex: number) {
@@ -276,10 +268,7 @@ export class VehicleUpgradeSystem {
     return race == null || race === GameMap.PLAYER_RACES[playerId];
   }
 
-  private getShuffledUpgradeArrays(
-    playerId: number,
-    upgradeIndexesToSkip?: Map<number, boolean>,
-  ): number[][] {
+  private getShuffledUpgradeArrays(playerId: number): number[][] {
     const rarities = [
       commonUpgrades,
       uncommonUpgrades,
@@ -292,7 +281,6 @@ export class VehicleUpgradeSystem {
       const available: number[] = [];
       for (let i = 0; i < upgrades.length; i++) {
         const index = i + offset;
-        if (upgradeIndexesToSkip?.has(index)) continue;
         if (!this.isOfferedTo(playerId, index)) continue;
         available.push(index);
       }
@@ -307,7 +295,7 @@ export class VehicleUpgradeSystem {
     playerId: number,
     index: number,
     availableUpgrades: number[][],
-    shown: Map<number, boolean>,
+    shown: Set<number>,
   ) {
     let odds = RARITY_ODDS_BY_WAVE[0].odds;
     for (const tier of RARITY_ODDS_BY_WAVE) {
@@ -329,7 +317,7 @@ export class VehicleUpgradeSystem {
       for (const upgradeIndex of availableUpgrades[r]) {
         if (shown.has(upgradeIndex)) continue;
         this.upgradeIndexes[playerId][index] = upgradeIndex;
-        shown.set(upgradeIndex, true);
+        shown.add(upgradeIndex);
         return;
       }
     }
@@ -337,7 +325,7 @@ export class VehicleUpgradeSystem {
 
   private rollUpgrades(playerId: number) {
     const availableUpgrades = this.getShuffledUpgradeArrays(playerId);
-    const shown = new Map<number, boolean>();
+    const shown = new Set<number>();
     for (let i = 0; i < 4; i++) {
       this.rollUpgrade(playerId, i, availableUpgrades, shown);
     }
@@ -347,10 +335,6 @@ export class VehicleUpgradeSystem {
     parent: Frame,
     offsetX: number,
     offsetY: number,
-    costColor: string = "|cFFFFCC00",
-    cost: number | string = 0,
-    texture = "UI/Widgets/EscMenu/Human/Quest-Unknown.dds",
-    borderTexture = "war3mapImported/CommonBorder.dds",
   ): [Frame, Frame, Frame] {
     const iconFrame = Frame.createType("iconFrame", parent, 0, "BACKDROP", "");
     iconFrame.setSize(ICON_SIZE, ICON_SIZE);
@@ -361,7 +345,6 @@ export class VehicleUpgradeSystem {
       offsetX,
       offsetY,
     );
-    iconFrame.setTexture(texture, 0, true);
 
     const iconBorderFrame = Frame.createType(
       "iconBorderFrame",
@@ -378,7 +361,6 @@ export class VehicleUpgradeSystem {
       offsetX,
       offsetY,
     );
-    iconBorderFrame.setTexture(borderTexture, 0, true);
 
     const costFrame = Frame.createType("costFrame", iconFrame, 0, "TEXT", "");
     costFrame.setPoint(
@@ -388,7 +370,6 @@ export class VehicleUpgradeSystem {
       0,
       -0.0196875,
     );
-    costFrame.setText(`${costColor}${cost}|r`);
 
     return [iconFrame, iconBorderFrame, costFrame];
   }
@@ -520,14 +501,7 @@ export class VehicleUpgradeSystem {
       const vehicle = GameMap.PLAYER_VEHICLES[playerId];
       if (vehicle == null) return;
 
-      if (
-        upgrade.maxLevel != null &&
-        (vehicle.upgradeMap.get(upgrade.name) ?? 0) >= upgrade.maxLevel
-      ) {
-        return;
-      }
-
-      if (upgrade.isWeapon && vehicle.availableWeaponSlots < 1) return;
+      if (this.blocker(upgrade, vehicle) != null) return;
       if (playerCurrentGold < upgrade.cost) return;
 
       player.setState(
@@ -539,17 +513,16 @@ export class VehicleUpgradeSystem {
         (vehicle.upgradeMap.get(upgrade.name) ?? 0) + 1,
       );
 
-      const indexesToSkip = new Map<number, boolean>();
+      const shown = new Set<number>();
       for (let i = 0; i < 4; i++) {
-        if (i === index) continue;
-        indexesToSkip.set(this.upgradeIndexes[playerId][i], true);
+        if (i !== index) shown.add(this.upgradeIndexes[playerId][i]);
       }
 
       this.rollUpgrade(
         playerId,
         index,
-        this.getShuffledUpgradeArrays(playerId, indexesToSkip),
-        indexesToSkip,
+        this.getShuffledUpgradeArrays(playerId),
+        shown,
       );
 
       this.refreshUpgradeIcon(index);

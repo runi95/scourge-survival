@@ -6,6 +6,7 @@ import { Group } from "../../../Utility/Group";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 interface Storm {
   timer: Timer;
@@ -20,7 +21,7 @@ export class Monsoon extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I00W");
   public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I0FB")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly storms = new Map<number, Storm>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly auraAbilityId: number = FourCC("A07E");
@@ -40,9 +41,7 @@ export class Monsoon extends WeaponUpgradeRecipe {
       this.rise(vehicle, owner, itemId);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, rise);
+    this.timers.start(itemId, this.cooldown, rise);
     rise();
   }
 
@@ -53,9 +52,7 @@ export class Monsoon extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.calm(itemId);
   }
 

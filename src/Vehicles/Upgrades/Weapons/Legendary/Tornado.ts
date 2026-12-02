@@ -1,13 +1,13 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Globals } from "../../../../Utility/Globals";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { Race } from "../../../../Game/Race";
 import { AreaBurn } from "../../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class Tornado extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -16,9 +16,8 @@ export class Tornado extends WeaponUpgrade {
   public readonly cost = 500;
   public readonly cooldown = 16;
   public readonly itemTypeId = FourCC("I00X");
-  public readonly description = (
-    level: number,
-  ) => `Summons a tornado that drifts near your hero, hurting and slowing the enemies around it and tossing enemy ground units into the air.
+  public readonly description =
+    () => `Summons a tornado that drifts near your hero, hurting and slowing the enemies around it and tossing enemy ground units into the air.
 
 Damage: |cffffcc0090 per second|r (within 125), |cffffcc0030 per second|r (within 500)
 Slow: |cffffcc00-60% movement speed|r (within 600)
@@ -28,7 +27,7 @@ Duration: |cffffcc0010s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly tornadoUnitTypeId: number = FourCC("n001");
   private readonly itemTornadoMap = new Map<number, Unit>();
 
@@ -39,10 +38,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
-    t.start(this.cooldown, true, () => {
+    this.timers.start(itemId, this.cooldown, () => {
       this.spawnTornado(vehicle, owner, itemId, weaponIndex);
     });
 
@@ -56,9 +52,7 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const tornado = this.itemTornadoMap.get(itemId);
     this.itemTornadoMap.delete(itemId);

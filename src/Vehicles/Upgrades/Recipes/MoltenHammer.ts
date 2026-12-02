@@ -5,6 +5,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 interface Hammer {
   timer: Timer;
@@ -134,17 +135,7 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
   }
 
   private thickest(hero: Unit, owner: MapPlayer): Unit | undefined {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(700, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 700);
 
     let target: Unit | undefined;
     let most = 0;
@@ -207,9 +198,7 @@ export class MoltenHammer extends WeaponUpgradeRecipe {
     const grp = Group.fromRange(200, at);
     grp.for((u) => {
       if (u == except) return;
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       hero.damageTarget(
         u.handle,

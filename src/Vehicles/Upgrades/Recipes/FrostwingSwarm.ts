@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
@@ -7,6 +7,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class FrostwingSwarm extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
@@ -14,7 +16,7 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0AL");
   public readonly recipe: number[] = [FourCC("I041"), FourCC("I05L")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly chillAbilityId: number = FourCC("A04W");
   private readonly frostBuffId: number = FourCC("Bfro");
@@ -26,20 +28,13 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const swarm = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(700, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        700,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -52,7 +47,7 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
       this.fly(owner, vehicle.unit, target.x, target.y);
     };
-    t.start(this.cooldown, true, swarm);
+    this.timers.start(itemId, this.cooldown, swarm);
     swarm();
   }
 
@@ -63,9 +58,7 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private fly(
@@ -105,9 +98,7 @@ export class FrostwingSwarm extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(150, at);
       grp.for((u) => {
         if (bitten.has(u.id)) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         bitten.add(u.id);
         const chilled = returning && u.getAbilityLevel(this.frostBuffId) > 0;

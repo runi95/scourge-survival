@@ -1,13 +1,13 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
 import { SpellWaves } from "../../../Utility/SpellWaves";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class IntenseBlizzard extends WeaponUpgradeRecipe {
   public readonly cooldown = 8;
@@ -15,7 +15,7 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I011");
   public readonly recipe: number[] = [FourCC("I05E"), FourCC("I05E")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A01I");
 
@@ -26,20 +26,13 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const blizzard = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(800, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        800,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -64,7 +57,7 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
         ground: true,
       });
     };
-    t.start(this.cooldown, true, blizzard);
+    this.timers.start(itemId, this.cooldown, blizzard);
     blizzard();
   }
 
@@ -75,8 +68,6 @@ export class IntenseBlizzard extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

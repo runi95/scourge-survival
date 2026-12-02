@@ -1,4 +1,4 @@
-import { Timer, Unit } from "w3ts";
+import { Unit } from "w3ts";
 import { GameMap } from "../../../Game/GameMap";
 import { DamageEvent } from "../DamageEvent";
 import type { ExtendedDamageInstance } from "../DamageEventController";
@@ -8,7 +8,8 @@ import { Globals } from "../../Globals";
 export class InnerFireDamageEvent implements DamageEvent {
   public static READY_INSTANCES = 0;
 
-  private readonly playerTimers: Timer[] = [];
+  // By player id, while on its 60 s cooldown
+  private readonly cooling: boolean[] = [];
 
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly innerFireAbilityId: number = FourCC("A00Z");
@@ -23,15 +24,14 @@ export class InnerFireDamageEvent implements DamageEvent {
       GameMap.PLAYER_VEHICLES[damageInstance.targetOwningPlayerId];
     if (vehicle.unit == null) return;
 
-    const innerFireLevel = vehicle.upgradeMap.get("Inner Fire");
-    if (innerFireLevel == null) return;
+    const innerFireLevel = vehicle.upgradeMap.get("Inner Fire") ?? 0;
     if (innerFireLevel < 1) return;
 
-    const cooldown = vehicle.cooldowns.get("Inner Fire");
-    if (cooldown > 0) return;
+    const playerId = damageInstance.targetOwningPlayerId;
+    if (this.cooling[playerId]) return;
 
     InnerFireDamageEvent.READY_INSTANCES--;
-    vehicle.cooldowns.set("Inner Fire", 60);
+    this.cooling[playerId] = true;
 
     const owner = vehicle.unit.owner;
     const { x, y } = vehicle.unit;
@@ -44,11 +44,10 @@ export class InnerFireDamageEvent implements DamageEvent {
 
     dummy.issueTargetOrder("innerfire", vehicle.unit);
 
-    const t: Timer = TimerUtils.newTimer();
-    this.playerTimers[owner.id] = t;
+    const t = TimerUtils.newTimer();
     t.start(60, false, () => {
       TimerUtils.releaseTimer(t);
-      vehicle.cooldowns.set("Inner Fire", 0);
+      this.cooling[playerId] = false;
       InnerFireDamageEvent.READY_INSTANCES++;
     });
   }

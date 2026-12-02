@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class HealingWard extends WeaponUpgrade {
   public readonly name = "Healing Ward";
@@ -26,7 +26,7 @@ Area of effect: |cffffcc00600|r
 Duration: |cffffcc0020s|r
 Targets: |cffffcc00your units|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly wards = new Map<number, Unit>();
   private readonly wardUnitTypeId: number = FourCC("o00G");
 
@@ -48,9 +48,7 @@ Targets: |cffffcc00your units|r`;
       this.wards.set(itemId, ward);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, place);
+    this.timers.start(itemId, this.cooldown, place);
     place();
   }
 
@@ -61,9 +59,7 @@ Targets: |cffffcc00your units|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const ward = this.wards.get(itemId);
     this.wards.delete(itemId);

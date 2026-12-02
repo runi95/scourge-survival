@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +16,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0CV");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
 
   public onAcquire(
@@ -24,8 +26,6 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -38,7 +38,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
 
       this.fly(hero, owner, hero.x, hero.y, target, 1, new Set());
     };
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -49,9 +49,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private fly(
@@ -92,9 +90,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
 
       const grp = Group.fromRange(60, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
         if (hit.has(u.id)) return;
 
         hit.add(u.id);
@@ -137,10 +133,7 @@ export class RicochetArrow extends WeaponUpgradeRecipe {
     let bestDistance = 0;
     const grp = Group.fromRange(range, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner)) return;
       if (hit.has(u.id)) return;
 
       if (heading != null) {

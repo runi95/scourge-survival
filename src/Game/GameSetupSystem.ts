@@ -207,9 +207,7 @@ export class GameSetupSystem {
     }
     const hero = this.heroSetups(playerId)[this.heroes[playerId]];
     print(
-      `|c${GameMap.PLAYER_COLORS[playerId]}${GetPlayerName(
-        Player(playerId),
-      )}|r ${this.randomHeroes ? "got" : "chose"} the ${hero.name} on |c${setup.color}${difficulty}|r.`,
+      `${GameMap.coloredName(playerId)} ${this.randomHeroes ? "got" : "chose"} the ${hero.name} on |c${setup.color}${difficulty}|r.`,
     );
     this.onChosen(playerId, this.heroes[playerId]);
   }
@@ -220,9 +218,7 @@ export class GameSetupSystem {
 
     const setup = DIFFICULTY_SETUPS[difficulty];
     print(
-      `|c${GameMap.PLAYER_COLORS[playerId]}${GetPlayerName(
-        Player(playerId),
-      )}|r has survived every wave on |c${setup.color}${difficulty}|r!`,
+      `${GameMap.coloredName(playerId)} has survived every wave on |c${setup.color}${difficulty}|r!`,
     );
 
     const index = DIFFICULTIES.indexOf(difficulty);

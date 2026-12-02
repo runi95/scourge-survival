@@ -1,12 +1,12 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -18,9 +18,8 @@ export class FeralSpirit extends WeaponUpgrade {
   public readonly cost = 350;
   public readonly cooldown = 30;
   public readonly itemTypeId = FourCC("I05I");
-  public readonly description = (
-    level: number,
-  ) => `Summons 2 Spirit Wolves near your hero that fight for you. Their bites sometimes deal double damage.
+  public readonly description =
+    () => `Summons 2 Spirit Wolves near your hero that fight for you. Their bites sometimes deal double damage.
 
 Damage: |cffffcc0046 - 47|r
 Critical strike: |cffffcc0020% chance for 2x damage|r
@@ -30,7 +29,7 @@ Health: |cffffcc00350|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemWolves = new Map<number, Unit[]>();
   private readonly wolfUnitTypeId: number = FourCC("o004");
 
@@ -65,9 +64,7 @@ Damage type: |cffffcc00normal|r`;
       this.itemWolves.set(itemId, wolves);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, summon);
+    this.timers.start(itemId, this.cooldown, summon);
     summon();
   }
 
@@ -78,9 +75,7 @@ Damage type: |cffffcc00normal|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const wolves = this.itemWolves.get(itemId);
     this.itemWolves.delete(itemId);

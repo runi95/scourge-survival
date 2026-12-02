@@ -1,10 +1,12 @@
-import { Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { densest, enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +16,7 @@ export class Fracture extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0B9");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   // Impale, 120 long
   private readonly crackAbilityId: number = FourCC("A050");
@@ -27,21 +29,24 @@ export class Fracture extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fracture = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
 
-      const target = this.largestGroup(vehicle.unit, owner);
+      const target = densest(
+        enemiesInRange(owner, vehicle.unit.x, vehicle.unit.y, 700, {
+          ground: true,
+        }),
+        250,
+      );
       if (target == null) return;
 
       const { x, y } = vehicle.unit;
       this.crack(owner, x, y, Math.atan2(target.y - y, target.x - x), 4);
     };
-    t.start(this.cooldown, true, fracture);
+    this.timers.start(itemId, this.cooldown, fracture);
     fracture();
   }
 
@@ -52,9 +57,7 @@ export class Fracture extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private crack(
@@ -92,10 +95,7 @@ export class Fracture extends WeaponUpgradeRecipe {
     const at = Point.create((ax + bx) / 2, (ay + by) / 2);
     const grp = Group.fromRange(160, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       const along = Math.max(
         0,
@@ -115,35 +115,5 @@ export class Fracture extends WeaponUpgradeRecipe {
     });
     grp.destroy();
     at.destroy();
-  }
-
-  private largestGroup(source: Unit, owner: MapPlayer): Unit | undefined {
-    const candidates: Unit[] = [];
-    const grp = Group.fromRange(700, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      candidates.push(u);
-    });
-    grp.destroy();
-
-    let best: Unit | undefined;
-    let bestCount = 0;
-    for (const candidate of candidates) {
-      let count = 0;
-      for (const other of candidates) {
-        const dx = other.x - candidate.x;
-        const dy = other.y - candidate.y;
-        if (dx * dx + dy * dy <= 250 * 250) count++;
-      }
-      if (count <= bestCount) continue;
-      best = candidate;
-      bestCount = count;
-    }
-    return best;
   }
 }

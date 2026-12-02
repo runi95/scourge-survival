@@ -1,5 +1,4 @@
-import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Effect, Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
@@ -7,6 +6,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { GameMap } from "../../../Game/GameMap";
 import { IncinerateDamageEvent } from "../../../Utility/DamageEngine/DamageEvents/IncinerateDamageEvent";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class Incinerate extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.5;
@@ -14,7 +15,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I01L");
   public readonly recipe: number[] = [FourCC("I00V"), FourCC("I00Y")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly targets = new Map<number, Unit>();
   private readonly rocketUnitId: number = FourCC("u00Q");
   private deathTrigger: Trigger;
@@ -40,9 +41,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(200, dying.point);
       grp.for((u) => {
         if (u === dying) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         caught.push(u);
       });
@@ -71,8 +70,6 @@ export class Incinerate extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fire = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
@@ -93,10 +90,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
         let nearest = 0;
         const grp = Group.fromRange(650, hero.point);
         grp.for((u) => {
-          if (!u.isAlive()) return;
-          if (!u.isVisible(owner)) return;
-          if (!u.isEnemy(owner)) return;
-          if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+          if (!isTarget(u, owner)) return;
 
           const dx = u.x - hero.x;
           const dy = u.y - hero.y;
@@ -117,7 +111,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
       rocket.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1.5);
       rocket.issueTargetOrder("attack", target);
     };
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -128,9 +122,7 @@ export class Incinerate extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
+    this.timers.release(itemId);
     this.targets.delete(itemId);
-    TimerUtils.releaseTimer(t);
   }
 }

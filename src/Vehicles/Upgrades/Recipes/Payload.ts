@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class Payload extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -12,7 +14,7 @@ export class Payload extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I08J");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -21,8 +23,6 @@ export class Payload extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const launch = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
@@ -30,17 +30,7 @@ export class Payload extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(1200, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 1200);
       if (enemies.length === 0) return;
 
       let center = enemies[0];
@@ -91,7 +81,7 @@ export class Payload extends WeaponUpgradeRecipe {
         this.impact(hero, owner, x, y);
       });
     };
-    t.start(this.cooldown, true, launch);
+    this.timers.start(itemId, this.cooldown, launch);
     launch();
   }
 
@@ -102,9 +92,7 @@ export class Payload extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private impact(hero: Unit, owner: MapPlayer, x: number, y: number) {
@@ -123,9 +111,7 @@ export class Payload extends WeaponUpgradeRecipe {
     const at = Point.create(x, y);
     const grp = Group.fromRange(400, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       const dx = u.x - x;
       const dy = u.y - y;

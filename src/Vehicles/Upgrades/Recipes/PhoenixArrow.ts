@@ -1,10 +1,11 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class PhoenixArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 0.4;
@@ -12,7 +13,7 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0E1");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -21,8 +22,6 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fire = () => {
       const hero = vehicle.unit;
       const target = this.randomEnemy(owner, hero.x, hero.y);
@@ -33,7 +32,7 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
       );
       this.fly(hero, owner, hero.x, hero.y, target);
     };
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -44,9 +43,7 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private randomEnemy(
@@ -54,19 +51,7 @@ export class PhoenixArrow extends WeaponUpgradeRecipe {
     x: number,
     y: number,
   ): Unit | undefined {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(800, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
+    const enemies = enemiesInRange(owner, x, y, 800);
     if (enemies.length === 0) return undefined;
     return enemies[RandomNumberGenerator.random(0, enemies.length - 1)];
   }

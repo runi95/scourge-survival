@@ -1,11 +1,12 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class Skewer extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
@@ -13,7 +14,7 @@ export class Skewer extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I083");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I05F")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly boltAbilityId: number = FourCC("A05J");
 
@@ -31,17 +32,7 @@ export class Skewer extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(1100, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 1100);
       if (enemies.length === 0) return;
 
       const { x, y } = hero;
@@ -95,9 +86,7 @@ export class Skewer extends WeaponUpgradeRecipe {
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -108,8 +97,6 @@ export class Skewer extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

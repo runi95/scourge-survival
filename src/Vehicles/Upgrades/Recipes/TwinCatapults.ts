@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class TwinCatapults extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
@@ -13,7 +13,7 @@ export class TwinCatapults extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I08B");
   public readonly recipe: number[] = [FourCC("I05F"), FourCC("I05F")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly unitTypeId: number = FourCC("u01P");
 
   public onAcquire(
@@ -29,18 +29,13 @@ export class TwinCatapults extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(800, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        800,
+        { ground: true },
+      );
 
       if (enemies.length === 0) return;
 
@@ -58,9 +53,7 @@ export class TwinCatapults extends WeaponUpgradeRecipe {
       }
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -71,8 +64,6 @@ export class TwinCatapults extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

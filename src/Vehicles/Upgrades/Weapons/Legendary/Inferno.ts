@@ -1,14 +1,14 @@
-import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 import { AreaBurn } from "../../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -34,7 +34,7 @@ Health: |cffffcc001500|r
 Targets: |cffffcc00ground only!|r (impact, Infernal), |cffffcc00air & ground|r (burn)
 Damage type: |cffffcc00spell|r (impact, burn), |cffffcc00chaos|r (Infernal)`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   // ANin-based: wc3-sim refuses AUin from a dummy
   private readonly infernoAbilityId: number = FourCC("A05X");
@@ -72,18 +72,9 @@ Damage type: |cffffcc00spell|r (impact, burn), |cffffcc00chaos|r (Infernal)`;
 
     const cast = () => {
       const hero = vehicle.unit;
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(900, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-        enemies.push(u);
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 900, {
+        ground: true,
       });
-      grp.destroy();
 
       let x: number;
       let y: number;
@@ -120,9 +111,7 @@ Damage type: |cffffcc00spell|r (impact, burn), |cffffcc00chaos|r (Infernal)`;
       dummy.issueOrderAt("inferno", x, y);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, cast);
+    this.timers.start(itemId, this.cooldown, cast);
     cast();
   }
 
@@ -133,8 +122,6 @@ Damage type: |cffffcc00spell|r (impact, burn), |cffffcc00chaos|r (Infernal)`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

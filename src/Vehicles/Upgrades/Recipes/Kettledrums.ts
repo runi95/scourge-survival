@@ -5,6 +5,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Drum {
   unit: Unit;
@@ -113,10 +114,7 @@ export class Kettledrums extends WeaponUpgradeRecipe {
     const at = Point.create(drum.x, drum.y);
     const grp = Group.fromRange(220, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       found = true;
     });
@@ -142,10 +140,7 @@ export class Kettledrums extends WeaponUpgradeRecipe {
     const at = Point.create(drum.x, drum.y);
     const grp = Group.fromRange(radius, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       hero.damageTarget(
         u.handle,

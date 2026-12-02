@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -6,6 +6,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -23,7 +25,7 @@ export class Crucible extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I032");
   public readonly recipe: number[] = [FourCC("I00V"), FourCC("I00V")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly crucibleUnitId: number = FourCC("n00Q");
 
   public onAcquire(
@@ -52,9 +54,7 @@ export class Crucible extends WeaponUpgradeRecipe {
       crucible.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 20);
       this.pour(crucible, owner, crucible.x, crucible.y);
     };
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, tip);
+    this.timers.start(itemId, this.cooldown, tip);
     tip();
   }
 
@@ -65,9 +65,7 @@ export class Crucible extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private pour(crucible: Unit, owner: MapPlayer, cx: number, cy: number) {
@@ -133,10 +131,7 @@ export class Crucible extends WeaponUpgradeRecipe {
       if (ticks % 5 === 0) {
         const grp = Group.fromRange(Math.max(lavaRadius, fireRadius), at);
         grp.for((u) => {
-          if (!u.isAlive()) return;
-          if (!u.isEnemy(owner)) return;
-          if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-          if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+          if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
           const dx = u.x - cx;
           const dy = u.y - cy;

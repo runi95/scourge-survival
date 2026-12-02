@@ -5,6 +5,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { enemiesInRange, isTarget, nearest } from "../../../Utility/Enemies";
 
 export class SkyHammer extends WeaponUpgradeRecipe {
   public readonly cooldown = 30;
@@ -29,7 +30,11 @@ export class SkyHammer extends WeaponUpgradeRecipe {
       const charges = item.charges;
       if (charges < 1) return;
       const hero = vehicle.unit;
-      const target = this.nearest(hero, owner);
+      const target = nearest(
+        enemiesInRange(owner, hero.x, hero.y, 600),
+        hero.x,
+        hero.y,
+      );
       if (target == null) return;
       this.fall(hero, owner, target, charges);
       item.charges = charges - 1;
@@ -59,26 +64,6 @@ export class SkyHammer extends WeaponUpgradeRecipe {
     this.skies.delete(itemId);
     if (timers == null) return;
     for (const t of timers) TimerUtils.releaseTimer(t);
-  }
-
-  private nearest(hero: Unit, owner: MapPlayer): Unit | undefined {
-    let target: Unit | undefined;
-    let nearest = 0;
-    const grp = Group.fromRange(600, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
-      if (target == null || d < nearest) {
-        target = u;
-        nearest = d;
-      }
-    });
-    grp.destroy();
-    return target;
   }
 
   private fall(hero: Unit, owner: MapPlayer, target: Unit, charges: number) {
@@ -117,9 +102,7 @@ export class SkyHammer extends WeaponUpgradeRecipe {
       const at = Point.create(x, y);
       const grp = Group.fromRange(100 + 15 * charges, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hero.damageTarget(
           u.handle,

@@ -16,8 +16,7 @@ export class ThornsDamageEvent implements DamageEvent {
       GameMap.PLAYER_VEHICLES[damageInstance.targetOwningPlayerId];
     if (vehicle.unit == null) return;
 
-    const thornsLevel = vehicle.upgradeMap.get("Thorns");
-    if (thornsLevel == null) return;
+    const thornsLevel = vehicle.upgradeMap.get("Thorns") ?? 0;
     if (thornsLevel < 1) return;
 
     const damage = damageInstance.damage * 0.06 * thornsLevel;

@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +15,7 @@ export class Crypt extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I043");
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I02K")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemSeconds = new Map<number, number>();
   private readonly itemCrypts = new Map<number, Unit>();
   private readonly cryptUnitTypeId: number = FourCC("n00W");
@@ -28,14 +28,12 @@ export class Crypt extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     this.itemSeconds.set(itemId, this.cooldown);
 
     const tick = () => {
       const seconds = this.itemSeconds.get(itemId);
       if (seconds == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -68,7 +66,7 @@ export class Crypt extends WeaponUpgradeRecipe {
       this.itemCrypts.set(itemId, crypt);
     };
 
-    t.start(5, true, tick);
+    this.timers.start(itemId, 5, tick);
     tick();
   }
 
@@ -79,9 +77,7 @@ export class Crypt extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemSeconds.delete(itemId);
     this.itemCrypts.delete(itemId);
   }

@@ -1,21 +1,8 @@
 {
-  "ts-node": {
-    "require": ["./test/overrides/index.ts", "module-alias/register"],
-    "compilerOptions": {
-      "skipLibCheck": true,
-      "module": "node16",
-      "moduleResolution": "node16",
-      "types": ["node"],
-      "paths": {
-        "w3ts": ["./test/overrides/w3ts"]
-      }
-    }
-  },
   "compilerOptions": {
     // TypeScript 6 turns `strict` on by default. The map source was written
     // against the old default and does not type-check under it yet.
     "strict": false,
-    "allowJs": true,
     "skipLibCheck": true,
     "target": "es6",
     "lib": ["es6"],
@@ -54,7 +41,6 @@
     ]
   },
   "include": ["src"],
-  "exclude": [],
   "tstl": {
     "luaTarget": "5.3",
     "noHeader": true,

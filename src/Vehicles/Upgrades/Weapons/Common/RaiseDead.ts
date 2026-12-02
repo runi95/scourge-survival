@@ -1,13 +1,13 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { SkeletonWarriors } from "../../../../Utility/SkeletonWarriors";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -20,9 +20,8 @@ export class RaiseDead extends WeaponUpgrade {
   public readonly cost = 150;
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I05K");
-  public readonly description = (
-    level: number,
-  ) => `Raises a Skeleton Warrior near your hero that fights for you.
+  public readonly description =
+    () => `Raises a Skeleton Warrior near your hero that fights for you.
 
 Damage: |cffffcc0024 - 40|r
 Cooldown: |cffffcc0010s|r
@@ -31,7 +30,7 @@ Health: |cffffcc00250|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00normal|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemSkeletons = new Map<number, Unit[]>();
 
   public onAcquire(
@@ -69,9 +68,7 @@ Damage type: |cffffcc00normal|r`;
       this.itemSkeletons.set(itemId, skeletons);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, summon);
+    this.timers.start(itemId, this.cooldown, summon);
     summon();
   }
 
@@ -82,9 +79,7 @@ Damage type: |cffffcc00normal|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const skeletons = this.itemSkeletons.get(itemId);
     this.itemSkeletons.delete(itemId);

@@ -6,6 +6,7 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Hunt {
   busy: boolean;
@@ -130,10 +131,7 @@ export class NerubianAmbush extends WeaponUpgradeRecipe {
         at.setPosition(x, y);
         const grp = Group.fromRange(110, at);
         grp.for((u) => {
-          if (!u.isAlive()) return;
-          if (!u.isEnemy(owner)) return;
-          if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-          if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+          if (!isTarget(u, owner, { ground: true, unseen: true })) return;
           if (impaled.has(u.id)) return;
 
           impaled.add(u.id);

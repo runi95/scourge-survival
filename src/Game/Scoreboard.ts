@@ -149,11 +149,7 @@ export class Scoreboard {
       const playerId = players[k];
       const row = 1 + k;
       const online = GameMap.IS_PLAYER_ID_ONLINE[playerId];
-      this.setText(
-        row,
-        0,
-        `|c${GameMap.PLAYER_COLORS[playerId]}${GetPlayerName(Player(playerId))}|r`,
-      );
+      this.setText(row, 0, GameMap.coloredName(playerId));
 
       const hero = GameMap.PLAYER_HEROES[playerId];
       const item = MultiboardGetItem(this.multiBoard, row, 1);

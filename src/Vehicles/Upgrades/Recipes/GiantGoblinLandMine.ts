@@ -1,9 +1,9 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
   public readonly cooldown = 4;
@@ -11,7 +11,7 @@ export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I00Z");
   public readonly recipe: number[] = [FourCC("I003"), FourCC("I003")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly giantLandMineUnitTypeId: number = FourCC("n002");
 
   public onAcquire(
@@ -21,8 +21,6 @@ export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const plant = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
@@ -32,7 +30,7 @@ export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
       const dummy = Unit.create(owner, this.giantLandMineUnitTypeId, x, y);
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
     };
-    t.start(this.cooldown, true, plant);
+    this.timers.start(itemId, this.cooldown, plant);
     plant();
   }
 
@@ -43,8 +41,6 @@ export class GiantGoblinLandMine extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

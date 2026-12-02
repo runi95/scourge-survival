@@ -26,8 +26,4 @@ export class Group extends grp.Group {
     GroupEnumUnitsInRangeOfLoc(g, point.handle, radius, null);
     return Group.fromHandle(g);
   }
-
-  public static fromPlayerAndType(player: player, unitId: number): Group {
-    return Group.fromHandle(GetUnitsOfPlayerAndTypeId(player, unitId));
-  }
 }

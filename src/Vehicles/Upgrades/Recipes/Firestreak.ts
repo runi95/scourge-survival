@@ -4,6 +4,7 @@ import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Streak {
   x: number;
@@ -105,19 +106,12 @@ export class Firestreak extends WeaponUpgradeRecipe {
     this.itemStreaks.delete(itemId);
   }
 
-  private isVictim(u: Unit, owner: MapPlayer): boolean {
-    return (
-      u.isAlive() && u.isEnemy(owner) && !u.isUnitType(UNIT_TYPE_STRUCTURE)
-    );
-  }
-
   private farthest(hero: Unit, owner: MapPlayer): Unit | undefined {
     let best: Unit | undefined;
     let most = -1;
     const grp = Group.fromRange(900, hero.point);
     grp.for((u) => {
-      if (!this.isVictim(u, owner)) return;
-      if (!u.isVisible(owner)) return;
+      if (!isTarget(u, owner)) return;
 
       const d = (u.x - hero.x) ** 2 + (u.y - hero.y) ** 2;
       if (d <= most) return;
@@ -204,7 +198,7 @@ export class Firestreak extends WeaponUpgradeRecipe {
     const center = Point.create(streak.x + half * cos, streak.y + half * sin);
     const grp = Group.fromRange(half + 150, center);
     grp.for((u) => {
-      if (!this.isVictim(u, owner)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       const dx = u.x - streak.x;
       const dy = u.y - streak.y;

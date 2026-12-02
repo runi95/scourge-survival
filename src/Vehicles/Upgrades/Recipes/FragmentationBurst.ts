@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
@@ -6,6 +6,8 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +17,7 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I021");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I00N")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -24,8 +26,6 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const burst = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -77,7 +77,7 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
         }
       });
     };
-    t.start(this.cooldown, true, burst);
+    this.timers.start(itemId, this.cooldown, burst);
     burst();
   }
 
@@ -88,18 +88,14 @@ export class FragmentationBurst extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private explode(dummy: Unit, owner: MapPlayer, x: number, y: number): void {
     const loc = Point.create(x, y);
     const grp = Group.fromRange(175, loc);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       dummy.damageTarget(
         u.handle,

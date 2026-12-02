@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Field {
   x: number;
@@ -25,7 +27,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0D7");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly fields = new Map<number, Field[]>();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly fanOfKnivesAbilityId: number = FourCC("A048");
@@ -65,9 +67,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
       this.cut(vehicle.unit, owner, fields, walkers, clock);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.25, true, tick);
+    this.timers.start(itemId, 0.25, tick);
     tick();
   }
 
@@ -78,9 +78,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     for (const field of this.fields.get(itemId) ?? []) {
       for (const knife of field.knives) this.remove(knife);
@@ -99,9 +97,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
     let found = false;
     const grp = Group.fromRange(400, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       found = true;
     });
@@ -162,10 +158,7 @@ export class Caltrops extends WeaponUpgradeRecipe {
       at.setPosition(field.x, field.y);
       const grp = Group.fromRange(500, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
         near.set(u.id, u);
       });

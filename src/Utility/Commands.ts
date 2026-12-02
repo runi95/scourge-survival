@@ -77,197 +77,179 @@ export class Commands {
     if (!this.gameOptions.isDebugModeEnabled) return;
 
     switch (command) {
-      case "race":
-        (() => {
-          const race = args.length === 1 ? parseRace(args[0]) : undefined;
-          if (race == null) {
-            print("Usage: -race human|orc|undead|nightelf");
-            return;
-          }
-          this.changeRace(race);
-        })();
+      case "race": {
+        const race = args.length === 1 ? parseRace(args[0]) : undefined;
+        if (race == null) {
+          print("Usage: -race human|orc|undead|nightelf");
+          return;
+        }
+        this.changeRace(race);
         break;
-      case "difficulty":
-        (() => {
-          const difficulty =
-            args.length === 1 ? parseDifficulty(args[0]) : undefined;
-          if (difficulty == null) {
-            print("Usage: -difficulty easy|normal|hard|nightmare");
-            return;
-          }
-          this.chooseDifficulty(difficulty);
-        })();
+      }
+      case "difficulty": {
+        const difficulty =
+          args.length === 1 ? parseDifficulty(args[0]) : undefined;
+        if (difficulty == null) {
+          print("Usage: -difficulty easy|normal|hard|nightmare");
+          return;
+        }
+        this.chooseDifficulty(difficulty);
         break;
+      }
       case "resetprogress":
         this.resetProgress();
         break;
-      case "level":
-        (() => {
-          if (args.length !== 1) return;
+      case "level": {
+        if (args.length !== 1) return;
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          vehicle.unit.setHeroLevel(Number(args[0]), true);
-        })();
+        vehicle.unit.setHeroLevel(Number(args[0]), true);
         break;
-      case "cd":
-        (() => {
-          const vehicle = GameMap.PLAYER_VEHICLES[this.player.id];
-          if (vehicle.unit == null) return;
+      }
+      case "cd": {
+        const vehicle = GameMap.PLAYER_VEHICLES[this.player.id];
+        if (vehicle.unit == null) return;
 
-          vehicle.unit.resetCooldown();
-        })();
+        vehicle.unit.resetCooldown();
         break;
-      case "wave":
-        (() => {
-          if (args.length !== 1) return;
-          GameMap.PLAYER_WAVES[this.player.id] = Number(args[0]);
-        })();
+      }
+      case "wave": {
+        if (args.length !== 1) return;
+        GameMap.PLAYER_WAVES[this.player.id] = Number(args[0]);
         break;
+      }
       case "pause":
         print(
           `Wave timer ${this.spawner.toggleWaveTimerPause() ? "|cffff0000paused|r" : "|cff00ff00resumed|r"}`,
         );
         break;
-      case "ability":
-        (() => {
-          if (args.length !== 1) return;
-          const abilityId = FourCC(args[0]);
+      case "ability": {
+        if (args.length !== 1) return;
+        const abilityId = FourCC(args[0]);
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          print(abilityId);
-          print(`Added ability? ${vehicle.unit.addAbility(abilityId)}`);
-        })();
+        print(abilityId);
+        print(`Added ability? ${vehicle.unit.addAbility(abilityId)}`);
         break;
-      case "item":
-        (() => {
-          const itemIds = args.filter((arg) => arg !== "");
-          if (itemIds.length === 0) return;
+      }
+      case "item": {
+        const itemIds = args.filter((arg) => arg !== "");
+        if (itemIds.length === 0) return;
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          for (const itemId of itemIds) {
-            vehicle.unit.addItemById(FourCC(itemId));
-          }
-        })();
+        for (const itemId of itemIds) {
+          vehicle.unit.addItemById(FourCC(itemId));
+        }
         break;
-      case "itemabil":
-        (() => {
-          if (args.length !== 1) return;
+      }
+      case "itemabil": {
+        if (args.length !== 1) return;
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          const item = vehicle.unit.getItemInSlot(Number(args[0]));
-          const abilities = [];
-          for (let i = 0; i < 6; i++) {
-            const ability = item.getAbilityByIndex(i);
-            print(ability);
-            if (ability == null) continue;
+        const item = vehicle.unit.getItemInSlot(Number(args[0]));
+        const abilities = [];
+        for (let i = 0; i < 6; i++) {
+          const ability = item.getAbilityByIndex(i);
+          print(ability);
+          if (ability == null) continue;
 
-            abilities.push(BlzGetAbilityId(ability));
-          }
+          abilities.push(BlzGetAbilityId(ability));
+        }
 
-          print(`${item.name} => ${abilities.join(", ")}`);
-        })();
+        print(`${item.name} => ${abilities.join(", ")}`);
         break;
-      case "stock":
-        (() => {
-          if (args.length !== 1) return;
+      }
+      case "stock": {
+        if (args.length !== 1) return;
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          print(GetUnitName(vehicle.weaponRecipeShop.handle));
-          AddItemToStock(
-            vehicle.weaponRecipeShop.handle,
-            FourCC(args[0]),
-            1,
-            1,
-          );
-        })();
+        print(GetUnitName(vehicle.weaponRecipeShop.handle));
+        AddItemToStock(vehicle.weaponRecipeShop.handle, FourCC(args[0]), 1, 1);
         break;
-      case "rstock":
-        (() => {
-          if (args.length !== 1) return;
+      }
+      case "rstock": {
+        if (args.length !== 1) return;
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          print(GetUnitName(vehicle.weaponRecipeShop.handle));
-          RemoveItemFromStock(vehicle.weaponRecipeShop.handle, FourCC(args[0]));
-        })();
+        print(GetUnitName(vehicle.weaponRecipeShop.handle));
+        RemoveItemFromStock(vehicle.weaponRecipeShop.handle, FourCC(args[0]));
         break;
-      case "hide":
-        (() => {
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
-          ShowUnit(
-            vehicle.weaponRecipeShop.handle,
-            IsUnitHidden(vehicle.weaponRecipeShop.handle),
-          );
-        })();
+      }
+      case "hide": {
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
+        ShowUnit(
+          vehicle.weaponRecipeShop.handle,
+          IsUnitHidden(vehicle.weaponRecipeShop.handle),
+        );
         break;
-      case "spawn":
-        (() => {
-          if (args.length !== 1) return;
+      }
+      case "spawn": {
+        if (args.length !== 1) return;
 
-          const vehicle = GameMap.PLAYER_VEHICLES[0];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[0];
+        if (vehicle.unit == null) return;
 
-          const { x, y } = vehicle.unit;
-          const tmp = Unit.create(vehicle.unit.owner, FourCC(args[0]), x, y);
-          tmp.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 5);
+        const { x, y } = vehicle.unit;
+        const tmp = Unit.create(vehicle.unit.owner, FourCC(args[0]), x, y);
+        tmp.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 5);
 
-          print(`${x}, ${y} => ${tmp.x}, ${tmp.y}`);
-        })();
+        print(`${x}, ${y} => ${tmp.x}, ${tmp.y}`);
         break;
-      case "effect":
-        (() => {
-          const [path, scaleArg, heightArg, secondsArg] = args.filter(
-            (arg) => arg !== "",
-          );
-          if (path == null) {
-            print("Usage: -effect <model path> [scale] [height] [seconds]");
-            return;
-          }
+      }
+      case "effect": {
+        const [path, scaleArg, heightArg, secondsArg] = args.filter(
+          (arg) => arg !== "",
+        );
+        if (path == null) {
+          print("Usage: -effect <model path> [scale] [height] [seconds]");
+          return;
+        }
 
-          const vehicle = GameMap.PLAYER_VEHICLES[this.player.id];
-          if (vehicle.unit == null) return;
+        const vehicle = GameMap.PLAYER_VEHICLES[this.player.id];
+        if (vehicle.unit == null) return;
 
-          // In front, so the hero's model doesn't hide it
-          const facing = vehicle.unit.facing * bj_DEGTORAD;
-          const x = vehicle.unit.x + 250 * Math.cos(facing);
-          const y = vehicle.unit.y + 250 * Math.sin(facing);
-          const effect = Effect.create(path, x, y);
-          if (effect == null) return;
+        // In front, so the hero's model doesn't hide it
+        const facing = vehicle.unit.facing * bj_DEGTORAD;
+        const x = vehicle.unit.x + 250 * Math.cos(facing);
+        const y = vehicle.unit.y + 250 * Math.sin(facing);
+        const effect = Effect.create(path, x, y);
+        if (effect == null) return;
 
-          const scale = scaleArg != null ? Number(scaleArg) : 1;
-          effect.scale = scale > 0 ? scale : 1;
-          // One setPosition: setting x or y afterwards drops the height
-          const height = heightArg != null ? Number(heightArg) : 0;
-          if (height > 0) {
-            const ground = Point.create(x, y);
-            effect.setPosition(x, y, ground.z + height);
-            ground.destroy();
-          }
-          // Facing the camera
-          effect.setYaw(270 * bj_DEGTORAD);
-          const given = secondsArg != null ? Number(secondsArg) : 5;
-          const seconds = given > 0 ? given : 5;
-          print(`Effect ${path} for ${seconds} seconds`);
+        const scale = scaleArg != null ? Number(scaleArg) : 1;
+        effect.scale = scale > 0 ? scale : 1;
+        // One setPosition: setting x or y afterwards drops the height
+        const height = heightArg != null ? Number(heightArg) : 0;
+        if (height > 0) {
+          const ground = Point.create(x, y);
+          effect.setPosition(x, y, ground.z + height);
+          ground.destroy();
+        }
+        // Facing the camera
+        effect.setYaw(270 * bj_DEGTORAD);
+        const given = secondsArg != null ? Number(secondsArg) : 5;
+        const seconds = given > 0 ? given : 5;
+        print(`Effect ${path} for ${seconds} seconds`);
 
-          const t = TimerUtils.newTimer();
-          t.start(seconds, false, () => {
-            TimerUtils.releaseTimer(t);
-            effect.destroy();
-          });
-        })();
+        const t = TimerUtils.newTimer();
+        t.start(seconds, false, () => {
+          TimerUtils.releaseTimer(t);
+          effect.destroy();
+        });
         break;
+      }
       case "debug":
         isDebugLoggingEnabled = !isDebugLoggingEnabled;
         Log.Init([

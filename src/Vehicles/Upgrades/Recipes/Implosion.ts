@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
@@ -6,6 +6,8 @@ import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { densest, enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class Implosion extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
@@ -13,7 +15,7 @@ export class Implosion extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0AV");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly frostNovaAbilityId: number = FourCC("A03B");
   private readonly curseAbilityId: number = FourCC("A016");
@@ -25,20 +27,21 @@ export class Implosion extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const implosion = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
 
-      const center = this.largestGroup(vehicle.unit, owner);
+      const center = densest(
+        enemiesInRange(owner, vehicle.unit.x, vehicle.unit.y, 800),
+        250,
+      );
       if (center == null) return;
 
       this.implode(owner, center.x, center.y);
     };
-    t.start(this.cooldown, true, implosion);
+    this.timers.start(itemId, this.cooldown, implosion);
     implosion();
   }
 
@@ -49,9 +52,7 @@ export class Implosion extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private implode(owner: MapPlayer, cx: number, cy: number): void {
@@ -85,7 +86,7 @@ export class Implosion extends WeaponUpgradeRecipe {
         at.setPosition(bx, by);
         const grp = Group.fromRange(60, at);
         grp.for((u) => {
-          if (!this.isVictim(u, owner)) return;
+          if (!isTarget(u, owner, { unseen: true })) return;
           if (pierced[i].has(u.id)) return;
 
           pierced[i].add(u.id);
@@ -121,7 +122,7 @@ export class Implosion extends WeaponUpgradeRecipe {
     let nearestDistance = 0;
     const grp = Group.fromRange(250, dummy.point);
     grp.for((u) => {
-      if (!this.isVictim(u, owner)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       const curses = u.getAbilityLevel(this.curseAbilityId);
       dummy.damageTarget(
@@ -150,41 +151,5 @@ export class Implosion extends WeaponUpgradeRecipe {
     const level = u.getAbilityLevel(this.curseAbilityId);
     if (level === 0) u.addAbility(this.curseAbilityId);
     else if (level < 10) u.setAbilityLevel(this.curseAbilityId, level + 1);
-  }
-
-  private isVictim(u: Unit, owner: MapPlayer): boolean {
-    if (!u.isAlive()) return false;
-    if (!u.isEnemy(owner)) return false;
-    if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return false;
-    return true;
-  }
-
-  private largestGroup(source: Unit, owner: MapPlayer): Unit | undefined {
-    const candidates: Unit[] = [];
-    const grp = Group.fromRange(800, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      candidates.push(u);
-    });
-    grp.destroy();
-
-    let best: Unit | undefined;
-    let bestCount = 0;
-    for (const candidate of candidates) {
-      let count = 0;
-      for (const other of candidates) {
-        const dx = other.x - candidate.x;
-        const dy = other.y - candidate.y;
-        if (dx * dx + dy * dy <= 250 * 250) count++;
-      }
-      if (count <= bestCount) continue;
-      best = candidate;
-      bestCount = count;
-    }
-    return best;
   }
 }

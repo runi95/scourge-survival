@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -6,6 +6,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class NightTerror extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
@@ -13,7 +15,7 @@ export class NightTerror extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I09V");
   public readonly recipe: number[] = [FourCC("I05L"), FourCC("I003")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
 
   public onAcquire(
@@ -23,20 +25,13 @@ export class NightTerror extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const release = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(700, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        700,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -49,7 +44,7 @@ export class NightTerror extends WeaponUpgradeRecipe {
           : undefined;
       this.hunt(owner, vehicle.unit, target);
     };
-    t.start(this.cooldown, true, release);
+    this.timers.start(itemId, this.cooldown, release);
     release();
   }
 
@@ -60,9 +55,7 @@ export class NightTerror extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private hunt(owner: MapPlayer, hero: Unit, target?: Unit): void {
@@ -107,9 +100,7 @@ export class NightTerror extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(150, at);
       grp.for((u) => {
         if (hit.has(u.id)) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hit.add(u.id);
         Effect.createAttachment(

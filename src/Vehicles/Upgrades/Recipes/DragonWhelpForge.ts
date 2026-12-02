@@ -1,10 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +14,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I055");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly itemIterations = new Map<number, number>();
   private readonly itemForges = new Map<number, Unit>();
   private readonly forgeUnitTypeId: number = FourCC("n010");
@@ -27,8 +27,6 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     // Ticks of 4 s between forges
     const ticks = this.cooldown / 4;
     this.itemIterations.set(itemId, ticks - 1);
@@ -36,7 +34,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -78,7 +76,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
       this.itemForges.set(itemId, forge);
     };
 
-    t.start(4, true, tick);
+    this.timers.start(itemId, 4, tick);
     tick();
   }
 
@@ -89,9 +87,7 @@ export class DragonWhelpForge extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
     this.itemForges.delete(itemId);
   }

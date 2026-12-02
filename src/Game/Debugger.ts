@@ -44,19 +44,5 @@ export class Debugger {
     issuedOrderTrigger.registerAnyUnitEvent(
       EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER,
     );
-    issuedOrderTrigger.registerAnyUnitEvent(
-      EVENT_PLAYER_UNIT_ISSUED_UNIT_ORDER,
-    );
-
-    const acquiredTargetTrigger = Trigger.create();
-    acquiredTargetTrigger.addAction(() => {
-      const trigger = GetTriggerUnit();
-      const target = GetEventTargetUnit();
-      Log.Debug(
-        `${GetUnitName(trigger)}(${GetHandleId(
-          trigger,
-        )}) has acquired target ${GetUnitName(target)}(${GetHandleId(target)})`,
-      );
-    });
   }
 }

@@ -1,9 +1,9 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class StormHammers extends WeaponUpgradeRecipe {
   public readonly cooldown = 1;
@@ -11,7 +11,7 @@ export class StormHammers extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I00T");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u009");
 
   public onAcquire(
@@ -32,9 +32,7 @@ export class StormHammers extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, strike);
+    this.timers.start(itemId, this.cooldown, strike);
     strike();
   }
 
@@ -45,8 +43,6 @@ export class StormHammers extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

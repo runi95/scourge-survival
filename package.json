@@ -2,13 +2,10 @@
   "name": "scourge-survival",
   "version": "0.1.0",
   "description": "A warcraft III survival map",
-  "main": "src/main.ts",
   "scripts": {
-    "start": "npm run build:dev",
-    "build:dev": "ts-node --transpile-only scripts/test.ts",
+    "start": "ts-node --transpile-only scripts/start.ts",
     "build:release": "ts-node --transpile-only scripts/build.ts",
     "build:defs": "ts-node scripts/dev",
-    "test": "ava",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -22,19 +19,13 @@
     "@eslint/js": "10.0.1",
     "@types/fs-extra": "11.0.4",
     "@types/node": "26.6.2",
-    "@types/pako": "2.0.4",
-    "ava": "8.0.1",
     "eslint": "10.11.0",
     "fs-extra": "11.4.0",
-    "logform": "2.7.0",
     "lua-types": "2.14.1",
     "luamin": "1.0.4",
     "mdx-m3-viewer": "5.12.0",
-    "module-alias": "2.3.4",
     "prettier": "3.9.9",
     "ts-node": "10.9.2",
-    "tsconfig-paths": "4.2.0",
-    "tsutils": "3.21.0",
     "typescript": "6.0.2",
     "typescript-eslint": "8.70.1",
     "typescript-to-lua": "1.37.1",
@@ -42,9 +33,6 @@
     "war3-types": "1.0.4",
     "war3tstlhelper": "1.0.1",
     "winston": "3.19.0"
-  },
-  "_moduleAliases": {
-    "w3ts": "test/overrides/w3ts"
   },
   "overrides": {
     "w3ts": {

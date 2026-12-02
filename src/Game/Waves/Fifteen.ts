@@ -1,5 +1,4 @@
-import { CREEP_TYPE, GameMap } from "../GameMap";
-import { VehicleUpgradeSystem } from "../VehicleUpgradeSystem";
+import { CREEP_TYPE } from "../GameMap";
 import { Wave } from "./Wave";
 
 export const FIFTEEN: Wave = {
@@ -13,22 +12,5 @@ export const FIFTEEN: Wave = {
       },
     ],
   ],
-  before: (vehicleUpgradeSystem: VehicleUpgradeSystem, playerId: number) => {
-    vehicleUpgradeSystem.addFreeRerolls(playerId, 3);
-
-    if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
-
-    DisplayTextToPlayer(GetLocalPlayer(), 0, 0, `Free rerolls: |cffffcc00+3|r`);
-
-    const playerArea = GameMap.PLAYER_AREAS[playerId];
-    PingMinimapEx(
-      playerArea.maxX - 640,
-      playerArea.minY + 640,
-      4,
-      255,
-      0,
-      0,
-      true,
-    );
-  },
+  freeRerolls: 3,
 };

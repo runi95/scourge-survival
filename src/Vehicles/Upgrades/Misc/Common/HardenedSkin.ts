@@ -17,17 +17,6 @@ Attacks cannot be reduced below 2 damage.`;
   private readonly hardenedSkinAbilityId: number = FourCC("A00I");
 
   public applyUpgrade(vehicle: Vehicle): void {
-    const hardenedSkinLevel = vehicle.upgradeMap.get(this.name);
-    if (hardenedSkinLevel === 1) {
-      vehicle.unit.addAbility(this.hardenedSkinAbilityId);
-      vehicle.unit.hideAbility(this.hardenedSkinAbilityId, true);
-      // Kept through Metamorphosis
-      vehicle.unit.makeAbilityPermanent(true, this.hardenedSkinAbilityId);
-    } else {
-      vehicle.unit.setAbilityLevel(
-        this.hardenedSkinAbilityId,
-        hardenedSkinLevel,
-      );
-    }
+    this.levelHiddenAbility(vehicle, this.hardenedSkinAbilityId);
   }
 }

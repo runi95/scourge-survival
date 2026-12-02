@@ -1,15 +1,15 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
 import { SpellFlames } from "../../../../Utility/SpellFlames";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { densest, enemiesInRange } from "../../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -34,7 +34,7 @@ Duration: |cffffcc004s|r
 Targets: |cffffcc00ground only!|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitTypeId: number = FourCC("u000");
   private readonly flameStrikeAbilityId: number = FourCC("A02V");
 
@@ -54,7 +54,12 @@ Damage type: |cffffcc00spell|r`;
       const { x, y } = vehicle.unit;
       let targetX: number;
       let targetY: number;
-      const target = this.largestGroup(vehicle.unit, owner);
+      const target = densest(
+        enemiesInRange(owner, vehicle.unit.x, vehicle.unit.y, 700, {
+          ground: true,
+        }),
+        200,
+      );
       if (target != null) {
         targetX = target.x;
         targetY = target.y;
@@ -82,9 +87,7 @@ Damage type: |cffffcc00spell|r`;
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, strike);
+    this.timers.start(itemId, this.cooldown, strike);
     strike();
   }
 
@@ -95,43 +98,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-  }
-
-  private largestGroup(source: Unit, owner: MapPlayer): Unit | undefined {
-    const candidates: Unit[] = [];
-    const grp = Group.fromRange(700, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      candidates.push(u);
-    });
-    grp.destroy();
-
-    let best: Unit | undefined;
-    let bestCount = 0;
-    for (const candidate of candidates) {
-      let count = 0;
-      for (const other of candidates) {
-        const distance = Math.sqrt(
-          Math.pow(other.x - candidate.x, 2) +
-            Math.pow(other.y - candidate.y, 2),
-        );
-        if (distance <= 200) count++;
-      }
-
-      if (count > bestCount) {
-        best = candidate;
-        bestCount = count;
-      }
-    }
-
-    return best;
+    this.timers.release(itemId);
   }
 }

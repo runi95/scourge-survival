@@ -1,13 +1,13 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../../Utility/Enemies";
 
 export class CarrionSwarm extends WeaponUpgrade {
   public readonly name = "Carrion Swarm";
@@ -18,9 +18,8 @@ export class CarrionSwarm extends WeaponUpgrade {
   public readonly cost = 250;
   public readonly cooldown = 3;
   public readonly itemTypeId = FourCC("I05L");
-  public readonly description = (
-    level: number,
-  ) => `Sends a swarm of bats toward a random nearby enemy, hurting every enemy in their path.
+  public readonly description =
+    () => `Sends a swarm of bats toward a random nearby enemy, hurting every enemy in their path.
 
 Damage: |cffffcc0050|r
 Cooldown: |cffffcc003s|r
@@ -30,7 +29,7 @@ Area of effect: |cffffcc00100 - 300|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A044");
 
@@ -42,17 +41,12 @@ Damage type: |cffffcc00spell|r`;
     weaponIndex: number,
   ): void {
     const swarm = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(600, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        600,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -70,9 +64,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.issueOrderAt("carrionswarm", target.x, target.y);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, swarm);
+    this.timers.start(itemId, this.cooldown, swarm);
     swarm();
   }
 
@@ -83,8 +75,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

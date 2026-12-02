@@ -1,10 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class BlackArrow extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
@@ -12,7 +13,7 @@ export class BlackArrow extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0AH");
   public readonly recipe: number[] = [FourCC("I05J"), FourCC("I05K")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   // Has Black Arrow (A063, autocast): enemies it kills rise as Dark Minions
   private readonly arrowUnitTypeId: number = FourCC("u02A");
 
@@ -27,10 +28,7 @@ export class BlackArrow extends WeaponUpgradeRecipe {
       let target: Unit | undefined;
       const grp = Group.fromRange(600, vehicle.unit.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         if (target != null && u.life >= target.life) return;
         target = u;
@@ -50,9 +48,7 @@ export class BlackArrow extends WeaponUpgradeRecipe {
       arrow.issueTargetOrder("attack", target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, shoot);
+    this.timers.start(itemId, this.cooldown, shoot);
     shoot();
   }
 
@@ -63,8 +59,6 @@ export class BlackArrow extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

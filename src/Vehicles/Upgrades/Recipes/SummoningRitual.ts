@@ -5,8 +5,8 @@ import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
-import { Group } from "../../../Utility/Group";
 import { AreaBurn } from "../../../Utility/AreaBurn";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -102,18 +102,9 @@ export class SummoningRitual extends WeaponUpgradeRecipe {
   }
 
   private aim(hero: Unit, owner: MapPlayer): [number, number] {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(900, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 900, {
+      ground: true,
     });
-    grp.destroy();
 
     if (enemies.length === 0) {
       const radians = RandomNumberGenerator.random(0, 359) * MULT;

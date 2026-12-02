@@ -6,6 +6,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { TreantSummons } from "../../../Utility/TreantSummons";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Pod {
   effect: Effect;
@@ -109,7 +110,8 @@ export class Wildseed extends WeaponUpgradeRecipe {
     let touched = false;
     const grp = Group.fromRange(175, at);
     grp.for((u) => {
-      if (!touched && this.isVictim(u, owner)) touched = true;
+      if (!touched && isTarget(u, owner, { ground: true, unseen: true }))
+        touched = true;
     });
     grp.destroy();
     return touched;
@@ -131,7 +133,7 @@ export class Wildseed extends WeaponUpgradeRecipe {
     dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
     const grp = Group.fromRange(200, pod.at);
     grp.for((u) => {
-      if (!this.isVictim(u, owner)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       dummy.damageTarget(
         u.handle,
@@ -157,13 +159,5 @@ export class Wildseed extends WeaponUpgradeRecipe {
     treant.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 15);
     pod.at.destroy();
     return treant;
-  }
-
-  private isVictim(u: Unit, owner: MapPlayer): boolean {
-    if (!u.isAlive()) return false;
-    if (!u.isEnemy(owner)) return false;
-    if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return false;
-    if (u.isUnitType(UNIT_TYPE_FLYING)) return false;
-    return true;
   }
 }

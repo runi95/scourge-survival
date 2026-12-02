@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +15,7 @@ export class FocusedShockwave extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I013");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I002")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly shockwaveAbilityId: number = FourCC("A008");
 
@@ -26,8 +26,6 @@ export class FocusedShockwave extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const shockwave = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
@@ -67,7 +65,7 @@ export class FocusedShockwave extends WeaponUpgradeRecipe {
         );
       }
     };
-    t.start(this.cooldown, true, shockwave);
+    this.timers.start(itemId, this.cooldown, shockwave);
     shockwave();
   }
 
@@ -78,8 +76,6 @@ export class FocusedShockwave extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

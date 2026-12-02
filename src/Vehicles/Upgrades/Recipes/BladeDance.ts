@@ -1,10 +1,11 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class BladeDance extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -12,7 +13,7 @@ export class BladeDance extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0G3");
   public readonly recipe: number[] = [FourCC("I0FA"), FourCC("I00Q")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly blademasterUnitTypeId: number = FourCC("o00F");
   private readonly crowFormAbilityId: number = FourCC("Amrf");
 
@@ -31,7 +32,7 @@ export class BladeDance extends WeaponUpgradeRecipe {
       }
 
       const hero = vehicle.unit;
-      const first = this.pick(this.enemies(hero.x, hero.y, 600, owner));
+      const first = this.pick(enemiesInRange(owner, hero.x, hero.y, 600));
       if (first == null) return;
 
       hero.startAbilityCooldown(
@@ -42,9 +43,7 @@ export class BladeDance extends WeaponUpgradeRecipe {
       this.chain(vehicle, owner, first);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, tick);
+    this.timers.start(itemId, 1, tick);
     tick();
   }
 
@@ -55,9 +54,7 @@ export class BladeDance extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private chain(vehicle: Vehicle, owner: MapPlayer, first: Unit): void {
@@ -84,8 +81,8 @@ export class BladeDance extends WeaponUpgradeRecipe {
       t.start(0.6, false, () => {
         const hero = vehicle.unit;
         target =
-          this.pick(this.enemies(lastX, lastY, 500, owner)) ??
-          this.pick(this.enemies(hero.x, hero.y, 600, owner));
+          this.pick(enemiesInRange(owner, lastX, lastY, 500)) ??
+          this.pick(enemiesInRange(owner, hero.x, hero.y, 600));
         next();
       });
     };
@@ -178,22 +175,5 @@ export class BladeDance extends WeaponUpgradeRecipe {
   private pick(units: Unit[]): Unit | undefined {
     if (units.length === 0) return undefined;
     return units[RandomNumberGenerator.random(0, units.length - 1)];
-  }
-
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

@@ -1,9 +1,10 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { densest, enemiesInRange } from "../../../Utility/Enemies";
 
 export class Bloodfire extends WeaponUpgradeRecipe {
   public readonly cooldown = 3;
@@ -11,7 +12,7 @@ export class Bloodfire extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0G5");
   public readonly recipe: number[] = [FourCC("I035"), FourCC("I035")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -28,7 +29,10 @@ export class Bloodfire extends WeaponUpgradeRecipe {
       }
 
       const hero = vehicle.unit;
-      const target = this.largestGroup(hero.x, hero.y, owner);
+      const target = densest(
+        enemiesInRange(owner, hero.x, hero.y, 800, { ground: true }),
+        200,
+      );
       if (target == null) return;
 
       hero.startAbilityCooldown(
@@ -43,9 +47,7 @@ export class Bloodfire extends WeaponUpgradeRecipe {
       this.pillar(vehicle, owner, target.x, target.y, 150 * heat);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, tick);
+    this.timers.start(itemId, 1, tick);
     tick();
   }
 
@@ -56,9 +58,7 @@ export class Bloodfire extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   // Timed to the model: its pillar strikes at 1.03 s, its Birth lasts 7.2 s
@@ -92,7 +92,7 @@ export class Bloodfire extends WeaponUpgradeRecipe {
     y: number,
     damage: number,
   ): void {
-    for (const u of this.enemies(x, y, 200, owner)) {
+    for (const u of enemiesInRange(owner, x, y, 200, { ground: true })) {
       vehicle.unit.damageTarget(
         u.handle,
         damage,
@@ -103,46 +103,5 @@ export class Bloodfire extends WeaponUpgradeRecipe {
         WEAPON_TYPE_WHOKNOWS,
       );
     }
-  }
-
-  private largestGroup(
-    x: number,
-    y: number,
-    owner: MapPlayer,
-  ): Unit | undefined {
-    const enemies = this.enemies(x, y, 800, owner);
-    let best: Unit | undefined;
-    let most = 0;
-    for (const u of enemies) {
-      let around = 0;
-      for (const v of enemies) {
-        const dx = v.x - u.x;
-        const dy = v.y - u.y;
-        if (dx * dx + dy * dy <= 200 * 200) around++;
-      }
-      if (around > most) {
-        best = u;
-        most = around;
-      }
-    }
-    return best;
-  }
-
-  private enemies(x: number, y: number, range: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(range, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 export class KamikazeGyros extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -12,7 +14,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I02S");
   public readonly recipe: number[] = [FourCC("I006"), FourCC("I006")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly flyingMachineUnitTypeId: number = FourCC("h000");
   private readonly itemFlyingMachines = new Map<number, Unit[]>();
 
@@ -29,8 +31,6 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
       flyingMachines.push(this.takeOff(vehicle, owner));
     }
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     // A countdown, not %: the game's float % is inexact (5.0 % 3.0 = 1.9999999)
     let wait = 0;
     const tick = () => {
@@ -51,7 +51,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
         );
       }
     };
-    t.start(2, true, tick);
+    this.timers.start(itemId, 2, tick);
     tick();
   }
 
@@ -62,9 +62,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const flyingMachines = this.itemFlyingMachines.get(itemId);
     this.itemFlyingMachines.delete(itemId);
@@ -148,9 +146,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
     const loc = Point.create(x, y);
     const grp = Group.fromRange(250, loc);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       source.damageTarget(
         u.handle,
@@ -167,17 +163,7 @@ export class KamikazeGyros extends WeaponUpgradeRecipe {
   }
 
   private randomEnemy(source: Unit, owner: MapPlayer): Unit | undefined {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(800, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
+    const enemies = enemiesInRange(owner, source.x, source.y, 800);
 
     if (enemies.length === 0) return undefined;
     return enemies[RandomNumberGenerator.random(0, enemies.length - 1)];

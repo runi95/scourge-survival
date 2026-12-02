@@ -2,12 +2,29 @@ import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
 import { WeaponUpgrade, WeaponUpgradeI } from "./WeaponUpgrade";
 import { vehicleUpgrades } from "./VehicleUpgrades";
 import { GameMap } from "../Game/GameMap";
-import { LinkedList } from "../Utility/LinkedList";
 import { weaponDummyAbilityIds } from "../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "./WeaponUpgradeRecipe";
 import { weaponRecipes } from "./WeaponUpgradeRecipes";
 import { TimerUtils } from "../Utility/TimerUtils";
 import { DroppedCooldowns } from "../Utility/DroppedCooldowns";
+
+// Where in held each of the recipe's ingredients is, each used once, or
+// undefined when one is missing
+function matchRecipe(recipe: number[], held: number[]): number[] | undefined {
+  const matched: number[] = [];
+  for (const typeId of recipe) {
+    let found = -1;
+    for (let i = 0; i < held.length; i++) {
+      if (held[i] === typeId && matched.indexOf(i) < 0) {
+        found = i;
+        break;
+      }
+    }
+    if (found < 0) return undefined;
+    matched.push(found);
+  }
+  return matched;
+}
 
 interface PendingWeapon {
   upgrade: WeaponUpgradeI;
@@ -17,7 +34,8 @@ interface PendingWeapon {
 }
 
 export class WeaponUpgradeSystem {
-  private readonly playerWeaponIndex: LinkedList<number>[] = [];
+  // Each player's free weapon cooldown slots
+  private readonly playerWeaponIndex: number[][] = [];
   private readonly itemIdToIndex = new Map<number, number>();
   private readonly weaponUpgradesMap = new Map<number, WeaponUpgradeI>();
   private readonly weaponRecipeMap = new Map<number, WeaponUpgradeRecipe[]>();
@@ -27,7 +45,6 @@ export class WeaponUpgradeSystem {
   >();
   private readonly pendingWeapons = new Map<number, PendingWeapon[]>();
   private readonly coolingWeapons = new Map<number, Timer>();
-  private readonly droppedCooldowns = new DroppedCooldowns();
   // Sold to a shop: the pawn event comes before the drop event
   private readonly soldItems = new Set<number>();
   private readonly watchedItems = new Set<number>();
@@ -39,8 +56,7 @@ export class WeaponUpgradeSystem {
 
   constructor() {
     for (let i = 0; i < 9; i++) {
-      const weaponIndexLinkedList = new LinkedList<number>([0, 1, 2, 3, 4, 5]);
-      this.playerWeaponIndex.push(weaponIndexLinkedList);
+      this.playerWeaponIndex.push([0, 1, 2, 3, 4, 5]);
     }
 
     for (const vehicleUpgrade of vehicleUpgrades) {
@@ -77,12 +93,10 @@ export class WeaponUpgradeSystem {
       const vehicle = GameMap.PLAYER_VEHICLES[ownerId];
       if (vehicle == null) return;
 
-      vehicle.availableWeaponSlots--;
-      vehicle.weapons.add(typeId);
+      vehicle.weapons.push(typeId);
 
       const weaponCooldownIndex = this.playerWeaponIndex[ownerId].pop();
-      const weaponDummyAbilityId =
-        weaponDummyAbilityIds[weaponCooldownIndex.value];
+      const weaponDummyAbilityId = weaponDummyAbilityIds[weaponCooldownIndex];
       item.addAbility(weaponDummyAbilityId);
       BlzSetAbilityRealLevelField(
         item.getAbility(weaponDummyAbilityId),
@@ -97,15 +111,15 @@ export class WeaponUpgradeSystem {
       );
 
       const itemId = item.id;
-      this.itemIdToIndex.set(itemId, weaponCooldownIndex.value);
-      const left = this.droppedCooldowns.take(item);
+      this.itemIdToIndex.set(itemId, weaponCooldownIndex);
+      const left = DroppedCooldowns.take(item);
       if (vehicle.isArriving) {
         const pending = this.pendingWeapons.get(ownerId) ?? [];
         pending.push({
           upgrade,
           item,
           itemId,
-          weaponIndex: weaponCooldownIndex.value,
+          weaponIndex: weaponCooldownIndex,
         });
         this.pendingWeapons.set(ownerId, pending);
       } else if (left > 0) {
@@ -115,67 +129,26 @@ export class WeaponUpgradeSystem {
         t.start(left, false, () => {
           this.coolingWeapons.delete(itemId);
           TimerUtils.releaseTimer(t);
-          upgrade.onAcquire(
-            vehicle,
-            owner,
-            item,
-            itemId,
-            weaponCooldownIndex.value,
-          );
+          upgrade.onAcquire(vehicle, owner, item, itemId, weaponCooldownIndex);
         });
       } else {
-        upgrade.onAcquire(
-          vehicle,
-          owner,
-          item,
-          itemId,
-          weaponCooldownIndex.value,
-        );
+        upgrade.onAcquire(vehicle, owner, item, itemId, weaponCooldownIndex);
       }
 
-      const weaponRecipes = this.weaponRecipeMap.get(typeId);
-      if (weaponRecipes != null) {
-        for (const weaponRecipe of weaponRecipes) {
-          if (!vehicle.availableWeaponRecipes.has(weaponRecipe.itemTypeId)) {
-            const equippedRecipeItems: boolean[] = [];
-            const { recipe } = weaponRecipe;
-            for (let i = 0; i < recipe.length; i++) {
-              equippedRecipeItems.push(false);
-            }
+      for (const weaponRecipe of this.weaponRecipeMap.get(typeId) ?? []) {
+        if (vehicle.availableWeaponRecipes.has(weaponRecipe.itemTypeId))
+          continue;
+        if (matchRecipe(weaponRecipe.recipe, vehicle.weapons) == null) continue;
 
-            let node = vehicle.weapons.getFirst();
-            while (node != null) {
-              for (let i = 0; i < recipe.length; i++) {
-                if (equippedRecipeItems[i]) continue;
-                if (node.value === recipe[i]) {
-                  equippedRecipeItems[i] = true;
-                  break;
-                }
-              }
-
-              node = node.next;
-            }
-
-            let hasAllItems = true;
-            for (let i = 0; i < equippedRecipeItems.length; i++) {
-              if (equippedRecipeItems[i] === false) {
-                hasAllItems = false;
-                break;
-              }
-            }
-            if (!hasAllItems) continue;
-
-            vehicle.availableWeaponRecipes.set(
-              weaponRecipe.itemTypeId,
-              weaponRecipe,
-            );
-            vehicle.weaponRecipeShop.addItemToStock(
-              weaponRecipe.merchantItemTypeId,
-              1,
-              1,
-            );
-          }
-        }
+        vehicle.availableWeaponRecipes.set(
+          weaponRecipe.itemTypeId,
+          weaponRecipe,
+        );
+        vehicle.weaponRecipeShop.addItemToStock(
+          weaponRecipe.merchantItemTypeId,
+          1,
+          1,
+        );
       }
     });
     this.acquireItemTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_PICKUP_ITEM);
@@ -193,14 +166,14 @@ export class WeaponUpgradeSystem {
       const vehicle = GameMap.PLAYER_VEHICLES[ownerId];
       if (vehicle == null) return;
 
-      vehicle.availableWeaponSlots++;
-      vehicle.weapons.removeItem(typeId);
+      const held = vehicle.weapons.indexOf(typeId);
+      if (held >= 0) vehicle.weapons.splice(held, 1);
 
       const itemId = item.id;
       const weaponCooldownIndex = this.itemIdToIndex.get(itemId);
       if (weaponCooldownIndex == null) return;
 
-      this.playerWeaponIndex[ownerId].add(weaponCooldownIndex);
+      this.playerWeaponIndex[ownerId].push(weaponCooldownIndex);
       this.itemIdToIndex.delete(itemId);
       const pending = this.pendingWeapons.get(ownerId);
       const pendingIndex = pending?.findIndex((p) => p.itemId === itemId) ?? -1;
@@ -224,44 +197,15 @@ export class WeaponUpgradeSystem {
       // Left on the item, a pickup into another slot gives it two cooldowns
       item.removeAbility(weaponDummyAbilityIds[weaponCooldownIndex]);
 
-      const weaponRecipes = this.weaponRecipeMap.get(typeId);
-      if (weaponRecipes != null) {
-        for (const weaponRecipe of weaponRecipes) {
-          if (vehicle.availableWeaponRecipes.has(weaponRecipe.itemTypeId)) {
-            const equippedRecipeItems: boolean[] = [];
-            const { recipe } = weaponRecipe;
-            for (let i = 0; i < recipe.length; i++) {
-              equippedRecipeItems.push(false);
-            }
+      for (const weaponRecipe of this.weaponRecipeMap.get(typeId) ?? []) {
+        if (!vehicle.availableWeaponRecipes.has(weaponRecipe.itemTypeId))
+          continue;
+        if (matchRecipe(weaponRecipe.recipe, vehicle.weapons) != null) continue;
 
-            let node = vehicle.weapons.getFirst();
-            while (node != null) {
-              for (let i = 0; i < recipe.length; i++) {
-                if (equippedRecipeItems[i]) continue;
-                if (node.value === recipe[i]) {
-                  equippedRecipeItems[i] = true;
-                  break;
-                }
-              }
-
-              node = node.next;
-            }
-
-            let hasAllItems = true;
-            for (let i = 0; i < equippedRecipeItems.length; i++) {
-              if (equippedRecipeItems[i] === false) {
-                hasAllItems = false;
-                break;
-              }
-            }
-            if (hasAllItems) continue;
-
-            vehicle.availableWeaponRecipes.delete(weaponRecipe.itemTypeId);
-            vehicle.weaponRecipeShop.removeItemFromStock(
-              weaponRecipe.merchantItemTypeId,
-            );
-          }
-        }
+        vehicle.availableWeaponRecipes.delete(weaponRecipe.itemTypeId);
+        vehicle.weaponRecipeShop.removeItemFromStock(
+          weaponRecipe.merchantItemTypeId,
+        );
       }
     });
     this.dropItemTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_DROP_ITEM);
@@ -280,37 +224,19 @@ export class WeaponUpgradeSystem {
       const vehicle = GameMap.PLAYER_VEHICLES[ownerId];
       if (vehicle == null) return;
 
-      const requiredRecipeItems: boolean[] = [];
-      const { recipe } = weaponUpgrade;
-      for (let i = 0; i < recipe.length; i++) {
-        requiredRecipeItems.push(false);
-      }
-
-      const itemsToDestroy: Item[] = [];
+      const held: Item[] = [];
       for (let i = 0; i < 6; i++) {
         const itemInSlot = vehicle.unit.getItemInSlot(i);
-        if (itemInSlot == null) continue;
-        for (let k = 0; k < requiredRecipeItems.length; k++) {
-          if (requiredRecipeItems[k]) continue;
-          if (itemInSlot.typeId === recipe[k]) {
-            requiredRecipeItems[k] = true;
-            itemsToDestroy.push(itemInSlot);
-            break;
-          }
-        }
+        if (itemInSlot != null) held.push(itemInSlot);
       }
+      const matched = matchRecipe(
+        weaponUpgrade.recipe,
+        held.map((h) => h.typeId),
+      );
+      if (matched == null) return;
 
-      let hasAllItems = true;
-      for (let i = 0; i < requiredRecipeItems.length; i++) {
-        if (!requiredRecipeItems[i]) {
-          hasAllItems = false;
-          break;
-        }
-      }
-
-      if (!hasAllItems) return;
-
-      for (const itemToDestroy of itemsToDestroy) {
+      for (const i of matched) {
+        const itemToDestroy = held[i];
         const itemId = itemToDestroy.id;
         itemToDestroy.destroy();
         // After destroy: its drop event keeps a cooldown
@@ -338,7 +264,7 @@ export class WeaponUpgradeSystem {
   private keep(item: Item, left: number) {
     const itemId = item.id;
     if (this.soldItems.delete(itemId)) return;
-    this.droppedCooldowns.keep(item, left);
+    DroppedCooldowns.keep(item, left);
     if (left > 0 && !this.watchedItems.has(itemId)) {
       this.watchedItems.add(itemId);
       this.itemDeathTrig.registerDeathEvent(item);

@@ -1,10 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +14,7 @@ export class ImpalingCross extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I04R");
   public readonly recipe: number[] = [FourCC("I001"), FourCC("I001")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly impaleAbilityId: number = FourCC("A00A");
 
@@ -25,9 +25,6 @@ export class ImpalingCross extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     const impale = () => {
       const { x, y } = vehicle.unit;
       vehicle.unit.startAbilityCooldown(
@@ -48,7 +45,7 @@ export class ImpalingCross extends WeaponUpgradeRecipe {
         );
       }
     };
-    t.start(this.cooldown, true, impale);
+    this.timers.start(itemId, this.cooldown, impale);
     impale();
   }
 
@@ -59,8 +56,6 @@ export class ImpalingCross extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

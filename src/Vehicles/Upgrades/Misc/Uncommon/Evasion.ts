@@ -14,14 +14,6 @@ export class Evasion extends VehicleUpgrade {
   private readonly evasionAbilityId: number = FourCC("A003");
 
   public applyUpgrade(vehicle: Vehicle): void {
-    const evasionLevel = vehicle.upgradeMap.get(this.name);
-    if (evasionLevel === 1) {
-      vehicle.unit.addAbility(this.evasionAbilityId);
-      vehicle.unit.hideAbility(this.evasionAbilityId, true);
-      // Kept through Metamorphosis
-      vehicle.unit.makeAbilityPermanent(true, this.evasionAbilityId);
-    } else {
-      vehicle.unit.setAbilityLevel(this.evasionAbilityId, evasionLevel);
-    }
+    this.levelHiddenAbility(vehicle, this.evasionAbilityId);
   }
 }

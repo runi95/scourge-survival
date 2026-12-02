@@ -3,14 +3,13 @@ import { TimerUtils } from "../../Utility/TimerUtils";
 import { GameMap } from "../../Game/GameMap";
 
 export class Rockfall {
-  private readonly rockfallTrig: Trigger;
   private readonly rockfallAbilityId = FourCC("A01Q");
   private readonly at = Point.create(0, 0);
   private readonly falling: boolean[] = [];
 
   constructor() {
-    this.rockfallTrig = Trigger.create();
-    this.rockfallTrig.addAction(() => {
+    const rockfallTrig = Trigger.create();
+    rockfallTrig.addAction(() => {
       const ability = GetSpellAbilityId();
       if (ability !== this.rockfallAbilityId) return;
 
@@ -35,7 +34,7 @@ export class Rockfall {
       });
     });
 
-    this.rockfallTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
+    rockfallTrig.registerAnyUnitEvent(EVENT_PLAYER_UNIT_SPELL_CAST);
   }
 
   private rockfall(caster: Unit, playerId: number) {

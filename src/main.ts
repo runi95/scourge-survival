@@ -3,7 +3,6 @@ import { Log, LogLevel } from "./lib/Serilog/Serilog";
 import { StringSink } from "./lib/Serilog/Sinks/StringSink";
 import { Game } from "./Game/Game";
 import { RandomNumberGenerator } from "./Utility/RandomNumberGenerator";
-import "./global-overrides";
 
 Log.Init([new StringSink(LogLevel.Information, print)]);
 
@@ -13,7 +12,6 @@ addScriptHook(W3TS_HOOK.MAIN_AFTER, () => {
       RandomNumberGenerator.setSeed(GetRandomInt(1, 0x7fffffff));
       BlzLoadTOCFile("war3mapImported/Templates.toc");
       DisableTrigger(bj_stockItemPurchased);
-      createQuests();
       new Game().start();
     },
     (err) => {
@@ -21,5 +19,3 @@ addScriptHook(W3TS_HOOK.MAIN_AFTER, () => {
     },
   );
 });
-
-function createQuests(): void {}

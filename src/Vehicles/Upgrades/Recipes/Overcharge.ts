@@ -1,10 +1,11 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class Overcharge extends WeaponUpgradeRecipe {
   public readonly cooldown = 1.5;
@@ -12,7 +13,7 @@ export class Overcharge extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0GN");
   public readonly recipe: number[] = [FourCC("I0F6"), FourCC("I0F6")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -24,13 +25,11 @@ export class Overcharge extends WeaponUpgradeRecipe {
     let gap = this.cooldown;
     let wait = 0;
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const tick = () => {
       wait -= 0.05;
 
       const hero = vehicle.unit;
-      const enemies = this.enemies(hero, owner);
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 400);
       if (enemies.length === 0) {
         gap = this.cooldown;
         return;
@@ -48,7 +47,7 @@ export class Overcharge extends WeaponUpgradeRecipe {
         enemies[RandomNumberGenerator.random(0, enemies.length - 1)],
       );
     };
-    t.start(0.05, true, tick);
+    this.timers.start(itemId, 0.05, tick);
     tick();
   }
 
@@ -59,9 +58,7 @@ export class Overcharge extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private zap(hero: Unit, target: Unit): void {
@@ -101,23 +98,5 @@ export class Overcharge extends WeaponUpgradeRecipe {
       DAMAGE_TYPE_MAGIC,
       WEAPON_TYPE_WHOKNOWS,
     );
-  }
-
-  private enemies(hero: Unit, owner: MapPlayer): Unit[] {
-    const enemies: Unit[] = [];
-    // Not hero.point: it leaks a location on every call
-    const at = Point.create(hero.x, hero.y);
-    const grp = Group.fromRange(400, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
   }
 }

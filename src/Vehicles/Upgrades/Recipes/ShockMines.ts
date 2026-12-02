@@ -1,9 +1,9 @@
-import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -13,7 +13,7 @@ export class ShockMines extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I025");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private shockMinesTrigger: Trigger;
   private readonly shockMineUnitTypeId: number = FourCC("n00I");
   private readonly dummyUnitTypeId: number = FourCC("u000");
@@ -64,9 +64,7 @@ export class ShockMines extends WeaponUpgradeRecipe {
       mine.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 120);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, lay);
+    this.timers.start(itemId, this.cooldown, lay);
     lay();
   }
 
@@ -77,8 +75,6 @@ export class ShockMines extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

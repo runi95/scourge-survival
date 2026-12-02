@@ -3,7 +3,6 @@ import { Vehicle } from "./Vehicle";
 import { WeaponUpgradeI } from "./WeaponUpgrade";
 
 export abstract class WeaponUpgradeRecipe implements WeaponUpgradeI {
-  public readonly isWeapon: boolean = true;
   public abstract readonly recipe: number[];
   public abstract readonly merchantItemTypeId: number;
 
@@ -24,8 +23,4 @@ export abstract class WeaponUpgradeRecipe implements WeaponUpgradeI {
     weaponIndex: number,
   ): void;
   public onInitialize(): void {}
-
-  public applyUpgrade(vehicle: Vehicle): void {
-    vehicle.unit.addItemById(this.itemTypeId);
-  }
 }

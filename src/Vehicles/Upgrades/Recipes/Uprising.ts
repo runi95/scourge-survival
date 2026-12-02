@@ -6,6 +6,7 @@ import { SkeletonWarriors } from "../../../Utility/SkeletonWarriors";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -109,11 +110,7 @@ export class Uprising extends WeaponUpgradeRecipe {
     const grp = Group.fromRange(1000, at);
     const enemies: Unit[] = [];
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true })) return;
 
       enemies.push(u);
     });

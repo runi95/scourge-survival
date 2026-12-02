@@ -5,6 +5,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -130,10 +131,7 @@ export class IronWolf extends WeaponUpgradeRecipe {
     const damage = 100 + 10 * pack.kills;
     const grp = Group.fromRange(300, wolf.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(pack.owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, pack.owner, { ground: true, unseen: true })) return;
 
       hero.damageTarget(
         u.handle,

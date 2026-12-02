@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class Nightfall extends WeaponUpgradeRecipe {
   public readonly cooldown = 16;
@@ -12,7 +14,7 @@ export class Nightfall extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0A3");
   public readonly recipe: number[] = [FourCC("I05L"), FourCC("I05L")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
 
   public onAcquire(
@@ -22,8 +24,6 @@ export class Nightfall extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fall = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -31,7 +31,7 @@ export class Nightfall extends WeaponUpgradeRecipe {
       );
       this.spiral(owner, vehicle.unit);
     };
-    t.start(this.cooldown, true, fall);
+    this.timers.start(itemId, this.cooldown, fall);
     fall();
   }
 
@@ -42,9 +42,7 @@ export class Nightfall extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private spiral(owner: MapPlayer, hero: Unit): void {
@@ -79,9 +77,7 @@ export class Nightfall extends WeaponUpgradeRecipe {
 
         const grp = Group.fromRange(125, at);
         grp.for((u) => {
-          if (!u.isAlive()) return;
-          if (!u.isEnemy(owner)) return;
-          if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+          if (!isTarget(u, owner, { unseen: true })) return;
           if ((bitten.get(u.id) ?? 0) > elapsed) return;
 
           bitten.set(u.id, elapsed + 0.6);

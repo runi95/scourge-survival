@@ -29,138 +29,64 @@ import { SpiritBarrierDamageEvent } from "./DamageEvents/SpiritBarrierDamageEven
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
-  targetOwningPlayer: player;
   sourceOwningPlayerId: number;
   targetOwningPlayerId: number;
   sourceUnitId: number;
   targetUnitId: number;
   sourceUnitTypeId: number;
-  targetUnitTypeId: number;
 }
 
 export class DamageEventController {
   constructor() {
     DamageEngine.registerTransformer((d: ExtendedDamageInstance) => {
       d.sourceOwningPlayer = GetOwningPlayer(d.source);
-      d.targetOwningPlayer = GetOwningPlayer(d.target);
       d.sourceOwningPlayerId = GetPlayerId(d.sourceOwningPlayer);
-      d.targetOwningPlayerId = GetPlayerId(d.targetOwningPlayer);
+      d.targetOwningPlayerId = GetPlayerId(GetOwningPlayer(d.target));
       d.sourceUnitId = GetHandleId(d.source);
       d.targetUnitId = GetHandleId(d.target);
       d.sourceUnitTypeId = GetUnitTypeId(d.source);
-      d.targetUnitTypeId = GetUnitTypeId(d.target);
 
       return d;
     });
 
-    DamageEngine.register(
+    // They run in the order they are registered
+    const onDamage = [
       new LongRifleDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new ShadowBoltDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new ScattergunDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new MagicSurgeDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new WarDrumsDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new BerserkDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new AntiMagicShellDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new StrengthInNumbersDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new CriticalStrikeDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new OverdriveDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new MarksmanDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new ElunesVeilDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new IronhideDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new BansheeShellDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new SpiritBarrierDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new SmokeBombDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
-    DamageEngine.register(
       new IncinerateDamageEvent(),
-      DamageEventType.OnDamageEvent,
-    );
+    ];
+    for (const e of onDamage) {
+      DamageEngine.register(e, DamageEventType.OnDamageEvent);
+    }
 
-    DamageEngine.register(
+    const afterDamage = [
       new HeatSeekersDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new InnerFireDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new ScourgeBoneChimesDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new ThornsDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new LocustSwarmDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new RavenousWyrmDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new InfernalWyrmDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new CoupDeGraceDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new BoobyTrapDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
-    DamageEngine.register(
       new RetributionDamageEvent(),
-      DamageEventType.AfterDamageEvent,
-    );
+    ];
+    for (const e of afterDamage) {
+      DamageEngine.register(e, DamageEventType.AfterDamageEvent);
+    }
   }
 }

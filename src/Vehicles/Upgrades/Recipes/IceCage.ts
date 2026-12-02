@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
@@ -7,6 +7,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class IceCage extends WeaponUpgradeRecipe {
   public readonly cooldown = 5;
@@ -14,7 +16,7 @@ export class IceCage extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0B7");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly chillAbilityId: number = FourCC("A04W");
   private readonly radius = 250;
@@ -26,8 +28,6 @@ export class IceCage extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const cast = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -37,7 +37,7 @@ export class IceCage extends WeaponUpgradeRecipe {
       const center = this.largestGroup(vehicle.unit, owner);
       if (center != null) this.cage(owner, center[0], center[1]);
     };
-    t.start(this.cooldown, true, cast);
+    this.timers.start(itemId, this.cooldown, cast);
     cast();
   }
 
@@ -48,9 +48,7 @@ export class IceCage extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private cage(owner: MapPlayer, x: number, y: number): void {
@@ -72,7 +70,7 @@ export class IceCage extends WeaponUpgradeRecipe {
     const center = Point.create(x, y);
     const grp = Group.fromRange(this.radius + 60, center);
     grp.for((u) => {
-      if (!this.isVictim(u, owner)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       const distance = Math.sqrt((u.x - x) * (u.x - x) + (u.y - y) * (u.y - y));
       inside.set(u.id, distance < this.radius);
@@ -102,7 +100,7 @@ export class IceCage extends WeaponUpgradeRecipe {
       elapsed += 0.2;
       const near = Group.fromRange(this.radius + 200, center);
       near.for((u) => {
-        if (!this.isVictim(u, owner)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
         const distance = Math.sqrt(
           (u.x - x) * (u.x - x) + (u.y - y) * (u.y - y),
@@ -141,14 +139,6 @@ export class IceCage extends WeaponUpgradeRecipe {
     );
   }
 
-  private isVictim(u: Unit, owner: MapPlayer): boolean {
-    if (!u.isAlive()) return false;
-    if (!u.isEnemy(owner)) return false;
-    if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return false;
-    if (u.isUnitType(UNIT_TYPE_FLYING)) return false;
-    return true;
-  }
-
   private largestGroup(
     source: Unit,
     owner: MapPlayer,
@@ -156,8 +146,7 @@ export class IceCage extends WeaponUpgradeRecipe {
     const candidates: Unit[] = [];
     const grp = Group.fromRange(700, source.point);
     grp.for((u) => {
-      if (!this.isVictim(u, owner)) return;
-      if (!u.isVisible(owner)) return;
+      if (!isTarget(u, owner, { ground: true })) return;
 
       candidates.push(u);
     });

@@ -1,10 +1,12 @@
-import { Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { densest, enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +16,7 @@ export class DeathRay extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0BR");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   // Shadow Bolt curse; its level is the number of curses
   private readonly curseAbilityId: number = FourCC("A016");
@@ -32,16 +34,17 @@ export class DeathRay extends WeaponUpgradeRecipe {
         this.cooldown,
       );
 
-      const target = this.largestGroup(vehicle.unit, owner);
+      const target = densest(
+        enemiesInRange(owner, vehicle.unit.x, vehicle.unit.y, 600),
+        250,
+      );
       if (target == null) return;
 
       const { x, y } = vehicle.unit;
       this.sweep(owner, vehicle.unit, Math.atan2(target.y - y, target.x - x));
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, ray);
+    this.timers.start(itemId, this.cooldown, ray);
     ray();
   }
 
@@ -52,9 +55,7 @@ export class DeathRay extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private sweep(owner: MapPlayer, hero: Unit, middle: number): void {
@@ -83,9 +84,7 @@ export class DeathRay extends WeaponUpgradeRecipe {
       at.setPosition(x + 300 * dx, y + 300 * dy);
       const grp = Group.fromRange(320, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
         if (struck.has(u.id)) return;
         // Within 75 of the ray, on its side of the hero
         const along = (u.x - x) * dx + (u.y - y) * dy;
@@ -117,34 +116,5 @@ export class DeathRay extends WeaponUpgradeRecipe {
       at.destroy();
       DestroyLightning(ray);
     });
-  }
-
-  private largestGroup(source: Unit, owner: MapPlayer): Unit | undefined {
-    const candidates: Unit[] = [];
-    const grp = Group.fromRange(600, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      candidates.push(u);
-    });
-    grp.destroy();
-
-    let best: Unit | undefined;
-    let bestCount = 0;
-    for (const candidate of candidates) {
-      let count = 0;
-      for (const other of candidates) {
-        const dx = other.x - candidate.x;
-        const dy = other.y - candidate.y;
-        if (dx * dx + dy * dy <= 250 * 250) count++;
-      }
-      if (count <= bestCount) continue;
-      best = candidate;
-      bestCount = count;
-    }
-    return best;
   }
 }

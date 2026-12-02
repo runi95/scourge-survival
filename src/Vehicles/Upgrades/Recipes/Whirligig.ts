@@ -1,10 +1,11 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -33,7 +34,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I03Q");
   public readonly recipe: number[] = [FourCC("I02M"), FourCC("I00O")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -67,9 +68,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
       this.spin(hero, owner, effect, x, y, start);
     };
     build();
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, build);
+    this.timers.start(itemId, this.cooldown, build);
   }
 
   public onDrop(
@@ -79,9 +78,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private spin(
@@ -150,18 +147,7 @@ export class Whirligig extends WeaponUpgradeRecipe {
 
   private throwBoth(mill: Mill, owner: MapPlayer) {
     const { x, y } = mill;
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(840, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
+    const enemies = enemiesInRange(owner, x, y, 840, { unseen: true });
 
     for (const degrees of [mill.degrees, mill.degrees + 180]) {
       const radians = degrees * MULT;

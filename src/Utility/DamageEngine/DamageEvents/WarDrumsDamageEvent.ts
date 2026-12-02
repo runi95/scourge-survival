@@ -15,8 +15,7 @@ export class WarDrumsDamageEvent implements DamageEvent {
       GameMap.PLAYER_VEHICLES[damageInstance.sourceOwningPlayerId];
     if (vehicle.unit == null) return;
 
-    const warDrumsLevel = vehicle.upgradeMap.get("War Drums");
-    if (warDrumsLevel == null) return;
+    const warDrumsLevel = vehicle.upgradeMap.get("War Drums") ?? 0;
     if (warDrumsLevel < 1) return;
 
     damageInstance.damage *= 1 + 0.3 * warDrumsLevel;

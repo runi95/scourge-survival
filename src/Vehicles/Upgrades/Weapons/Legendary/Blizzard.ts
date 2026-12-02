@@ -1,15 +1,15 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../../Utility/Group";
 import { SpellWaves } from "../../../../Utility/SpellWaves";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../../Utility/Enemies";
 
 export class Blizzard extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.LEGENDARY;
@@ -18,9 +18,8 @@ export class Blizzard extends WeaponUpgrade {
   public readonly cost = 500;
   public readonly cooldown = 13;
   public readonly itemTypeId = FourCC("I05E");
-  public readonly description = (
-    level: number,
-  ) => `Calls down waves of ice shards on a random nearby enemy, hurting every enemy around it.
+  public readonly description =
+    () => `Calls down waves of ice shards on a random nearby enemy, hurting every enemy around it.
 
 Damage: |cffffcc00150|r (per wave)
 Waves: |cffffcc003|r
@@ -30,7 +29,7 @@ Area of effect: |cffffcc00200|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A041");
 
@@ -42,17 +41,12 @@ Damage type: |cffffcc00spell|r`;
     weaponIndex: number,
   ): void {
     const blizzard = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(800, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        800,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -77,9 +71,7 @@ Damage type: |cffffcc00spell|r`;
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, blizzard);
+    this.timers.start(itemId, this.cooldown, blizzard);
     blizzard();
   }
 
@@ -90,8 +82,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

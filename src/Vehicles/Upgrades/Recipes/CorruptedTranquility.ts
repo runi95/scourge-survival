@@ -1,11 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class CorruptedTranquility extends WeaponUpgradeRecipe {
   public readonly cooldown = 40;
@@ -13,7 +14,7 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0FR");
   public readonly recipe: number[] = [FourCC("I0FC"), FourCC("I0FD")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly tranquilityAbilityId: number = FourCC("A06E");
 
@@ -41,7 +42,7 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
       const burn = TimerUtils.newTimer();
       burn.start(1, true, () => {
         ticks++;
-        for (const u of this.enemies(x, y, owner)) {
+        for (const u of enemiesInRange(owner, x, y, 800, { unseen: true })) {
           Effect.create(
             "Abilities/Spells/Undead/DeathCoil/DeathCoilSpecialArt.mdl",
             u.x,
@@ -61,9 +62,7 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, rain);
+    this.timers.start(itemId, this.cooldown, rain);
     rain();
   }
 
@@ -74,24 +73,6 @@ export class CorruptedTranquility extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-  }
-
-  private enemies(x: number, y: number, owner: MapPlayer) {
-    const enemies: Unit[] = [];
-    const at = Point.create(x, y);
-    const grp = Group.fromRange(800, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
-    at.destroy();
-    return enemies;
+    this.timers.release(itemId);
   }
 }

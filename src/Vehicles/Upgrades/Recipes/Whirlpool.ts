@@ -7,6 +7,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { AreaBurn } from "../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class Whirlpool extends WeaponUpgradeRecipe {
   public readonly cooldown = 35;
@@ -14,7 +15,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I01P");
   public readonly recipe: number[] = [FourCC("I00X"), FourCC("I0FC")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly pulseTimers = new Map<number, Timer>();
   private readonly whirlpoolUnitTypeId: number = FourCC("n008");
   private readonly itemWhirlpoolMap = new Map<number, Unit>();
@@ -26,10 +27,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
-    t.start(this.cooldown, true, () => {
+    this.timers.start(itemId, this.cooldown, () => {
       this.spawnWhirlpool(vehicle, owner, itemId, weaponIndex);
     });
 
@@ -43,9 +41,7 @@ export class Whirlpool extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.stopPulses(itemId);
 
     const whirlpool = this.itemWhirlpoolMap.get(itemId);

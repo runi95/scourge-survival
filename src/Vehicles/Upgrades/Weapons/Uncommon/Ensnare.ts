@@ -1,4 +1,4 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
@@ -6,8 +6,9 @@ import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../../Utility/Enemies";
 
 export class Ensnare extends WeaponUpgrade {
   public readonly rarity = VehicleUpgradeRarity.UNCOMMON;
@@ -16,9 +17,8 @@ export class Ensnare extends WeaponUpgrade {
   public readonly cost = 200;
   public readonly cooldown = 10;
   public readonly itemTypeId = FourCC("I05G");
-  public readonly description = (
-    level: number,
-  ) => `Throws a net at a random nearby enemy, hurting it and holding it in place. Flying enemies are pulled to the ground.
+  public readonly description =
+    () => `Throws a net at a random nearby enemy, hurting it and holding it in place. Flying enemies are pulled to the ground.
 
 Damage: |cffffcc00400|r
 Cooldown: |cffffcc0010s|r
@@ -27,7 +27,7 @@ Duration: |cffffcc002.5s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly abilityId: number = FourCC("A042");
 
@@ -39,17 +39,12 @@ Damage type: |cffffcc00spell|r`;
     weaponIndex: number,
   ): void {
     const ensnare = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(600, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        600,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -86,9 +81,7 @@ Damage type: |cffffcc00spell|r`;
       });
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, ensnare);
+    this.timers.start(itemId, this.cooldown, ensnare);
     ensnare();
   }
 
@@ -99,8 +92,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

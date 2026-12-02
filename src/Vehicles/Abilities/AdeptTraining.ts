@@ -1,12 +1,28 @@
 import { Trigger, Unit } from "w3ts";
 import { GameMap } from "../../Game/GameMap";
+import { Vehicle } from "../Vehicle";
+
+// Cuts the ability's cooldown at that level by 10% per Adept Training level
+export function shortenCooldown(
+  vehicle: Vehicle,
+  abilityId: number,
+  abilityLevel: number,
+  adeptTrainingLevel: number,
+): void {
+  const originalCooldown = BlzGetAbilityCooldown(abilityId, abilityLevel - 1);
+  if (originalCooldown <= 0) return;
+
+  vehicle.unit.setAbilityCooldown(
+    abilityId,
+    abilityLevel - 1,
+    originalCooldown - originalCooldown * adeptTrainingLevel * 0.1,
+  );
+}
 
 export class AdeptTraining {
-  private readonly adeptTrainingTrig: Trigger;
-
   constructor() {
-    this.adeptTrainingTrig = Trigger.create();
-    this.adeptTrainingTrig.addAction(() => {
+    const adeptTrainingTrig = Trigger.create();
+    adeptTrainingTrig.addAction(() => {
       const triggeringUnit = Unit.fromEvent();
       const { owner } = triggeringUnit;
       const ownerId = owner.id;
@@ -21,21 +37,9 @@ export class AdeptTraining {
       const adeptTrainingLevel = vehicle.upgradeMap.get("Adept Training");
       if (adeptTrainingLevel == null) return;
 
-      const originalCooldown = BlzGetAbilityCooldown(
-        learnedSkill,
-        skillLevel - 1,
-      );
-      if (originalCooldown <= 0) return;
-
-      const newAbilityCooldown =
-        originalCooldown - originalCooldown * adeptTrainingLevel * 0.1;
-      vehicle.unit.setAbilityCooldown(
-        learnedSkill,
-        skillLevel - 1,
-        newAbilityCooldown,
-      );
+      shortenCooldown(vehicle, learnedSkill, skillLevel, adeptTrainingLevel);
     });
 
-    this.adeptTrainingTrig.registerAnyUnitEvent(EVENT_PLAYER_HERO_SKILL);
+    adeptTrainingTrig.registerAnyUnitEvent(EVENT_PLAYER_HERO_SKILL);
   }
 }

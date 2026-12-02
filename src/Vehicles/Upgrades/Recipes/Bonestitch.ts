@@ -7,6 +7,7 @@ import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class Bonestitch extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
@@ -69,10 +70,7 @@ export class Bonestitch extends WeaponUpgradeRecipe {
     const clean: Unit[] = [];
     const grp = Group.fromRange(600, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner)) return;
 
       enemies.push(u);
       if (u.getAbilityLevel(this.curseAbilityId) === 0) clean.push(u);
@@ -87,11 +85,7 @@ export class Bonestitch extends WeaponUpgradeRecipe {
     const cursed: Unit[] = [];
     const grp = Group.fromRange(800, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true })) return;
       if (u.getAbilityLevel(this.curseAbilityId) === 0) return;
 
       cursed.push(u);
@@ -154,10 +148,7 @@ export class Bonestitch extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(110, at);
       grp.for((u) => {
         if (struck.has(u)) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
         struck.add(u);
         Effect.create(

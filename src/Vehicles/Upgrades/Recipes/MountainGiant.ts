@@ -1,10 +1,10 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { GameMap } from "../../../Game/GameMap";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class MountainGiant extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -12,7 +12,7 @@ export class MountainGiant extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0C9");
   public readonly recipe: number[] = [FourCC("I00O"), FourCC("I05N")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly giants = new Map<number, Unit>();
   private readonly giantUnitTypeId: number = FourCC("e004");
 
@@ -36,9 +36,7 @@ export class MountainGiant extends WeaponUpgradeRecipe {
 
     let elapsed = 0;
     let fallen = 0;
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(1, true, () => {
+    this.timers.start(itemId, 1, () => {
       elapsed++;
       const giant = this.giants.get(itemId);
       if (giant != null && giant.isAlive()) {
@@ -73,9 +71,7 @@ export class MountainGiant extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const giant = this.giants.get(itemId);
     this.giants.delete(itemId);

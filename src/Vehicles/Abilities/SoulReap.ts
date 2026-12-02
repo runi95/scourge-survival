@@ -32,28 +32,12 @@ export class SoulReap {
     souls = Math.max(0, Math.min(SoulReap.MAX_SOULS, souls));
     const banshee = GameMap.PLAYER_VEHICLES[playerId].unit;
 
-    switch (souls) {
-      case 0:
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[0]);
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[1]);
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[2]);
-        break;
-      case 1:
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[1]);
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[2]);
-        banshee.addAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[0]);
-        break;
-      case 2:
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[0]);
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[2]);
-        banshee.addAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[1]);
-        break;
-      case 3:
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[0]);
-        banshee.removeAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[1]);
-        banshee.addAbility(this.SOUL_REAP_EFFECT_ABILITY_ID[2]);
-        break;
+    // One effect ability for each count of souls
+    const effects = this.SOUL_REAP_EFFECT_ABILITY_ID;
+    for (let i = 0; i < effects.length; i++) {
+      if (i !== souls - 1) banshee.removeAbility(effects[i]);
     }
+    if (souls > 0) banshee.addAbility(effects[souls - 1]);
 
     SoulReap.SOULS[playerId] = souls;
   }

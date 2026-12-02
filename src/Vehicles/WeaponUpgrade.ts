@@ -21,7 +21,6 @@ export interface WeaponUpgradeI {
     itemId: number,
     weaponIndex: number,
   ): void;
-  applyUpgrade(vehicle: Vehicle): void;
 }
 
 export abstract class WeaponUpgrade

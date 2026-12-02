@@ -4,6 +4,7 @@ import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Dance {
   timer: Timer;
@@ -109,10 +110,7 @@ export class WarDance extends WeaponUpgradeRecipe {
     const at = Point.create(x, y);
     const grp = Group.fromRange(120 + 30 * level, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       hero.damageTarget(
         u.handle,

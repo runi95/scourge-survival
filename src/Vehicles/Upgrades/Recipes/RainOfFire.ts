@@ -1,12 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
 import { SpellWaves } from "../../../Utility/SpellWaves";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class RainOfFire extends WeaponUpgradeRecipe {
   public readonly cooldown = 12;
@@ -14,7 +14,7 @@ export class RainOfFire extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I06L");
   public readonly recipe: number[] = [FourCC("I05E"), FourCC("I035")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly rainAbilityId: number = FourCC("A05V");
 
@@ -25,21 +25,9 @@ export class RainOfFire extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const rain = () => {
       const hero = vehicle.unit;
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(800, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 800);
 
       let x: number;
       let y: number;
@@ -84,7 +72,7 @@ export class RainOfFire extends WeaponUpgradeRecipe {
         burn: { damage: 40, duration: 3 },
       });
     };
-    t.start(this.cooldown, true, rain);
+    this.timers.start(itemId, this.cooldown, rain);
     rain();
   }
 
@@ -95,8 +83,6 @@ export class RainOfFire extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

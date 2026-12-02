@@ -1,7 +1,7 @@
 import { CreepUpgrade } from "../CreepUpgrades/CreepUpgrade";
 import { CreepWaveUpgrade } from "../CreepUpgrades/CreepWaveUpgrade";
 import { CREEP_TYPE } from "../GameMap";
-import { VehicleUpgradeSystem } from "../VehicleUpgradeSystem";
+import { Sounds } from "../../Utility/Sounds";
 
 export type PortalWave = {
   delay: number;
@@ -13,10 +13,10 @@ export type PortalWave = {
 export type Wave = {
   bonusUpgrades?: CreepUpgrade[];
   portals: [PortalWave[], PortalWave[]];
-  before?: (
-    vehicleUpgradeSystem: VehicleUpgradeSystem,
-    playerId: number,
-  ) => void;
+  // Given at the start of the wave, with a ping at the second portal
+  freeRerolls?: number;
+  sound?: Sounds;
+  message?: string;
 };
 
 export type WaveWithUpgrades = {

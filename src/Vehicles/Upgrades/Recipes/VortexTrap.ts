@@ -1,9 +1,10 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 interface Vortex {
   timer: Timer;
@@ -16,7 +17,7 @@ export class VortexTrap extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I01T");
   public readonly recipe: number[] = [FourCC("I00X"), FourCC("I00X")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly vortices = new Map<number, Vortex>();
 
   public onAcquire(
@@ -34,9 +35,7 @@ export class VortexTrap extends WeaponUpgradeRecipe {
       this.open(vehicle, owner, itemId);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, open);
+    this.timers.start(itemId, this.cooldown, open);
     open();
   }
 
@@ -47,9 +46,7 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.close(itemId);
   }
 
@@ -120,19 +117,10 @@ export class VortexTrap extends WeaponUpgradeRecipe {
     y: number,
     radius: number,
   ): Unit[] {
-    const enemies: Unit[] = [];
-    const loc = Point.create(x, y);
-    const grp = Group.fromRange(radius, loc);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
+    const enemies = enemiesInRange(owner, x, y, radius, {
+      ground: true,
+      unseen: true,
     });
-    grp.destroy();
-    loc.destroy();
 
     return enemies;
   }

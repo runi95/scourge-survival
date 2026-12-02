@@ -3,11 +3,9 @@ import { RandomNumberGenerator } from "../../Utility/RandomNumberGenerator";
 import { GameMap } from "../../Game/GameMap";
 
 export class Runes {
-  private readonly runesTrig: Trigger;
-
   constructor() {
-    this.runesTrig = Trigger.create();
-    this.runesTrig.addAction(() => {
+    const runesTrig = Trigger.create();
+    runesTrig.addAction(() => {
       const killingUnit = GetKillingUnit();
       if (killingUnit == null) return;
 
@@ -42,7 +40,7 @@ export class Runes {
     });
 
     for (let i = 0; i < GameMap.ONLINE_PLAYER_ID_LIST.length; i++) {
-      this.runesTrig.registerPlayerUnitEvent(
+      runesTrig.registerPlayerUnitEvent(
         MapPlayer.fromIndex(GameMap.ONLINE_PLAYER_ID_LIST[i] + 9),
         EVENT_PLAYER_UNIT_DEATH,
         undefined,

@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange, isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +16,7 @@ export class Maypole extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0DP");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05P")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly rootsAbilityId: number = FourCC("A046");
   // Lordaeron Summer Tree Wall and Cityscape Tree
@@ -28,21 +30,9 @@ export class Maypole extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const whirl = () => {
       const hero = vehicle.unit;
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(800, hero.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(owner, hero.x, hero.y, 800);
 
       let anchor = hero;
       let most = 0;
@@ -72,7 +62,7 @@ export class Maypole extends WeaponUpgradeRecipe {
         anchor.y,
       );
     };
-    t.start(this.cooldown, true, whirl);
+    this.timers.start(itemId, this.cooldown, whirl);
     whirl();
   }
 
@@ -83,9 +73,7 @@ export class Maypole extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private nearestTree(x: number, y: number): destructable | undefined {
@@ -163,9 +151,7 @@ export class Maypole extends WeaponUpgradeRecipe {
       const grp = Group.fromRange(110, at);
       grp.for((u) => {
         if (hit.has(u)) return;
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hit.add(u);
         wrapped.add(u);

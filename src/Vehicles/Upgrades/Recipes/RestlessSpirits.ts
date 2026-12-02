@@ -1,11 +1,11 @@
-import { Effect, Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
-import { TimerUtils } from "../../../Utility/TimerUtils";
+import { Effect, Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 interface Spirit {
   effect: Effect;
@@ -27,7 +27,7 @@ export class RestlessSpirits extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0F3");
   public readonly recipe: number[] = [FourCC("I02K"), FourCC("I05K")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly rings = new Map<number, Ring>();
   private readonly spiritUnitTypeId: number = FourCC("u02F");
   private readonly maxRisen = 3;
@@ -72,9 +72,7 @@ export class RestlessSpirits extends WeaponUpgradeRecipe {
     }
     this.rings.set(itemId, ring);
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.05, true, () => this.tick(ring));
+    this.timers.start(itemId, 0.05, () => this.tick(ring));
     this.tick(ring);
   }
 
@@ -85,9 +83,7 @@ export class RestlessSpirits extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const ring = this.rings.get(itemId);
     this.rings.delete(itemId);
@@ -159,17 +155,7 @@ export class RestlessSpirits extends WeaponUpgradeRecipe {
   }
 
   private enemiesNear(hero: Unit, owner: MapPlayer): Unit[] {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(500, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 500);
     return enemies;
   }
 }

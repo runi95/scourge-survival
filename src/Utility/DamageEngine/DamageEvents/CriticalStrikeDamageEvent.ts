@@ -17,8 +17,7 @@ export class CriticalStrikeDamageEvent implements DamageEvent {
       GameMap.PLAYER_VEHICLES[damageInstance.sourceOwningPlayerId];
     if (vehicle.unit == null) return;
 
-    const criticalStrikeLevel = vehicle.upgradeMap.get("Critical Strike");
-    if (criticalStrikeLevel == null) return;
+    const criticalStrikeLevel = vehicle.upgradeMap.get("Critical Strike") ?? 0;
     if (criticalStrikeLevel < 1) return;
 
     const randomNumber: number = RandomNumberGenerator.random(1, 100);

@@ -1,10 +1,12 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class Landslide extends WeaponUpgradeRecipe {
   public readonly cooldown = 2.5;
@@ -12,7 +14,7 @@ export class Landslide extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I08F");
   public readonly recipe: number[] = [FourCC("I05H"), FourCC("I05H")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
 
   public onAcquire(
     vehicle: Vehicle,
@@ -21,8 +23,6 @@ export class Landslide extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const lob = () => {
       const hero = vehicle.unit;
       hero.startAbilityCooldown(
@@ -34,11 +34,7 @@ export class Landslide extends WeaponUpgradeRecipe {
       let targetDist = 0;
       const grp = Group.fromRange(800, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true })) return;
 
         const dx = u.x - hero.x;
         const dy = u.y - hero.y;
@@ -52,7 +48,7 @@ export class Landslide extends WeaponUpgradeRecipe {
 
       this.lob(hero, owner, target.x, target.y);
     };
-    t.start(this.cooldown, true, lob);
+    this.timers.start(itemId, this.cooldown, lob);
     lob();
   }
 
@@ -63,9 +59,7 @@ export class Landslide extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private lob(hero: Unit, owner: MapPlayer, tx: number, ty: number) {
@@ -105,10 +99,7 @@ export class Landslide extends WeaponUpgradeRecipe {
     const at = Point.create(x, y);
     const grp = Group.fromRange(150, at);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+      if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
       const d = (u.x - x) ** 2 + (u.y - y) ** 2;
       const share = d <= 50 * 50 ? 1 : d <= 100 * 100 ? 0.5 : 0.25;
@@ -152,10 +143,7 @@ export class Landslide extends WeaponUpgradeRecipe {
       const at = Point.create(rx, ry);
       const grp = Group.fromRange(150, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
         if (crushed.indexOf(u) >= 0) return;
 
         crushed.push(u);

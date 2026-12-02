@@ -1,10 +1,10 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 export class ForkedLightning extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
@@ -12,7 +12,7 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I03Y");
   public readonly recipe: number[] = [FourCC("I00Q"), FourCC("I00Q")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly forkAbilityId: number = FourCC("A05T");
 
@@ -23,8 +23,6 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fork = () => {
       const hero = vehicle.unit;
       const target = this.aim(hero, owner);
@@ -47,7 +45,7 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
       dummy.addAbility(this.forkAbilityId);
       dummy.issueTargetOrder("forkedlightning", target);
     };
-    t.start(this.cooldown, true, fork);
+    this.timers.start(itemId, this.cooldown, fork);
     fork();
   }
 
@@ -58,23 +56,11 @@ export class ForkedLightning extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private aim(hero: Unit, owner: MapPlayer): Unit | undefined {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(900, hero.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
+    const enemies = enemiesInRange(owner, hero.x, hero.y, 900);
 
     let best: Unit | undefined;
     let most = 0;

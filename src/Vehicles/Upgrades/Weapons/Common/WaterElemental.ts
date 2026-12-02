@@ -1,12 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../../Utility/Globals";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -19,9 +19,8 @@ export class WaterElemental extends WeaponUpgrade {
   public readonly cooldown = 16;
   public readonly itemTypeId = FourCC("I00M");
   public readonly cost = 250;
-  public readonly description = (
-    level: number,
-  ) => `Summons a Water Elemental near your hero that stays where it is and attacks nearby enemies.
+  public readonly description =
+    () => `Summons a Water Elemental near your hero that stays where it is and attacks nearby enemies.
 
 Damage: |cffffcc0032 - 40|r
 Cooldown: |cffffcc0016s|r
@@ -31,7 +30,7 @@ Health: |cffffcc00500|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00piercing|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly waterElementalUnitTypeId: number = FourCC("h002");
   private readonly itemWaterElementalMap = new Map<number, Unit>();
   private readonly itemIterations = new Map<number, number>();
@@ -43,14 +42,11 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     this.itemIterations.set(itemId, 0);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -85,7 +81,7 @@ Damage type: |cffffcc00piercing|r`;
       }
     };
 
-    t.start(2, true, tick);
+    this.timers.start(itemId, 2, tick);
     tick();
   }
 
@@ -96,9 +92,7 @@ Damage type: |cffffcc00piercing|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
 
     const waterElemental = this.itemWaterElementalMap.get(itemId);

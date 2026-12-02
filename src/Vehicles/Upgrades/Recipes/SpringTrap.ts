@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -6,6 +6,7 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
+import { enemiesInRange, isTarget, nearest } from "../../../Utility/Enemies";
 
 interface Trap {
   unit: Unit;
@@ -70,7 +71,14 @@ export class SpringTrap extends WeaponUpgradeRecipe {
         }
         trap.arming -= 0.25;
         if (trap.arming > 0) continue;
-        const prey = this.nearest(trap.unit, owner);
+        const prey = nearest(
+          enemiesInRange(owner, trap.unit.x, trap.unit.y, 220, {
+            ground: true,
+            unseen: true,
+          }).filter((u) => !this.flying.has(u)),
+          trap.unit.x,
+          trap.unit.y,
+        );
         if (prey == null) continue;
 
         trap.arming = 2;
@@ -101,39 +109,13 @@ export class SpringTrap extends WeaponUpgradeRecipe {
     set.traps.length = 0;
   }
 
-  private nearest(trap: Unit, owner: MapPlayer): Unit | undefined {
-    let nearest: Unit | undefined;
-    let nearestDist = 0;
-    const at = Point.create(trap.x, trap.y);
-    const grp = Group.fromRange(220, at);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-      if (u.isUnitType(UNIT_TYPE_FLYING)) return;
-      if (this.flying.has(u)) return;
-
-      const d = (u.x - trap.x) ** 2 + (u.y - trap.y) ** 2;
-      if (nearest == null || d < nearestDist) {
-        nearest = u;
-        nearestDist = d;
-      }
-    });
-    grp.destroy();
-    at.destroy();
-    return nearest;
-  }
-
   private hurl(hero: Unit, owner: MapPlayer, trap: Unit, prey: Unit) {
     let target: Unit | undefined;
     let farthest = 0;
     const grp = Group.fromRange(700, trap.point);
     grp.for((u) => {
       if (u === prey) return;
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner)) return;
 
       const d = (u.x - trap.x) ** 2 + (u.y - trap.y) ** 2;
       if (d > farthest) {

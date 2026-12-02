@@ -1,13 +1,13 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { Globals } from "../../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../../Utility/Group";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../../Utility/Enemies";
 
 export class FrostNova extends WeaponUpgrade {
   public readonly name = "Frost Nova";
@@ -17,9 +17,8 @@ export class FrostNova extends WeaponUpgrade {
   public readonly cost = 200;
   public readonly cooldown = 4;
   public readonly itemTypeId = FourCC("I041");
-  public readonly description = (
-    level: number,
-  ) => `Blasts a random nearby enemy with frost, hurting and slowing it and every enemy around it.
+  public readonly description =
+    () => `Blasts a random nearby enemy with frost, hurting and slowing it and every enemy around it.
 
 Damage: |cffffcc00100|r (target), |cffffcc0040|r (around it)
 Slow: |cffffcc00-50% movement and -25% attack speed|r
@@ -30,7 +29,7 @@ Duration: |cffffcc003s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00spell|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly frostNovaAbilityId: number = FourCC("A03B");
 
@@ -42,17 +41,12 @@ Damage type: |cffffcc00spell|r`;
     weaponIndex: number,
   ): void {
     const nova = () => {
-      const enemies: Unit[] = [];
-      const grp = Group.fromRange(600, vehicle.unit.point);
-      grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-        enemies.push(u);
-      });
-      grp.destroy();
+      const enemies = enemiesInRange(
+        owner,
+        vehicle.unit.x,
+        vehicle.unit.y,
+        600,
+      );
 
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -70,9 +64,7 @@ Damage type: |cffffcc00spell|r`;
       dummy.issueTargetOrder("frostnova", target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, nova);
+    this.timers.start(itemId, this.cooldown, nova);
     nova();
   }
 
@@ -83,8 +75,6 @@ Damage type: |cffffcc00spell|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

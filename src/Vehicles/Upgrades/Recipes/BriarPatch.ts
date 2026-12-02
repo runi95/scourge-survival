@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
@@ -6,6 +6,8 @@ import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 export class BriarPatch extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -13,7 +15,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0ED");
   public readonly recipe: number[] = [];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly vinesAbilityId: number = FourCC("A05U");
 
@@ -30,10 +32,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
       const air: Unit[] = [];
       const grp = Group.fromRange(700, hero.point);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         if (u.isUnitType(UNIT_TYPE_FLYING)) air.push(u);
         else ground.push(u);
@@ -50,9 +49,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
       this.shoot(hero, owner, target.x, target.y);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, loose);
+    this.timers.start(itemId, this.cooldown, loose);
     loose();
   }
 
@@ -63,9 +60,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private shoot(hero: Unit, owner: MapPlayer, tx: number, ty: number) {
@@ -100,9 +95,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
       const at = Point.create(tx, ty);
       const grp = Group.fromRange(150, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner, { unseen: true })) return;
 
         hero.damageTarget(
           u.handle,
@@ -145,10 +138,7 @@ export class BriarPatch extends WeaponUpgradeRecipe {
       ticks++;
       const grp = Group.fromRange(200, at);
       grp.for((u) => {
-        if (!u.isAlive()) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-        if (u.isUnitType(UNIT_TYPE_FLYING)) return;
+        if (!isTarget(u, owner, { ground: true, unseen: true })) return;
 
         hero.damageTarget(
           u.handle,

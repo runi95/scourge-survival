@@ -1,10 +1,10 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class ScatterMines extends WeaponUpgradeRecipe {
   public readonly cooldown = 14;
@@ -12,7 +12,7 @@ export class ScatterMines extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I01X");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I003")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly scatterMineUnitTypeId: number = FourCC("n00G");
 
   public onAcquire(
@@ -22,8 +22,6 @@ export class ScatterMines extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const scatter = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -63,7 +61,7 @@ export class ScatterMines extends WeaponUpgradeRecipe {
         mine.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 60);
       }
     };
-    t.start(this.cooldown, true, scatter);
+    this.timers.start(itemId, this.cooldown, scatter);
     scatter();
   }
 
@@ -74,8 +72,6 @@ export class ScatterMines extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

@@ -21,7 +21,7 @@ import { RandomNumberGenerator } from "../Utility/RandomNumberGenerator";
 import { Abilities } from "../Vehicles/Abilities/Abilities";
 import { DamageEventController } from "../Utility/DamageEngine/DamageEventController";
 import { CreepAbilityController } from "./CreepAbilityController";
-import { CreepUpgrades } from "./CreepUpgrades/CreepUpgrades";
+import { creepUpgradeTypes } from "./CreepUpgrades/CreepUpgrades";
 import { CreepWaveUpgrade } from "./CreepUpgrades/CreepWaveUpgrade";
 import { waves } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
@@ -40,7 +40,6 @@ export class Game {
   private readonly gameOptions = new GameOptions();
   private readonly debugger: Debugger;
   private readonly commands: Commands;
-  private readonly gameMap = new GameMap();
   private readonly recipeShopUnitTypeId: number = FourCC("n00E");
   private readonly vehicleUpgradeSystem: VehicleUpgradeSystem;
   private readonly spawner: Spawner;
@@ -48,7 +47,6 @@ export class Game {
   private readonly damageEventController: DamageEventController;
   private readonly vehicleDeathTriggers: Trigger[] = [];
   private readonly creepAbilityController: CreepAbilityController;
-  private readonly creepUpgrades = new CreepUpgrades();
   private readonly scoreboard = new Scoreboard();
   private readonly weaponUpgradeSystem = new WeaponUpgradeSystem();
   private readonly gameSetupSystem: GameSetupSystem;
@@ -69,8 +67,7 @@ export class Game {
       this.deploy(playerId, heroIndex),
     );
 
-    const availableCreepUpgradeIndexes =
-      this.creepUpgrades.creepUpgradeTypes.map((_, i) => i);
+    const availableCreepUpgradeIndexes = creepUpgradeTypes.map((_, i) => i);
     const currentUpgradeLevel = availableCreepUpgradeIndexes.map(() => 0);
     const getAvailableUpgradeIndex = () => {
       const availableCreepUpgradeIndex = RandomNumberGenerator.random(
@@ -82,7 +79,7 @@ export class Game {
 
       if (
         currentUpgradeLevel[creepUpgradeIndex]++ >=
-        this.creepUpgrades.creepUpgradeTypes[creepUpgradeIndex].maxLevel
+        creepUpgradeTypes[creepUpgradeIndex].maxLevel
       ) {
         availableCreepUpgradeIndexes.splice(availableCreepUpgradeIndex, 1);
       }
@@ -91,19 +88,14 @@ export class Game {
     };
 
     for (const wave of waves) {
-      const firstCreepUpgradeIndex = getAvailableUpgradeIndex();
-      const upgrades: CreepWaveUpgrade[] = [
-        {
-          level: currentUpgradeLevel[firstCreepUpgradeIndex],
-          upgrade: this.creepUpgrades.creepUpgradeTypes[firstCreepUpgradeIndex],
-        },
-      ];
-
-      const secondCreepUpgradeIndex = getAvailableUpgradeIndex();
-      upgrades.push({
-        level: currentUpgradeLevel[secondCreepUpgradeIndex],
-        upgrade: this.creepUpgrades.creepUpgradeTypes[secondCreepUpgradeIndex],
-      });
+      const upgrades: CreepWaveUpgrade[] = [];
+      for (let i = 0; i < 2; i++) {
+        const creepUpgradeIndex = getAvailableUpgradeIndex();
+        upgrades.push({
+          level: currentUpgradeLevel[creepUpgradeIndex],
+          upgrade: creepUpgradeTypes[creepUpgradeIndex],
+        });
+      }
 
       if (wave.bonusUpgrades != null) {
         upgrades.push(
@@ -163,9 +155,7 @@ export class Game {
       DisplayTimedTextToForce(
         bj_FORCE_ALL_PLAYERS,
         5,
-        `|c${GameMap.PLAYER_COLORS[playerId]}${GetPlayerName(
-          GetTriggerPlayer(),
-        )}|r has left the game!`,
+        `${GameMap.coloredName(playerId)} has left the game!`,
       );
     });
 
@@ -232,13 +222,10 @@ export class Game {
           270.0,
         );
 
-        const playerName = player.name;
         const vehicleDeathTrig = Trigger.create();
         vehicleDeathTrig.addAction(() => {
           GameMap.IS_PLAYER_DEFEATED[playerIndex] = true;
-          print(
-            `|c${GameMap.PLAYER_COLORS[playerIndex]}${playerName}|r has been defeated!`,
-          );
+          print(`${GameMap.coloredName(playerIndex)} has been defeated!`);
         });
         this.vehicleDeathTriggers[playerIndex] = vehicleDeathTrig;
       } else {
@@ -329,7 +316,6 @@ export class Game {
     const x = vehicleUnit.x;
     const y = vehicleUnit.y;
     const vehicle = GameMap.PLAYER_VEHICLES[playerIndex];
-    vehicle.isArriving = true;
 
     const zeppelinUnit = Unit.create(player, transportUnitTypeId, x, y, 315.0);
     zeppelinUnit.life = 110;

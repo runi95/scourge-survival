@@ -16,10 +16,10 @@ export class StrengthInNumbersDamageEvent implements DamageEvent {
     )
       return;
 
-    const remainingCreepCount = GameMap.REMAINING_PLAYER_CREEPS_COUNT.get(
-      damageInstance.targetOwningPlayerId,
-    );
-    if (remainingCreepCount == null) return;
+    const creeps =
+      GameMap.REMAINING_PLAYER_CREEPS[damageInstance.targetOwningPlayerId];
+    if (creeps == null) return;
+    const remainingCreepCount = creeps.size;
     if (remainingCreepCount < 2) return;
 
     damageInstance.damage *=

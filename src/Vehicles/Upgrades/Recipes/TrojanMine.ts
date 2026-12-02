@@ -1,9 +1,9 @@
-import { Item, MapPlayer, Timer, Trigger, Unit } from "w3ts";
+import { Item, MapPlayer, Trigger, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class TrojanMine extends WeaponUpgradeRecipe {
   public readonly cooldown = 10;
@@ -11,7 +11,7 @@ export class TrojanMine extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I02C");
   public readonly recipe: number[] = [FourCC("I003"), FourCC("I05C")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private trojanMineTrigger: Trigger;
   private readonly trojanMineUnitTypeId: number = FourCC("n00M");
   private readonly clockwerkGoblinUnitTypeId: number = FourCC("n007");
@@ -48,9 +48,7 @@ export class TrojanMine extends WeaponUpgradeRecipe {
       dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 180);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, lay);
+    this.timers.start(itemId, this.cooldown, lay);
     lay();
   }
 
@@ -61,8 +59,6 @@ export class TrojanMine extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 }

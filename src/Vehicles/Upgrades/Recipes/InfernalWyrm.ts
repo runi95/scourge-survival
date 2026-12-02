@@ -1,10 +1,10 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 const MULT = Math.PI / 180;
 
@@ -14,7 +14,7 @@ export class InfernalWyrm extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0FF");
   public readonly recipe: number[] = [FourCC("I05M"), FourCC("I06U")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly wyrms = new Map<number, Unit[]>();
   private readonly wyrmUnitTypeId: number = FourCC("u02X");
 
@@ -49,9 +49,7 @@ export class InfernalWyrm extends WeaponUpgradeRecipe {
     };
 
     let since = 0;
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(0.5, true, () => {
+    this.timers.start(itemId, 0.5, () => {
       since += 0.5;
       if (since >= this.cooldown) {
         since = 0;
@@ -84,9 +82,7 @@ export class InfernalWyrm extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const wyrms = this.wyrms.get(itemId);
     this.wyrms.delete(itemId);

@@ -1,11 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -21,7 +22,7 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I02Y");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05C")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly flyingMachineUnitTypeId: number = FourCC("h000");
   private readonly bombUnitTypeId: number = FourCC("u00Z");
 
@@ -47,9 +48,7 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
       this.flyOver(vehicle.unit, owner, angle);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, bomb);
+    this.timers.start(itemId, this.cooldown, bomb);
     bomb();
   }
 
@@ -60,9 +59,7 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private flyOver(hero: Unit, owner: MapPlayer, angle: number): void {
@@ -129,17 +126,7 @@ export class CarpetBombing extends WeaponUpgradeRecipe {
   }
 
   private randomEnemy(source: Unit, owner: MapPlayer): Unit | undefined {
-    const enemies: Unit[] = [];
-    const grp = Group.fromRange(750, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      enemies.push(u);
-    });
-    grp.destroy();
+    const enemies = enemiesInRange(owner, source.x, source.y, 750);
 
     if (enemies.length === 0) return undefined;
     return enemies[RandomNumberGenerator.random(0, enemies.length - 1)];

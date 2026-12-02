@@ -1,11 +1,11 @@
-import { Effect, Item, MapPlayer, Point, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Point, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { Vehicle } from "../../Vehicle";
-import { TimerUtils } from "../../../Utility/TimerUtils";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { Globals } from "../../../Utility/Globals";
 import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
 
 export class HolyLight extends WeaponUpgradeRecipe {
   public readonly cooldown = 6;
@@ -13,7 +13,7 @@ export class HolyLight extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0GF");
   public readonly recipe: number[] = [FourCC("I0GD"), FourCC("I0GD")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitTypeId: number = FourCC("u000");
   private readonly lightAbilityId: number = FourCC("A06T");
 
@@ -48,9 +48,7 @@ export class HolyLight extends WeaponUpgradeRecipe {
       dummy.issueTargetOrder(OrderId.Holybolt, target);
     };
 
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-    t.start(this.cooldown, true, cast);
+    this.timers.start(itemId, this.cooldown, cast);
     cast();
   }
 
@@ -61,9 +59,7 @@ export class HolyLight extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
   }
 
   private mostHurt(hero: Unit, owner: MapPlayer): Unit | undefined {

@@ -1,11 +1,12 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Vehicle } from "../../Vehicle";
 import { Globals } from "../../../Utility/Globals";
 import { weaponDummyAbilityIds } from "../../../Utility/WeaponDummyAbilityIds";
 import { WeaponUpgradeRecipe } from "../../WeaponUpgradeRecipe";
 import { RandomNumberGenerator } from "../../../Utility/RandomNumberGenerator";
-import { Group } from "../../../Utility/Group";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { densest, enemiesInRange } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -15,7 +16,7 @@ export class ScatteringSwarm extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I0A1");
   public readonly recipe: number[] = [FourCC("I00N"), FourCC("I05L")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly dummyUnitId: number = FourCC("u000");
   private readonly hordeAbilityId: number = FourCC("A044");
   private readonly swarmAbilityId: number = FourCC("A04V");
@@ -27,15 +28,16 @@ export class ScatteringSwarm extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
     const fire = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
         this.cooldown,
       );
 
-      const target = this.largestGroup(vehicle.unit, owner);
+      const target = densest(
+        enemiesInRange(owner, vehicle.unit.x, vehicle.unit.y, 700),
+        250,
+      );
       const { x, y } = vehicle.unit;
       const wander = RandomNumberGenerator.random(0, 359) * MULT;
       const tx = target != null ? target.x : x + 500 * Math.cos(wander);
@@ -75,7 +77,7 @@ export class ScatteringSwarm extends WeaponUpgradeRecipe {
         }
       });
     };
-    t.start(this.cooldown, true, fire);
+    this.timers.start(itemId, this.cooldown, fire);
     fire();
   }
 
@@ -86,42 +88,6 @@ export class ScatteringSwarm extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
-  }
-
-  private largestGroup(source: Unit, owner: MapPlayer): Unit | undefined {
-    const candidates: Unit[] = [];
-    const grp = Group.fromRange(700, source.point);
-    grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isVisible(owner)) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
-
-      candidates.push(u);
-    });
-    grp.destroy();
-
-    let best: Unit | undefined;
-    let bestCount = 0;
-    for (const candidate of candidates) {
-      let count = 0;
-      for (const other of candidates) {
-        const distance = Math.sqrt(
-          Math.pow(other.x - candidate.x, 2) +
-            Math.pow(other.y - candidate.y, 2),
-        );
-        if (distance <= 250) count++;
-      }
-
-      if (count > bestCount) {
-        best = candidate;
-        bestCount = count;
-      }
-    }
-
-    return best;
+    this.timers.release(itemId);
   }
 }

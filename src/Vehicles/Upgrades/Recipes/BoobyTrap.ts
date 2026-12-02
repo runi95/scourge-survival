@@ -10,6 +10,7 @@ import {
   BoobyTrapDamageEvent,
   BoobyTrapWatch,
 } from "../../../Utility/DamageEngine/DamageEvents/BoobyTrapDamageEvent";
+import { isTarget } from "../../../Utility/Enemies";
 
 interface Trap {
   watch: BoobyTrapWatch;
@@ -92,9 +93,7 @@ export class BoobyTrap extends WeaponUpgradeRecipe {
     ).destroy();
     const grp = Group.fromRange(300, hero.point);
     grp.for((u) => {
-      if (!u.isAlive()) return;
-      if (!u.isEnemy(owner)) return;
-      if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+      if (!isTarget(u, owner, { unseen: true })) return;
 
       hero.damageTarget(
         u.handle,

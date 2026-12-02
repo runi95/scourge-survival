@@ -1,4 +1,4 @@
-import { Effect, Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Effect, Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../Vehicle";
 import { TimerUtils } from "../../../Utility/TimerUtils";
 import { Globals } from "../../../Utility/Globals";
@@ -9,6 +9,8 @@ import { OrderId } from "w3ts/globals/order";
 import { Group } from "../../../Utility/Group";
 import { StunUtils } from "../../../Utility/StunUtils";
 import { AreaBurn } from "../../../Utility/AreaBurn";
+import { WeaponTimers } from "../../../Utility/WeaponTimers";
+import { isTarget } from "../../../Utility/Enemies";
 
 const MULT = Math.PI / 180;
 
@@ -18,7 +20,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
   public readonly merchantItemTypeId = FourCC("I023");
   public readonly recipe: number[] = [FourCC("I00X"), FourCC("I0FD")];
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly cyclones = new Map<number, Unit>();
   private readonly cycloneUnitTypeId: number = FourCC("n00H");
   private readonly crowFormAbilityId: number = FourCC("Amrf");
@@ -30,9 +32,6 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     const tick = () => {
       vehicle.unit.startAbilityCooldown(
         weaponDummyAbilityIds[weaponIndex],
@@ -40,7 +39,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
       );
       this.spawnCyclone(vehicle, owner, itemId);
     };
-    t.start(this.cooldown, true, tick);
+    this.timers.start(itemId, this.cooldown, tick);
     tick();
   }
 
@@ -51,9 +50,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
 
     const cyclone = this.cyclones.get(itemId);
     this.cyclones.delete(itemId);
@@ -98,10 +95,7 @@ export class PocketCyclone extends WeaponUpgradeRecipe {
       let hasStruck = false;
       grp.for((u) => {
         if (hasStruck) return;
-        if (!u.isAlive()) return;
-        if (!u.isVisible(owner)) return;
-        if (!u.isEnemy(owner)) return;
-        if (u.isUnitType(UNIT_TYPE_STRUCTURE)) return;
+        if (!isTarget(u, owner)) return;
 
         hasStruck = true;
         this.flingUnit(u, cyclone);

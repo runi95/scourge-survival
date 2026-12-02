@@ -1,11 +1,11 @@
-import { Item, MapPlayer, Timer, Unit } from "w3ts";
+import { Item, MapPlayer, Unit } from "w3ts";
 import { Vehicle } from "../../../Vehicle";
 import { VehicleUpgradeRarity } from "../../../VehicleUpgradeRarity";
-import { TimerUtils } from "../../../../Utility/TimerUtils";
 import { RandomNumberGenerator } from "../../../../Utility/RandomNumberGenerator";
 import { WeaponUpgrade } from "../../../WeaponUpgrade";
 import { weaponDummyAbilityIds } from "../../../../Utility/WeaponDummyAbilityIds";
 import { Race } from "../../../../Game/Race";
+import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class AirSupport extends WeaponUpgrade {
   public readonly name = "Air Support";
@@ -16,9 +16,8 @@ export class AirSupport extends WeaponUpgrade {
   public readonly cooldown = 60;
   public readonly itemTypeId = FourCC("I006");
   public readonly cost = 150;
-  public readonly description = (
-    level: number,
-  ) => `Sends 3 Flying Machines that follow your hero and bomb nearby enemies.
+  public readonly description =
+    () => `Sends 3 Flying Machines that follow your hero and bomb nearby enemies.
 
 Damage: |cffffcc0032 - 36|r
 Cooldown: |cffffcc0060s|r
@@ -26,7 +25,7 @@ Duration: |cffffcc0046s|r
 Targets: |cffffcc00air & ground|r
 Damage type: |cffffcc00siege|r`;
 
-  private readonly timers = new Map<number, Timer>();
+  private readonly timers = new WeaponTimers();
   private readonly flyingMachineUnitTypeId: number = FourCC("h000");
   private readonly playerFlyingMachines = new Map<number, Unit[]>();
   private readonly itemIterations = new Map<number, number>();
@@ -38,14 +37,11 @@ Damage type: |cffffcc00siege|r`;
     itemId: number,
     weaponIndex: number,
   ): void {
-    const t: Timer = TimerUtils.newTimer();
-    this.timers.set(itemId, t);
-
     this.itemIterations.set(itemId, 0);
     const tick = () => {
       const iterations = this.itemIterations.get(itemId);
       if (iterations == null) {
-        TimerUtils.releaseTimer(t);
+        this.timers.release(itemId);
         return;
       }
 
@@ -110,7 +106,7 @@ Damage type: |cffffcc00siege|r`;
         }
       }
     };
-    t.start(2, true, tick);
+    this.timers.start(itemId, 2, tick);
     tick();
   }
 
@@ -121,9 +117,7 @@ Damage type: |cffffcc00siege|r`;
     itemId: number,
     _weaponIndex: number,
   ): void {
-    const t = this.timers.get(itemId);
-    this.timers.delete(itemId);
-    TimerUtils.releaseTimer(t);
+    this.timers.release(itemId);
     this.itemIterations.delete(itemId);
 
     const flyingMachines = this.playerFlyingMachines.get(itemId);
