@@ -465,7 +465,7 @@ Purchase Storm Hammers
 }
 
 STRING 418
-// Items: I00U (Storm Hammers), Description (Description)
+// Items: I00T (Storm Hammers), Ubertip (Tooltip - Extended)
 {
 Throws a storm hammer at a nearby enemy that also hits the enemies just behind it.
 
@@ -477,7 +477,7 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 419
-// Items: I00U (Storm Hammers), Ubertip (Tooltip - Extended)
+// Items: I00T (Storm Hammers), Description (Description)
 {
 Throws a storm hammer at a nearby enemy that also hits the enemies just behind it.
 
@@ -1121,7 +1121,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 638
-// Items: I00T (Storm Hammers), Ubertip (Tooltip - Extended)
+// Items: I00U (Storm Hammers), Description (Description)
 {
 Throws a storm hammer at a nearby enemy that also hits the enemies just behind it.
 
@@ -1133,7 +1133,7 @@ Damage type: |cffffcc00piercing|r
 }
 
 STRING 639
-// Items: I00T (Storm Hammers), Description (Description)
+// Items: I00U (Storm Hammers), Ubertip (Tooltip - Extended)
 {
 Throws a storm hammer at a nearby enemy that also hits the enemies just behind it.
 
@@ -3757,7 +3757,7 @@ Rocket
 }
 
 STRING 1159
-// Items: I029 (Rocket Factory), Description (Description)
+// Items: I028 (Rocket Factory), Ubertip (Tooltip - Extended)
 {
 Builds up a stock of rockets over time and fires them at nearby enemies in quick bursts.
 
@@ -3770,7 +3770,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 1160
-// Items: I029 (Rocket Factory), Ubertip (Tooltip - Extended)
+// Items: I028 (Rocket Factory), Description (Description)
 {
 Builds up a stock of rockets over time and fires them at nearby enemies in quick bursts.
 
@@ -3899,7 +3899,7 @@ Purchase Trojan Mine
 }
 
 STRING 1177
-// Items: I02D (Trojan Mine), Description (Description)
+// Items: I02C (Trojan Mine), Ubertip (Tooltip - Extended)
 {
 Lays a hidden mine under your hero. When an enemy ground unit steps on it, it explodes and releases 2 Clockwerk Goblins that fight and explode when they die.
 
@@ -3915,7 +3915,7 @@ Damage type: |cffffcc00spell|r (explosions), |cffffcc00normal|r (goblin attack)
 }
 
 STRING 1178
-// Items: I02D (Trojan Mine), Ubertip (Tooltip - Extended)
+// Items: I02C (Trojan Mine), Description (Description)
 {
 Lays a hidden mine under your hero. When an enemy ground unit steps on it, it explodes and releases 2 Clockwerk Goblins that fight and explode when they die.
 
@@ -3943,7 +3943,7 @@ STRING 1182
 }
 
 STRING 1192
-// Items: I02F (Extra Large Rifle), Description (Description)
+// Items: I02E (Extra Large Rifle), Ubertip (Tooltip - Extended)
 {
 A rifleman blinks in near your hero, fires one massive shot at an enemy and blinks away again.
 
@@ -3955,7 +3955,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 1193
-// Items: I02F (Extra Large Rifle), Ubertip (Tooltip - Extended)
+// Items: I02E (Extra Large Rifle), Description (Description)
 {
 A rifleman blinks in near your hero, fires one massive shot at an enemy and blinks away again.
 
@@ -3985,7 +3985,7 @@ Purchase Extra Large Rifle
 }
 
 STRING 1197
-// Items: I02E (Extra Large Rifle), Ubertip (Tooltip - Extended)
+// Items: I02F (Extra Large Rifle), Description (Description)
 {
 A rifleman blinks in near your hero, fires one massive shot at an enemy and blinks away again.
 
@@ -3997,7 +3997,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 1198
-// Items: I02E (Extra Large Rifle), Description (Description)
+// Items: I02F (Extra Large Rifle), Ubertip (Tooltip - Extended)
 {
 A rifleman blinks in near your hero, fires one massive shot at an enemy and blinks away again.
 
@@ -4123,7 +4123,7 @@ Purchase Elemental Twins
 }
 
 STRING 1216
-// Items: I02J (Elemental Twins), Description (Description)
+// Items: I02I (Elemental Twins), Ubertip (Tooltip - Extended)
 {
 An Ice Elemental and a Fire Elemental rise near your hero and attack enemies from where they stand. The ice slows what it hits, and the fire splashes around it.
 
@@ -4139,7 +4139,7 @@ Damage type: |cffffcc00magic|r
 }
 
 STRING 1217
-// Items: I02J (Elemental Twins), Ubertip (Tooltip - Extended)
+// Items: I02I (Elemental Twins), Description (Description)
 {
 An Ice Elemental and a Fire Elemental rise near your hero and attack enemies from where they stand. The ice slows what it hits, and the fire splashes around it.
 
@@ -4161,7 +4161,7 @@ Ice Elemental
 }
 
 STRING 1219
-// Items: I02I (Elemental Twins), Ubertip (Tooltip - Extended)
+// Items: I02J (Elemental Twins), Description (Description)
 {
 An Ice Elemental and a Fire Elemental rise near your hero and attack enemies from where they stand. The ice slows what it hits, and the fire splashes around it.
 
@@ -4177,7 +4177,7 @@ Damage type: |cffffcc00magic|r
 }
 
 STRING 1220
-// Items: I02I (Elemental Twins), Description (Description)
+// Items: I02J (Elemental Twins), Ubertip (Tooltip - Extended)
 {
 An Ice Elemental and a Fire Elemental rise near your hero and attack enemies from where they stand. The ice slows what it hits, and the fire splashes around it.
 
@@ -6231,7 +6231,7 @@ Damage type: |cffffcc00magic|r
 }
 
 STRING 1619
-// Items: I028 (Rocket Factory), Ubertip (Tooltip - Extended)
+// Items: I029 (Rocket Factory), Description (Description)
 {
 Builds up a stock of rockets over time and fires them at nearby enemies in quick bursts.
 
@@ -6244,7 +6244,7 @@ Damage type: |cffffcc00siege|r
 }
 
 STRING 1620
-// Items: I028 (Rocket Factory), Description (Description)
+// Items: I029 (Rocket Factory), Ubertip (Tooltip - Extended)
 {
 Builds up a stock of rockets over time and fires them at nearby enemies in quick bursts.
 
@@ -6285,7 +6285,7 @@ Damage type: |cffffcc00spell|r
 }
 
 STRING 1670
-// Items: I02C (Trojan Mine), Ubertip (Tooltip - Extended)
+// Items: I02D (Trojan Mine), Description (Description)
 {
 Lays a hidden mine under your hero. When an enemy ground unit steps on it, it explodes and releases 2 Clockwerk Goblins that fight and explode when they die.
 
@@ -6301,7 +6301,7 @@ Damage type: |cffffcc00spell|r (explosions), |cffffcc00normal|r (goblin attack)
 }
 
 STRING 1671
-// Items: I02C (Trojan Mine), Description (Description)
+// Items: I02D (Trojan Mine), Ubertip (Tooltip - Extended)
 {
 Lays a hidden mine under your hero. When an enemy ground unit steps on it, it explodes and releases 2 Clockwerk Goblins that fight and explode when they die.
 
