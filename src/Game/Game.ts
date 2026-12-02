@@ -226,6 +226,7 @@ export class Game {
 
         const vehicleDeathTrig = Trigger.create();
         vehicleDeathTrig.addAction(() => {
+          this.weaponUpgradeSystem.stopWeapons(Unit.fromEvent());
           GameMap.IS_PLAYER_DEFEATED[playerIndex] = true;
           print(`${GameMap.coloredName(playerIndex)} has been defeated!`);
         });

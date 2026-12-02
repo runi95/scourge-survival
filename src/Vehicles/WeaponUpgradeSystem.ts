@@ -179,27 +179,8 @@ export class WeaponUpgradeSystem {
       const weaponCooldownIndex = this.itemIdToIndex.get(itemId);
       if (weaponCooldownIndex == null) return;
 
-      this.playerWeaponIndex[ownerId].push(weaponCooldownIndex);
-      this.itemIdToIndex.delete(itemId);
-      const pending = this.pendingWeapons.get(ownerId);
-      const pendingIndex = pending?.findIndex((p) => p.itemId === itemId) ?? -1;
-      const cooling = this.coolingWeapons.get(itemId);
-      if (pendingIndex >= 0) {
-        pending.splice(pendingIndex, 1);
-      } else if (cooling != null) {
-        this.coolingWeapons.delete(itemId);
-        this.keep(item, cooling.remaining);
-        TimerUtils.releaseTimer(cooling);
-      } else {
-        upgrade.onDrop(vehicle, owner, item, itemId, weaponCooldownIndex);
-        // After onDrop, which may start a cooldown; the item is still held
-        this.keep(
-          item,
-          trig.getAbilityCooldownRemaining(
-            weaponDummyAbilityIds[weaponCooldownIndex],
-          ),
-        );
-      }
+      const left = this.stop(trig, item, upgrade, weaponCooldownIndex);
+      if (left != null) this.keep(item, left);
       // Left on the item, a pickup into another slot gives it two cooldowns
       item.removeAbility(weaponDummyAbilityIds[weaponCooldownIndex]);
 
@@ -265,6 +246,52 @@ export class WeaponUpgradeSystem {
     this.itemDeathTrig.addAction(() => {
       DroppedCooldowns.forget(GetHandleId(GetTriggerWidget()));
     });
+  }
+
+  // A dead hero's weapons stop; their items stay in its inventory
+  public stopWeapons(hero: Unit): void {
+    for (let slot = 0; slot < 6; slot++) {
+      const item = hero.getItemInSlot(slot);
+      if (item == null) continue;
+      const upgrade = this.weaponUpgradesMap.get(item.typeId);
+      const weaponIndex = this.itemIdToIndex.get(item.id);
+      if (upgrade == null || weaponIndex == null) continue;
+      this.stop(hero, item, upgrade, weaponIndex);
+    }
+  }
+
+  // Ends a held weapon's wait for the landing, its pickup cooldown or the
+  // weapon itself. Returns the cooldown left on its icon, none while waiting
+  private stop(
+    hero: Unit,
+    item: Item,
+    upgrade: WeaponUpgradeI,
+    weaponIndex: number,
+  ): number | null {
+    const { owner } = hero;
+    const itemId = item.id;
+    this.playerWeaponIndex[owner.id].push(weaponIndex);
+    this.itemIdToIndex.delete(itemId);
+
+    const pending = this.pendingWeapons.get(owner.id);
+    const pendingIndex = pending?.findIndex((p) => p.itemId === itemId) ?? -1;
+    if (pendingIndex >= 0) {
+      pending.splice(pendingIndex, 1);
+      return null;
+    }
+
+    const cooling = this.coolingWeapons.get(itemId);
+    if (cooling != null) {
+      const left = cooling.remaining;
+      this.coolingWeapons.delete(itemId);
+      TimerUtils.releaseTimer(cooling);
+      return left;
+    }
+
+    const vehicle = GameMap.PLAYER_VEHICLES[owner.id];
+    upgrade.onDrop(vehicle, owner, item, itemId, weaponIndex);
+    // After onDrop, which may start a cooldown; the item is still held
+    return hero.getAbilityCooldownRemaining(weaponDummyAbilityIds[weaponIndex]);
   }
 
   private keep(item: Item, left: number) {
