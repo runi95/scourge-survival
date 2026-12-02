@@ -53,8 +53,10 @@ export class WeaponUpgradeSystem {
   private itemSoldTrig: Trigger;
   private itemPawnTrig: Trigger;
   private itemDeathTrig: Trigger;
+  private readonly onWeaponsChanged: (this: void, playerId: number) => void;
 
-  constructor() {
+  constructor(onWeaponsChanged: (this: void, playerId: number) => void) {
+    this.onWeaponsChanged = onWeaponsChanged;
     for (let i = 0; i < 9; i++) {
       this.playerWeaponIndex.push([0, 1, 2, 3, 4, 5]);
     }
@@ -94,6 +96,7 @@ export class WeaponUpgradeSystem {
       if (vehicle == null) return;
 
       vehicle.weapons.push(typeId);
+      this.onWeaponsChanged(ownerId);
 
       const weaponCooldownIndex = this.playerWeaponIndex[ownerId].pop();
       const weaponDummyAbilityId = weaponDummyAbilityIds[weaponCooldownIndex];
@@ -167,7 +170,10 @@ export class WeaponUpgradeSystem {
       if (vehicle == null) return;
 
       const held = vehicle.weapons.indexOf(typeId);
-      if (held >= 0) vehicle.weapons.splice(held, 1);
+      if (held >= 0) {
+        vehicle.weapons.splice(held, 1);
+        this.onWeaponsChanged(ownerId);
+      }
 
       const itemId = item.id;
       const weaponCooldownIndex = this.itemIdToIndex.get(itemId);

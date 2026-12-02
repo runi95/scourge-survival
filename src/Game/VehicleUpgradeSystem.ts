@@ -176,6 +176,10 @@ export class VehicleUpgradeSystem {
     this.refreshUpgradeIcons();
   }
 
+  public refreshWeaponSlots(playerId: number): void {
+    if (playerId === this.localPlayerId) this.refreshUpgradeIcons();
+  }
+
   public addFreeRerolls(playerId: number, count: number) {
     this.freeRerolls[playerId] += count;
     this.refreshRerollCost();

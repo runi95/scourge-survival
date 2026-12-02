@@ -48,7 +48,9 @@ export class Game {
   private readonly vehicleDeathTriggers: Trigger[] = [];
   private readonly creepAbilityController: CreepAbilityController;
   private readonly scoreboard = new Scoreboard();
-  private readonly weaponUpgradeSystem = new WeaponUpgradeSystem();
+  private readonly weaponUpgradeSystem = new WeaponUpgradeSystem((playerId) =>
+    this.vehicleUpgradeSystem.refreshWeaponSlots(playerId),
+  );
   private readonly gameSetupSystem: GameSetupSystem;
 
   constructor() {
