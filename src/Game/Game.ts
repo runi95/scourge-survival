@@ -227,6 +227,15 @@ export class Game {
         const vehicleDeathTrig = Trigger.create();
         vehicleDeathTrig.addAction(() => {
           this.weaponUpgradeSystem.stopWeapons(Unit.fromEvent());
+          for (let viewer = 0; viewer < 9; viewer++) {
+            FogModifier.fromRect(
+              MapPlayer.fromIndex(viewer),
+              FOG_OF_WAR_VISIBLE,
+              GameMap.PLAYER_AREAS[playerIndex],
+              false,
+              false,
+            ).start();
+          }
           GameMap.IS_PLAYER_DEFEATED[playerIndex] = true;
           print(`${GameMap.coloredName(playerIndex)} has been defeated!`);
         });
