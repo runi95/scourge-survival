@@ -221,8 +221,7 @@ export class Spawner {
     return this.isWaveTimerPaused;
   }
 
-  // A defeated player's creeps gather on the fallen hero, celebrate and
-  // crumble away
+  // A defeated player's creeps celebrate where they stand and crumble away
   public claimIsland(playerId: number, x: number, y: number): void {
     const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];
     if (creeps == null) return;
@@ -236,38 +235,32 @@ export class Spawner {
     const units: Unit[] = [];
     for (const [_id, creep] of creeps) {
       creep.tauntTarget = null;
-      creep.unit.issueOrderAt(OrderId.Move, x, y);
-      units.push(creep.unit);
+      const { unit } = creep;
+      unit.issueImmediateOrder(OrderId.Stop);
+      unit.facing = Math.atan2(y - unit.y, x - unit.x) * bj_RADTODEG;
+      unit.setAnimation(CLAIM_ANIMATIONS.get(unit.typeId) ?? "attack");
+      unit.queueAnimation("stand");
+      units.push(unit);
     }
 
     const distance = (u: Unit) => (u.x - x) * (u.x - x) + (u.y - y) * (u.y - y);
     const t = TimerUtils.newTimer();
-    t.start(3, false, () => {
-      for (const unit of units) {
-        if (!unit.isAlive()) continue;
-        unit.issueImmediateOrder(OrderId.Stop);
-        unit.facing = Math.atan2(y - unit.y, x - unit.x) * bj_RADTODEG;
-        unit.setAnimation(CLAIM_ANIMATIONS.get(unit.typeId) ?? "attack");
-        unit.queueAnimation("stand");
-      }
-
-      t.start(2.5, false, () => {
-        units.sort((a, b) => distance(a) - distance(b));
-        let next = 0;
-        t.start(Math.min(0.15, 3 / units.length), true, () => {
-          while (next < units.length && !units[next].isAlive()) next++;
-          if (next >= units.length) {
-            TimerUtils.releaseTimer(t);
-            return;
-          }
-          const unit = units[next++];
-          Effect.create(
-            "Objects\\Spawnmodels\\Undead\\UndeadDissipate\\UndeadDissipate.mdl",
-            unit.x,
-            unit.y,
-          ).destroy();
-          unit.kill();
-        });
+    t.start(2, false, () => {
+      units.sort((a, b) => distance(a) - distance(b));
+      let next = 0;
+      t.start(Math.min(0.15, 3 / units.length), true, () => {
+        while (next < units.length && !units[next].isAlive()) next++;
+        if (next >= units.length) {
+          TimerUtils.releaseTimer(t);
+          return;
+        }
+        const unit = units[next++];
+        Effect.create(
+          "Objects\\Spawnmodels\\Undead\\UndeadDissipate\\UndeadDissipate.mdl",
+          unit.x,
+          unit.y,
+        ).destroy();
+        unit.kill();
       });
     });
   }
