@@ -1,11 +1,22 @@
-import { MapPlayer, Sound, Timer, Trigger, Unit } from "w3ts";
+import { Effect, MapPlayer, Sound, Timer, Trigger, Unit } from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../Utility/TimerUtils";
-import { GameMap } from "./GameMap";
+import { CREEP_TYPE, GameMap } from "./GameMap";
 import { Creep } from "./Creep";
 import { PortalWave, Wave } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { VehicleUpgradeSystem } from "./VehicleUpgradeSystem";
+
+// What a creep plays over a fallen hero: its victory where its model has one
+const CLAIM_ANIMATIONS = new Map<number, string>([
+  [CREEP_TYPE.SKELETON_WARRIOR, "stand victory"],
+  [CREEP_TYPE.GIANT_SKELETON_WARRIOR, "stand victory"],
+  [CREEP_TYPE.GHOUL, "stand victory"],
+  [CREEP_TYPE.CRAZED_GHOUL, "stand victory"],
+  [CREEP_TYPE.NECROMANCER, "stand victory"],
+  [CREEP_TYPE.DEATHLESS_NECROMANCER, "stand victory"],
+  [CREEP_TYPE.FROST_WYRM, "spell slam"],
+]);
 
 export class Spawner {
   private readonly scoreboard: Scoreboard;
@@ -141,6 +152,7 @@ export class Spawner {
         const playerId = GameMap.ONLINE_PLAYER_ID_LIST[i];
         const vehicle = GameMap.PLAYER_VEHICLES[playerId];
         if (vehicle.unit == null) continue;
+        if (GameMap.IS_PLAYER_DEFEATED[playerId]) continue;
 
         let counter = 0;
         for (const [_id, creep] of GameMap.REMAINING_PLAYER_CREEPS[
@@ -207,6 +219,57 @@ export class Spawner {
       }
     }
     return this.isWaveTimerPaused;
+  }
+
+  // A defeated player's creeps gather on the fallen hero, celebrate and
+  // crumble away
+  public claimIsland(playerId: number, x: number, y: number): void {
+    const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];
+    if (creeps == null) return;
+
+    // Nothing of the player's left alive draws them away
+    MapPlayer.fromIndex(playerId + 9).setAlliance(
+      MapPlayer.fromIndex(playerId),
+      ALLIANCE_PASSIVE,
+      true,
+    );
+    const units: Unit[] = [];
+    for (const [_id, creep] of creeps) {
+      creep.tauntTarget = null;
+      creep.unit.issueOrderAt(OrderId.Move, x, y);
+      units.push(creep.unit);
+    }
+
+    const distance = (u: Unit) => (u.x - x) * (u.x - x) + (u.y - y) * (u.y - y);
+    const t = TimerUtils.newTimer();
+    t.start(3, false, () => {
+      for (const unit of units) {
+        if (!unit.isAlive()) continue;
+        unit.issueImmediateOrder(OrderId.Stop);
+        unit.facing = Math.atan2(y - unit.y, x - unit.x) * bj_RADTODEG;
+        unit.setAnimation(CLAIM_ANIMATIONS.get(unit.typeId) ?? "attack");
+        unit.queueAnimation("stand");
+      }
+
+      t.start(2.5, false, () => {
+        units.sort((a, b) => distance(a) - distance(b));
+        let next = 0;
+        t.start(Math.min(0.15, 3 / units.length), true, () => {
+          while (next < units.length && !units[next].isAlive()) next++;
+          if (next >= units.length) {
+            TimerUtils.releaseTimer(t);
+            return;
+          }
+          const unit = units[next++];
+          Effect.create(
+            "Objects\\Spawnmodels\\Undead\\UndeadDissipate\\UndeadDissipate.mdl",
+            unit.x,
+            unit.y,
+          ).destroy();
+          unit.kill();
+        });
+      });
+    });
   }
 
   private nextWave(playerId: number) {

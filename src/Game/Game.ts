@@ -226,7 +226,8 @@ export class Game {
 
         const vehicleDeathTrig = Trigger.create();
         vehicleDeathTrig.addAction(() => {
-          this.weaponUpgradeSystem.stopWeapons(Unit.fromEvent());
+          const hero = Unit.fromEvent();
+          this.weaponUpgradeSystem.stopWeapons(hero);
           for (let viewer = 0; viewer < 9; viewer++) {
             FogModifier.fromRect(
               MapPlayer.fromIndex(viewer),
@@ -237,7 +238,10 @@ export class Game {
             ).start();
           }
           GameMap.IS_PLAYER_DEFEATED[playerIndex] = true;
-          print(`${GameMap.coloredName(playerIndex)} has been defeated!`);
+          this.spawner.claimIsland(playerIndex, hero.x, hero.y);
+          print(
+            `${GameMap.coloredName(playerIndex)}'s island has fallen to the Scourge!`,
+          );
         });
         this.vehicleDeathTriggers[playerIndex] = vehicleDeathTrig;
       } else {
