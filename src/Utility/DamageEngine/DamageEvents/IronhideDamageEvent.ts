@@ -14,6 +14,6 @@ export class IronhideDamageEvent implements DamageEvent {
     );
     if (level == null) return;
 
-    damageInstance.damage *= [0.9, 0.85, 0.8, 0.75, 0.7][level];
+    damageInstance.damage *= [0.9, 0.85, 0.8, 0.75, 0.7][level - 1];
   }
 }
