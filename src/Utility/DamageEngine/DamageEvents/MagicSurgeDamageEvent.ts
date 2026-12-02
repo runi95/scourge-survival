@@ -7,20 +7,18 @@ export class MagicSurgeDamageEvent implements DamageEvent {
 
   public event(damageInstance: ExtendedDamageInstance): void {
     if (damageInstance.damage < 1) return;
-    if (damageInstance.targetOwningPlayerId !== 23) return;
+    if (damageInstance.sourceOwningPlayerId > 8) return;
+    if (damageInstance.targetOwningPlayerId < 9) return;
     if (MagicSurgeDamageEvent.READY_INSTANCES === 0) return;
 
     const vehicle =
       GameMap.PLAYER_VEHICLES[damageInstance.sourceOwningPlayerId];
     if (vehicle.unit == null) return;
 
-    const magicSurgeLevel = vehicle.upgradeMap.get("Magic Surge");
-    if (magicSurgeLevel == null) return;
+    const magicSurgeLevel = vehicle.upgradeMap.get("Magic Surge") ?? 0;
     if (magicSurgeLevel < 1) return;
 
-    const mult = GetUnitManaPercent(vehicle.unit.handle);
-    if (mult > 99) return;
-
-    damageInstance.damage *= (100 - mult) / 100;
+    // +1% per % of mana missing
+    damageInstance.damage *= 2 - GetUnitManaPercent(vehicle.unit.handle) / 100;
   }
 }

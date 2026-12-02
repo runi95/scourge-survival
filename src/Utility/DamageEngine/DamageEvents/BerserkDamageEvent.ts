@@ -9,28 +9,20 @@ export class BerserkDamageEvent implements DamageEvent {
     if (damageInstance.damage < 1) return;
     if (BerserkDamageEvent.READY_INSTANCES === 0) return;
 
-    if (damageInstance.sourceOwningPlayerId < 9) {
-      if (damageInstance.targetOwningPlayerId > 8) return;
-      const vehicle =
-        GameMap.PLAYER_VEHICLES[damageInstance.sourceOwningPlayerId];
-      if (vehicle.unit == null) return;
+    const { sourceOwningPlayerId, targetOwningPlayerId } = damageInstance;
+    const dealt = sourceOwningPlayerId < 9;
+    // Between a player and the scourge only
+    if (dealt === targetOwningPlayerId < 9) return;
 
-      const berserkLevel = vehicle.upgradeMap.get("Berserk");
-      if (berserkLevel == null) return;
-      if (berserkLevel < 1) return;
+    const vehicle =
+      GameMap.PLAYER_VEHICLES[
+        dealt ? sourceOwningPlayerId : targetOwningPlayerId
+      ];
+    if (vehicle?.unit == null) return;
 
-      damageInstance.damage *= 1.5;
-    } else {
-      if (damageInstance.targetOwningPlayerId > 8) return;
-      const vehicle =
-        GameMap.PLAYER_VEHICLES[damageInstance.sourceOwningPlayerId - 9];
-      if (vehicle.unit == null) return;
+    const berserkLevel = vehicle.upgradeMap.get("Berserk") ?? 0;
+    if (berserkLevel < 1) return;
 
-      const berserkLevel = vehicle.upgradeMap.get("Berserk");
-      if (berserkLevel == null) return;
-      if (berserkLevel < 1) return;
-
-      damageInstance.damage *= 1.3;
-    }
+    damageInstance.damage *= dealt ? 1.5 : 1.3;
   }
 }
