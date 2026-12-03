@@ -6,6 +6,7 @@ import { Creep } from "./Creep";
 import { PortalWave, Wave } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { VehicleUpgradeSystem } from "./VehicleUpgradeSystem";
+import { UpkeepDamageEvent } from "../Utility/DamageEngine/DamageEvents/UpkeepDamageEvent";
 
 // What a creep plays over a fallen hero: its victory where its model has one
 const CLAIM_ANIMATIONS = new Map<number, string>([
@@ -78,6 +79,15 @@ export class Spawner {
     );
   }
 
+  // The creeps are the player's food used; under upkeep they deal as much
+  // more damage as it taxes the player's gold (30% low, 60% high)
+  private setCreepCount(playerId: number, count: number): void {
+    const player = Player(playerId);
+    SetPlayerState(player, PLAYER_STATE_RESOURCE_FOOD_USED, count);
+    UpkeepDamageEvent.MULTIPLIER[playerId + 9] =
+      1 + GetPlayerState(player, PLAYER_STATE_GOLD_UPKEEP_RATE) / 100;
+  }
+
   private removeCreep(creepUnit: unit): void {
     const creepPlayerId = GetPlayerId(GetOwningPlayer(creepUnit));
     const playerId = creepPlayerId - 9;
@@ -85,11 +95,7 @@ export class Spawner {
     const creeps = GameMap.REMAINING_PLAYER_CREEPS[creepPlayerId];
     if (creeps == null || !creeps.delete(handleId)) return;
     const newPlayerCreepCount = creeps.size;
-    SetPlayerState(
-      Player(playerId),
-      PLAYER_STATE_RESOURCE_FOOD_USED,
-      newPlayerCreepCount,
-    );
+    this.setCreepCount(playerId, newPlayerCreepCount);
 
     if (newPlayerCreepCount > 0 || this.runningPortals[playerId] !== 0) return;
 
@@ -386,12 +392,7 @@ export class Spawner {
       const creep = new Creep(scourgeUnit, x, y, count);
       const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];
       creeps.set(scourgeUnit.id, creep);
-      const newCreepCount = creeps.size;
-      SetPlayerState(
-        Player(playerId),
-        PLAYER_STATE_RESOURCE_FOOD_USED,
-        newCreepCount,
-      );
+      this.setCreepCount(playerId, creeps.size);
 
       if (attackImmediately) {
         const vehicle = GameMap.PLAYER_VEHICLES[playerId];
