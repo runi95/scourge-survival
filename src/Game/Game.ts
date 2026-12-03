@@ -30,6 +30,7 @@ import { HeroSetup, initializePlayerRaces, Race, RACE_SETUPS } from "./Race";
 import { OverdriveDamageEvent } from "../Utility/DamageEngine/DamageEvents/OverdriveDamageEvent";
 import { BansheeShellDamageEvent } from "../Utility/DamageEngine/DamageEvents/BansheeShellDamageEvent";
 import { GameSetupSystem } from "./GameSetupSystem";
+import { AchievementSystem } from "./AchievementSystem";
 import { DroppedCooldowns } from "../Utility/DroppedCooldowns";
 
 // Set by `npm start` when config.json has "devSkipIntro"
@@ -51,6 +52,7 @@ export class Game {
   private readonly weaponUpgradeSystem = new WeaponUpgradeSystem((playerId) =>
     this.vehicleUpgradeSystem.refreshWeaponSlots(playerId),
   );
+  private readonly achievementSystem = new AchievementSystem();
   private readonly gameSetupSystem: GameSetupSystem;
 
   constructor() {
@@ -65,8 +67,9 @@ export class Game {
     this.abilities = new Abilities();
     this.damageEventController = new DamageEventController();
     this.creepAbilityController = new CreepAbilityController();
-    this.gameSetupSystem = new GameSetupSystem((playerId, heroIndex) =>
-      this.deploy(playerId, heroIndex),
+    this.gameSetupSystem = new GameSetupSystem(
+      this.achievementSystem,
+      (playerId, heroIndex) => this.deploy(playerId, heroIndex),
     );
 
     const availableCreepUpgradeIndexes = creepUpgradeTypes.map((_, i) => i);

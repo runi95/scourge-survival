@@ -68,10 +68,10 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
   },
 };
 
+export const RACES = [Race.HUMAN, Race.ORC, Race.UNDEAD, Race.NIGHT_ELF];
+
 export const MAX_HEROES = Math.max(
-  ...[Race.HUMAN, Race.ORC, Race.UNDEAD, Race.NIGHT_ELF].map(
-    (race) => RACE_SETUPS[race].heroes.length,
-  ),
+  ...RACES.map((race) => RACE_SETUPS[race].heroes.length),
 );
 
 // Set by `npm start` when config.json has "devRace"

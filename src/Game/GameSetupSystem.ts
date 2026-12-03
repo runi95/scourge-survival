@@ -1,10 +1,10 @@
 import { Frame, MapPlayer, Trigger } from "w3ts";
 import { GameMap } from "./GameMap";
 import { Difficulty, DIFFICULTIES, DIFFICULTY_SETUPS } from "./Difficulty";
-import { loadCompleted, saveCompleted } from "./DifficultyProgress";
 import { MAX_HEROES, RACE_SETUPS } from "./Race";
+import type { AchievementSystem } from "./AchievementSystem";
+import { AchievementWindow } from "./AchievementWindow";
 
-const SYNC_PREFIX = "ssprogress";
 const HERO_ICON_SIZE = 0.04;
 const HERO_SPACING = 0.06;
 
@@ -17,11 +17,11 @@ export class GameSetupSystem {
   private randomHeroes = false;
   private readonly buttons: Frame[] = [];
   private readonly descriptions: Frame[] = [];
+  private readonly achievementWindow: AchievementWindow;
   private readonly waiting = new Set<number>();
   // Index into the player's race's heroes
   private readonly heroes: number[] = [];
-  // Hardest difficulty completed, an index into DIFFICULTIES
-  private readonly completed: number[] = [];
+  private readonly achievements: AchievementSystem;
   private readonly onChosen: (
     this: void,
     playerId: number,
@@ -29,8 +29,10 @@ export class GameSetupSystem {
   ) => void;
 
   constructor(
+    achievements: AchievementSystem,
     onChosen: (this: void, playerId: number, heroIndex: number) => void,
   ) {
+    this.achievements = achievements;
     this.onChosen = onChosen;
 
     const gameUi = Frame.fromOrigin(ORIGIN_FRAME_GAME_UI, 0);
@@ -142,22 +144,14 @@ export class GameSetupSystem {
       trig.triggerRegisterFrameEvent(button, FRAMEEVENT_CONTROL_CLICK);
     }
 
+    this.achievementWindow = new AchievementWindow(achievements);
     this.refreshLocks();
     this.menu.setVisible(false);
   }
 
   // Once the online players are known
   public show(): void {
-    const syncTrig = Trigger.create();
-    syncTrig.addAction(() => {
-      const playerId = GetPlayerId(GetTriggerPlayer());
-      const completed = Number(BlzGetTriggerSyncData());
-      this.completed[playerId] =
-        completed === Math.floor(completed) &&
-        completed >= -1 &&
-        completed < DIFFICULTIES.length
-          ? completed
-          : -1;
+    this.achievements.load(GameMap.ONLINE_PLAYER_ID_LIST, (playerId) => {
       if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshLocks();
     });
 
@@ -171,22 +165,12 @@ export class GameSetupSystem {
       this.heroes[playerId] = this.randomHeroes
         ? GetRandomInt(0, this.heroSetups(playerId).length - 1)
         : 0;
-      BlzTriggerRegisterPlayerSyncEvent(
-        syncTrig.handle,
-        Player(playerId),
-        SYNC_PREFIX,
-        false,
-      );
     }
 
-    const localPlayerId = GetPlayerId(GetLocalPlayer());
-    if (this.waiting.has(localPlayerId)) {
-      BlzSendSyncData(
-        SYNC_PREFIX,
-        `${loadCompleted(GetPlayerName(GetLocalPlayer()))}`,
-      );
+    if (this.waiting.has(GetPlayerId(GetLocalPlayer()))) {
       this.refreshHeroes();
       this.menu.setVisible(true);
+      this.achievementWindow.setVisible(true);
     }
   }
 
@@ -204,6 +188,7 @@ export class GameSetupSystem {
 
     if (GetPlayerId(GetLocalPlayer()) === playerId) {
       this.menu.setVisible(false);
+      this.achievementWindow.setVisible(false);
     }
     const hero = this.heroSetups(playerId)[this.heroes[playerId]];
     print(
@@ -222,15 +207,12 @@ export class GameSetupSystem {
     );
 
     const index = DIFFICULTIES.indexOf(difficulty);
-    if (index <= (this.completed[playerId] ?? -1)) return;
-    this.completed[playerId] = index;
-
-    if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
-    saveCompleted(GetPlayerName(GetLocalPlayer()), index);
     const next = DIFFICULTIES[index + 1];
-    if (next != null) {
+    const unlocksNext = next != null && !this.isUnlocked(playerId, index + 1);
+    this.achievements.win(playerId, difficulty, GameMap.PLAYER_RACES[playerId]);
+    if (unlocksNext) {
       DisplayTextToPlayer(
-        GetLocalPlayer(),
+        Player(playerId),
         0,
         0,
         `Unlocked |c${DIFFICULTY_SETUPS[next].color}${next}|r for your next game.`,
@@ -239,12 +221,11 @@ export class GameSetupSystem {
   }
 
   public resetProgress(playerId: number): void {
-    this.completed[playerId] = -1;
+    this.achievements.reset(playerId);
     if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
 
-    saveCompleted(GetPlayerName(GetLocalPlayer()), -1);
     this.refreshLocks();
-    DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Difficulty progress reset.");
+    DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Achievements reset.");
   }
 
   private pickHero(playerId: number, heroIndex: number): void {
@@ -260,7 +241,7 @@ export class GameSetupSystem {
   }
 
   private isUnlocked(playerId: number, index: number): boolean {
-    return index <= (this.completed[playerId] ?? -1) + 1;
+    return this.achievements.isUnlocked(playerId, DIFFICULTIES[index]);
   }
 
   private refreshHeroes(): void {
@@ -307,5 +288,9 @@ export class GameSetupSystem {
           : `|cff808080Complete ${DIFFICULTIES[i - 1]} to unlock.|r`,
       );
     }
+    this.achievementWindow.refresh(
+      localPlayerId,
+      GameMap.PLAYER_RACES[localPlayerId],
+    );
   }
 }
