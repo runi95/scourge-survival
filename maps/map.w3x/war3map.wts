@@ -3451,25 +3451,25 @@ Learn Artillery Strike - [|cffffcc00Level %d|r]
 }
 
 STRING 1101
-// Abilities: A00F (artilleryStrike), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00F (Artillery Strike), Researchubertip (Tooltip - Learn - Extended)
 {
 Calls down |cffffcc0020|r artillery shells over |cffffcc001.6|r seconds, scattered up to |cffffcc00300|r off the target point. Each shell deals |cffffcc0052-64|r siege damage to ground enemies where it lands.|n|n|cffffcc00Level 1|r - 60 second cooldown.|n|cffffcc00Level 2|r - 55 second cooldown.|n|cffffcc00Level 3|r - 50 second cooldown.
 }
 
 STRING 1103
-// Abilities: A00F (artilleryStrike), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00F (Artillery Strike), Ubertip (Tooltip - Normal - Extended)
 {
 Calls down |cffffcc0020|r artillery shells over |cffffcc001.6|r seconds, scattered up to |cffffcc00300|r off the target point. Each shell deals |cffffcc0052-64|r siege damage to ground enemies where it lands.
 }
 
 STRING 1105
-// Abilities: A00F (artilleryStrike), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00F (Artillery Strike), Ubertip (Tooltip - Normal - Extended)
 {
 Calls down |cffffcc0020|r artillery shells over |cffffcc001.6|r seconds, scattered up to |cffffcc00300|r off the target point. Each shell deals |cffffcc0052-64|r siege damage to ground enemies where it lands.
 }
 
 STRING 1107
-// Abilities: A00F (artilleryStrike), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00F (Artillery Strike), Ubertip (Tooltip - Normal - Extended)
 {
 Calls down |cffffcc0020|r artillery shells over |cffffcc001.6|r seconds, scattered up to |cffffcc00300|r off the target point. Each shell deals |cffffcc0052-64|r siege damage to ground enemies where it lands.
 }
@@ -3541,7 +3541,7 @@ Learn Stampede - [|cffffcc00Level %d|r]
 }
 
 STRING 1120
-// Abilities: A00G (stampede), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00G (Stampede), Researchubertip (Tooltip - Learn - Extended)
 {
 The War Kodo calls a stampede that charges in the direction it faces for |cffffcc005|r seconds. |cffffcc004|r beasts run out each second, and each explodes on the first enemy it runs into, damaging enemies within |cffffcc00275|r range.|n|n|cffffcc00Level 1|r - 40 damage per beast.|n|cffffcc00Level 2|r - 80 damage per beast.|n|cffffcc00Level 3|r - 120 damage per beast.
 }
@@ -3553,7 +3553,7 @@ Stampede - [|cffffcc00Level 1|r]
 }
 
 STRING 1122
-// Abilities: A00G (stampede), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00G (Stampede), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo calls a stampede that charges in the direction it faces for |cffffcc005|r seconds. |cffffcc004|r beasts run out each second, and each explodes on the first enemy it runs into, dealing |cffffcc0040|r damage to enemies within |cffffcc00275|r range.
 }
@@ -3565,7 +3565,7 @@ Stampede - [|cffffcc00Level 2|r]
 }
 
 STRING 1124
-// Abilities: A00G (stampede), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00G (Stampede), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo calls a stampede that charges in the direction it faces for |cffffcc005|r seconds. |cffffcc004|r beasts run out each second, and each explodes on the first enemy it runs into, dealing |cffffcc0080|r damage to enemies within |cffffcc00275|r range.
 }
@@ -3577,7 +3577,7 @@ Stampede - [|cffffcc00Level 3|r]
 }
 
 STRING 1126
-// Abilities: A00G (stampede), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00G (Stampede), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo calls a stampede that charges in the direction it faces for |cffffcc005|r seconds. |cffffcc004|r beasts run out each second, and each explodes on the first enemy it runs into, dealing |cffffcc00120|r damage to enemies within |cffffcc00275|r range.
 }
@@ -6341,7 +6341,7 @@ Learn Sentinel - [|cffffcc00Level %d|r]
 }
 
 STRING 1724
-// Abilities: A00R (sentinel), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00R (Sentinel), Researchubertip (Tooltip - Learn - Extended)
 {
 Sends an owl to a target tree. A second later a Sentinel takes its post there for |cffffcc0060|r seconds, shooting an air or ground enemy within |cffffcc00900|r range every |cffffcc005|r seconds for magic damage.|n|n|cffffcc00Level 1|r - 25 damage.|n|cffffcc00Level 2|r - 50 damage.|n|cffffcc00Level 3|r - 75 damage.|n|cffffcc00Level 4|r - 100 damage.|n|cffffcc00Level 5|r - 125 damage.
 }
@@ -6353,7 +6353,7 @@ Sentinel - [|cffffcc00Level 1|r]
 }
 
 STRING 1726
-// Abilities: A00R (sentinel), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00R (Sentinel), Ubertip (Tooltip - Normal - Extended)
 {
 Sends an owl to a target tree. A second later a Sentinel takes its post there for |cffffcc0060|r seconds, shooting an air or ground enemy within |cffffcc00900|r range every |cffffcc005|r seconds for |cffffcc0025|r magic damage.
 }
@@ -6443,25 +6443,25 @@ STRING 1744
 }
 
 STRING 1753
-// Abilities: A00R (sentinel), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00R (Sentinel), Ubertip (Tooltip - Normal - Extended)
 {
 Sends an owl to a target tree. A second later a Sentinel takes its post there for |cffffcc0060|r seconds, shooting an air or ground enemy within |cffffcc00900|r range every |cffffcc005|r seconds for |cffffcc0050|r magic damage.
 }
 
 STRING 1754
-// Abilities: A00R (sentinel), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00R (Sentinel), Ubertip (Tooltip - Normal - Extended)
 {
 Sends an owl to a target tree. A second later a Sentinel takes its post there for |cffffcc0060|r seconds, shooting an air or ground enemy within |cffffcc00900|r range every |cffffcc005|r seconds for |cffffcc0075|r magic damage.
 }
 
 STRING 1755
-// Abilities: A00R (sentinel), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00R (Sentinel), Ubertip (Tooltip - Normal - Extended)
 {
 Sends an owl to a target tree. A second later a Sentinel takes its post there for |cffffcc0060|r seconds, shooting an air or ground enemy within |cffffcc00900|r range every |cffffcc005|r seconds for |cffffcc00100|r magic damage.
 }
 
 STRING 1756
-// Abilities: A00R (sentinel), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00R (Sentinel), Ubertip (Tooltip - Normal - Extended)
 {
 Sends an owl to a target tree. A second later a Sentinel takes its post there for |cffffcc0060|r seconds, shooting an air or ground enemy within |cffffcc00900|r range every |cffffcc005|r seconds for |cffffcc00125|r magic damage.
 }
@@ -6887,13 +6887,13 @@ Charge - [|cffffcc00Level 5|r]
 }
 
 STRING 1834
-// Abilities: A00Y (charge), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Y (Charge), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo charges towards a target point up to |cffffcc00725|r range away, dealing |cffffcc00225|r damage to enemy land units it passes through and slowing their movement speed by |cffffcc0040%|r and attack rate by |cffffcc0040%|r for |cffffcc005|r seconds.
 }
 
 STRING 1835
-// Abilities: A00Y (charge), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Y (Charge), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo charges towards a target point up to |cffffcc00725|r range away, dealing |cffffcc00270|r damage to enemy land units it passes through and slowing their movement speed by |cffffcc0040%|r and attack rate by |cffffcc0040%|r for |cffffcc005|r seconds.
 }
@@ -21825,230 +21825,251 @@ Monsoon
 }
 
 STRING 4102
-// Abilities: A03O (blinkDrive), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A03O (Blink Drive), Researchubertip (Tooltip - Learn - Extended)
 {
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing siege damage to ground enemies within |cffffcc00250|r range.|n|n|cffffcc00Level 1|r - 75 damage.|n|cffffcc00Level 2|r - 150 damage.|n|cffffcc00Level 3|r - 225 damage.|n|cffffcc00Level 4|r - 300 damage.|n|cffffcc00Level 5|r - 375 damage.
 }
 
 STRING 4103
-// Abilities: A03O (blinkDrive), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A03O (Blink Drive), Ubertip (Tooltip - Normal - Extended)
 {
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing |cffffcc0075|r siege damage to ground enemies within |cffffcc00250|r range.
 }
 
 STRING 4104
-// Abilities: A03O (blinkDrive), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A03O (Blink Drive), Ubertip (Tooltip - Normal - Extended)
 {
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing |cffffcc00150|r siege damage to ground enemies within |cffffcc00250|r range.
 }
 
 STRING 4105
-// Abilities: A03O (blinkDrive), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A03O (Blink Drive), Ubertip (Tooltip - Normal - Extended)
 {
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing |cffffcc00225|r siege damage to ground enemies within |cffffcc00250|r range.
 }
 
 STRING 4106
-// Abilities: A03O (blinkDrive), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A03O (Blink Drive), Ubertip (Tooltip - Normal - Extended)
 {
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing |cffffcc00300|r siege damage to ground enemies within |cffffcc00250|r range.
 }
 
 STRING 4107
-// Abilities: A03O (blinkDrive), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A03O (Blink Drive), Ubertip (Tooltip - Normal - Extended)
 {
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing |cffffcc00375|r siege damage to ground enemies within |cffffcc00250|r range.
 }
 
 STRING 4108
-// Abilities: A00U (sheepOMatic), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc001|r second, unable to attack. Mechanical enemies are immune.
 }
 
 STRING 4109
-// Abilities: A00U (sheepOMatic), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00U (Sheep-o-Matic), Researchubertip (Tooltip - Learn - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep, unable to attack. Mechanical enemies are immune.|n|n|cffffcc00Level 1|r - 1 second.|n|cffffcc00Level 2|r - 2 seconds.|n|cffffcc00Level 3|r - 3 seconds.|n|cffffcc00Level 4|r - 4 seconds.|n|cffffcc00Level 5|r - 5 seconds.
 }
 
 STRING 4110
-// Abilities: A00U (sheepOMatic), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc002|r seconds, unable to attack. Mechanical enemies are immune.
 }
 
 STRING 4111
-// Abilities: A00U (sheepOMatic), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc003|r seconds, unable to attack. Mechanical enemies are immune.
 }
 
 STRING 4112
-// Abilities: A00U (sheepOMatic), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc004|r seconds, unable to attack. Mechanical enemies are immune.
 }
 
 STRING 4113
-// Abilities: A00U (sheepOMatic), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc005|r seconds, unable to attack. Mechanical enemies are immune.
 }
 
 STRING 4114
-// Abilities: A00Y (charge), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00Y (Charge), Researchubertip (Tooltip - Learn - Extended)
 {
 The War Kodo charges towards a target point up to |cffffcc00725|r range away, damaging enemy land units it passes through and slowing their movement speed and attack rate for |cffffcc005|r seconds.|n|n|cffffcc00Level 1|r - 100 damage, 20% movement speed, 30% attack rate.|n|cffffcc00Level 2|r - 150 damage, 30% movement speed, 40% attack rate.|n|cffffcc00Level 3|r - 200 damage, 40% movement speed, 50% attack rate.|n|cffffcc00Level 4|r - 225 damage, 40% movement speed, 40% attack rate.|n|cffffcc00Level 5|r - 270 damage, 40% movement speed, 40% attack rate.
 }
 
 STRING 4115
-// Abilities: A00Y (charge), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Y (Charge), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo charges towards a target point up to |cffffcc00725|r range away, dealing |cffffcc00100|r damage to enemy land units it passes through and slowing their movement speed by |cffffcc0020%|r and attack rate by |cffffcc0030%|r for |cffffcc005|r seconds.
 }
 
 STRING 4116
-// Abilities: A00Y (charge), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Y (Charge), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo charges towards a target point up to |cffffcc00725|r range away, dealing |cffffcc00150|r damage to enemy land units it passes through and slowing their movement speed by |cffffcc0030%|r and attack rate by |cffffcc0040%|r for |cffffcc005|r seconds.
 }
 
 STRING 4117
-// Abilities: A00Y (charge), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Y (Charge), Ubertip (Tooltip - Normal - Extended)
 {
 The War Kodo charges towards a target point up to |cffffcc00725|r range away, dealing |cffffcc00200|r damage to enemy land units it passes through and slowing their movement speed by |cffffcc0040%|r and attack rate by |cffffcc0050%|r for |cffffcc005|r seconds.
 }
 
 STRING 4118
-// Abilities: A00V (ironhide), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00V (Ironhide), Researchubertip (Tooltip - Learn - Extended)
 {
 Activate to brace the War Kodo's hide: it takes less damage from enemies, but moves |cffffcc0030%|r slower while active.|n|n|cffffcc00Level 1|r - 10% less damage.|n|cffffcc00Level 2|r - 15% less damage.|n|cffffcc00Level 3|r - 20% less damage.|n|cffffcc00Level 4|r - 25% less damage.|n|cffffcc00Level 5|r - 30% less damage.
 }
 
 STRING 4119
-// Abilities: A00V (ironhide), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00V (Ironhide), Ubertip (Tooltip - Normal - Extended)
 {
 Activate to brace the War Kodo's hide, taking |cffffcc0010%|r less damage from enemies. While active, the War Kodo moves |cffffcc0030%|r slower.
 }
 
 STRING 4120
-// Abilities: A00V (ironhide), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00V (Ironhide), Ubertip (Tooltip - Normal - Extended)
 {
 Activate to brace the War Kodo's hide, taking |cffffcc0015%|r less damage from enemies. While active, the War Kodo moves |cffffcc0030%|r slower.
 }
 
 STRING 4121
-// Abilities: A00V (ironhide), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00V (Ironhide), Ubertip (Tooltip - Normal - Extended)
 {
 Activate to brace the War Kodo's hide, taking |cffffcc0020%|r less damage from enemies. While active, the War Kodo moves |cffffcc0030%|r slower.
 }
 
 STRING 4122
-// Abilities: A00V (ironhide), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00V (Ironhide), Ubertip (Tooltip - Normal - Extended)
 {
 Activate to brace the War Kodo's hide, taking |cffffcc0025%|r less damage from enemies. While active, the War Kodo moves |cffffcc0030%|r slower.
 }
 
 STRING 4123
-// Abilities: A00V (ironhide), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00V (Ironhide), Ubertip (Tooltip - Normal - Extended)
 {
 Activate to brace the War Kodo's hide, taking |cffffcc0030%|r less damage from enemies. While active, the War Kodo moves |cffffcc0030%|r slower.
 }
 
 STRING 4124
-// Abilities: A00W (devour), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00W (Devour), Ubertip (Tooltip - Normal - Extended)
 {
 Whenever an enemy dies within |cffffcc00600|r range of the War Kodo, it devours the remains and heals |cffffcc0010|r life.
 }
 
 STRING 4125
-// Abilities: A00W (devour), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00W (Devour), Researchubertip (Tooltip - Learn - Extended)
 {
 Whenever an enemy dies within |cffffcc00600|r range of the War Kodo, it devours the remains and heals.|n|n|cffffcc00Level 1|r - 10 life.|n|cffffcc00Level 2|r - 20 life.|n|cffffcc00Level 3|r - 30 life.|n|cffffcc00Level 4|r - 40 life.|n|cffffcc00Level 5|r - 50 life.
 }
 
 STRING 4126
-// Abilities: A00W (devour), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00W (Devour), Ubertip (Tooltip - Normal - Extended)
 {
 Whenever an enemy dies within |cffffcc00600|r range of the War Kodo, it devours the remains and heals |cffffcc0020|r life.
 }
 
 STRING 4127
-// Abilities: A00W (devour), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00W (Devour), Ubertip (Tooltip - Normal - Extended)
 {
 Whenever an enemy dies within |cffffcc00600|r range of the War Kodo, it devours the remains and heals |cffffcc0030|r life.
 }
 
 STRING 4128
-// Abilities: A00W (devour), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00W (Devour), Ubertip (Tooltip - Normal - Extended)
 {
 Whenever an enemy dies within |cffffcc00600|r range of the War Kodo, it devours the remains and heals |cffffcc0040|r life.
 }
 
 STRING 4129
-// Abilities: A00W (devour), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00W (Devour), Ubertip (Tooltip - Normal - Extended)
 {
 Whenever an enemy dies within |cffffcc00600|r range of the War Kodo, it devours the remains and heals |cffffcc0050|r life.
 }
 
 STRING 4130
-// Abilities: A00S (wrathOfElune), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00S (Wrath of Elune), Ubertip (Tooltip - Normal - Extended)
 {
 Calls a beam of moonlight down on the target point, dealing |cffffcc0010|r magic damage per second to all enemies within |cffffcc00350|r range, |cffffcc0015|r at night. Drains |cffffcc0010|r mana per second; cast again to end it. It also ends when the Huntress runs out of mana. Select the moonlight to shift it elsewhere.
 }
 
 STRING 4131
-// Abilities: A00S (wrathOfElune), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00S (Wrath of Elune), Researchubertip (Tooltip - Learn - Extended)
 {
 Calls a beam of moonlight down on the target point, dealing magic damage every second to all enemies within |cffffcc00350|r range, |cffffcc0050%|r more at night. The moonlight drains |cffffcc0010|r mana per second until it is cast again or the Huntress runs out of mana. Select the moonlight to shift it elsewhere.|n|n|cffffcc00Level 1|r - 10 damage per second, 15 at night.|n|cffffcc00Level 2|r - 20 damage per second, 30 at night.|n|cffffcc00Level 3|r - 30 damage per second, 45 at night.|n|cffffcc00Level 4|r - 40 damage per second, 60 at night.|n|cffffcc00Level 5|r - 50 damage per second, 75 at night.
 }
 
 STRING 4132
-// Abilities: A00S (wrathOfElune), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00S (Wrath of Elune), Ubertip (Tooltip - Normal - Extended)
 {
 Calls a beam of moonlight down on the target point, dealing |cffffcc0020|r magic damage per second to all enemies within |cffffcc00350|r range, |cffffcc0030|r at night. Drains |cffffcc0010|r mana per second; cast again to end it. It also ends when the Huntress runs out of mana. Select the moonlight to shift it elsewhere.
 }
 
 STRING 4133
-// Abilities: A00S (wrathOfElune), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00S (Wrath of Elune), Ubertip (Tooltip - Normal - Extended)
 {
 Calls a beam of moonlight down on the target point, dealing |cffffcc0030|r magic damage per second to all enemies within |cffffcc00350|r range, |cffffcc0045|r at night. Drains |cffffcc0010|r mana per second; cast again to end it. It also ends when the Huntress runs out of mana. Select the moonlight to shift it elsewhere.
 }
 
 STRING 4134
-// Abilities: A00S (wrathOfElune), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00S (Wrath of Elune), Ubertip (Tooltip - Normal - Extended)
 {
 Calls a beam of moonlight down on the target point, dealing |cffffcc0040|r magic damage per second to all enemies within |cffffcc00350|r range, |cffffcc0060|r at night. Drains |cffffcc0010|r mana per second; cast again to end it. It also ends when the Huntress runs out of mana. Select the moonlight to shift it elsewhere.
 }
 
 STRING 4135
-// Abilities: A00S (wrathOfElune), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00S (Wrath of Elune), Ubertip (Tooltip - Normal - Extended)
 {
 Calls a beam of moonlight down on the target point, dealing |cffffcc0050|r magic damage per second to all enemies within |cffffcc00350|r range, |cffffcc0075|r at night. Drains |cffffcc0010|r mana per second; cast again to end it. It also ends when the Huntress runs out of mana. Select the moonlight to shift it elsewhere.
 }
 
 STRING 4136
-// Abilities: A00Q (elunesVeil), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A00Q (Elune's Veil), Researchubertip (Tooltip - Learn - Extended)
 {
 Draws Elune's veil over the land, turning day into night for |cffffcc0030|r seconds. At night the Huntress takes |cffffcc0025%|r less damage from enemies.
 }
 
 STRING 4137
-// Abilities: A00Q (elunesVeil), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Q (Elune's Veil), Ubertip (Tooltip - Normal - Extended)
 {
 Draws Elune's veil over the land, turning day into night for |cffffcc0030|r seconds. At night the Huntress takes |cffffcc0025%|r less damage from enemies.
 }
 
 STRING 4138
-// Abilities: A00Q (elunesVeil), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Q (Elune's Veil), Ubertip (Tooltip - Normal - Extended)
 {
 Draws Elune's veil over the land, turning day into night for |cffffcc0030|r seconds. At night the Huntress takes |cffffcc0025%|r less damage from enemies.
 }
 
 STRING 4139
-// Abilities: A00Q (elunesVeil), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A00Q (Elune's Veil), Ubertip (Tooltip - Normal - Extended)
 {
 Draws Elune's veil over the land, turning day into night for |cffffcc0030|r seconds. At night the Huntress takes |cffffcc0025%|r less damage from enemies.
+}
+
+STRING 4140
+{
+|cff7fff00Scourge|r Survival
+}
+
+STRING 4141
+{
+1-9
+}
+
+STRING 4142
+{
+Will you be able to survive the scourge?
+Or will you perish like the rest of them?
+}
+
+STRING 4143
+{
+runi95
 }
 

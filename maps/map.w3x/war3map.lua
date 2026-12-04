@@ -518,8 +518,8 @@ InitGlobals()
 end
 
 function config()
-SetMapName("TRIGSTR_4039")
-SetMapDescription("TRIGSTR_4041")
+SetMapName("TRIGSTR_4140")
+SetMapDescription("TRIGSTR_4142")
 SetPlayers(18)
 SetTeams(18)
 SetGamePlacement(MAP_PLACEMENT_TEAMS_TOGETHER)
