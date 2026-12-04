@@ -5,18 +5,18 @@ import { DIFFICULTIES, DIFFICULTY_SETUPS } from "./Difficulty";
 import { Race, RACES } from "./Race";
 
 // The backdrop's border
-const PADDING = 0.026;
-const ICON_SIZE = 0.026;
-const ICON_SPACING = 0.03;
+const PADDING = 0.036;
+const ICON_SIZE = 0.024;
+const ICON_SPACING = 0.027;
 // Between this game's columns and the other races'
-const GROUP_GAP = 0.01;
+const GROUP_GAP = 0.007;
 const COLUMNS = 1 + RACES.length;
 const WIDTH =
   2 * PADDING + (COLUMNS - 1) * ICON_SPACING + ICON_SIZE + GROUP_GAP;
 // Left of the setup menu, which spans 0.22 to 0.58
 const RIGHT = 0.212;
-const GROUP_TITLE_TOP = 0.046;
-const SECTIONS_TOP = 0.066;
+const GROUP_TITLE_TOP = PADDING + 0.02;
+const SECTIONS_TOP = PADDING + 0.04;
 const LABEL_HEIGHT = 0.015;
 const SECTION_HEIGHT = 0.052;
 const FADED_ALPHA = 100;
@@ -50,7 +50,11 @@ export class AchievementWindow {
     const gameUi = Frame.fromOrigin(ORIGIN_FRAME_GAME_UI, 0);
     this.window = Frame.create("EscMenuBackdrop", gameUi, -1, 1);
     const height =
-      SECTIONS_TOP + DIFFICULTIES.length * SECTION_HEIGHT - 0.01 + PADDING;
+      SECTIONS_TOP +
+      (DIFFICULTIES.length - 1) * SECTION_HEIGHT +
+      LABEL_HEIGHT +
+      ICON_SIZE +
+      PADDING;
     this.window.setSize(WIDTH, height);
     this.window.setAbsPoint(FRAMEPOINT_RIGHT, RIGHT, 0.36);
 
