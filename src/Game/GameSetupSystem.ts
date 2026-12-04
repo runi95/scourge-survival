@@ -7,6 +7,8 @@ import { AchievementWindow } from "./AchievementWindow";
 
 const HERO_ICON_SIZE = 0.04;
 const HERO_SPACING = 0.06;
+const CHECKMARK_SIZE = 0.024;
+const CHECKMARK_GAP = 0.004;
 
 export class GameSetupSystem {
   private readonly menu: Frame;
@@ -16,11 +18,16 @@ export class GameSetupSystem {
   private readonly heroTitle: Frame;
   private randomHeroes = false;
   private readonly buttons: Frame[] = [];
+  private readonly checkmark: Frame;
   private readonly descriptions: Frame[] = [];
   private readonly achievementWindow: AchievementWindow;
   private readonly waiting = new Set<number>();
+  // Their achievements have arrived
+  private readonly loaded = new Set<number>();
   // Index into the player's race's heroes
   private readonly heroes: number[] = [];
+  // Index into DIFFICULTIES
+  private readonly difficulties: number[] = [];
   private readonly achievements: AchievementSystem;
   private readonly onChosen: (
     this: void,
@@ -37,8 +44,8 @@ export class GameSetupSystem {
 
     const gameUi = Frame.fromOrigin(ORIGIN_FRAME_GAME_UI, 0);
     this.menu = Frame.create("EscMenuBackdrop", gameUi, -1, 0);
-    this.menu.setSize(0.36, 0.36);
-    this.menu.setAbsPoint(FRAMEPOINT_CENTER, 0.4, 0.36);
+    this.menu.setSize(0.36, 0.415);
+    this.menu.setAbsPoint(FRAMEPOINT_CENTER, 0.4, 0.35);
 
     this.heroTitle = Frame.createType(
       "heroTitleFrame",
@@ -116,7 +123,7 @@ export class GameSetupSystem {
         FRAMEPOINT_TOPLEFT,
         this.menu,
         FRAMEPOINT_TOPLEFT,
-        0.03,
+        0.03 + CHECKMARK_SIZE + CHECKMARK_GAP,
         -0.16 - i * 0.045,
       );
       button.setText(`|c${setup.color}${difficulty}|r`);
@@ -129,7 +136,7 @@ export class GameSetupSystem {
         "TEXT",
         "",
       );
-      description.setSize(0.19, 0);
+      description.setSize(0.162, 0);
       description.setPoint(FRAMEPOINT_LEFT, button, FRAMEPOINT_RIGHT, 0.01, 0);
       this.descriptions.push(description);
 
@@ -139,12 +146,50 @@ export class GameSetupSystem {
         button.setEnabled(
           this.isUnlocked(GetPlayerId(GetLocalPlayer()), index),
         );
-        this.choose(MapPlayer.fromEvent().id, difficulty);
+        this.pickDifficulty(MapPlayer.fromEvent().id, index);
       });
       trig.triggerRegisterFrameEvent(button, FRAMEEVENT_CONTROL_CLICK);
     }
 
-    this.achievementWindow = new AchievementWindow(achievements);
+    this.checkmark = Frame.createType(
+      "difficultyCheckmark",
+      this.menu,
+      0,
+      "BACKDROP",
+      "",
+    );
+    this.checkmark.setSize(CHECKMARK_SIZE, CHECKMARK_SIZE);
+    this.checkmark.setTexture(
+      "UI/Widgets/EscMenu/Human/checkbox-check.blp",
+      0,
+      true,
+    );
+
+    const startButton = Frame.create(
+      "ScriptDialogButton",
+      this.menu,
+      0,
+      DIFFICULTIES.length,
+    );
+    startButton.setSize(0.12, 0.035);
+    startButton.setPoint(
+      FRAMEPOINT_BOTTOM,
+      this.menu,
+      FRAMEPOINT_BOTTOM,
+      0,
+      0.03,
+    );
+    startButton.setText("Start");
+    const startTrig = Trigger.create();
+    startTrig.addAction(() => {
+      startButton.setEnabled(false);
+      startButton.setEnabled(true);
+      const playerId = MapPlayer.fromEvent().id;
+      this.choose(playerId, DIFFICULTIES[this.difficulties[playerId] ?? 0]);
+    });
+    startTrig.triggerRegisterFrameEvent(startButton, FRAMEEVENT_CONTROL_CLICK);
+
+    this.achievementWindow = new AchievementWindow(achievements, this.menu);
     this.refreshLocks();
     this.menu.setVisible(false);
   }
@@ -152,7 +197,9 @@ export class GameSetupSystem {
   // Once the online players are known
   public show(): void {
     this.achievements.load(GameMap.ONLINE_PLAYER_ID_LIST, (playerId) => {
-      if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshLocks();
+      this.loaded.add(playerId);
+      this.difficulties[playerId] = this.hardestUnlocked(playerId);
+      if (GetPlayerId(GetLocalPlayer()) === playerId) this.showMenu();
     });
 
     this.randomHeroes = IsMapFlagSet(MAP_RANDOM_HERO);
@@ -162,16 +209,13 @@ export class GameSetupSystem {
 
     for (const playerId of GameMap.ONLINE_PLAYER_ID_LIST) {
       this.waiting.add(playerId);
+      this.difficulties[playerId] = this.hardestUnlocked(playerId);
       this.heroes[playerId] = this.randomHeroes
         ? GetRandomInt(0, this.heroSetups(playerId).length - 1)
         : 0;
     }
 
-    if (this.waiting.has(GetPlayerId(GetLocalPlayer()))) {
-      this.refreshHeroes();
-      this.menu.setVisible(true);
-      this.achievementWindow.setVisible(true);
-    }
+    this.showMenu();
   }
 
   public choose(playerId: number, difficulty: Difficulty, force = false): void {
@@ -222,10 +266,25 @@ export class GameSetupSystem {
 
   public resetProgress(playerId: number): void {
     this.achievements.reset(playerId);
+    this.difficulties[playerId] = this.hardestUnlocked(playerId);
     if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
 
     this.refreshLocks();
     DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Achievements reset.");
+  }
+
+  // Once the local player's achievements are in too, so the menu opens with
+  // the difficulties they have unlocked
+  private showMenu(): void {
+    const localPlayerId = GetPlayerId(GetLocalPlayer());
+    if (!this.waiting.has(localPlayerId) || !this.loaded.has(localPlayerId)) {
+      return;
+    }
+
+    this.refreshHeroes();
+    this.refreshLocks();
+    this.menu.setVisible(true);
+    this.achievementWindow.setVisible(true);
   }
 
   private pickHero(playerId: number, heroIndex: number): void {
@@ -234,6 +293,22 @@ export class GameSetupSystem {
 
     this.heroes[playerId] = heroIndex;
     if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshHeroes();
+  }
+
+  private pickDifficulty(playerId: number, index: number): void {
+    if (!this.waiting.has(playerId) || !this.isUnlocked(playerId, index)) {
+      return;
+    }
+
+    this.difficulties[playerId] = index;
+    if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshLocks();
+  }
+
+  private hardestUnlocked(playerId: number): number {
+    for (let i = DIFFICULTIES.length - 1; i > 0; i--) {
+      if (this.isUnlocked(playerId, i)) return i;
+    }
+    return 0;
   }
 
   private heroSetups(playerId: number) {
@@ -288,6 +363,14 @@ export class GameSetupSystem {
           : `|cff808080Complete ${DIFFICULTIES[i - 1]} to unlock.|r`,
       );
     }
+    this.checkmark.clearPoints();
+    this.checkmark.setPoint(
+      FRAMEPOINT_RIGHT,
+      this.buttons[this.difficulties[localPlayerId] ?? 0],
+      FRAMEPOINT_LEFT,
+      -CHECKMARK_GAP,
+      0,
+    );
     this.achievementWindow.refresh(
       localPlayerId,
       GameMap.PLAYER_RACES[localPlayerId],

@@ -13,8 +13,8 @@ const GROUP_GAP = 0.007;
 const COLUMNS = 1 + RACES.length;
 const WIDTH =
   2 * PADDING + (COLUMNS - 1) * ICON_SPACING + ICON_SIZE + GROUP_GAP;
-// Left of the setup menu, which spans 0.22 to 0.58
-const RIGHT = 0.212;
+// Between this window and the setup menu
+const MENU_GAP = 0.008;
 const GROUP_TITLE_TOP = PADDING + 0.02;
 const SECTIONS_TOP = PADDING + 0.04;
 const LABEL_HEIGHT = 0.015;
@@ -44,7 +44,7 @@ export class AchievementWindow {
   private readonly icons: AchievementIcon[] = [];
   private readonly achievements: AchievementSystem;
 
-  constructor(achievements: AchievementSystem) {
+  constructor(achievements: AchievementSystem, menu: Frame) {
     this.achievements = achievements;
 
     const gameUi = Frame.fromOrigin(ORIGIN_FRAME_GAME_UI, 0);
@@ -56,7 +56,7 @@ export class AchievementWindow {
       ICON_SIZE +
       PADDING;
     this.window.setSize(WIDTH, height);
-    this.window.setAbsPoint(FRAMEPOINT_RIGHT, RIGHT, 0.36);
+    this.window.setPoint(FRAMEPOINT_RIGHT, menu, FRAMEPOINT_LEFT, -MENU_GAP, 0);
 
     this.title = Frame.createType(
       "achievementTitle",
