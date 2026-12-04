@@ -23,6 +23,7 @@ import { Sentinel } from "./Sentinel";
 import { SoulReap } from "./SoulReap";
 import { CursedDoll } from "./CursedDoll";
 import { GatheringSorrow } from "./GatheringSorrow";
+import { Deathblow } from "./Deathblow";
 
 export class Abilities {
   // Each sets up its own triggers
@@ -30,6 +31,7 @@ export class Abilities {
     new ManaLeech();
     new Runes();
     new MagicSentry();
+    new Deathblow();
     new GlyphAbility();
     new Blizzard();
     new AdeptTraining();
