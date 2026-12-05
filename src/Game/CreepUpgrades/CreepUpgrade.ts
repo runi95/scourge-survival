@@ -7,7 +7,9 @@ export abstract class CreepUpgrade {
   public abstract readonly icon: string;
   public readonly maxLevel: number = 10;
 
-  public apply(scourgePlayer: MapPlayer): void {
-    scourgePlayer.addTechResearched(this.upgradeTypeId, 1);
+  // Raises the research to this level; one it has passed already stays
+  public apply(scourgePlayer: MapPlayer, level: number): void {
+    if (scourgePlayer.getTechCount(this.upgradeTypeId, true) >= level) return;
+    scourgePlayer.setTechResearched(this.upgradeTypeId, level);
   }
 }

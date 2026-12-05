@@ -1,7 +1,7 @@
 import { Frame } from "w3ts";
 import type { AchievementSystem } from "./AchievementSystem";
 import { Achievement, ACHIEVEMENTS } from "./Achievements";
-import { DIFFICULTIES, DIFFICULTY_SETUPS } from "./Difficulty";
+import { BLIGHT_LEVELS, CROWNS } from "./Blight";
 import { Race, RACES } from "./Race";
 
 // The backdrop's border
@@ -35,8 +35,8 @@ function columnX(column: number): number {
   return PADDING + column * ICON_SPACING + (column >= 2 ? GROUP_GAP : 0);
 }
 
-// A section per difficulty. Its first columns are what this game can earn:
-// the win with any race and with the player's race; the other races follow
+// A section per crown. Its first columns are what this game can earn: the win
+// with any race and with the player's race; the other races follow
 export class AchievementWindow {
   private readonly window: Frame;
   private readonly title: Frame;
@@ -51,7 +51,7 @@ export class AchievementWindow {
     this.window = Frame.create("EscMenuBackdrop", gameUi, -1, 1);
     const height =
       SECTIONS_TOP +
-      (DIFFICULTIES.length - 1) * SECTION_HEIGHT +
+      (CROWNS.length - 1) * SECTION_HEIGHT +
       LABEL_HEIGHT +
       ICON_SIZE +
       PADDING;
@@ -76,12 +76,12 @@ export class AchievementWindow {
     this.createGroupTitle(0, "This game", 0, 1);
     this.createGroupTitle(1, "Other races", 2, COLUMNS - 1);
 
-    for (let row = 0; row < DIFFICULTIES.length; row++) {
-      const difficulty = DIFFICULTIES[row];
+    for (let row = 0; row < CROWNS.length; row++) {
+      const crown = CROWNS[row];
       const top = SECTIONS_TOP + row * SECTION_HEIGHT;
 
       const label = Frame.createType(
-        "achievementDifficulty",
+        "achievementCrown",
         this.window,
         row,
         "TEXT",
@@ -97,7 +97,7 @@ export class AchievementWindow {
       this.labels.push(label);
 
       for (const achievement of ACHIEVEMENTS) {
-        if (achievement.difficulty !== difficulty) continue;
+        if (achievement.blight !== crown.level) continue;
         this.createIcon(achievement, -top - LABEL_HEIGHT);
       }
     }
@@ -113,11 +113,11 @@ export class AchievementWindow {
   public refresh(playerId: number, race: Race): void {
     const order = [race, ...RACES.filter((r) => r !== race)];
 
-    for (let row = 0; row < DIFFICULTIES.length; row++) {
-      const difficulty = DIFFICULTIES[row];
-      const unlocked = this.achievements.isUnlocked(playerId, difficulty);
+    for (let row = 0; row < CROWNS.length; row++) {
+      const { level, name } = CROWNS[row];
+      const unlocked = this.achievements.isUnlocked(playerId, level);
       this.labels[row].setText(
-        `|c${DIFFICULTY_SETUPS[difficulty].color}${difficulty}|r${unlocked ? "" : " |cff808080(locked)|r"}`,
+        `|c${BLIGHT_LEVELS[level].color}${name}|r |cffc0c0c0Blight ${level}|r${unlocked ? "" : " |cff808080(locked)|r"}`,
       );
     }
 
@@ -128,7 +128,7 @@ export class AchievementWindow {
       const otherRace = achievement.race != null && achievement.race !== race;
       const unlocked = this.achievements.isUnlocked(
         playerId,
-        achievement.difficulty,
+        achievement.blight,
       );
 
       const column =
@@ -147,16 +147,8 @@ export class AchievementWindow {
         true,
       );
       icon.setAlpha(earned || (!otherRace && unlocked) ? 255 : FADED_ALPHA);
-
-      const title = `${earned ? "|cff20c000" : "|cffff3030"}${achievement.name}|r`;
-      const lines: string[] = [];
-      if (achievement.unlocks != null) {
-        lines.push(
-          `${earned ? "|cffffffff" : "|cff808080"}- Unlocks ${achievement.unlocks} difficulty|r`,
-        );
-      }
       text.setText(
-        lines.length > 0 ? `${title}|n|n${lines.join("|n")}` : title,
+        `${earned ? "|cff20c000" : "|cffff3030"}${achievement.name}|r`,
       );
     }
 

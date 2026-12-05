@@ -11,8 +11,8 @@ export class StrengthInNumbers extends CreepUpgrade {
   public readonly description = () =>
     "Gives all units the |cffffcc00Strength In Numbers|r ability:|n- Reduces damage taken from all sources by 1.1% for each other scourge unit alive up to a maximum damage reduction of 25%.";
 
-  public apply(scourgePlayer: MapPlayer): void {
+  public apply(scourgePlayer: MapPlayer, level: number): void {
     StrengthInNumbersDamageEvent.IS_ENABLED[scourgePlayer.id] = true;
-    scourgePlayer.addTechResearched(this.upgradeTypeId, 1);
+    super.apply(scourgePlayer, level);
   }
 }

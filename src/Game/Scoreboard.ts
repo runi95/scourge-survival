@@ -1,12 +1,13 @@
 import { Frame, Timer } from "w3ts";
 import { GameMap } from "./GameMap";
-import { DIFFICULTY_SETUPS } from "./Difficulty";
+import { blightText } from "./Blight";
+import type { CreepWaveUpgrade } from "./CreepUpgrades/CreepWaveUpgrade";
 import { TimerUtils } from "../Utility/TimerUtils";
 
 // The game lays out multiboard rows 0.013 high and 0.001 apart
 const ROW_HEIGHT = 0.014;
 const ICON_SPACING = 0.0175;
-// Player, hero, difficulty, wave, weapons; in all wide enough for an upgrade
+// Player, hero, Blight, wave, weapons; in all wide enough for an upgrade
 // icon column per wave. A row's items start 0.001 in and 0.001 apart
 const COLUMN_WIDTHS = [0.1, 0.08, 0.07, 0.06, 0.09];
 const WEAPON_COLUMN = 4;
@@ -14,12 +15,19 @@ const WEAPON_SLOTS = 6;
 const WEAPON_ICON_SIZE = 0.012;
 const WEAPON_SPACING = 0.0145;
 const UPGRADE_ROWS = 4;
+// Two rolled and a boss wave's bonus
+const MAX_WAVE_UPGRADES = 3;
 const GOLD = "|cffffcc00";
 const GREY = "|cff808080";
 
 export class Scoreboard {
+  // By wave, then upgrade: the local player's own, shown once they have
+  // chosen a Blight level
   private readonly upgradeFrames: Frame[][] = [];
   private readonly textFrames: Frame[][] = [];
+  private creepUpgradesShown = false;
+  // The local player's latest wave, whose upgrades and earlier ones are in
+  private unlockedWave = 0;
   // By player row, then weapon slot
   private readonly weaponFrames: Frame[][] = [];
   private readonly weaponTextFrames: Frame[][] = [];
@@ -53,7 +61,7 @@ export class Scoreboard {
     }
     this.setText(0, 0, `${GOLD}Player|r`);
     this.setText(0, 1, `${GOLD}Hero|r`);
-    this.setText(0, 2, `${GOLD}Difficulty|r`);
+    this.setText(0, 2, `${GOLD}Blight|r`);
     this.setText(0, 3, `${GOLD}Wave|r`);
     this.setText(0, 4, `${GOLD}Weapons|r`);
     this.setText(upgradeLabelRow, 0, `${GOLD}Scourge Upgrades|r`);
@@ -93,11 +101,9 @@ export class Scoreboard {
     const xOffset = 0.011;
     const yOffset = -0.005 - (upgradeLabelRow + 1) * ROW_HEIGHT;
     for (let x = 0; x < GameMap.WAVES.length; x++) {
-      const wave = GameMap.WAVES[x];
       const waveUpgradeFrames: Frame[] = [];
       const waveTextFrames: Frame[] = [];
-      for (let y = 0; y < wave.upgrades.length; y++) {
-        const waveUpgrade = wave.upgrades[y];
+      for (let y = 0; y < MAX_WAVE_UPGRADES; y++) {
         const [upgradeFrame, textFrame] = this.createIcon(
           multiboardContainerFrame,
         );
@@ -109,31 +115,7 @@ export class Scoreboard {
           xOffset + x * ICON_SPACING,
           yOffset - y * ICON_SPACING,
         );
-
-        if (x > 0) {
-          upgradeFrame.setTexture(
-            waveUpgrade.upgrade.icon.replace(
-              "CommandButtons/",
-              "CommandButtonsDisabled/DIS",
-            ),
-            0,
-            true,
-          );
-          textFrame.setText(
-            `${waveUpgrade.upgrade.name} (${
-              waveUpgrade.level
-            })|n|n|cff808080(Unlocks after wave ${x})|r|n${waveUpgrade.upgrade.description(
-              waveUpgrade.level,
-            )}`,
-          );
-        } else {
-          upgradeFrame.setTexture(waveUpgrade.upgrade.icon, 0, true);
-          textFrame.setText(
-            `${waveUpgrade.upgrade.name} (${
-              waveUpgrade.level
-            })|n|n${waveUpgrade.upgrade.description(waveUpgrade.level)}`,
-          );
-        }
+        upgradeFrame.visible = false;
         waveUpgradeFrames.push(upgradeFrame);
         waveTextFrames.push(textFrame);
       }
@@ -141,9 +123,49 @@ export class Scoreboard {
       this.upgradeFrames.push(waveUpgradeFrames);
       this.textFrames.push(waveTextFrames);
     }
+    this.refreshCreepUpgrades();
+  }
+
+  // Only touches the local player's UI
+  private refreshCreepUpgrades(): void {
+    const plan = GameMap.PLAYER_CREEP_UPGRADES[GetPlayerId(GetLocalPlayer())];
+    if (plan == null || this.upgradeFrames.length === 0) return;
+    this.creepUpgradesShown = true;
+
+    for (let x = 0; x < this.upgradeFrames.length; x++) {
+      for (let y = 0; y < MAX_WAVE_UPGRADES; y++) {
+        const waveUpgrade = plan.waves[x][y];
+        const frame = this.upgradeFrames[x][y];
+        frame.visible = waveUpgrade != null;
+        if (waveUpgrade == null) continue;
+
+        const unlocked = x <= this.unlockedWave;
+        const { upgrade } = waveUpgrade;
+        frame.setTexture(
+          unlocked
+            ? upgrade.icon
+            : upgrade.icon.replace(
+                "CommandButtons/",
+                "CommandButtonsDisabled/DIS",
+              ),
+          0,
+          true,
+        );
+        this.textFrames[x][y].setText(this.upgradeText(waveUpgrade, x));
+      }
+    }
+  }
+
+  private upgradeText({ upgrade, level }: CreepWaveUpgrade, wave: number) {
+    const locked =
+      wave > this.unlockedWave
+        ? `|cff808080(Unlocks after wave ${wave})|r|n`
+        : "";
+    return `${upgrade.name} (${level})|n|n${locked}${upgrade.description(level)}`;
   }
 
   private refresh(): void {
+    if (!this.creepUpgradesShown) this.refreshCreepUpgrades();
     const players = GameMap.ONLINE_PLAYER_ID_LIST;
     for (let k = 0; k < players.length; k++) {
       const playerId = players[k];
@@ -161,14 +183,8 @@ export class Scoreboard {
       );
       MultiboardReleaseItem(item);
 
-      const difficulty = GameMap.PLAYER_DIFFICULTIES[playerId];
-      this.setText(
-        row,
-        2,
-        difficulty != null
-          ? `|c${DIFFICULTY_SETUPS[difficulty].color}${difficulty}|r`
-          : `${GREY}-|r`,
-      );
+      const blight = GameMap.PLAYER_BLIGHT[playerId];
+      this.setText(row, 2, blight != null ? blightText(blight) : `${GREY}-|r`);
 
       let wave = `${GameMap.PLAYER_WAVES[playerId]}`;
       if (!online) wave = `${GREY}Left|r`;
@@ -228,21 +244,8 @@ export class Scoreboard {
 
   public unlockWaveUpgrade(playerId: number, waveIndex: number) {
     if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
-    if (this.upgradeFrames.length - 1 < waveIndex) return;
 
-    const wave = GameMap.WAVES[waveIndex];
-    for (let y = 0; y < wave.upgrades.length; y++) {
-      const waveUpgrade = wave.upgrades[y];
-      this.upgradeFrames[waveIndex][y].setTexture(
-        waveUpgrade.upgrade.icon,
-        0,
-        true,
-      );
-      this.textFrames[waveIndex][y].setText(
-        `${waveUpgrade.upgrade.name} (${
-          waveUpgrade.level
-        })|n|n${waveUpgrade.upgrade.description(waveUpgrade.level)}`,
-      );
-    }
+    this.unlockedWave = waveIndex;
+    this.refreshCreepUpgrades();
   }
 }

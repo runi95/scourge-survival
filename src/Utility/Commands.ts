@@ -8,7 +8,7 @@ import { Globals } from "./Globals";
 import { TimerUtils } from "./TimerUtils";
 import type { Spawner } from "../Game/Spawner";
 import { parseRace, Race } from "../Game/Race";
-import { Difficulty, parseDifficulty } from "../Game/Difficulty";
+import { MAX_BLIGHT, parseBlight } from "../Game/Blight";
 
 const COMMAND_PREFIX = "-";
 
@@ -19,10 +19,7 @@ export class Commands {
   private readonly player: MapPlayer;
   private readonly spawner: Spawner;
   private readonly changeRace: (this: void, race: Race) => void;
-  private readonly chooseDifficulty: (
-    this: void,
-    difficulty: Difficulty,
-  ) => void;
+  private readonly chooseBlight: (this: void, level: number) => void;
   private readonly resetProgress: (this: void) => void;
 
   constructor(
@@ -30,14 +27,14 @@ export class Commands {
     player: MapPlayer,
     spawner: Spawner,
     changeRace: (this: void, race: Race) => void,
-    chooseDifficulty: (this: void, difficulty: Difficulty) => void,
+    chooseBlight: (this: void, level: number) => void,
     resetProgress: (this: void) => void,
   ) {
     this.gameOptions = gameOptions;
     this.player = player;
     this.spawner = spawner;
     this.changeRace = changeRace;
-    this.chooseDifficulty = chooseDifficulty;
+    this.chooseBlight = chooseBlight;
     this.resetProgress = resetProgress;
 
     const trig = Trigger.create();
@@ -86,14 +83,13 @@ export class Commands {
         this.changeRace(race);
         break;
       }
-      case "difficulty": {
-        const difficulty =
-          args.length === 1 ? parseDifficulty(args[0]) : undefined;
-        if (difficulty == null) {
-          print("Usage: -difficulty normal|hard|brutal|nightmare");
+      case "blight": {
+        const level = args.length === 1 ? parseBlight(args[0]) : undefined;
+        if (level == null) {
+          print(`Usage: -blight 0-${MAX_BLIGHT}`);
           return;
         }
-        this.chooseDifficulty(difficulty);
+        this.chooseBlight(level);
         break;
       }
       case "resetprogress":

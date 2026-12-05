@@ -1,14 +1,24 @@
 import { Frame, MapPlayer, Trigger } from "w3ts";
 import { GameMap } from "./GameMap";
-import { Difficulty, DIFFICULTIES, DIFFICULTY_SETUPS } from "./Difficulty";
+import {
+  BLIGHT_LEVELS,
+  BlightRule,
+  blightText,
+  hasRule,
+  MAX_BLIGHT,
+} from "./Blight";
 import { MAX_HEROES, RACE_SETUPS } from "./Race";
 import type { AchievementSystem } from "./AchievementSystem";
 import { AchievementWindow } from "./AchievementWindow";
+import { planCreepUpgrades } from "./CreepUpgrades/CreepUpgradePlan";
 
 const HERO_ICON_SIZE = 0.04;
 const HERO_SPACING = 0.06;
-const CHECKMARK_SIZE = 0.024;
-const CHECKMARK_GAP = 0.004;
+// The Blight picker's arrow buttons, either side of the level
+const ARROW_SIZE = 0.035;
+const ARROW_X = 0.075;
+const PICKER_TOP = 0.155;
+const DESCRIPTION_WIDTH = 0.28;
 
 export class GameSetupSystem {
   private readonly menu: Frame;
@@ -17,17 +27,20 @@ export class GameSetupSystem {
   private readonly heroHighlight: Frame;
   private readonly heroTitle: Frame;
   private randomHeroes = false;
-  private readonly buttons: Frame[] = [];
-  private readonly checkmark: Frame;
-  private readonly descriptions: Frame[] = [];
+  private readonly previousButton: Frame;
+  private readonly nextButton: Frame;
+  private readonly levelLabel: Frame;
+  private readonly ruleName: Frame;
+  private readonly description: Frame;
+  private readonly unlockHint: Frame;
   private readonly achievementWindow: AchievementWindow;
   private readonly waiting = new Set<number>();
   // Their achievements have arrived
   private readonly loaded = new Set<number>();
   // Index into the player's race's heroes
   private readonly heroes: number[] = [];
-  // Index into DIFFICULTIES
-  private readonly difficulties: number[] = [];
+  // The Blight level each player has picked
+  private readonly levels: number[] = [];
   private readonly achievements: AchievementSystem;
   private readonly onChosen: (
     this: void,
@@ -96,81 +109,57 @@ export class GameSetupSystem {
     this.heroHighlight.setSize(HERO_ICON_SIZE, HERO_ICON_SIZE);
     this.heroHighlight.setModel("UI/Feedback/Autocast/UI-ModalButtonOn.mdx", 0);
 
-    const difficultyTitle = Frame.createType(
-      "difficultyTitleFrame",
+    const blightTitle = Frame.createType(
+      "blightTitleFrame",
       this.menu,
       0,
       "TEXT",
       "",
     );
-    difficultyTitle.setPoint(
-      FRAMEPOINT_TOP,
-      this.menu,
-      FRAMEPOINT_TOP,
-      0,
-      -0.135,
-    );
-    difficultyTitle.setText("|cffffcc00Choose your difficulty|r");
+    blightTitle.setPoint(FRAMEPOINT_TOP, this.menu, FRAMEPOINT_TOP, 0, -0.135);
+    blightTitle.setText("|cffffcc00Choose your Blight level|r");
 
-    for (let i = 0; i < DIFFICULTIES.length; i++) {
-      const index = i;
-      const difficulty = DIFFICULTIES[i];
-      const setup = DIFFICULTY_SETUPS[difficulty];
+    this.previousButton = this.createArrow(0, "<", -1);
+    this.nextButton = this.createArrow(1, ">", 1);
 
-      const button = Frame.create("ScriptDialogButton", this.menu, 0, i);
-      button.setSize(0.1, 0.035);
-      button.setPoint(
-        FRAMEPOINT_TOPLEFT,
-        this.menu,
-        FRAMEPOINT_TOPLEFT,
-        0.03 + CHECKMARK_SIZE + CHECKMARK_GAP,
-        -0.16 - i * 0.045,
-      );
-      button.setText(`|c${setup.color}${difficulty}|r`);
-      this.buttons.push(button);
-
-      const description = Frame.createType(
-        "descriptionFrame",
-        button,
-        0,
-        "TEXT",
-        "",
-      );
-      description.setSize(0.162, 0);
-      description.setPoint(FRAMEPOINT_LEFT, button, FRAMEPOINT_RIGHT, 0.01, 0);
-      this.descriptions.push(description);
-
-      const trig = Trigger.create();
-      trig.addAction(() => {
-        button.setEnabled(false);
-        button.setEnabled(
-          this.isUnlocked(GetPlayerId(GetLocalPlayer()), index),
-        );
-        this.pickDifficulty(MapPlayer.fromEvent().id, index);
-      });
-      trig.triggerRegisterFrameEvent(button, FRAMEEVENT_CONTROL_CLICK);
-    }
-
-    this.checkmark = Frame.createType(
-      "difficultyCheckmark",
+    this.levelLabel = Frame.createType(
+      "blightLevelFrame",
       this.menu,
       0,
-      "BACKDROP",
+      "TEXT",
       "",
     );
-    this.checkmark.setSize(CHECKMARK_SIZE, CHECKMARK_SIZE);
-    this.checkmark.setTexture(
-      "UI/Widgets/EscMenu/Human/checkbox-check.blp",
+    this.levelLabel.setScale(1.3);
+    this.levelLabel.setPoint(
+      FRAMEPOINT_CENTER,
+      this.menu,
+      FRAMEPOINT_TOP,
       0,
-      true,
+      -PICKER_TOP - ARROW_SIZE / 2,
     );
 
-    const startButton = Frame.create(
-      "ScriptDialogButton",
+    this.ruleName = Frame.createType(
+      "blightRuleFrame",
       this.menu,
       0,
-      DIFFICULTIES.length,
+      "TEXT",
+      "",
     );
+    this.ruleName.setPoint(
+      FRAMEPOINT_TOP,
+      this.menu,
+      FRAMEPOINT_TOP,
+      0,
+      -PICKER_TOP - ARROW_SIZE - 0.012,
+    );
+
+    this.description = this.createCenteredText(
+      "blightDescriptionFrame",
+      -PICKER_TOP - ARROW_SIZE - 0.03,
+    );
+    this.unlockHint = this.createCenteredText("blightUnlockFrame", -0.32);
+
+    const startButton = Frame.create("ScriptDialogButton", this.menu, 0, 2);
     startButton.setSize(0.12, 0.035);
     startButton.setPoint(
       FRAMEPOINT_BOTTOM,
@@ -185,12 +174,12 @@ export class GameSetupSystem {
       startButton.setEnabled(false);
       startButton.setEnabled(true);
       const playerId = MapPlayer.fromEvent().id;
-      this.choose(playerId, DIFFICULTIES[this.difficulties[playerId] ?? 0]);
+      this.choose(playerId, this.levels[playerId] ?? 0);
     });
     startTrig.triggerRegisterFrameEvent(startButton, FRAMEEVENT_CONTROL_CLICK);
 
     this.achievementWindow = new AchievementWindow(achievements, this.menu);
-    this.refreshLocks();
+    this.refreshBlight();
     this.menu.setVisible(false);
   }
 
@@ -198,7 +187,7 @@ export class GameSetupSystem {
   public show(): void {
     this.achievements.load(GameMap.ONLINE_PLAYER_ID_LIST, (playerId) => {
       this.loaded.add(playerId);
-      this.difficulties[playerId] = this.hardestUnlocked(playerId);
+      this.levels[playerId] = this.achievements.highestUnlocked(playerId);
       if (GetPlayerId(GetLocalPlayer()) === playerId) this.showMenu();
     });
 
@@ -209,7 +198,7 @@ export class GameSetupSystem {
 
     for (const playerId of GameMap.ONLINE_PLAYER_ID_LIST) {
       this.waiting.add(playerId);
-      this.difficulties[playerId] = this.hardestUnlocked(playerId);
+      this.levels[playerId] = this.achievements.highestUnlocked(playerId);
       this.heroes[playerId] = this.randomHeroes
         ? GetRandomInt(0, this.heroSetups(playerId).length - 1)
         : 0;
@@ -218,17 +207,21 @@ export class GameSetupSystem {
     this.showMenu();
   }
 
-  public choose(playerId: number, difficulty: Difficulty, force = false): void {
+  public choose(playerId: number, level: number, force = false): void {
     if (!this.waiting.has(playerId)) return;
-    if (!force && !this.isUnlocked(playerId, DIFFICULTIES.indexOf(difficulty)))
-      return;
+    if (!force && !this.achievements.isUnlocked(playerId, level)) return;
     this.waiting.delete(playerId);
 
-    const setup = DIFFICULTY_SETUPS[difficulty];
-    GameMap.PLAYER_DIFFICULTIES[playerId] = difficulty;
-    const scourge = MapPlayer.fromIndex(playerId + 9).handle;
-    SetPlayerHandicap(scourge, setup.life);
-    SetPlayerHandicapDamage(scourge, setup.damage);
+    GameMap.PLAYER_BLIGHT[playerId] = level;
+    const plan = planCreepUpgrades(playerId);
+    GameMap.PLAYER_CREEP_UPGRADES[playerId] = plan;
+    const scourge = MapPlayer.fromIndex(playerId + 9);
+    for (const { upgrade, level: upgradeLevel } of plan.start) {
+      upgrade.apply(scourge, upgradeLevel);
+    }
+    if (hasRule(playerId, BlightRule.EMPTY_COFFERS)) {
+      SetPlayerState(Player(playerId), PLAYER_STATE_RESOURCE_GOLD, 300);
+    }
 
     if (GetPlayerId(GetLocalPlayer()) === playerId) {
       this.menu.setVisible(false);
@@ -236,45 +229,79 @@ export class GameSetupSystem {
     }
     const hero = this.heroSetups(playerId)[this.heroes[playerId]];
     print(
-      `${GameMap.coloredName(playerId)} ${this.randomHeroes ? "got" : "chose"} the ${hero.name} on |c${setup.color}${difficulty}|r.`,
+      `${GameMap.coloredName(playerId)} ${this.randomHeroes ? "got" : "chose"} the ${hero.name} on ${blightText(level)}.`,
     );
     this.onChosen(playerId, this.heroes[playerId]);
   }
 
   public complete(playerId: number): void {
-    const difficulty = GameMap.PLAYER_DIFFICULTIES[playerId];
-    if (difficulty == null) return;
+    const level = GameMap.PLAYER_BLIGHT[playerId];
+    if (level == null) return;
 
-    const setup = DIFFICULTY_SETUPS[difficulty];
     print(
-      `${GameMap.coloredName(playerId)} has survived every wave on |c${setup.color}${difficulty}|r!`,
+      `${GameMap.coloredName(playerId)} has survived every wave on ${blightText(level)}!`,
     );
 
-    const index = DIFFICULTIES.indexOf(difficulty);
-    const next = DIFFICULTIES[index + 1];
-    const unlocksNext = next != null && !this.isUnlocked(playerId, index + 1);
-    this.achievements.win(playerId, difficulty, GameMap.PLAYER_RACES[playerId]);
-    if (unlocksNext) {
+    const unlocksNext =
+      level < MAX_BLIGHT && !this.achievements.isUnlocked(playerId, level + 1);
+    this.achievements.win(playerId, level, GameMap.PLAYER_RACES[playerId]);
+    if (unlocksNext && this.achievements.isUnlocked(playerId, level + 1)) {
       DisplayTextToPlayer(
         Player(playerId),
         0,
         0,
-        `Unlocked |c${DIFFICULTY_SETUPS[next].color}${next}|r for your next game.`,
+        `Unlocked ${blightText(level + 1)} for your next game.`,
       );
     }
   }
 
   public resetProgress(playerId: number): void {
     this.achievements.reset(playerId);
-    this.difficulties[playerId] = this.hardestUnlocked(playerId);
+    this.levels[playerId] = this.achievements.highestUnlocked(playerId);
     if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
 
-    this.refreshLocks();
+    this.refreshBlight();
     DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Achievements reset.");
   }
 
+  private createArrow(context: number, text: string, step: number): Frame {
+    const button = Frame.create("ScriptDialogButton", this.menu, 0, context);
+    button.setSize(ARROW_SIZE, ARROW_SIZE);
+    button.setPoint(
+      FRAMEPOINT_TOP,
+      this.menu,
+      FRAMEPOINT_TOP,
+      step * ARROW_X,
+      -PICKER_TOP,
+    );
+    button.setText(text);
+
+    const trig = Trigger.create();
+    trig.addAction(() => {
+      // Clears the focus; refreshBlight enables it again where it can be used
+      button.setEnabled(false);
+      const playerId = MapPlayer.fromEvent().id;
+      this.pickBlight(playerId, (this.levels[playerId] ?? 0) + step);
+      this.refreshBlight();
+    });
+    trig.triggerRegisterFrameEvent(button, FRAMEEVENT_CONTROL_CLICK);
+    return button;
+  }
+
+  private createCenteredText(name: string, top: number): Frame {
+    const text = Frame.createType(name, this.menu, 0, "TEXT", "");
+    text.setSize(DESCRIPTION_WIDTH, 0);
+    text.setPoint(FRAMEPOINT_TOP, this.menu, FRAMEPOINT_TOP, 0, top);
+    BlzFrameSetTextAlignment(
+      text.handle,
+      TEXT_JUSTIFY_TOP,
+      TEXT_JUSTIFY_CENTER,
+    );
+    return text;
+  }
+
   // Once the local player's achievements are in too, so the menu opens with
-  // the difficulties they have unlocked
+  // the levels they have unlocked
   private showMenu(): void {
     const localPlayerId = GetPlayerId(GetLocalPlayer());
     if (!this.waiting.has(localPlayerId) || !this.loaded.has(localPlayerId)) {
@@ -282,7 +309,7 @@ export class GameSetupSystem {
     }
 
     this.refreshHeroes();
-    this.refreshLocks();
+    this.refreshBlight();
     this.menu.setVisible(true);
     this.achievementWindow.setVisible(true);
   }
@@ -295,28 +322,15 @@ export class GameSetupSystem {
     if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshHeroes();
   }
 
-  private pickDifficulty(playerId: number, index: number): void {
-    if (!this.waiting.has(playerId) || !this.isUnlocked(playerId, index)) {
-      return;
-    }
+  private pickBlight(playerId: number, level: number): void {
+    if (!this.waiting.has(playerId)) return;
+    if (level < 0 || !this.achievements.isUnlocked(playerId, level)) return;
 
-    this.difficulties[playerId] = index;
-    if (GetPlayerId(GetLocalPlayer()) === playerId) this.refreshLocks();
-  }
-
-  private hardestUnlocked(playerId: number): number {
-    for (let i = DIFFICULTIES.length - 1; i > 0; i--) {
-      if (this.isUnlocked(playerId, i)) return i;
-    }
-    return 0;
+    this.levels[playerId] = level;
   }
 
   private heroSetups(playerId: number) {
     return RACE_SETUPS[GameMap.PLAYER_RACES[playerId]].heroes;
-  }
-
-  private isUnlocked(playerId: number, index: number): boolean {
-    return this.achievements.isUnlocked(playerId, DIFFICULTIES[index]);
   }
 
   private refreshHeroes(): void {
@@ -352,24 +366,26 @@ export class GameSetupSystem {
     );
   }
 
-  private refreshLocks(): void {
+  // Only touches the local player's UI
+  private refreshBlight(): void {
     const localPlayerId = GetPlayerId(GetLocalPlayer());
-    for (let i = 0; i < DIFFICULTIES.length; i++) {
-      const unlocked = this.isUnlocked(localPlayerId, i);
-      this.buttons[i].setEnabled(unlocked);
-      this.descriptions[i].setText(
-        unlocked
-          ? DIFFICULTY_SETUPS[DIFFICULTIES[i]].description
-          : `|cff808080Complete ${DIFFICULTIES[i - 1]} to unlock.|r`,
-      );
-    }
-    this.checkmark.clearPoints();
-    this.checkmark.setPoint(
-      FRAMEPOINT_RIGHT,
-      this.buttons[this.difficulties[localPlayerId] ?? 0],
-      FRAMEPOINT_LEFT,
-      -CHECKMARK_GAP,
-      0,
+    const level = this.levels[localPlayerId] ?? 0;
+    const highest = this.achievements.highestUnlocked(localPlayerId);
+    const blight = BLIGHT_LEVELS[level];
+
+    this.previousButton.setEnabled(level > 0);
+    this.nextButton.setEnabled(level < highest);
+    this.levelLabel.setText(blightText(level));
+    this.ruleName.setText(`|c${blight.color}${blight.name}|r`);
+    this.description.setText(
+      level > 1
+        ? `${blight.description}|n|cff808080Every rule of the levels below applies too.|r`
+        : blight.description,
+    );
+    this.unlockHint.setText(
+      highest < MAX_BLIGHT
+        ? `|cff808080Win ${blightText(highest)}|cff808080 to unlock ${blightText(highest + 1)}|cff808080.|r`
+        : "",
     );
     this.achievementWindow.refresh(
       localPlayerId,

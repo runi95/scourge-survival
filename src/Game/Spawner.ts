@@ -1,4 +1,12 @@
-import { Effect, MapPlayer, Sound, Timer, Trigger, Unit } from "w3ts";
+import {
+  Effect,
+  MapPlayer,
+  Sound,
+  Timer,
+  TimerDialog,
+  Trigger,
+  Unit,
+} from "w3ts";
 import { OrderId } from "w3ts/globals/order";
 import { TimerUtils } from "../Utility/TimerUtils";
 import { CREEP_TYPE, GameMap } from "./GameMap";
@@ -7,6 +15,9 @@ import { PortalWave, Wave } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { VehicleUpgradeSystem } from "./VehicleUpgradeSystem";
 import { UpkeepDamageEvent } from "../Utility/DamageEngine/DamageEvents/UpkeepDamageEvent";
+import { BlightRule, hasRule } from "./Blight";
+import { Champions } from "./Champions";
+import { CreepingBlight } from "./CreepingBlight";
 
 // What a creep plays over a fallen hero: its victory where its model has one
 const CLAIM_ANIMATIONS = new Map<number, string>([
@@ -30,6 +41,8 @@ export class Spawner {
   private readonly runningPortals: number[] = [];
   private readonly completed: boolean[] = [];
   private readonly onComplete: (this: void, playerId: number) => void;
+  private readonly champions = new Champions();
+  private readonly creepingBlight = new CreepingBlight();
 
   private readonly deathTrigger = Trigger.create();
 
@@ -46,7 +59,10 @@ export class Spawner {
   }
 
   private giveFreeRerolls(playerId: number, wave: Wave): void {
-    this.vehicleUpgradeSystem.addFreeRerolls(playerId, wave.freeRerolls);
+    const scarce = hasRule(playerId, BlightRule.SCARCE_REROLLS);
+    if (!scarce) {
+      this.vehicleUpgradeSystem.addFreeRerolls(playerId, wave.freeRerolls);
+    }
 
     // Created for every player, so handles stay in step
     const sound =
@@ -60,12 +76,14 @@ export class Spawner {
     if (wave.message != null) {
       DisplayTextToPlayer(GetLocalPlayer(), 0, 0, wave.message);
     }
-    DisplayTextToPlayer(
-      GetLocalPlayer(),
-      0,
-      0,
-      `Free rerolls: |cffffcc00+${wave.freeRerolls}|r`,
-    );
+    if (!scarce) {
+      DisplayTextToPlayer(
+        GetLocalPlayer(),
+        0,
+        0,
+        `Free rerolls: |cffffcc00+${wave.freeRerolls}|r`,
+      );
+    }
 
     const playerArea = GameMap.PLAYER_AREAS[playerId];
     PingMinimapEx(
@@ -115,8 +133,29 @@ export class Spawner {
     if (this.waveTimers[playerId] != null && !this.isWaveTimerPaused) {
       TimerUtils.releaseTimer(this.waveTimers[playerId]);
       this.waveTimers[playerId] = undefined;
-      this.nextWave(playerId);
+      if (hasRule(playerId, BlightRule.RESTLESS)) {
+        this.nextWave(playerId);
+      } else {
+        this.pauseBeforeNextWave(playerId);
+      }
     }
+  }
+
+  // A cleared wave gives a breather before the next, until Restless
+  private pauseBeforeNextWave(playerId: number): void {
+    const t = TimerUtils.newTimer();
+    // Made for every player, so handles stay in step; only its player sees it
+    const dialog = TimerDialog.create(t);
+    dialog.setTitle("Next wave in");
+    dialog.display = GetPlayerId(GetLocalPlayer()) === playerId;
+
+    this.waveTimers[playerId] = t;
+    t.start(5, false, () => {
+      dialog.destroy();
+      TimerUtils.releaseTimer(t);
+      this.waveTimers[playerId] = undefined;
+      this.nextWave(playerId);
+    });
   }
 
   public initializeAI() {
@@ -295,7 +334,7 @@ export class Spawner {
     }
 
     const waveIndex = GameMap.PLAYER_WAVES[playerId];
-    const { wave, upgrades } = GameMap.WAVES[waveIndex];
+    const { wave } = GameMap.WAVES[waveIndex];
     if (waveIndex > 0) {
       this.scoreboard.unlockWaveUpgrade(playerId, waveIndex);
     }
@@ -312,9 +351,11 @@ export class Spawner {
     if (wave.freeRerolls != null) this.giveFreeRerolls(playerId, wave);
 
     const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
-    for (const { upgrade } of upgrades) {
-      upgrade.apply(scourgePlayer);
+    const plan = GameMap.PLAYER_CREEP_UPGRADES[playerId];
+    for (const { upgrade, level } of plan?.waves[waveIndex] ?? []) {
+      upgrade.apply(scourgePlayer, level);
     }
+    this.creepingBlight.spread(playerId, waveIndex);
 
     if (waveNumber > 1) {
       this.payIncome(playerId);
@@ -338,7 +379,8 @@ export class Spawner {
   private payIncome(playerId: number) {
     const player = MapPlayer.fromIndex(playerId);
     const gold = player.getState(PLAYER_STATE_RESOURCE_GOLD);
-    const income = Math.floor(0.1 * gold);
+    const rate = hasRule(playerId, BlightRule.THIN_INCOME) ? 0.05 : 0.1;
+    const income = Math.floor(rate * gold);
     if (income < 1) return;
 
     const upkeepMult =
@@ -388,6 +430,7 @@ export class Spawner {
         y,
         isFirstPortal ? 315.0 : 135.0,
       );
+      this.champions.spawned(playerId, scourgeUnit);
 
       const creep = new Creep(scourgeUnit, x, y, count);
       const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];

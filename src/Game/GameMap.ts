@@ -1,5 +1,5 @@
 import type { HeroSetup, Race } from "./Race";
-import type { Difficulty } from "./Difficulty";
+import type { CreepUpgradePlan } from "./CreepUpgrades/CreepUpgradePlan";
 import { Rectangle } from "w3ts";
 import { Vehicle } from "../Vehicles/Vehicle";
 import { Creep } from "./Creep";
@@ -55,7 +55,9 @@ export class GameMap {
   // Waves started, by player id
   public static readonly PLAYER_WAVES: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
   public static readonly PLAYER_RACES: Race[] = [];
-  public static readonly PLAYER_DIFFICULTIES: Difficulty[] = [];
+  // Chosen at the start; undefined until then
+  public static readonly PLAYER_BLIGHT: number[] = [];
+  public static readonly PLAYER_CREEP_UPGRADES: CreepUpgradePlan[] = [];
   public static readonly PLAYER_HEROES: HeroSetup[] = [];
   public static readonly IS_PLAYER_VICTORIOUS: boolean[] = [];
   public static readonly REMAINING_PLAYER_CREEPS: Map<number, Creep>[] = [];

@@ -12,8 +12,8 @@ import {
 import { VehicleUpgrade } from "../Vehicles/VehicleUpgrade";
 import { Vehicle } from "../Vehicles/Vehicle";
 import { VehicleUpgradeRarity } from "../Vehicles/VehicleUpgradeRarity";
+import { BlightRule, hasRule } from "./Blight";
 
-const REROLL_COST = 50;
 const ICON_SIZE = 0.02625;
 const PURCHASE_FLASH_TICKS = 20;
 
@@ -127,12 +127,12 @@ export class VehicleUpgradeSystem {
       if (this.freeRerolls[playerId] > 0) {
         this.freeRerolls[playerId]--;
         this.refreshRerollCost();
-      } else if (playerCurrentGold < REROLL_COST) {
+      } else if (playerCurrentGold < this.rerollCost(playerId)) {
         return;
       } else {
         player.setState(
           PLAYER_STATE_RESOURCE_GOLD,
-          playerCurrentGold - REROLL_COST,
+          playerCurrentGold - this.rerollCost(playerId),
         );
       }
 
@@ -169,6 +169,8 @@ export class VehicleUpgradeSystem {
 
   public setMenuVisible(visible: boolean): void {
     this.menu.setVisible(visible);
+    // The player's Blight level is known by the time it shows
+    if (visible) this.refreshRerollCost();
   }
 
   public rerollFree(playerId: number): void {
@@ -185,10 +187,16 @@ export class VehicleUpgradeSystem {
     this.refreshRerollCost();
   }
 
+  private rerollCost(playerId: number): number {
+    return hasRule(playerId, BlightRule.COSTLY_REROLLS) ? 75 : 50;
+  }
+
   private refreshRerollCost() {
     const freeRerolls = this.freeRerolls[this.localPlayerId] ?? 0;
     const cost =
-      freeRerolls > 0 ? `${freeRerolls} free` : REROLL_COST.toString();
+      freeRerolls > 0
+        ? `${freeRerolls} free`
+        : this.rerollCost(this.localPlayerId).toString();
     this.rerollCostFrame.setText(`|cffffcc00${cost}|r`);
   }
 

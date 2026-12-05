@@ -1,4 +1,3 @@
-import { Difficulty, DIFFICULTIES } from "./Difficulty";
 import { Race } from "./Race";
 
 export interface Achievement {
@@ -7,11 +6,10 @@ export interface Achievement {
   name: string;
   icon: string;
   disabledIcon: string;
-  difficulty: Difficulty;
+  // The crown's Blight level: won at it or higher
+  blight: number;
   // Undefined: won with any race
   race?: Race;
-  // The difficulty it makes playable
-  unlocks?: Difficulty;
 }
 
 // An icon and its greyed out version
@@ -31,85 +29,52 @@ function importedIcons(name: string): Icons {
   ];
 }
 
-function winName(difficulty: Difficulty, race?: Race) {
-  return `Win a game on ${difficulty} difficulty${race != null ? ` as ${race}` : ""}`;
+function winName(blight: number, race?: Race) {
+  const level = blight > 0 ? ` at Blight ${blight}` : "";
+  return `Win a game${level}${race != null ? ` as ${race}` : ""}`;
 }
 
 function win(
   id: number,
   [icon, disabledIcon]: Icons,
-  difficulty: Difficulty,
+  blight: number,
   race?: Race,
-  name?: string,
 ): Achievement {
-  if (name === undefined) name = winName(difficulty, race);
   return {
     id,
-    name,
+    name: winName(blight, race),
     icon,
     disabledIcon,
-    difficulty,
+    blight,
     race,
-    unlocks:
-      race == null
-        ? DIFFICULTIES[DIFFICULTIES.indexOf(difficulty) + 1]
-        : undefined,
   };
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
-  win(0, importedIcons("CrownNormal"), Difficulty.NORMAL),
-  win(1, importedIcons("CrownHard"), Difficulty.HARD),
-  win(2, importedIcons("CrownBrutal"), Difficulty.BRUTAL),
-  win(3, importedIcons("CrownNightmare"), Difficulty.NIGHTMARE),
-  win(
-    4,
-    gameIcons("Peasant"),
-    Difficulty.NORMAL,
-    Race.HUMAN,
-    `Win a game as ${Race.HUMAN}`,
-  ),
-  win(5, gameIcons("TownHall"), Difficulty.HARD, Race.HUMAN),
-  win(6, gameIcons("Keep"), Difficulty.BRUTAL, Race.HUMAN),
-  win(7, gameIcons("Castle"), Difficulty.NIGHTMARE, Race.HUMAN),
-  win(
-    8,
-    gameIcons("Peon"),
-    Difficulty.NORMAL,
-    Race.ORC,
-    `Win a game as ${Race.ORC}`,
-  ),
-  win(9, gameIcons("GreatHall"), Difficulty.HARD, Race.ORC),
-  win(10, gameIcons("Stronghold"), Difficulty.BRUTAL, Race.ORC),
-  win(11, gameIcons("Fortress"), Difficulty.NIGHTMARE, Race.ORC),
-  win(
-    12,
-    gameIcons("Acolyte"),
-    Difficulty.NORMAL,
-    Race.UNDEAD,
-    `Win a game as ${Race.UNDEAD}`,
-  ),
-  win(13, gameIcons("Necropolis"), Difficulty.HARD, Race.UNDEAD),
-  win(14, gameIcons("HallOfTheDead"), Difficulty.BRUTAL, Race.UNDEAD),
-  win(15, gameIcons("BlackCitadel"), Difficulty.NIGHTMARE, Race.UNDEAD),
-  win(
-    16,
-    gameIcons("Wisp"),
-    Difficulty.NORMAL,
-    Race.NIGHT_ELF,
-    `Win a game as ${Race.NIGHT_ELF}`,
-  ),
-  win(17, gameIcons("TreeOfLife"), Difficulty.HARD, Race.NIGHT_ELF),
-  win(18, gameIcons("TreeOfAges"), Difficulty.BRUTAL, Race.NIGHT_ELF),
-  win(19, gameIcons("TreeOfEternity"), Difficulty.NIGHTMARE, Race.NIGHT_ELF),
+  win(0, importedIcons("CrownNormal"), 0),
+  win(1, importedIcons("CrownHard"), 4),
+  win(2, importedIcons("CrownBrutal"), 8),
+  win(3, importedIcons("CrownNightmare"), 12),
+  win(4, gameIcons("Peasant"), 0, Race.HUMAN),
+  win(5, gameIcons("TownHall"), 4, Race.HUMAN),
+  win(6, gameIcons("Keep"), 8, Race.HUMAN),
+  win(7, gameIcons("Castle"), 12, Race.HUMAN),
+  win(8, gameIcons("Peon"), 0, Race.ORC),
+  win(9, gameIcons("GreatHall"), 4, Race.ORC),
+  win(10, gameIcons("Stronghold"), 8, Race.ORC),
+  win(11, gameIcons("Fortress"), 12, Race.ORC),
+  win(12, gameIcons("Acolyte"), 0, Race.UNDEAD),
+  win(13, gameIcons("Necropolis"), 4, Race.UNDEAD),
+  win(14, gameIcons("HallOfTheDead"), 8, Race.UNDEAD),
+  win(15, gameIcons("BlackCitadel"), 12, Race.UNDEAD),
+  win(16, gameIcons("Wisp"), 0, Race.NIGHT_ELF),
+  win(17, gameIcons("TreeOfLife"), 4, Race.NIGHT_ELF),
+  win(18, gameIcons("TreeOfAges"), 8, Race.NIGHT_ELF),
+  win(19, gameIcons("TreeOfEternity"), 12, Race.NIGHT_ELF),
 ];
 
-export function winAchievement(
-  difficulty: Difficulty,
-  race?: Race,
-): Achievement {
+export function winAchievement(blight: number, race?: Race): Achievement {
   return ACHIEVEMENTS.find(
-    (achievement) =>
-      achievement.difficulty === difficulty && achievement.race === race,
+    (achievement) => achievement.blight === blight && achievement.race === race,
   );
 }

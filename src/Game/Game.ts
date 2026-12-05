@@ -22,7 +22,7 @@ import { Abilities } from "../Vehicles/Abilities/Abilities";
 import { DamageEventController } from "../Utility/DamageEngine/DamageEventController";
 import { CreepAbilityController } from "./CreepAbilityController";
 import { creepUpgradeTypes } from "./CreepUpgrades/CreepUpgrades";
-import { CreepWaveUpgrade } from "./CreepUpgrades/CreepWaveUpgrade";
+import type { CreepUpgrade } from "./CreepUpgrades/CreepUpgrade";
 import { waves } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { WeaponUpgradeSystem } from "../Vehicles/WeaponUpgradeSystem";
@@ -92,29 +92,14 @@ export class Game {
       return creepUpgradeIndex;
     };
 
+    // Shared by every player; each player's Blight level decides how many
+    // count and how far they raise (CreepUpgradePlan)
     for (const wave of waves) {
-      const upgrades: CreepWaveUpgrade[] = [];
+      const upgrades: CreepUpgrade[] = [];
       for (let i = 0; i < 2; i++) {
-        const creepUpgradeIndex = getAvailableUpgradeIndex();
-        upgrades.push({
-          level: currentUpgradeLevel[creepUpgradeIndex],
-          upgrade: creepUpgradeTypes[creepUpgradeIndex],
-        });
+        upgrades.push(creepUpgradeTypes[getAvailableUpgradeIndex()]);
       }
-
-      if (wave.bonusUpgrades != null) {
-        upgrades.push(
-          ...wave.bonusUpgrades.map((upgrade) => ({
-            level: 1,
-            upgrade,
-          })),
-        );
-      }
-
-      GameMap.WAVES.push({
-        wave,
-        upgrades,
-      });
+      GameMap.WAVES.push({ wave, upgrades });
     }
   }
 
@@ -198,8 +183,7 @@ export class Game {
         player,
         this.spawner,
         (race) => this.changeRace(player.id, race),
-        (difficulty) =>
-          this.gameSetupSystem.choose(player.id, difficulty, true),
+        (level) => this.gameSetupSystem.choose(player.id, level, true),
         () => this.gameSetupSystem.resetProgress(player.id),
       );
 

@@ -1,10 +1,13 @@
 import { Trigger } from "w3ts";
 import { readFile, writeFile } from "../Utility/FileIO";
 import { Achievement, ACHIEVEMENTS, winAchievement } from "./Achievements";
-import { Difficulty, DIFFICULTIES } from "./Difficulty";
+import { CROWNS, MAX_BLIGHT } from "./Blight";
 import type { Race } from "./Race";
 
 const FILE_NAME = "ScourgeSurvival\\Achievements.pld";
+// The highest Blight level won. A file of its own, so a map from before
+// Blight that saves the achievements cannot drop it
+const BLIGHT_FILE_NAME = "ScourgeSurvival\\Blight.pld";
 // Before achievements: the index of the hardest difficulty completed
 const OLD_PROGRESS_FILE_NAME = "ScourgeSurvival\\Progress.pld";
 const SYNC_PREFIX = "ssachievements";
@@ -20,6 +23,10 @@ function checksum(text: string): number {
 
 function fileChecksum(playerName: string, bits: string): number {
   return checksum(`ScourgeSurvival|Achievements|${playerName}|${bits}`);
+}
+
+function blightChecksum(playerName: string, level: number): number {
+  return checksum(`ScourgeSurvival|Blight|${playerName}|${level}`);
 }
 
 // A "1" or "0" per achievement id
@@ -66,17 +73,48 @@ function loadOldProgress(playerName: string): string {
     return "";
 
   const earned = new Set<number>();
-  for (let i = 0; i <= completed && i < DIFFICULTIES.length; i++) {
-    earned.add(winAchievement(DIFFICULTIES[i]).id);
+  for (let i = 0; i <= completed && i < CROWNS.length; i++) {
+    earned.add(winAchievement(CROWNS[i].level).id);
   }
   return encode(earned);
+}
+
+// -1 when no level has been won. Before Blight, the crowns stood for the
+// difficulties, so the highest crown counts as that level won
+function loadHighestWon(playerName: string, bits: string): number {
+  const data = readFile(BLIGHT_FILE_NAME);
+  if (data != null) {
+    const [levelText, checksumText] = data.split(":");
+    const level = Number(levelText);
+    if (
+      levelText != null &&
+      checksumText != null &&
+      level >= 0 &&
+      level <= MAX_BLIGHT &&
+      level === Math.floor(level) &&
+      Number(checksumText) === blightChecksum(playerName, level)
+    ) {
+      return level;
+    }
+  }
+
+  const earned = decode(bits);
+  let highest = -1;
+  for (const achievement of ACHIEVEMENTS) {
+    if (earned.has(achievement.id) && achievement.blight > highest) {
+      highest = achievement.blight;
+    }
+  }
+  return highest;
 }
 
 export class AchievementSystem {
   // By player, the ids earned
   private readonly earned: Set<number>[] = [];
+  // By player, the highest Blight level won; -1 for none
+  private readonly highestWon: number[] = [];
 
-  // Reads each player's file on their own machine and shares it
+  // Reads each player's files on their own machine and shares them
   public load(
     playerIds: number[],
     onLoaded: (this: void, playerId: number) => void,
@@ -84,7 +122,11 @@ export class AchievementSystem {
     const syncTrig = Trigger.create();
     syncTrig.addAction(() => {
       const playerId = GetPlayerId(GetTriggerPlayer());
-      this.earned[playerId] = decode(BlzGetTriggerSyncData());
+      const [bits, highestText] = BlzGetTriggerSyncData().split(":");
+      this.earned[playerId] = decode(bits ?? "");
+      const highest = Number(highestText);
+      this.highestWon[playerId] =
+        highest >= 0 && highest <= MAX_BLIGHT ? Math.floor(highest) : -1;
       onLoaded(playerId);
     });
     for (const playerId of playerIds) {
@@ -97,7 +139,10 @@ export class AchievementSystem {
     }
 
     if (playerIds.indexOf(GetPlayerId(GetLocalPlayer())) !== -1) {
-      BlzSendSyncData(SYNC_PREFIX, loadBits(GetPlayerName(GetLocalPlayer())));
+      const playerName = GetPlayerName(GetLocalPlayer());
+      const bits = loadBits(playerName);
+      const highest = loadHighestWon(playerName, bits);
+      BlzSendSyncData(SYNC_PREFIX, `${bits}:${highest}`);
     }
   }
 
@@ -105,29 +150,30 @@ export class AchievementSystem {
     return this.earned[playerId]?.has(achievement.id) ?? false;
   }
 
-  public isUnlocked(playerId: number, difficulty: Difficulty): boolean {
-    return (
-      difficulty === DIFFICULTIES[0] ||
-      ACHIEVEMENTS.some(
-        (achievement) =>
-          achievement.unlocks === difficulty && this.has(playerId, achievement),
-      )
-    );
+  // Each level won unlocks the next
+  public highestUnlocked(playerId: number): number {
+    return Math.min(MAX_BLIGHT, (this.highestWon[playerId] ?? -1) + 1);
   }
 
-  // A win also earns the easier difficulties' achievements
-  public win(playerId: number, difficulty: Difficulty, race: Race): void {
-    const won = DIFFICULTIES.slice(0, DIFFICULTIES.indexOf(difficulty) + 1);
+  public isUnlocked(playerId: number, level: number): boolean {
+    return level <= this.highestUnlocked(playerId);
+  }
+
+  // A win also earns the crowns of the lower levels
+  public win(playerId: number, level: number, race: Race): void {
+    const crowns = CROWNS.filter((crown) => crown.level <= level);
     const achievements = [
-      ...won.map((d) => winAchievement(d)),
-      ...won.map((d) => winAchievement(d, race)),
+      ...crowns.map((crown) => winAchievement(crown.level)),
+      ...crowns.map((crown) => winAchievement(crown.level, race)),
     ];
 
     const earned = this.earned[playerId] ?? new Set<number>();
     this.earned[playerId] = earned;
     const newlyEarned = achievements.filter((a) => !earned.has(a.id));
-    if (newlyEarned.length === 0) return;
+    const newHighest = level > (this.highestWon[playerId] ?? -1);
+    if (newlyEarned.length === 0 && !newHighest) return;
 
+    if (newHighest) this.highestWon[playerId] = level;
     for (const achievement of newlyEarned) {
       earned.add(achievement.id);
       DisplayTextToPlayer(
@@ -142,6 +188,7 @@ export class AchievementSystem {
 
   public reset(playerId: number): void {
     this.earned[playerId] = new Set<number>();
+    this.highestWon[playerId] = -1;
     this.save(playerId);
   }
 
@@ -151,5 +198,11 @@ export class AchievementSystem {
     const bits = encode(this.earned[playerId]);
     const playerName = GetPlayerName(GetLocalPlayer());
     writeFile(FILE_NAME, `${bits}:${fileChecksum(playerName, bits)}`);
+
+    const highest = this.highestWon[playerId] ?? -1;
+    writeFile(
+      BLIGHT_FILE_NAME,
+      `${highest}:${blightChecksum(playerName, highest)}`,
+    );
   }
 }

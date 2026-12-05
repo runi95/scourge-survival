@@ -1,5 +1,4 @@
 import { CreepUpgrade } from "../CreepUpgrades/CreepUpgrade";
-import { CreepWaveUpgrade } from "../CreepUpgrades/CreepWaveUpgrade";
 import { CREEP_TYPE } from "../GameMap";
 import { Sounds } from "../../Utility/Sounds";
 
@@ -21,5 +20,7 @@ export type Wave = {
 
 export type WaveWithUpgrades = {
   wave: Wave;
-  upgrades: CreepWaveUpgrade[];
+  // Rolled once for every player; a player's Blight level decides how many
+  // count and by how much (CreepUpgradePlan)
+  upgrades: CreepUpgrade[];
 };
