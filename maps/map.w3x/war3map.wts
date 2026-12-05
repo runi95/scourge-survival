@@ -22010,27 +22010,6 @@ STRING 4139
 Draws Elune's veil over the land, turning day into night for |cffffcc0030|r seconds. At night the Huntress takes |cffffcc0025%|r less damage from enemies.
 }
 
-STRING 4140
-{
-|cff7fff00Scourge|r Survival
-}
-
-STRING 4141
-{
-1-9
-}
-
-STRING 4142
-{
-Will you be able to survive the scourge?
-Or will you perish like the rest of them?
-}
-
-STRING 4143
-{
-runi95
-}
-
 STRING 4144
 // Abilities: A01K (Exhume Corpses), EditorSuffix (Editor Suffix)
 {
@@ -22041,5 +22020,23 @@ STRING 4145
 // Abilities: A01L (Deathblow), Name (Name)
 {
 Deathblow
+}
+
+STRING 4146
+// Upgrades: R005 (Creature Attack,Improved Creature Attack,Advanced Creature Attack), effect1 (Effect 1)
+{
+rmov
+}
+
+STRING 4147
+// Upgrades: R005 (Creature Attack,Improved Creature Attack,Advanced Creature Attack), class (Class)
+{
+_
+}
+
+STRING 4148
+// Upgrades: R005 (Creature Attack,Improved Creature Attack,Advanced Creature Attack), Name (Name)
+{
+Movement Speed
 }
 
