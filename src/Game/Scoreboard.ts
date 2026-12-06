@@ -195,7 +195,8 @@ export class Scoreboard {
       let wave = `${GameMap.PLAYER_WAVES[playerId]}`;
       if (!online) wave = `${GREY}Left|r`;
       else if (GameMap.IS_PLAYER_VICTORIOUS[playerId]) wave = `${GOLD}Won|r`;
-      else if (GameMap.IS_PLAYER_DEFEATED[playerId]) wave = `${GREY}Defeated|r`;
+      else if (GameMap.IS_PLAYER_DEFEATED[playerId])
+        wave = `${GREY}${wave} (defeated)|r`;
       else if (hero == null) wave = `${GREY}-|r`;
       this.setText(row, 3, wave);
 
