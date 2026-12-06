@@ -22040,3 +22040,69 @@ STRING 4148
 Movement Speed
 }
 
+STRING 4149
+// Abilities: A00V (Ironhide), Untip (Tooltip - Turn Off)
+{
+Stop Ironhide
+}
+
+STRING 4150
+// Abilities: A00V (Ironhide), Untip (Tooltip - Turn Off)
+{
+Stop Ironhide
+}
+
+STRING 4151
+// Abilities: A00V (Ironhide), Untip (Tooltip - Turn Off)
+{
+Stop Ironhide
+}
+
+STRING 4152
+// Abilities: A00V (Ironhide), Untip (Tooltip - Turn Off)
+{
+Stop Ironhide
+}
+
+STRING 4153
+// Abilities: A00V (Ironhide), Unubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to move at normal speed, but take regular damage from enemies.
+}
+
+STRING 4154
+// Abilities: A00V (Ironhide), Unubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to move at normal speed, but take regular damage from enemies.
+}
+
+STRING 4155
+// Abilities: A00V (Ironhide), Unubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to move at normal speed, but take regular damage from enemies.
+}
+
+STRING 4156
+// Abilities: A00V (Ironhide), Unubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to move at normal speed, but take regular damage from enemies.
+}
+
+STRING 4157
+// Abilities: A00V (Ironhide), Unubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to move at normal speed, but take regular damage from enemies.
+}
+
+STRING 4158
+// Abilities: A00X (Bloodlust), Unhotkey (Hotkey - Turn Off)
+{
+F
+}
+
+STRING 4159
+// Abilities: A00X (Bloodlust), Hotkey (Hotkey - Normal)
+{
+F
+}
+

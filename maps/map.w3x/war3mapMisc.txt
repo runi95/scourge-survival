@@ -2,6 +2,12 @@
 AgiDefenseBase=0.0
 AgiDefenseBonus=0.0
 AgiMoveBonus=5.0
+DamageBonusHero=0.95,1.05,1.10,1.25,0.90,1.00,1.00,0.75
+DamageBonusMagic=1.25,0.95,1.25,0.85,1.05,0.75,1.00,1.00
+DamageBonusNormal=1.00,1.25,1.00,0.85,1.00,1.00,1.00,1.00
+DamageBonusPierce=1.25,0.85,1.00,0.85,1.05,0.95,1.00,1.15
+DamageBonusSiege=1.00,0.75,1.00,1.25,0.80,1.00,1.00,1.20
+DamageBonusSpells=1.00,1.00,1.00,1.25,1.00,0.75,1.00,1.00
 DropItemRange=500.0
 GiveItemRange=500.0
 GrantHeroXP=500,600,750,950,1250
