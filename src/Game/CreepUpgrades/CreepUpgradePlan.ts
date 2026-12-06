@@ -8,6 +8,10 @@ import type { CreepWaveUpgrade } from "./CreepWaveUpgrade";
 import { Damage } from "./Damage";
 import { Health } from "./Health";
 
+// An upgrade on the scoreboard; missed: the Blight rule that would have
+// given it, from a Blight level above the player's
+export type ShownCreepUpgrade = CreepWaveUpgrade & { missed?: BlightRule };
+
 // The levels a player's Scourge researches, from the shared roll in
 // GameMap.WAVES and the player's Blight level
 export interface CreepUpgradePlan {
@@ -15,6 +19,9 @@ export interface CreepUpgradePlan {
   start: CreepWaveUpgrade[];
   // By wave index, researched as the wave starts
   waves: CreepWaveUpgrade[][];
+  // By wave index, all the wave can give at the highest Blight level: its
+  // two picks and its bonus, the ones the player's level leaves out missed
+  shown: ShownCreepUpgrade[][];
 }
 
 function upgradeOfType(type: new () => CreepUpgrade): CreepUpgrade {
@@ -40,22 +47,44 @@ export function planCreepUpgrades(playerId: number): CreepUpgradePlan {
     );
   }
 
-  const count = hasRule(playerId, BlightRule.FESTERING) ? 2 : 1;
+  const festering = hasRule(playerId, BlightRule.FESTERING);
+  const darkGifts = hasRule(playerId, BlightRule.DARK_GIFTS);
   const step = hasRule(playerId, BlightRule.EMPOWERED) ? 2 : 1;
-  const waves = GameMap.WAVES.map(({ wave, upgrades }) => {
-    // The first in the wave's order the player hasn't maxed; two picks are
-    // never the same upgrade, so raising one can't max the other
-    const planned = upgrades
+  const waves: CreepWaveUpgrade[][] = [];
+  const shown: ShownCreepUpgrade[][] = [];
+  for (const { wave, upgrades } of GameMap.WAVES) {
+    const planned: CreepWaveUpgrade[] = [];
+    const column: ShownCreepUpgrade[] = [];
+    // The first two in the wave's order the player hasn't maxed: never the
+    // same upgrade, so raising one can't max the other. The second only with
+    // Festering; without it, shown at the level it would have raised it to
+    const picks = upgrades
       .filter((u) => (levels.get(u) ?? 0) < u.maxLevel)
-      .slice(0, count)
-      .map((u) => raise(u, step));
-    if (hasRule(playerId, BlightRule.DARK_GIFTS)) {
-      for (const upgrade of wave.bonusUpgrades ?? []) {
+      .slice(0, 2);
+    picks.forEach((upgrade, i) => {
+      if (i > 0 && !festering) {
+        const level = Math.min(
+          upgrade.maxLevel,
+          (levels.get(upgrade) ?? 0) + step,
+        );
+        column.push({ upgrade, level, missed: BlightRule.FESTERING });
+        return;
+      }
+      const raised = raise(upgrade, step);
+      planned.push(raised);
+      column.push(raised);
+    });
+    for (const upgrade of wave.bonusUpgrades ?? []) {
+      if (darkGifts) {
         planned.push({ upgrade, level: 1 });
+        column.push({ upgrade, level: 1 });
+      } else {
+        column.push({ upgrade, level: 1, missed: BlightRule.DARK_GIFTS });
       }
     }
-    return planned;
-  });
+    waves.push(planned);
+    shown.push(column);
+  }
 
-  return { start, waves };
+  return { start, waves, shown };
 }

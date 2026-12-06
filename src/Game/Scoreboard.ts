@@ -1,7 +1,7 @@
 import { Frame, Timer } from "w3ts";
 import { GameMap } from "./GameMap";
-import { BLIGHT_LEVELS } from "./Blight";
-import type { CreepWaveUpgrade } from "./CreepUpgrades/CreepWaveUpgrade";
+import { BLIGHT_LEVELS, blightText } from "./Blight";
+import type { ShownCreepUpgrade } from "./CreepUpgrades/CreepUpgradePlan";
 import { TimerUtils } from "../Utility/TimerUtils";
 
 // The game lays out multiboard rows 0.013 high and 0.001 apart
@@ -17,6 +17,11 @@ const WEAPON_SPACING = 0.0145;
 const UPGRADE_ROWS = 4;
 // Two rolled and a boss wave's bonus
 const MAX_WAVE_UPGRADES = 3;
+// The red X over an upgrade the player's Blight level leaves out, in the
+// game's font
+const CROSS = "|cffb03a3aX|r";
+const CROSS_SCALE = 1.5;
+const CROSS_ALPHA = 190;
 const GOLD = "|cffffcc00";
 const GREY = "|cff808080";
 
@@ -25,6 +30,7 @@ export class Scoreboard {
   // chosen a Blight level
   private readonly upgradeFrames: Frame[][] = [];
   private readonly textFrames: Frame[][] = [];
+  private readonly crossFrames: Frame[][] = [];
   private creepUpgradesShown = false;
   // The local player's latest wave, whose upgrades and earlier ones are in
   private unlockedWave = 0;
@@ -103,9 +109,11 @@ export class Scoreboard {
     for (let x = 0; x < GameMap.WAVES.length; x++) {
       const waveUpgradeFrames: Frame[] = [];
       const waveTextFrames: Frame[] = [];
+      const waveCrossFrames: Frame[] = [];
       for (let y = 0; y < MAX_WAVE_UPGRADES; y++) {
-        const [upgradeFrame, textFrame] = this.createIcon(
+        const [upgradeFrame, textFrame, crossFrame] = this.createIcon(
           multiboardContainerFrame,
+          true,
         );
         upgradeFrame.setSize(0.013125, 0.013125);
         upgradeFrame.setPoint(
@@ -118,10 +126,12 @@ export class Scoreboard {
         upgradeFrame.visible = false;
         waveUpgradeFrames.push(upgradeFrame);
         waveTextFrames.push(textFrame);
+        waveCrossFrames.push(crossFrame);
       }
 
       this.upgradeFrames.push(waveUpgradeFrames);
       this.textFrames.push(waveTextFrames);
+      this.crossFrames.push(waveCrossFrames);
     }
     this.refreshCreepUpgrades();
   }
@@ -134,13 +144,14 @@ export class Scoreboard {
 
     for (let x = 0; x < this.upgradeFrames.length; x++) {
       for (let y = 0; y < MAX_WAVE_UPGRADES; y++) {
-        const waveUpgrade = plan.waves[x][y];
+        const waveUpgrade = plan.shown[x][y];
         const frame = this.upgradeFrames[x][y];
         frame.visible = waveUpgrade != null;
         if (waveUpgrade == null) continue;
 
-        const unlocked = x <= this.unlockedWave;
-        const { upgrade } = waveUpgrade;
+        const { upgrade, missed } = waveUpgrade;
+        const unlocked = x <= this.unlockedWave && missed == null;
+        this.crossFrames[x][y].visible = missed != null;
         frame.setTexture(
           unlocked
             ? upgrade.icon
@@ -156,12 +167,17 @@ export class Scoreboard {
     }
   }
 
-  private upgradeText({ upgrade, level }: CreepWaveUpgrade, wave: number) {
-    const locked =
-      wave > this.unlockedWave
-        ? `|cff808080(Unlocks after wave ${wave})|r|n`
-        : "";
-    return `${upgrade.name} (${level})|n|n${locked}${upgrade.description(level)}`;
+  private upgradeText(
+    { upgrade, level, missed }: ShownCreepUpgrade,
+    wave: number,
+  ) {
+    let note = "";
+    if (missed != null) {
+      note = `${GREY}Only from|r ${blightText(missed)}${GREY} up (${BLIGHT_LEVELS[missed].name})|r|n`;
+    } else if (wave > this.unlockedWave) {
+      note = `${GREY}(Unlocks after wave ${wave})|r|n`;
+    }
+    return `${upgrade.name} (${level})|n|n${note}${upgrade.description(level)}`;
   }
 
   private refresh(): void {
@@ -217,8 +233,25 @@ export class Scoreboard {
     }
   }
 
-  private createIcon(parent: Frame): [Frame, Frame] {
+  // An icon with a tooltip, and with crossed a red X over it (hidden), under
+  // the frame that catches the mouse
+  private createIcon(parent: Frame, crossed = false): [Frame, Frame, Frame] {
     const icon = Frame.createType("iconFrame", parent, 0, "BACKDROP", "");
+    let cross: Frame | undefined;
+    if (crossed) {
+      cross = Frame.createType("upgradeCross", icon, 0, "TEXT", "");
+      // A scale multiplies the frame's point offsets too: this has none
+      cross.setScale(CROSS_SCALE);
+      cross.setPoint(FRAMEPOINT_CENTER, icon, FRAMEPOINT_CENTER, 0, 0);
+      BlzFrameSetTextAlignment(
+        cross.handle,
+        TEXT_JUSTIFY_MIDDLE,
+        TEXT_JUSTIFY_CENTER,
+      );
+      cross.setText(CROSS);
+      cross.setAlpha(CROSS_ALPHA);
+      cross.visible = false;
+    }
     const hover = Frame.createType("UpgradeHoverFrame", icon, 0, "FRAME", "");
     hover.setAllPoints(icon);
     const tooltip = Frame.create("BoxedText", icon, 0, 0);
@@ -240,7 +273,7 @@ export class Scoreboard {
     );
     hover.setTooltip(tooltip);
     text.setPoint(FRAMEPOINT_BOTTOMRIGHT, icon, FRAMEPOINT_TOP, 0, 0.01);
-    return [icon, text];
+    return [icon, text, cross];
   }
 
   private setText(row: number, col: number, text: string): void {
