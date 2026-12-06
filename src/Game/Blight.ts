@@ -29,7 +29,7 @@ export interface BlightLevel {
 export const BLIGHT_LEVELS: BlightLevel[] = [
   {
     name: "Base game",
-    description: "No rules: the Scourge gets 1 upgrade a wave",
+    description: "The Scourge gets 1 random upgrade at the start of every wave",
     color: "ff20c000",
   },
   {
