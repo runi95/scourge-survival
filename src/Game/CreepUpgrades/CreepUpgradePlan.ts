@@ -43,7 +43,12 @@ export function planCreepUpgrades(playerId: number): CreepUpgradePlan {
   const count = hasRule(playerId, BlightRule.FESTERING) ? 2 : 1;
   const step = hasRule(playerId, BlightRule.EMPOWERED) ? 2 : 1;
   const waves = GameMap.WAVES.map(({ wave, upgrades }) => {
-    const planned = upgrades.slice(0, count).map((u) => raise(u, step));
+    // The first in the wave's order the player hasn't maxed; two picks are
+    // never the same upgrade, so raising one can't max the other
+    const planned = upgrades
+      .filter((u) => (levels.get(u) ?? 0) < u.maxLevel)
+      .slice(0, count)
+      .map((u) => raise(u, step));
     if (hasRule(playerId, BlightRule.DARK_GIFTS)) {
       for (const upgrade of wave.bonusUpgrades ?? []) {
         planned.push({ upgrade, level: 1 });

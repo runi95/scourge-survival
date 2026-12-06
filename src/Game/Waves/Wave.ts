@@ -20,7 +20,8 @@ export type Wave = {
 
 export type WaveWithUpgrades = {
   wave: Wave;
-  // Rolled once for every player; a player's Blight level decides how many
-  // count and by how much (CreepUpgradePlan)
+  // Every stackable upgrade, in an order rolled once for every player; a
+  // player's Blight level decides how many count and by how much
+  // (CreepUpgradePlan)
   upgrades: CreepUpgrade[];
 };

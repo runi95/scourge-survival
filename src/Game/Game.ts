@@ -22,7 +22,6 @@ import { Abilities } from "../Vehicles/Abilities/Abilities";
 import { DamageEventController } from "../Utility/DamageEngine/DamageEventController";
 import { CreepAbilityController } from "./CreepAbilityController";
 import { creepUpgradeTypes } from "./CreepUpgrades/CreepUpgrades";
-import type { CreepUpgrade } from "./CreepUpgrades/CreepUpgrade";
 import { waves } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { WeaponUpgradeSystem } from "../Vehicles/WeaponUpgradeSystem";
@@ -73,32 +72,14 @@ export class Game {
       (playerId, heroIndex) => this.deploy(playerId, heroIndex),
     );
 
-    const availableCreepUpgradeIndexes = creepUpgradeTypes.map((_, i) => i);
-    const currentUpgradeLevel = availableCreepUpgradeIndexes.map(() => 0);
-    const getAvailableUpgradeIndex = () => {
-      const availableCreepUpgradeIndex = RandomNumberGenerator.random(
-        0,
-        availableCreepUpgradeIndexes.length - 1,
-      );
-      const creepUpgradeIndex =
-        availableCreepUpgradeIndexes[availableCreepUpgradeIndex];
-
-      if (
-        currentUpgradeLevel[creepUpgradeIndex]++ >=
-        creepUpgradeTypes[creepUpgradeIndex].maxLevel
-      ) {
-        availableCreepUpgradeIndexes.splice(availableCreepUpgradeIndex, 1);
-      }
-
-      return creepUpgradeIndex;
-    };
-
-    // Shared by every player; each player's Blight level decides how many
-    // count and how far they raise (CreepUpgradePlan)
+    // Every wave's upgrades in a random order, the same for every player:
+    // each player's plan takes the first they haven't maxed
+    // (CreepUpgradePlan)
     for (const wave of waves) {
-      const upgrades: CreepUpgrade[] = [];
-      for (let i = 0; i < 2; i++) {
-        upgrades.push(creepUpgradeTypes[getAvailableUpgradeIndex()]);
+      const upgrades = [...creepUpgradeTypes];
+      for (let i = upgrades.length - 1; i > 0; i--) {
+        const j = RandomNumberGenerator.random(0, i);
+        [upgrades[i], upgrades[j]] = [upgrades[j], upgrades[i]];
       }
       GameMap.WAVES.push({ wave, upgrades });
     }

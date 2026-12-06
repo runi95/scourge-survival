@@ -5,6 +5,7 @@ export abstract class CreepUpgrade {
   public abstract readonly upgradeTypeId: number;
   public abstract readonly description: (level: number) => string;
   public abstract readonly icon: string;
+  // Its research's levels in the map (Levels)
   public readonly maxLevel: number = 10;
 
   // Raises the research to this level; one it has passed already stays

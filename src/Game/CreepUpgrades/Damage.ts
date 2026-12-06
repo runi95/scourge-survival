@@ -2,6 +2,7 @@ import { CreepUpgrade } from "./CreepUpgrade";
 
 export class Damage extends CreepUpgrade {
   public readonly upgradeTypeId: number = FourCC("R000");
+  public readonly maxLevel: number = 40;
   public readonly icon: string =
     "ReplaceableTextures/CommandButtons/BTNUnholyStrength.blp";
   public readonly description = (level: number) =>
