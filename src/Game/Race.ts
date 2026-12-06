@@ -13,7 +13,7 @@ export interface HeroSetup {
   heroUnitTypeId: number;
   // Its hero abilities (Hero Abilities in its object data), in that order
   abilities: number[];
-  startingWeapon?: { itemTypeId: number; upgradeName: string };
+  startingWeapons: { itemTypeId: number; upgradeName: string }[];
 }
 
 // Heroes are offered in this order, the first picked by default
@@ -36,7 +36,9 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
           FourCC("A00U"),
           FourCC("A00F"),
         ],
-        startingWeapon: { itemTypeId: FourCC("I000"), upgradeName: "Cannon" },
+        startingWeapons: [
+          { itemTypeId: FourCC("I000"), upgradeName: "Cannon" },
+        ],
       },
     ],
   },
@@ -53,10 +55,9 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
           FourCC("A00W"),
           FourCC("A00G"),
         ],
-        startingWeapon: {
-          itemTypeId: FourCC("I002"),
-          upgradeName: "Shockwave",
-        },
+        startingWeapons: [
+          { itemTypeId: FourCC("I002"), upgradeName: "Shockwave" },
+        ],
       },
     ],
   },
@@ -73,6 +74,9 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
           FourCC("A04N"),
           FourCC("A04S"),
         ],
+        startingWeapons: [
+          { itemTypeId: FourCC("I02K"), upgradeName: "Spirit Tower" },
+        ],
       },
     ],
   },
@@ -88,6 +92,10 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
           FourCC("A02O"),
           FourCC("A00R"),
           FourCC("A00Q"),
+        ],
+        startingWeapons: [
+          { itemTypeId: FourCC("I04P"), upgradeName: "Searing Arrow" },
+          { itemTypeId: FourCC("I04P"), upgradeName: "Searing Arrow" },
         ],
       },
     ],

@@ -259,13 +259,11 @@ export class Game {
     const [x, y] = this.heroStart(playerId);
     const vehicleUnit = this.createHero(player, hero, x, y, 315.0);
     vehicle.unit = vehicleUnit;
-    // Before the starting weapon, which then waits for the landing
+    // Before the starting weapons, which then wait for the landing
     if (DEV_SKIP_INTRO !== true) vehicle.isArriving = true;
-    this.giveStartingWeapon(vehicleUnit, hero);
+    this.giveStartingWeapons(vehicleUnit, hero);
     GameMap.PLAYER_HEROES[playerId] = hero;
-    if (hero.startingWeapon != null) {
-      vehicle.upgradeMap.set(hero.startingWeapon.upgradeName, 1);
-    }
+    this.recordStartingWeapons(playerId, hero);
     this.vehicleDeathTriggers[playerId].registerUnitEvent(
       vehicleUnit,
       EVENT_UNIT_DEATH,
@@ -305,9 +303,18 @@ export class Game {
   }
 
   // After vehicle.unit is set: a weapon fires as it is picked up
-  private giveStartingWeapon(vehicleUnit: Unit, hero: HeroSetup): void {
-    if (hero.startingWeapon == null) return;
-    vehicleUnit.addItemById(hero.startingWeapon.itemTypeId);
+  private giveStartingWeapons(vehicleUnit: Unit, hero: HeroSetup): void {
+    for (const weapon of hero.startingWeapons) {
+      vehicleUnit.addItemById(weapon.itemTypeId);
+    }
+  }
+
+  // Counted as bought, once per copy
+  private recordStartingWeapons(playerId: number, hero: HeroSetup): void {
+    const { upgradeMap } = GameMap.PLAYER_VEHICLES[playerId];
+    for (const { upgradeName } of hero.startingWeapons) {
+      upgradeMap.set(upgradeName, (upgradeMap.get(upgradeName) ?? 0) + 1);
+    }
   }
 
   private startIntro(
@@ -414,15 +421,13 @@ export class Game {
     if (level > 1) hero.setHeroLevel(level, false);
 
     vehicle.unit = hero;
-    this.giveStartingWeapon(hero, setup);
+    this.giveStartingWeapons(hero, setup);
     GameMap.PLAYER_HEROES[playerId] = setup;
     vehicle.upgradeMap.clear();
     vehicle.skillMap.clear();
     OverdriveDamageEvent.ACTIVE[playerId] = false;
     BansheeShellDamageEvent.REMAINING[playerId] = 0;
-    if (setup.startingWeapon != null) {
-      vehicle.upgradeMap.set(setup.startingWeapon.upgradeName, 1);
-    }
+    this.recordStartingWeapons(playerId, setup);
 
     this.vehicleDeathTriggers[playerId]?.registerUnitEvent(
       hero,
