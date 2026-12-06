@@ -1,4 +1,4 @@
-import { BlightRule, hasRule } from "../Blight";
+import { BlightRule } from "../Blight";
 import { GameMap } from "../GameMap";
 import { Armor } from "./Armor";
 import { AttackSpeed } from "./AttackSpeed";
@@ -28,7 +28,9 @@ function upgradeOfType(type: new () => CreepUpgrade): CreepUpgrade {
   return creepUpgradeTypes.find((upgrade) => upgrade instanceof type);
 }
 
-export function planCreepUpgrades(playerId: number): CreepUpgradePlan {
+// A player's plan at a Blight level: the one they chose, or one they are
+// looking at in the setup menu
+export function planCreepUpgrades(blight: number): CreepUpgradePlan {
   const levels = new Map<CreepUpgrade, number>();
   const raise = (upgrade: CreepUpgrade, by: number): CreepWaveUpgrade => {
     const level = Math.min(upgrade.maxLevel, (levels.get(upgrade) ?? 0) + by);
@@ -37,19 +39,19 @@ export function planCreepUpgrades(playerId: number): CreepUpgradePlan {
   };
 
   const start: CreepWaveUpgrade[] = [];
-  if (hasRule(playerId, BlightRule.UNYIELDING)) {
+  if (blight >= BlightRule.UNYIELDING) {
     start.push(raise(upgradeOfType(Health), 4), raise(upgradeOfType(Armor), 4));
   }
-  if (hasRule(playerId, BlightRule.RUTHLESS)) {
+  if (blight >= BlightRule.RUTHLESS) {
     start.push(
       raise(upgradeOfType(Damage), 4),
       raise(upgradeOfType(AttackSpeed), 4),
     );
   }
 
-  const festering = hasRule(playerId, BlightRule.FESTERING);
-  const darkGifts = hasRule(playerId, BlightRule.DARK_GIFTS);
-  const step = hasRule(playerId, BlightRule.EMPOWERED) ? 2 : 1;
+  const festering = blight >= BlightRule.FESTERING;
+  const darkGifts = blight >= BlightRule.DARK_GIFTS;
+  const step = blight >= BlightRule.EMPOWERED ? 2 : 1;
   const waves: CreepWaveUpgrade[][] = [];
   const shown: ShownCreepUpgrade[][] = [];
   for (const { wave, upgrades } of GameMap.WAVES) {

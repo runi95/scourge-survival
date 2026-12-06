@@ -70,6 +70,8 @@ export class Game {
     this.gameSetupSystem = new GameSetupSystem(
       this.achievementSystem,
       (playerId, heroIndex) => this.deploy(playerId, heroIndex),
+      (playerId, level) =>
+        this.scoreboard.previewCreepUpgrades(playerId, level),
     );
 
     // Every wave's upgrades in a random order, the same for every player:

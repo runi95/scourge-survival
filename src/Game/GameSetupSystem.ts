@@ -142,13 +142,21 @@ export class GameSetupSystem {
     playerId: number,
     heroIndex: number,
   ) => void;
+  // The Blight level picked in the menu, before the player starts
+  private readonly onBlightPicked: (
+    this: void,
+    playerId: number,
+    level: number,
+  ) => void;
 
   constructor(
     achievements: AchievementSystem,
     onChosen: (this: void, playerId: number, heroIndex: number) => void,
+    onBlightPicked: (this: void, playerId: number, level: number) => void,
   ) {
     this.achievements = achievements;
     this.onChosen = onChosen;
+    this.onBlightPicked = onBlightPicked;
 
     const gameUi = Frame.fromOrigin(ORIGIN_FRAME_GAME_UI, 0);
     this.menu = Frame.create("EscMenuBackdrop", gameUi, -1, 0);
@@ -318,7 +326,7 @@ export class GameSetupSystem {
   public show(): void {
     this.achievements.load(GameMap.ONLINE_PLAYER_ID_LIST, (playerId) => {
       this.loaded.add(playerId);
-      this.levels[playerId] = this.achievements.highestUnlocked(playerId);
+      this.setLevel(playerId, this.achievements.highestUnlocked(playerId));
       if (GetPlayerId(GetLocalPlayer()) === playerId) this.showMenu();
     });
 
@@ -326,7 +334,7 @@ export class GameSetupSystem {
 
     for (const playerId of GameMap.ONLINE_PLAYER_ID_LIST) {
       this.waiting.add(playerId);
-      this.levels[playerId] = this.achievements.highestUnlocked(playerId);
+      this.setLevel(playerId, this.achievements.highestUnlocked(playerId));
       this.heroes[playerId] = this.randomHeroes
         ? GetRandomInt(0, this.heroSetups(playerId).length - 1)
         : 0;
@@ -341,7 +349,7 @@ export class GameSetupSystem {
     this.waiting.delete(playerId);
 
     GameMap.PLAYER_BLIGHT[playerId] = level;
-    const plan = planCreepUpgrades(playerId);
+    const plan = planCreepUpgrades(level);
     GameMap.PLAYER_CREEP_UPGRADES[playerId] = plan;
     const scourge = MapPlayer.fromIndex(playerId + 9);
     for (const { upgrade, level: upgradeLevel } of plan.start) {
@@ -447,7 +455,12 @@ export class GameSetupSystem {
     if (!this.waiting.has(playerId)) return;
     if (level < 0 || !this.achievements.isUnlocked(playerId, level)) return;
 
+    this.setLevel(playerId, level);
+  }
+
+  private setLevel(playerId: number, level: number): void {
     this.levels[playerId] = level;
+    this.onBlightPicked(playerId, level);
   }
 
   private heroSetups(playerId: number) {

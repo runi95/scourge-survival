@@ -1,7 +1,11 @@
 import { Frame, Timer } from "w3ts";
 import { GameMap } from "./GameMap";
 import { BLIGHT_LEVELS, blightText } from "./Blight";
-import type { ShownCreepUpgrade } from "./CreepUpgrades/CreepUpgradePlan";
+import {
+  planCreepUpgrades,
+  type CreepUpgradePlan,
+  type ShownCreepUpgrade,
+} from "./CreepUpgrades/CreepUpgradePlan";
 import { TimerUtils } from "../Utility/TimerUtils";
 
 // The game lays out multiboard rows 0.013 high and 0.001 apart
@@ -26,12 +30,13 @@ const GOLD = "|cffffcc00";
 const GREY = "|cff808080";
 
 export class Scoreboard {
-  // By wave, then upgrade: the local player's own, shown once they have
-  // chosen a Blight level
+  // By wave, then upgrade: the local player's own; while they pick in the
+  // setup menu, those of the Blight level they are looking at
   private readonly upgradeFrames: Frame[][] = [];
   private readonly textFrames: Frame[][] = [];
   private readonly crossFrames: Frame[][] = [];
-  private creepUpgradesShown = false;
+  private previewBlight: number | undefined;
+  private shownPlan: CreepUpgradePlan | undefined;
   // The local player's latest wave, whose upgrades and earlier ones are in
   private unlockedWave = 0;
   // By player row, then weapon slot
@@ -138,9 +143,13 @@ export class Scoreboard {
 
   // Only touches the local player's UI
   private refreshCreepUpgrades(): void {
-    const plan = GameMap.PLAYER_CREEP_UPGRADES[GetPlayerId(GetLocalPlayer())];
+    const plan =
+      GameMap.PLAYER_CREEP_UPGRADES[GetPlayerId(GetLocalPlayer())] ??
+      (this.previewBlight != null
+        ? planCreepUpgrades(this.previewBlight)
+        : undefined);
     if (plan == null || this.upgradeFrames.length === 0) return;
-    this.creepUpgradesShown = true;
+    this.shownPlan = plan;
 
     for (let x = 0; x < this.upgradeFrames.length; x++) {
       for (let y = 0; y < MAX_WAVE_UPGRADES; y++) {
@@ -181,7 +190,10 @@ export class Scoreboard {
   }
 
   private refresh(): void {
-    if (!this.creepUpgradesShown) this.refreshCreepUpgrades();
+    const chosen = GameMap.PLAYER_CREEP_UPGRADES[GetPlayerId(GetLocalPlayer())];
+    if (chosen != null && chosen !== this.shownPlan) {
+      this.refreshCreepUpgrades();
+    }
     const players = GameMap.ONLINE_PLAYER_ID_LIST;
     for (let k = 0; k < players.length; k++) {
       const playerId = players[k];
@@ -280,6 +292,14 @@ export class Scoreboard {
     const item = MultiboardGetItem(this.multiBoard, row, col);
     MultiboardSetItemValue(item, text);
     MultiboardReleaseItem(item);
+  }
+
+  // The Blight level a player is looking at in the setup menu
+  public previewCreepUpgrades(playerId: number, blight: number) {
+    if (GetPlayerId(GetLocalPlayer()) !== playerId) return;
+
+    this.previewBlight = blight;
+    this.refreshCreepUpgrades();
   }
 
   public unlockWaveUpgrade(playerId: number, waveIndex: number) {
