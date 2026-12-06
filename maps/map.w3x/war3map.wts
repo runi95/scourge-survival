@@ -22031,18 +22031,6 @@ STRING 4143
 runi95
 }
 
-STRING 4144
-// Abilities: A01K (Exhume Corpses), EditorSuffix (Editor Suffix)
-{
-(Deathblow)
-}
-
-STRING 4145
-// Abilities: A01L (Deathblow), Name (Name)
-{
-Deathblow
-}
-
 STRING 4146
 // Upgrades: R005 (Creature Attack,Improved Creature Attack,Advanced Creature Attack), effect1 (Effect 1)
 {

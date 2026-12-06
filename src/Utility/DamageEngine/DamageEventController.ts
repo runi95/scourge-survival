@@ -27,7 +27,6 @@ import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
 import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
 import { SpiritBarrierDamageEvent } from "./DamageEvents/SpiritBarrierDamageEvent";
 import { UpkeepDamageEvent } from "./DamageEvents/UpkeepDamageEvent";
-import { DeathblowDamageEvent } from "./DamageEvents/DeathblowDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -54,7 +53,6 @@ export class DamageEventController {
     // They run in the order they are registered
     const onDamage = [
       new UpkeepDamageEvent(),
-      new DeathblowDamageEvent(),
       new LongRifleDamageEvent(),
       new ShadowBoltDamageEvent(),
       new ScattergunDamageEvent(),
