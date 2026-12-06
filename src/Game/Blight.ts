@@ -29,76 +29,76 @@ export interface BlightLevel {
 export const BLIGHT_LEVELS: BlightLevel[] = [
   {
     name: "Base game",
-    description: "No rules: the Scourge gets 1 upgrade a wave.",
+    description: "No rules: the Scourge gets 1 upgrade a wave",
     color: "ff20c000",
   },
   {
     name: "Dark Gifts",
-    description: "Boss waves give the Scourge their bonus upgrade.",
+    description: "Boss waves give the Scourge a bonus upgrade",
     color: "ff58c300",
   },
   {
     name: "Thin Income",
     description:
-      "Income between waves drops from |cffffcc0010%|r to |cffffcc005%|r of your gold.",
+      "Income between waves drops from |cffffcc00+10%|r to |cffffcc00+5%|r",
     color: "ff90c600",
   },
   {
     name: "Restless",
     description:
-      "No pause between waves: the next wave starts as soon as the last creep dies.",
+      "No pause between waves: the next wave starts as soon as the last creep dies",
     color: "ffc7c900",
   },
   {
     name: "Festering",
     description:
-      "The Scourge gets |cffffcc002|r upgrades a wave instead of |cffffcc001|r.",
+      "The Scourge gets |cffffcc00+2|r upgrades a wave instead of |cffffcc00+1|r",
     color: "ffffcc00",
   },
   {
     name: "Scarce Rerolls",
-    description: "No free rerolls from waves.",
+    description: "No free rerolls from waves",
     color: "ffffbc04",
   },
   {
     name: "Empty Coffers",
     description:
-      "You start with |cffffcc00300|r gold instead of |cffffcc00500|r.",
+      "You start with |cffffcc00300|r gold instead of |cffffcc00500|r",
     color: "ffffab07",
   },
   {
     name: "Champions",
     description:
-      "One creep in every |cffffcc0010|r spawns as a champion: larger, with |cffffcc003|r times the life and |cffffcc002|r times the damage.",
+      "One of every |cffffcc0010|r creep spawns as a champion. They're larger, with |cffffcc00x3|r the life and |cffffcc00x2|r the damage",
     color: "fffe9b0b",
   },
   {
     name: "Empowered",
     description:
-      "Each Scourge upgrade adds |cffffcc002|r levels instead of |cffffcc001|r.",
+      "Each Scourge upgrade adds |cffffcc00+2|r levels instead of |cffffcc00+1|r",
     color: "fffe8a0e",
   },
   {
     name: "Costly Rerolls",
-    description: "Rerolls cost |cffffcc0075|r gold instead of |cffffcc0050|r.",
+    description: "Rerolls cost |cffffcc0075|r gold instead of |cffffcc0050|r",
     color: "fffe680b",
   },
   {
     name: "Unyielding",
     description:
-      "The Scourge starts with |cffffcc004|r levels of Hit Points and |cffffcc004|r of Armor.",
+      "The Scourge starts with |cffffcc004|r levels of Hit Points upgrades and |cffffcc004|r of Armor upgrades",
     color: "ffff4709",
   },
   {
     name: "Ruthless",
     description:
-      "The Scourge starts with |cffffcc004|r levels of Attack Damage and |cffffcc004|r of Attack Speed.",
+      "The Scourge starts with |cffffcc004|r levels of Attack Damage upgrades and |cffffcc004|r of Attack Speed upgrades",
     color: "ffff2506",
   },
   {
     name: "Creeping Blight",
     description:
-      "Blight spreads across your island after every wave. Standing on it costs your hero more life every second until it steps off.",
+      "Blight spreads across your island after every wave. You take damage for every second you stand on it",
     color: "ffff0303",
   },
 ];

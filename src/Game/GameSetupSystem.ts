@@ -7,32 +7,40 @@ import {
   hasRule,
   MAX_BLIGHT,
 } from "./Blight";
-import { MAX_HEROES, RACE_SETUPS } from "./Race";
+import { MAX_HERO_ABILITIES, MAX_HEROES, RACE_SETUPS } from "./Race";
 import type { AchievementSystem } from "./AchievementSystem";
 import { AchievementWindow } from "./AchievementWindow";
 import { planCreepUpgrades } from "./CreepUpgrades/CreepUpgradePlan";
 
 const HERO_ICON_SIZE = 0.04;
 const HERO_SPACING = 0.06;
-// The Blight picker's arrow buttons, either side of the level
+// The selected hero's abilities, in a row under the heroes and their title
+const ABILITY_TITLE_TOP = 0.126;
+const ABILITY_ICON_SIZE = 0.024;
+const ABILITY_SPACING = 0.029;
+const ABILITY_TOP = 0.142;
+// The Blight picker's arrow buttons, either side of the level, with the
+// title above and the description below them
 const ARROW_SIZE = 0.035;
 const ARROW_X = 0.075;
-const PICKER_TOP = 0.155;
-const DESCRIPTION_WIDTH = 0.28;
+// Between the arrows and the Start button: a description's three lines
+const DESCRIPTION_ROOM = 0.06;
 
 export class GameSetupSystem {
   private readonly menu: Frame;
   private readonly heroIcons: Frame[] = [];
   private readonly heroNames: Frame[] = [];
   private readonly heroHighlight: Frame;
-  private readonly heroTitle: Frame;
+  // Each holds an icon and its tooltip
+  private readonly abilityCells: Frame[] = [];
+  private readonly abilityIcons: Frame[] = [];
+  private readonly abilityTexts: Frame[] = [];
+  private readonly raceTitle: Frame;
   private randomHeroes = false;
   private readonly previousButton: Frame;
   private readonly nextButton: Frame;
   private readonly levelLabel: Frame;
-  private readonly ruleName: Frame;
   private readonly description: Frame;
-  private readonly unlockHint: Frame;
   private readonly achievementWindow: AchievementWindow;
   private readonly waiting = new Set<number>();
   // Their achievements have arrived
@@ -60,21 +68,23 @@ export class GameSetupSystem {
     this.menu.setSize(0.36, 0.415);
     this.menu.setAbsPoint(FRAMEPOINT_CENTER, 0.4, 0.35);
 
-    this.heroTitle = Frame.createType(
-      "heroTitleFrame",
+    // Clear of the race borders, which reach 0.031 in. A scale multiplies
+    // the frame's point offsets too
+    this.raceTitle = Frame.createType(
+      "raceTitleFrame",
       this.menu,
       0,
       "TEXT",
       "",
     );
-    this.heroTitle.setPoint(
+    this.raceTitle.setScale(1.6);
+    this.raceTitle.setPoint(
       FRAMEPOINT_TOP,
       this.menu,
       FRAMEPOINT_TOP,
       0,
-      -0.03,
+      -0.036 / 1.6,
     );
-    this.heroTitle.setText("|cffffcc00Choose your hero|r");
 
     for (let i = 0; i < MAX_HEROES; i++) {
       // A copy for the click: TSTL loops share one i
@@ -109,55 +119,24 @@ export class GameSetupSystem {
     this.heroHighlight.setSize(HERO_ICON_SIZE, HERO_ICON_SIZE);
     this.heroHighlight.setModel("UI/Feedback/Autocast/UI-ModalButtonOn.mdx", 0);
 
-    const blightTitle = Frame.createType(
-      "blightTitleFrame",
+    const abilityTitle = Frame.createType(
+      "heroAbilityTitle",
       this.menu,
       0,
       "TEXT",
       "",
     );
-    blightTitle.setPoint(FRAMEPOINT_TOP, this.menu, FRAMEPOINT_TOP, 0, -0.135);
-    blightTitle.setText("|cffffcc00Choose your Blight level|r");
-
-    this.previousButton = this.createArrow(0, "<", -1);
-    this.nextButton = this.createArrow(1, ">", 1);
-
-    this.levelLabel = Frame.createType(
-      "blightLevelFrame",
-      this.menu,
-      0,
-      "TEXT",
-      "",
-    );
-    this.levelLabel.setScale(1.3);
-    this.levelLabel.setPoint(
-      FRAMEPOINT_CENTER,
-      this.menu,
-      FRAMEPOINT_TOP,
-      0,
-      -PICKER_TOP - ARROW_SIZE / 2,
-    );
-
-    this.ruleName = Frame.createType(
-      "blightRuleFrame",
-      this.menu,
-      0,
-      "TEXT",
-      "",
-    );
-    this.ruleName.setPoint(
+    abilityTitle.setPoint(
       FRAMEPOINT_TOP,
       this.menu,
       FRAMEPOINT_TOP,
       0,
-      -PICKER_TOP - ARROW_SIZE - 0.012,
+      -ABILITY_TITLE_TOP,
     );
-
-    this.description = this.createCenteredText(
-      "blightDescriptionFrame",
-      -PICKER_TOP - ARROW_SIZE - 0.03,
-    );
-    this.unlockHint = this.createCenteredText("blightUnlockFrame", -0.32);
+    abilityTitle.setText("|cffffcc00Abilities:|r");
+    for (let i = 0; i < MAX_HERO_ABILITIES; i++) {
+      this.createAbilityIcon(i);
+    }
 
     const startButton = Frame.create("ScriptDialogButton", this.menu, 0, 2);
     startButton.setSize(0.12, 0.035);
@@ -178,6 +157,75 @@ export class GameSetupSystem {
     });
     startTrig.triggerRegisterFrameEvent(startButton, FRAMEEVENT_CONTROL_CLICK);
 
+    this.previousButton = this.createArrow(0, "<", -1, startButton);
+    this.nextButton = this.createArrow(1, ">", 1, startButton);
+
+    this.levelLabel = Frame.createType(
+      "blightLevelFrame",
+      this.menu,
+      0,
+      "TEXT",
+      "",
+    );
+    // A scale multiplies the frame's point offsets too: these have none
+    this.levelLabel.setScale(1.5);
+    this.levelLabel.setPoint(
+      FRAMEPOINT_LEFT,
+      this.previousButton,
+      FRAMEPOINT_RIGHT,
+      0,
+      0,
+    );
+    this.levelLabel.setPoint(
+      FRAMEPOINT_RIGHT,
+      this.nextButton,
+      FRAMEPOINT_LEFT,
+      0,
+      0,
+    );
+    BlzFrameSetTextAlignment(
+      this.levelLabel.handle,
+      TEXT_JUSTIFY_MIDDLE,
+      TEXT_JUSTIFY_CENTER,
+    );
+
+    this.description = Frame.createType(
+      "blightDescriptionFrame",
+      this.menu,
+      0,
+      "TEXT",
+      "",
+    );
+    this.description.setSize(0.28, 0);
+    this.description.setPoint(
+      FRAMEPOINT_TOP,
+      startButton,
+      FRAMEPOINT_TOP,
+      0,
+      DESCRIPTION_ROOM - 0.012,
+    );
+    BlzFrameSetTextAlignment(
+      this.description.handle,
+      TEXT_JUSTIFY_TOP,
+      TEXT_JUSTIFY_CENTER,
+    );
+
+    const blightTitle = Frame.createType(
+      "blightTitleFrame",
+      this.menu,
+      0,
+      "TEXT",
+      "",
+    );
+    blightTitle.setPoint(
+      FRAMEPOINT_BOTTOM,
+      startButton,
+      FRAMEPOINT_TOP,
+      0,
+      DESCRIPTION_ROOM + ARROW_SIZE + 0.01,
+    );
+    blightTitle.setText("|cffffcc00Blight level|r");
+
     this.achievementWindow = new AchievementWindow(achievements, this.menu);
     this.refreshBlight();
     this.menu.setVisible(false);
@@ -192,9 +240,6 @@ export class GameSetupSystem {
     });
 
     this.randomHeroes = IsMapFlagSet(MAP_RANDOM_HERO);
-    if (this.randomHeroes) {
-      this.heroTitle.setText("|cffffcc00Your random hero|r");
-    }
 
     for (const playerId of GameMap.ONLINE_PLAYER_ID_LIST) {
       this.waiting.add(playerId);
@@ -264,15 +309,20 @@ export class GameSetupSystem {
     DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Achievements reset.");
   }
 
-  private createArrow(context: number, text: string, step: number): Frame {
+  private createArrow(
+    context: number,
+    text: string,
+    step: number,
+    startButton: Frame,
+  ): Frame {
     const button = Frame.create("ScriptDialogButton", this.menu, 0, context);
     button.setSize(ARROW_SIZE, ARROW_SIZE);
     button.setPoint(
-      FRAMEPOINT_TOP,
-      this.menu,
+      FRAMEPOINT_BOTTOM,
+      startButton,
       FRAMEPOINT_TOP,
       step * ARROW_X,
-      -PICKER_TOP,
+      DESCRIPTION_ROOM,
     );
     button.setText(text);
 
@@ -286,18 +336,6 @@ export class GameSetupSystem {
     });
     trig.triggerRegisterFrameEvent(button, FRAMEEVENT_CONTROL_CLICK);
     return button;
-  }
-
-  private createCenteredText(name: string, top: number): Frame {
-    const text = Frame.createType(name, this.menu, 0, "TEXT", "");
-    text.setSize(DESCRIPTION_WIDTH, 0);
-    text.setPoint(FRAMEPOINT_TOP, this.menu, FRAMEPOINT_TOP, 0, top);
-    BlzFrameSetTextAlignment(
-      text.handle,
-      TEXT_JUSTIFY_TOP,
-      TEXT_JUSTIFY_CENTER,
-    );
-    return text;
   }
 
   // Once the local player's achievements are in too, so the menu opens with
@@ -335,6 +373,9 @@ export class GameSetupSystem {
 
   private refreshHeroes(): void {
     const localPlayerId = GetPlayerId(GetLocalPlayer());
+    this.raceTitle.setText(
+      `|cffffffff${GameMap.PLAYER_RACES[localPlayerId]}|r`,
+    );
     const setups = this.heroSetups(localPlayerId);
     for (let i = 0; i < MAX_HEROES; i++) {
       const icon = this.heroIcons[i];
@@ -350,7 +391,7 @@ export class GameSetupSystem {
         this.menu,
         FRAMEPOINT_TOP,
         only ? 0 : (i - (setups.length - 1) / 2) * HERO_SPACING,
-        -0.05,
+        -0.062,
       );
       icon.setTexture(setup.icon, 0, true);
       this.heroNames[i].setText(setup.name);
@@ -364,6 +405,84 @@ export class GameSetupSystem {
       0,
       0,
     );
+
+    const abilities = setups[this.heroes[localPlayerId] ?? 0].abilities;
+    for (let i = 0; i < MAX_HERO_ABILITIES; i++) {
+      const cell = this.abilityCells[i];
+      const ability = abilities[i];
+      cell.visible = ability != null;
+      if (ability == null) continue;
+
+      cell.clearPoints();
+      cell.setPoint(
+        FRAMEPOINT_TOP,
+        this.menu,
+        FRAMEPOINT_TOP,
+        (i - (abilities.length - 1) / 2) * ABILITY_SPACING,
+        -ABILITY_TOP,
+      );
+      this.abilityIcons[i].setTexture(BlzGetAbilityIcon(ability), 0, true);
+      this.abilityTexts[i].setText(
+        `|cffffcc00${GetObjectName(ability)}|r|n|n${BlzGetAbilityResearchExtendedTooltip(ability, 0)}`,
+      );
+    }
+  }
+
+  // Placed by refreshHeroes, which knows the selected hero
+  private createAbilityIcon(index: number): void {
+    const cell = Frame.createType(
+      "heroAbilityCell",
+      this.menu,
+      index,
+      "FRAME",
+      "",
+    );
+    cell.setSize(ABILITY_ICON_SIZE, ABILITY_ICON_SIZE);
+    const icon = Frame.createType(
+      "heroAbilityIcon",
+      cell,
+      index,
+      "BACKDROP",
+      "",
+    );
+    icon.setAllPoints(cell);
+
+    // Under the row, across the menu
+    const tooltip = Frame.create("BoxedText", cell, 0, 100 + index);
+    const text = Frame.createType(
+      "heroAbilityText",
+      tooltip,
+      index,
+      "TEXT",
+      "",
+    );
+    text.setSize(0.3, 0);
+    text.setPoint(
+      FRAMEPOINT_TOP,
+      this.menu,
+      FRAMEPOINT_TOP,
+      0,
+      -ABILITY_TOP - ABILITY_ICON_SIZE - 0.014,
+    );
+    tooltip.setPoint(
+      FRAMEPOINT_BOTTOMLEFT,
+      text,
+      FRAMEPOINT_BOTTOMLEFT,
+      -0.008,
+      -0.008,
+    );
+    tooltip.setPoint(
+      FRAMEPOINT_TOPRIGHT,
+      text,
+      FRAMEPOINT_TOPRIGHT,
+      0.008,
+      0.008,
+    );
+    cell.setTooltip(tooltip);
+
+    this.abilityCells.push(cell);
+    this.abilityIcons.push(icon);
+    this.abilityTexts.push(text);
   }
 
   // Only touches the local player's UI
@@ -376,16 +495,10 @@ export class GameSetupSystem {
     this.previousButton.setEnabled(level > 0);
     this.nextButton.setEnabled(level < highest);
     this.levelLabel.setText(blightText(level));
-    this.ruleName.setText(`|c${blight.color}${blight.name}|r`);
     this.description.setText(
       level > 1
         ? `${blight.description}|n|cff808080Every rule of the levels below applies too.|r`
         : blight.description,
-    );
-    this.unlockHint.setText(
-      highest < MAX_BLIGHT
-        ? `|cff808080Win ${blightText(highest)}|cff808080 to unlock ${blightText(highest + 1)}|cff808080.|r`
-        : "",
     );
     this.achievementWindow.refresh(
       localPlayerId,

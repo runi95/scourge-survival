@@ -1,6 +1,6 @@
 import { Frame, Timer } from "w3ts";
 import { GameMap } from "./GameMap";
-import { blightText } from "./Blight";
+import { BLIGHT_LEVELS } from "./Blight";
 import type { CreepWaveUpgrade } from "./CreepUpgrades/CreepWaveUpgrade";
 import { TimerUtils } from "../Utility/TimerUtils";
 
@@ -9,7 +9,7 @@ const ROW_HEIGHT = 0.014;
 const ICON_SPACING = 0.0175;
 // Player, hero, Blight, wave, weapons; in all wide enough for an upgrade
 // icon column per wave. A row's items start 0.001 in and 0.001 apart
-const COLUMN_WIDTHS = [0.1, 0.08, 0.07, 0.06, 0.09];
+const COLUMN_WIDTHS = [0.1, 0.08, 0.045, 0.085, 0.09];
 const WEAPON_COLUMN = 4;
 const WEAPON_SLOTS = 6;
 const WEAPON_ICON_SIZE = 0.012;
@@ -184,7 +184,13 @@ export class Scoreboard {
       MultiboardReleaseItem(item);
 
       const blight = GameMap.PLAYER_BLIGHT[playerId];
-      this.setText(row, 2, blight != null ? blightText(blight) : `${GREY}-|r`);
+      this.setText(
+        row,
+        2,
+        blight != null
+          ? `|c${BLIGHT_LEVELS[blight].color}${blight}|r`
+          : `${GREY}-|r`,
+      );
 
       let wave = `${GameMap.PLAYER_WAVES[playerId]}`;
       if (!online) wave = `${GREY}Left|r`;

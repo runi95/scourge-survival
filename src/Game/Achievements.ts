@@ -6,7 +6,7 @@ export interface Achievement {
   name: string;
   icon: string;
   disabledIcon: string;
-  // The crown's Blight level: won at it or higher
+  // Won at this Blight level or higher
   blight: number;
   // Undefined: won with any race
   race?: Race;
@@ -50,11 +50,16 @@ function win(
   };
 }
 
+const levelIcons = (level: number) => importedIcons(`CrownBlight${level}`);
+
+// In id order, which is the save file's: a win at every Blight level with any
+// race, and at the crown levels (CROWNS) with each race. The levels between
+// the crowns came later, so their ids follow the races'
 export const ACHIEVEMENTS: Achievement[] = [
-  win(0, importedIcons("CrownNormal"), 0),
-  win(1, importedIcons("CrownHard"), 4),
-  win(2, importedIcons("CrownBrutal"), 8),
-  win(3, importedIcons("CrownNightmare"), 12),
+  win(0, levelIcons(0), 0),
+  win(1, levelIcons(4), 4),
+  win(2, levelIcons(8), 8),
+  win(3, levelIcons(12), 12),
   win(4, gameIcons("Peasant"), 0, Race.HUMAN),
   win(5, gameIcons("TownHall"), 4, Race.HUMAN),
   win(6, gameIcons("Keep"), 8, Race.HUMAN),
@@ -71,6 +76,15 @@ export const ACHIEVEMENTS: Achievement[] = [
   win(17, gameIcons("TreeOfLife"), 4, Race.NIGHT_ELF),
   win(18, gameIcons("TreeOfAges"), 8, Race.NIGHT_ELF),
   win(19, gameIcons("TreeOfEternity"), 12, Race.NIGHT_ELF),
+  win(20, levelIcons(1), 1),
+  win(21, levelIcons(2), 2),
+  win(22, levelIcons(3), 3),
+  win(23, levelIcons(5), 5),
+  win(24, levelIcons(6), 6),
+  win(25, levelIcons(7), 7),
+  win(26, levelIcons(9), 9),
+  win(27, levelIcons(10), 10),
+  win(28, levelIcons(11), 11),
 ];
 
 export function winAchievement(blight: number, race?: Race): Achievement {

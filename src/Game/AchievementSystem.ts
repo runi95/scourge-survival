@@ -123,10 +123,16 @@ export class AchievementSystem {
     syncTrig.addAction(() => {
       const playerId = GetPlayerId(GetTriggerPlayer());
       const [bits, highestText] = BlzGetTriggerSyncData().split(":");
-      this.earned[playerId] = decode(bits ?? "");
-      const highest = Number(highestText);
-      this.highestWon[playerId] =
-        highest >= 0 && highest <= MAX_BLIGHT ? Math.floor(highest) : -1;
+      const earned = decode(bits ?? "");
+      const read = Number(highestText);
+      const highest = read >= 0 && read <= MAX_BLIGHT ? Math.floor(read) : -1;
+      // A save from before every level had its own achievement: the levels
+      // below the highest won count as won
+      for (let level = 0; level <= highest; level++) {
+        earned.add(winAchievement(level).id);
+      }
+      this.earned[playerId] = earned;
+      this.highestWon[playerId] = highest;
       onLoaded(playerId);
     });
     for (const playerId of playerIds) {
@@ -159,13 +165,17 @@ export class AchievementSystem {
     return level <= this.highestUnlocked(playerId);
   }
 
-  // A win also earns the crowns of the lower levels
+  // A win also earns the lower levels' achievements
   public win(playerId: number, level: number, race: Race): void {
-    const crowns = CROWNS.filter((crown) => crown.level <= level);
-    const achievements = [
-      ...crowns.map((crown) => winAchievement(crown.level)),
-      ...crowns.map((crown) => winAchievement(crown.level, race)),
-    ];
+    const achievements: Achievement[] = [];
+    for (let lower = 0; lower <= level; lower++) {
+      achievements.push(winAchievement(lower));
+    }
+    for (const crown of CROWNS) {
+      if (crown.level <= level) {
+        achievements.push(winAchievement(crown.level, race));
+      }
+    }
 
     const earned = this.earned[playerId] ?? new Set<number>();
     this.earned[playerId] = earned;

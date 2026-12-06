@@ -1,45 +1,47 @@
 import { Frame } from "w3ts";
 import type { AchievementSystem } from "./AchievementSystem";
 import { Achievement, ACHIEVEMENTS } from "./Achievements";
-import { BLIGHT_LEVELS, CROWNS } from "./Blight";
+import { CROWNS, MAX_BLIGHT } from "./Blight";
 import { Race, RACES } from "./Race";
 
 // The backdrop's border
 const PADDING = 0.036;
 const ICON_SIZE = 0.024;
 const ICON_SPACING = 0.027;
-// Between this game's columns and the other races'
-const GROUP_GAP = 0.007;
-const COLUMNS = 1 + RACES.length;
-const WIDTH =
-  2 * PADDING + (COLUMNS - 1) * ICON_SPACING + ICON_SIZE + GROUP_GAP;
+// The Blight levels, in rows of 5: a row of 7 would push the window off a
+// 4:3 screen's left edge
+const LEVEL_COLUMNS = 5;
+const LEVEL_ROWS = Math.ceil((MAX_BLIGHT + 1) / LEVEL_COLUMNS);
+// The widest that fits left of the setup menu on a 4:3 screen
+const WIDTH = 0.211;
 // Between this window and the setup menu
 const MENU_GAP = 0.008;
-const GROUP_TITLE_TOP = PADDING + 0.02;
-const SECTIONS_TOP = PADDING + 0.04;
+// From the window's top
+const LEVELS_TITLE_TOP = PADDING + 0.02;
+const LEVELS_TOP = PADDING + 0.036;
+const SECTIONS_TOP =
+  LEVELS_TOP + (LEVEL_ROWS - 1) * ICON_SPACING + ICON_SIZE + 0.012;
 const LABEL_HEIGHT = 0.015;
 const SECTION_HEIGHT = 0.052;
 const FADED_ALPHA = 100;
 
 interface AchievementIcon {
   achievement: Achievement;
-  // Holds the icon and the tooltip, which a faded icon would fade too
-  cell: Frame;
   icon: Frame;
+  // The tooltip's: held by the icon's cell, which a faded icon would fade too
   text: Frame;
-  // From the window's top
-  y: number;
 }
 
 function columnX(column: number): number {
-  return PADDING + column * ICON_SPACING + (column >= 2 ? GROUP_GAP : 0);
+  return PADDING + column * ICON_SPACING;
 }
 
-// A section per crown. Its first columns are what this game can earn: the win
-// with any race and with the player's race; the other races follow
+// The win at every Blight level with any race, then a section per race in
+// the game's order with its wins at the crown levels
 export class AchievementWindow {
   private readonly window: Frame;
   private readonly title: Frame;
+  // By section, top to bottom
   private readonly labels: Frame[] = [];
   private readonly icons: AchievementIcon[] = [];
   private readonly achievements: AchievementSystem;
@@ -51,7 +53,7 @@ export class AchievementWindow {
     this.window = Frame.create("EscMenuBackdrop", gameUi, -1, 1);
     const height =
       SECTIONS_TOP +
-      (CROWNS.length - 1) * SECTION_HEIGHT +
+      (RACES.length - 1) * SECTION_HEIGHT +
       LABEL_HEIGHT +
       ICON_SIZE +
       PADDING;
@@ -73,17 +75,13 @@ export class AchievementWindow {
       -PADDING - 0.004,
     );
 
-    this.createGroupTitle(0, "This game", 0, 1);
-    this.createGroupTitle(1, "Other races", 2, COLUMNS - 1);
+    this.createGroupTitle(0, "Blight levels", LEVELS_TITLE_TOP);
 
-    for (let row = 0; row < CROWNS.length; row++) {
-      const crown = CROWNS[row];
-      const top = SECTIONS_TOP + row * SECTION_HEIGHT;
-
+    for (let section = 0; section < RACES.length; section++) {
       const label = Frame.createType(
-        "achievementCrown",
+        "achievementRace",
         this.window,
-        row,
+        section,
         "TEXT",
         "",
       );
@@ -92,15 +90,12 @@ export class AchievementWindow {
         this.window,
         FRAMEPOINT_TOPLEFT,
         PADDING,
-        -top,
+        -SECTIONS_TOP - section * SECTION_HEIGHT,
       );
       this.labels.push(label);
-
-      for (const achievement of ACHIEVEMENTS) {
-        if (achievement.blight !== crown.level) continue;
-        this.createIcon(achievement, -top - LABEL_HEIGHT);
-      }
     }
+
+    for (const achievement of ACHIEVEMENTS) this.createIcon(achievement);
 
     this.window.setVisible(false);
   }
@@ -111,18 +106,16 @@ export class AchievementWindow {
 
   // Only touches the UI: call it with the local player
   public refresh(playerId: number, race: Race): void {
-    const order = [race, ...RACES.filter((r) => r !== race)];
-
-    for (let row = 0; row < CROWNS.length; row++) {
-      const { level, name } = CROWNS[row];
-      const unlocked = this.achievements.isUnlocked(playerId, level);
-      this.labels[row].setText(
-        `|c${BLIGHT_LEVELS[level].color}${name}|r |cffc0c0c0Blight ${level}|r${unlocked ? "" : " |cff808080(locked)|r"}`,
+    for (let section = 0; section < RACES.length; section++) {
+      this.labels[section].setText(
+        RACES[section] === race
+          ? `|cffffffff${race}|r`
+          : `|cffc0c0c0${RACES[section]}|r`,
       );
     }
 
     let earnedCount = 0;
-    for (const { achievement, cell, icon, text, y } of this.icons) {
+    for (const { achievement, icon, text } of this.icons) {
       const earned = this.achievements.has(playerId, achievement);
       if (earned) earnedCount++;
       const otherRace = achievement.race != null && achievement.race !== race;
@@ -131,16 +124,6 @@ export class AchievementWindow {
         achievement.blight,
       );
 
-      const column =
-        achievement.race == null ? 0 : 1 + order.indexOf(achievement.race);
-      cell.clearPoints();
-      cell.setPoint(
-        FRAMEPOINT_TOPLEFT,
-        this.window,
-        FRAMEPOINT_TOPLEFT,
-        columnX(column),
-        y,
-      );
       icon.setTexture(
         earned ? achievement.icon : achievement.disabledIcon,
         0,
@@ -157,12 +140,8 @@ export class AchievementWindow {
     );
   }
 
-  private createGroupTitle(
-    index: number,
-    title: string,
-    firstColumn: number,
-    lastColumn: number,
-  ): void {
+  // Centred over the icon columns
+  private createGroupTitle(index: number, title: string, top: number): void {
     const frame = Frame.createType(
       "achievementGroup",
       this.window,
@@ -174,14 +153,26 @@ export class AchievementWindow {
       FRAMEPOINT_TOP,
       this.window,
       FRAMEPOINT_TOPLEFT,
-      (columnX(firstColumn) + columnX(lastColumn) + ICON_SIZE) / 2,
-      -GROUP_TITLE_TOP,
+      (columnX(0) + columnX(LEVEL_COLUMNS - 1) + ICON_SIZE) / 2,
+      -top,
     );
     frame.setText(`|cffc0c0c0${title}|r`);
   }
 
-  // Placed by refresh, which knows the player's race
-  private createIcon(achievement: Achievement, y: number): void {
+  // A level's in the grid, a race's in its section under its crown level
+  private createIcon(achievement: Achievement): void {
+    let x: number, y: number;
+    if (achievement.race == null) {
+      x = columnX(achievement.blight % LEVEL_COLUMNS);
+      y =
+        -LEVELS_TOP -
+        Math.floor(achievement.blight / LEVEL_COLUMNS) * ICON_SPACING;
+    } else {
+      const section = RACES.indexOf(achievement.race);
+      x = columnX(CROWNS.findIndex((c) => c.level === achievement.blight));
+      y = -SECTIONS_TOP - section * SECTION_HEIGHT - LABEL_HEIGHT;
+    }
+
     const cell = Frame.createType(
       "achievementCell",
       this.window,
@@ -190,6 +181,7 @@ export class AchievementWindow {
       "",
     );
     cell.setSize(ICON_SIZE, ICON_SIZE);
+    cell.setPoint(FRAMEPOINT_TOPLEFT, this.window, FRAMEPOINT_TOPLEFT, x, y);
 
     const icon = Frame.createType(
       "achievementIcon",
@@ -200,7 +192,6 @@ export class AchievementWindow {
     );
     icon.setAllPoints(cell);
 
-    // Above the icon's row, centred on the window so it stays on screen
     const tooltip = Frame.create("BoxedText", cell, 0, achievement.id);
     const text = Frame.createType(
       "achievementName",
@@ -210,6 +201,7 @@ export class AchievementWindow {
       "",
     );
     text.setSize(WIDTH - 0.02, 0);
+    // Above the icon's row, centred on the window so it stays on screen
     text.setPoint(
       FRAMEPOINT_BOTTOM,
       this.window,
@@ -238,6 +230,6 @@ export class AchievementWindow {
     );
     cell.setTooltip(tooltip);
 
-    this.icons.push({ achievement, cell, icon, text, y });
+    this.icons.push({ achievement, icon, text });
   }
 }

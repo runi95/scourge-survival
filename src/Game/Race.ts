@@ -11,6 +11,8 @@ export interface HeroSetup {
   name: string;
   icon: string;
   heroUnitTypeId: number;
+  // Its hero abilities (Hero Abilities in its object data), in that order
+  abilities: number[];
   startingWeapon?: { itemTypeId: number; upgradeName: string };
 }
 
@@ -28,6 +30,12 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
         name: "Siege Engine",
         icon: "ReplaceableTextures/CommandButtons/BTNSeigeEngine.blp",
         heroUnitTypeId: FourCC("H001"),
+        abilities: [
+          FourCC("A03O"),
+          FourCC("A02I"),
+          FourCC("A00U"),
+          FourCC("A00F"),
+        ],
         startingWeapon: { itemTypeId: FourCC("I000"), upgradeName: "Cannon" },
       },
     ],
@@ -39,6 +47,12 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
         name: "War Kodo",
         icon: "ReplaceableTextures/CommandButtons/BTNKotoBeast.blp",
         heroUnitTypeId: FourCC("O000"),
+        abilities: [
+          FourCC("A00Y"),
+          FourCC("A00V"),
+          FourCC("A00W"),
+          FourCC("A00G"),
+        ],
         startingWeapon: {
           itemTypeId: FourCC("I002"),
           upgradeName: "Shockwave",
@@ -53,6 +67,12 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
         name: "Banshee",
         icon: "ReplaceableTextures/CommandButtons/BTNBanshee.blp",
         heroUnitTypeId: FourCC("U000"),
+        abilities: [
+          FourCC("A04O"),
+          FourCC("A02Q"),
+          FourCC("A04N"),
+          FourCC("A04S"),
+        ],
       },
     ],
   },
@@ -63,6 +83,12 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
         name: "Huntress",
         icon: "ReplaceableTextures/CommandButtons/BTNHuntress.blp",
         heroUnitTypeId: FourCC("E000"),
+        abilities: [
+          FourCC("A00S"),
+          FourCC("A02O"),
+          FourCC("A00R"),
+          FourCC("A00Q"),
+        ],
       },
     ],
   },
@@ -72,6 +98,12 @@ export const RACES = [Race.HUMAN, Race.ORC, Race.UNDEAD, Race.NIGHT_ELF];
 
 export const MAX_HEROES = Math.max(
   ...RACES.map((race) => RACE_SETUPS[race].heroes.length),
+);
+
+export const MAX_HERO_ABILITIES = Math.max(
+  ...RACES.map((race) =>
+    Math.max(...RACE_SETUPS[race].heroes.map((h) => h.abilities.length)),
+  ),
 );
 
 // Set by `npm start` when config.json has "devRace"
