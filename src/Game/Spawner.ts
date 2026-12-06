@@ -19,6 +19,9 @@ import { BlightRule, hasRule } from "./Blight";
 import { Champions } from "./Champions";
 import { CreepingBlight } from "./CreepingBlight";
 
+// Killed, a gargoyle turns to stone and hatches again 30 seconds later
+const GARGOYLE_MORPHING = FourCC("A011");
+
 // What a creep plays over a fallen hero: its victory where its model has one
 const CLAIM_ANIMATIONS = new Map<number, string>([
   [CREEP_TYPE.SKELETON_WARRIOR, "stand victory"],
@@ -305,6 +308,7 @@ export class Spawner {
           unit.x,
           unit.y,
         ).destroy();
+        unit.removeAbility(GARGOYLE_MORPHING);
         unit.kill();
       });
     });
