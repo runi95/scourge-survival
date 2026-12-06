@@ -124,6 +124,7 @@ export class VehicleUpgradeSystem {
       const playerCurrentGold = player.getState(PLAYER_STATE_RESOURCE_GOLD);
       rerollButtonFrame.setEnabled(false);
       rerollButtonFrame.setEnabled(true);
+      if (GameMap.IS_PLAYER_DEFEATED[playerId]) return;
       if (this.freeRerolls[playerId] > 0) {
         this.freeRerolls[playerId]--;
         this.refreshRerollCost();
@@ -178,7 +179,8 @@ export class VehicleUpgradeSystem {
     this.refreshUpgradeIcons();
   }
 
-  public refreshWeaponSlots(playerId: number): void {
+  // Shows the player's upgrades again: its weapon slots changed, or it fell
+  public refreshFor(playerId: number): void {
     if (playerId === this.localPlayerId) this.refreshUpgradeIcons();
   }
 
@@ -215,7 +217,10 @@ export class VehicleUpgradeSystem {
     cost = upgrade.cost;
     const vehicle = GameMap.PLAYER_VEHICLES[this.localPlayerId];
     const level = vehicle?.upgradeMap.get(upgrade.name) ?? 0;
-    const blocked = vehicle != null ? this.blocker(upgrade, vehicle) : null;
+    const blocked =
+      vehicle != null
+        ? this.blocker(upgrade, vehicle, this.localPlayerId)
+        : null;
     if (blocked != null) {
       costColor = "|cFFC3DBFF";
       cost = blocked;
@@ -244,7 +249,8 @@ export class VehicleUpgradeSystem {
   }
 
   // Why the vehicle can't buy the upgrade, if it can't
-  private blocker(upgrade: VehicleUpgrade, vehicle: Vehicle) {
+  private blocker(upgrade: VehicleUpgrade, vehicle: Vehicle, playerId: number) {
+    if (GameMap.IS_PLAYER_DEFEATED[playerId]) return "DEAD";
     const level = vehicle.upgradeMap.get(upgrade.name) ?? 0;
     if (upgrade.maxLevel != null && level >= upgrade.maxLevel) return "MAX";
     if (upgrade.isWeapon && vehicle.availableWeaponSlots < 1) return "FULL";
@@ -513,7 +519,7 @@ export class VehicleUpgradeSystem {
       const vehicle = GameMap.PLAYER_VEHICLES[playerId];
       if (vehicle == null) return;
 
-      if (this.blocker(upgrade, vehicle) != null) return;
+      if (this.blocker(upgrade, vehicle, playerId) != null) return;
       if (playerCurrentGold < upgrade.cost) return;
 
       player.setState(

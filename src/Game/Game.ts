@@ -50,7 +50,7 @@ export class Game {
   private readonly creepAbilityController: CreepAbilityController;
   private readonly scoreboard = new Scoreboard();
   private readonly weaponUpgradeSystem = new WeaponUpgradeSystem((playerId) =>
-    this.vehicleUpgradeSystem.refreshWeaponSlots(playerId),
+    this.vehicleUpgradeSystem.refreshFor(playerId),
   );
   private readonly achievementSystem = new AchievementSystem();
   private readonly gameSetupSystem: GameSetupSystem;
@@ -207,6 +207,7 @@ export class Game {
             ).start();
           }
           GameMap.IS_PLAYER_DEFEATED[playerIndex] = true;
+          this.vehicleUpgradeSystem.refreshFor(playerIndex);
           this.spawner.claimIsland(playerIndex, hero.x, hero.y);
           print(
             `${GameMap.coloredName(playerIndex)}'s island has fallen to the Scourge!`,
