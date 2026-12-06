@@ -1,3 +1,4 @@
+import { WeaponUpgrade } from "./WeaponUpgrade";
 import {
   AttributeBonus,
   Fortification,
@@ -172,3 +173,11 @@ export const vehicleUpgrades: VehicleUpgrade[] = [
   ...rareUpgrades,
   ...legendaryUpgrades,
 ];
+
+// The base weapon whose item this is
+export function weaponOfItem(itemTypeId: number): WeaponUpgrade | undefined {
+  return vehicleUpgrades.find(
+    (upgrade) =>
+      upgrade instanceof WeaponUpgrade && upgrade.itemTypeId === itemTypeId,
+  ) as WeaponUpgrade | undefined;
+}

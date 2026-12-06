@@ -8,6 +8,7 @@ import { Race } from "../../../../Game/Race";
 import { WeaponTimers } from "../../../../Utility/WeaponTimers";
 
 export class SpiritTower extends WeaponUpgrade {
+  public readonly name = "Spirit Tower";
   public readonly rarity = VehicleUpgradeRarity.COMMON;
   public readonly race = Race.UNDEAD;
   public readonly icon =

@@ -7,18 +7,24 @@ import {
   hasRule,
   MAX_BLIGHT,
 } from "./Blight";
-import { MAX_HERO_ABILITIES, MAX_HEROES, RACE_SETUPS } from "./Race";
+import {
+  MAX_HERO_ABILITIES,
+  MAX_HEROES,
+  MAX_STARTING_WEAPONS,
+  RACE_SETUPS,
+} from "./Race";
+import { weaponOfItem } from "../Vehicles/VehicleUpgrades";
 import type { AchievementSystem } from "./AchievementSystem";
 import { AchievementWindow } from "./AchievementWindow";
 import { planCreepUpgrades } from "./CreepUpgrades/CreepUpgradePlan";
 
 const HERO_ICON_SIZE = 0.04;
 const HERO_SPACING = 0.06;
-// The selected hero's abilities, in a row under the heroes and their title
-const ABILITY_TITLE_TOP = 0.126;
-const ABILITY_ICON_SIZE = 0.024;
-const ABILITY_SPACING = 0.029;
-const ABILITY_TOP = 0.142;
+// The selected hero's abilities and starting weapons, each a titled row of
+// icons under the heroes
+const ROW_ICON_SIZE = 0.024;
+const ROW_SPACING = 0.029;
+const ROW_TITLE_HEIGHT = 0.016;
 // The Blight picker's arrow buttons, either side of the level, with the
 // title above and the description below them
 const ARROW_SIZE = 0.035;
@@ -26,15 +32,96 @@ const ARROW_X = 0.075;
 // Between the arrows and the Start button: a description's three lines
 const DESCRIPTION_ROOM = 0.06;
 
+// A title and a row of icons under it, centred, each with its tooltip under
+// the row. The slots are made up front, for every player alike
+class IconRow {
+  private readonly menu: Frame;
+  private readonly top: number;
+  private readonly cells: Frame[] = [];
+  private readonly icons: Frame[] = [];
+  private readonly texts: Frame[] = [];
+
+  constructor(
+    menu: Frame,
+    name: string,
+    title: string,
+    top: number,
+    slots: number,
+  ) {
+    this.menu = menu;
+    this.top = top;
+
+    const titleFrame = Frame.createType(`${name}Title`, menu, 0, "TEXT", "");
+    titleFrame.setPoint(FRAMEPOINT_TOP, menu, FRAMEPOINT_TOP, 0, -top);
+    titleFrame.setText(`|cffffcc00${title}|r`);
+
+    for (let i = 0; i < slots; i++) {
+      const cell = Frame.createType(`${name}Cell`, menu, i, "FRAME", "");
+      cell.setSize(ROW_ICON_SIZE, ROW_ICON_SIZE);
+      const icon = Frame.createType(`${name}Icon`, cell, i, "BACKDROP", "");
+      icon.setAllPoints(cell);
+
+      const tooltip = Frame.create("BoxedText", cell, 0, 0);
+      const text = Frame.createType(`${name}Text`, tooltip, i, "TEXT", "");
+      text.setSize(0.3, 0);
+      text.setPoint(
+        FRAMEPOINT_TOP,
+        menu,
+        FRAMEPOINT_TOP,
+        0,
+        -top - ROW_TITLE_HEIGHT - ROW_ICON_SIZE - 0.014,
+      );
+      tooltip.setPoint(
+        FRAMEPOINT_BOTTOMLEFT,
+        text,
+        FRAMEPOINT_BOTTOMLEFT,
+        -0.008,
+        -0.008,
+      );
+      tooltip.setPoint(
+        FRAMEPOINT_TOPRIGHT,
+        text,
+        FRAMEPOINT_TOPRIGHT,
+        0.008,
+        0.008,
+      );
+      cell.setTooltip(tooltip);
+
+      this.cells.push(cell);
+      this.icons.push(icon);
+      this.texts.push(text);
+    }
+  }
+
+  // Only touches the UI: call it with the local player
+  public show(entries: { icon: string; text: string }[]): void {
+    for (let i = 0; i < this.cells.length; i++) {
+      const cell = this.cells[i];
+      const entry = entries[i];
+      cell.visible = entry != null;
+      if (entry == null) continue;
+
+      cell.clearPoints();
+      cell.setPoint(
+        FRAMEPOINT_TOP,
+        this.menu,
+        FRAMEPOINT_TOP,
+        (i - (entries.length - 1) / 2) * ROW_SPACING,
+        -this.top - ROW_TITLE_HEIGHT,
+      );
+      this.icons[i].setTexture(entry.icon, 0, true);
+      this.texts[i].setText(entry.text);
+    }
+  }
+}
+
 export class GameSetupSystem {
   private readonly menu: Frame;
   private readonly heroIcons: Frame[] = [];
   private readonly heroNames: Frame[] = [];
   private readonly heroHighlight: Frame;
-  // Each holds an icon and its tooltip
-  private readonly abilityCells: Frame[] = [];
-  private readonly abilityIcons: Frame[] = [];
-  private readonly abilityTexts: Frame[] = [];
+  private readonly abilityRow: IconRow;
+  private readonly weaponRow: IconRow;
   private readonly raceTitle: Frame;
   private randomHeroes = false;
   private readonly previousButton: Frame;
@@ -119,24 +206,20 @@ export class GameSetupSystem {
     this.heroHighlight.setSize(HERO_ICON_SIZE, HERO_ICON_SIZE);
     this.heroHighlight.setModel("UI/Feedback/Autocast/UI-ModalButtonOn.mdx", 0);
 
-    const abilityTitle = Frame.createType(
-      "heroAbilityTitle",
+    this.abilityRow = new IconRow(
       this.menu,
-      0,
-      "TEXT",
-      "",
+      "heroAbility",
+      "Abilities:",
+      0.126,
+      MAX_HERO_ABILITIES,
     );
-    abilityTitle.setPoint(
-      FRAMEPOINT_TOP,
+    this.weaponRow = new IconRow(
       this.menu,
-      FRAMEPOINT_TOP,
-      0,
-      -ABILITY_TITLE_TOP,
+      "heroWeapon",
+      "Starting weapons:",
+      0.176,
+      MAX_STARTING_WEAPONS,
     );
-    abilityTitle.setText("|cffffcc00Abilities:|r");
-    for (let i = 0; i < MAX_HERO_ABILITIES; i++) {
-      this.createAbilityIcon(i);
-    }
 
     const startButton = Frame.create("ScriptDialogButton", this.menu, 0, 2);
     startButton.setSize(0.12, 0.035);
@@ -406,83 +489,22 @@ export class GameSetupSystem {
       0,
     );
 
-    const abilities = setups[this.heroes[localPlayerId] ?? 0].abilities;
-    for (let i = 0; i < MAX_HERO_ABILITIES; i++) {
-      const cell = this.abilityCells[i];
-      const ability = abilities[i];
-      cell.visible = ability != null;
-      if (ability == null) continue;
-
-      cell.clearPoints();
-      cell.setPoint(
-        FRAMEPOINT_TOP,
-        this.menu,
-        FRAMEPOINT_TOP,
-        (i - (abilities.length - 1) / 2) * ABILITY_SPACING,
-        -ABILITY_TOP,
-      );
-      this.abilityIcons[i].setTexture(BlzGetAbilityIcon(ability), 0, true);
-      this.abilityTexts[i].setText(
-        `|cffffcc00${GetObjectName(ability)}|r|n|n${BlzGetAbilityResearchExtendedTooltip(ability, 0)}`,
-      );
-    }
-  }
-
-  // Placed by refreshHeroes, which knows the selected hero
-  private createAbilityIcon(index: number): void {
-    const cell = Frame.createType(
-      "heroAbilityCell",
-      this.menu,
-      index,
-      "FRAME",
-      "",
+    const hero = setups[this.heroes[localPlayerId] ?? 0];
+    this.abilityRow.show(
+      hero.abilities.map((ability) => ({
+        icon: BlzGetAbilityIcon(ability),
+        text: `|cffffcc00${GetObjectName(ability)}|r|n|n${BlzGetAbilityResearchExtendedTooltip(ability, 0)}`,
+      })),
     );
-    cell.setSize(ABILITY_ICON_SIZE, ABILITY_ICON_SIZE);
-    const icon = Frame.createType(
-      "heroAbilityIcon",
-      cell,
-      index,
-      "BACKDROP",
-      "",
+    this.weaponRow.show(
+      hero.startingWeapons.map((itemTypeId) => {
+        const weapon = weaponOfItem(itemTypeId);
+        return {
+          icon: weapon.icon,
+          text: `|cffffcc00${weapon.name}|r|n|n${weapon.description(1)}`,
+        };
+      }),
     );
-    icon.setAllPoints(cell);
-
-    // Under the row, across the menu
-    const tooltip = Frame.create("BoxedText", cell, 0, 100 + index);
-    const text = Frame.createType(
-      "heroAbilityText",
-      tooltip,
-      index,
-      "TEXT",
-      "",
-    );
-    text.setSize(0.3, 0);
-    text.setPoint(
-      FRAMEPOINT_TOP,
-      this.menu,
-      FRAMEPOINT_TOP,
-      0,
-      -ABILITY_TOP - ABILITY_ICON_SIZE - 0.014,
-    );
-    tooltip.setPoint(
-      FRAMEPOINT_BOTTOMLEFT,
-      text,
-      FRAMEPOINT_BOTTOMLEFT,
-      -0.008,
-      -0.008,
-    );
-    tooltip.setPoint(
-      FRAMEPOINT_TOPRIGHT,
-      text,
-      FRAMEPOINT_TOPRIGHT,
-      0.008,
-      0.008,
-    );
-    cell.setTooltip(tooltip);
-
-    this.abilityCells.push(cell);
-    this.abilityIcons.push(icon);
-    this.abilityTexts.push(text);
   }
 
   // Only touches the local player's UI

@@ -26,6 +26,7 @@ import type { CreepUpgrade } from "./CreepUpgrades/CreepUpgrade";
 import { waves } from "./Waves/index";
 import { Scoreboard } from "./Scoreboard";
 import { WeaponUpgradeSystem } from "../Vehicles/WeaponUpgradeSystem";
+import { weaponOfItem } from "../Vehicles/VehicleUpgrades";
 import { HeroSetup, initializePlayerRaces, Race, RACE_SETUPS } from "./Race";
 import { OverdriveDamageEvent } from "../Utility/DamageEngine/DamageEvents/OverdriveDamageEvent";
 import { BansheeShellDamageEvent } from "../Utility/DamageEngine/DamageEvents/BansheeShellDamageEvent";
@@ -304,16 +305,17 @@ export class Game {
 
   // After vehicle.unit is set: a weapon fires as it is picked up
   private giveStartingWeapons(vehicleUnit: Unit, hero: HeroSetup): void {
-    for (const weapon of hero.startingWeapons) {
-      vehicleUnit.addItemById(weapon.itemTypeId);
+    for (const itemTypeId of hero.startingWeapons) {
+      vehicleUnit.addItemById(itemTypeId);
     }
   }
 
   // Counted as bought, once per copy
   private recordStartingWeapons(playerId: number, hero: HeroSetup): void {
     const { upgradeMap } = GameMap.PLAYER_VEHICLES[playerId];
-    for (const { upgradeName } of hero.startingWeapons) {
-      upgradeMap.set(upgradeName, (upgradeMap.get(upgradeName) ?? 0) + 1);
+    for (const itemTypeId of hero.startingWeapons) {
+      const { name } = weaponOfItem(itemTypeId);
+      upgradeMap.set(name, (upgradeMap.get(name) ?? 0) + 1);
     }
   }
 
