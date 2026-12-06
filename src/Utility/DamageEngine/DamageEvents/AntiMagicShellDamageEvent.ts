@@ -3,7 +3,10 @@ import { DamageEvent } from "../DamageEvent";
 import type { ExtendedDamageInstance } from "../DamageEventController";
 
 export class AntiMagicShellDamageEvent implements DamageEvent {
+  // By Scourge player: the shielded mage, and the damage its shell has
+  // turned into healing so far
   public static UNIT_ID: (number | null)[] = [];
+  public static ABSORBED: number[] = [];
 
   public event(damageInstance: ExtendedDamageInstance): void {
     if (damageInstance.damage < 1) return;
@@ -18,6 +21,9 @@ export class AntiMagicShellDamageEvent implements DamageEvent {
 
     const healedAmount = damageInstance.damage;
     damageInstance.damage *= -1;
+    const ownerId = damageInstance.targetOwningPlayerId;
+    AntiMagicShellDamageEvent.ABSORBED[ownerId] =
+      (AntiMagicShellDamageEvent.ABSORBED[ownerId] ?? 0) + healedAmount;
 
     const txt = TextTag.create();
     txt.setText(`+${Math.floor(healedAmount).toString()}!`, 0.023);

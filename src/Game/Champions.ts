@@ -1,6 +1,7 @@
 import type { Unit } from "w3ts";
 import { BlightRule, hasRule } from "./Blight";
 import { CREEP_TYPE } from "./GameMap";
+import type { Wave } from "./Waves/Wave";
 
 const BOSSES = new Set<number>([
   CREEP_TYPE.GIANT_SKELETON_WARRIOR,
@@ -9,21 +10,39 @@ const BOSSES = new Set<number>([
   CREEP_TYPE.DEATHLESS_NECROMANCER,
 ]);
 
-// A bag of 10 creeps holds exactly one champion, at a random place: never two
-// in a row, never a long wait
+// Each wave makes one in every 10 of its creeps a champion, and at least
+// one, at random places among them; bosses never
 export class Champions {
-  // By player: how far into the bag the next creep is, and the champion's place
-  private readonly bagPosition: number[] = [];
-  private readonly championAt: number[] = [];
+  // By player: how many of the wave's creeps have spawned, and which of them
+  // (by spawn order) become champions
+  private readonly spawnedCount: number[] = [];
+  private readonly championsAt: Set<number>[] = [];
+
+  public waveStarted(playerId: number, wave: Wave): void {
+    const places = new Set<number>();
+    this.spawnedCount[playerId] = 0;
+    this.championsAt[playerId] = places;
+    if (!hasRule(playerId, BlightRule.CHAMPIONS)) return;
+
+    let creeps = 0;
+    for (const portal of wave.portals) {
+      for (const { count, unitTypeId } of portal) {
+        if (!BOSSES.has(unitTypeId)) creeps += count;
+      }
+    }
+    if (creeps === 0) return;
+    const champions = Math.max(1, Math.floor(creeps / 10));
+    while (places.size < champions) {
+      places.add(GetRandomInt(0, creeps - 1));
+    }
+  }
 
   public spawned(playerId: number, creep: Unit): void {
-    if (!hasRule(playerId, BlightRule.CHAMPIONS)) return;
     if (BOSSES.has(creep.typeId)) return;
 
-    const position = this.bagPosition[playerId] ?? 0;
-    if (position === 0) this.championAt[playerId] = GetRandomInt(0, 9);
-    this.bagPosition[playerId] = (position + 1) % 10;
-    if (position === this.championAt[playerId]) this.promote(creep);
+    const place = this.spawnedCount[playerId] ?? 0;
+    this.spawnedCount[playerId] = place + 1;
+    if (this.championsAt[playerId]?.has(place)) this.promote(creep);
   }
 
   private promote(creep: Unit): void {

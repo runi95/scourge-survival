@@ -1,8 +1,6 @@
 import { Effect, TextTag, Trigger, Unit } from "w3ts";
-import { OrderId } from "w3ts/globals/order";
-import { GameMap } from "../../Game/GameMap";
+import { BlightRule, hasRule } from "../../Game/Blight";
 import { enemiesInRange } from "../../Utility/Enemies";
-import { Globals } from "../../Utility/Globals";
 import { TimerUtils } from "../../Utility/TimerUtils";
 
 // The radius, timings and direction are SweepingStrike.mdx's
@@ -14,14 +12,13 @@ const SWEEP = 0.35;
 const RECOVERY = 0.35;
 const TICK = 0.025;
 const SWEEP_TICKS = Math.ceil(SWEEP / TICK);
-const DAMAGE = 300;
+// Below Dark Mastery, and from it up
+const DAMAGE = 200;
+const MASTERED_DAMAGE = 300;
 const MODEL = "war3mapImported/SweepingStrike.mdx";
 const WEAPON_GLOW =
   "Abilities/Weapons/SkeletalMageMissile/SkeletalMageMissile.mdl";
 const IMPACT = "Abilities/Spells/Other/Stampede/StampedeMissileDeath.mdl";
-// The Necromancer's Cripple, cast on the hero it hits
-const CRIPPLE = FourCC("A00C");
-const DUMMY = FourCC("u000");
 
 // The Skeleton's "Attack - 2" (sequence 5 in SD and HD) coils to its right for
 // its first 0.233 s and sweeps to its left by 0.567 (SD)
@@ -138,6 +135,9 @@ export class SweepingStrike {
     to: number,
     hit: Set<number>,
   ) {
+    const damage = hasRule(skeleton.owner.id - 9, BlightRule.DARK_MASTERY)
+      ? MASTERED_DAMAGE
+      : DAMAGE;
     const units = enemiesInRange(skeleton.owner, x, y, RADIUS + 100, {
       ground: true,
       unseen: true,
@@ -152,7 +152,7 @@ export class SweepingStrike {
       const life = u.life;
       skeleton.damageTarget(
         u.handle,
-        DAMAGE,
+        damage,
         false,
         false,
         ATTACK_TYPE_MELEE,
@@ -161,19 +161,7 @@ export class SweepingStrike {
       );
       Effect.create(IMPACT, u.x, u.y).destroy();
       this.showDamage(u, life - Math.max(u.life, 0));
-      if (u.isAlive() && this.isHero(u)) this.cripple(skeleton, u);
     }
-  }
-
-  private isHero(u: Unit): boolean {
-    return GameMap.PLAYER_VEHICLES[u.owner.id]?.unit?.handle === u.handle;
-  }
-
-  private cripple(skeleton: Unit, hero: Unit) {
-    const dummy = Unit.create(skeleton.owner, DUMMY, hero.x, hero.y);
-    dummy.applyTimedLife(Globals.TIMED_LIFE_BUFF_ID, 1);
-    dummy.addAbility(CRIPPLE);
-    dummy.issueTargetOrder(OrderId.Cripple, hero);
   }
 
   private canAct(skeleton: Unit): boolean {

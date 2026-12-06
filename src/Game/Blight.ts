@@ -4,18 +4,18 @@ export const MAX_BLIGHT = 12;
 
 // Each rule is in force from the Blight level of its number up
 export enum BlightRule {
-  DARK_GIFTS = 1,
-  THIN_INCOME = 2,
-  RESTLESS = 3,
-  FESTERING = 4,
-  SCARCE_REROLLS = 5,
+  CHAMPIONS = 1,
+  NO_INCOME = 2,
+  FESTERING = 3,
+  DARK_MASTERY = 4,
+  RESTLESS = 5,
   EMPTY_COFFERS = 6,
-  CHAMPIONS = 7,
-  EMPOWERED = 8,
-  COSTLY_REROLLS = 9,
-  UNYIELDING = 10,
+  EMPOWERED = 7,
+  CREEPING_BLIGHT = 8,
+  SCARCE_REROLLS = 9,
+  FORTIFIED = 10,
   RUTHLESS = 11,
-  CREEPING_BLIGHT = 12,
+  UNBOUND = 12,
 }
 
 export interface BlightLevel {
@@ -33,31 +33,31 @@ export const BLIGHT_LEVELS: BlightLevel[] = [
     color: "ff20c000",
   },
   {
-    name: "Dark Gifts",
-    description: "Boss waves give the Scourge a bonus upgrade",
+    name: "Champions",
+    description:
+      "At least one creep in every wave is a champion: larger, with |cffffcc00x3|r the life and |cffffcc00x2|r the damage",
     color: "ff58c300",
   },
   {
-    name: "Thin Income",
-    description:
-      "Income between waves drops from |cffffcc00+10%|r to |cffffcc00+5%|r",
+    name: "No Income",
+    description: "Income is no longer gained between waves",
     color: "ff90c600",
-  },
-  {
-    name: "Restless",
-    description:
-      "No pause between waves: the next wave starts as soon as the last creep dies",
-    color: "ffc7c900",
   },
   {
     name: "Festering",
     description:
       "The Scourge gets |cffffcc00+2|r upgrades a wave instead of |cffffcc00+1|r",
+    color: "ffc7c900",
+  },
+  {
+    name: "Dark Mastery",
+    description: "Boss abilities are stronger",
     color: "ffffcc00",
   },
   {
-    name: "Scarce Rerolls",
-    description: "No free rerolls from waves",
+    name: "Restless",
+    description:
+      "No pause between waves: the next wave starts as soon as the last creep dies",
     color: "ffffbc04",
   },
   {
@@ -67,24 +67,24 @@ export const BLIGHT_LEVELS: BlightLevel[] = [
     color: "ffffab07",
   },
   {
-    name: "Champions",
-    description:
-      "One of every |cffffcc0010|r creep spawns as a champion. They're larger, with |cffffcc00x3|r the life and |cffffcc00x2|r the damage",
-    color: "fffe9b0b",
-  },
-  {
     name: "Empowered",
     description:
       "Each Scourge upgrade adds |cffffcc00+2|r levels instead of |cffffcc00+1|r",
+    color: "fffe9b0b",
+  },
+  {
+    name: "Creeping Blight",
+    description:
+      "Blight spreads across your island after every wave. You take damage for every second you stand on it",
     color: "fffe8a0e",
   },
   {
-    name: "Costly Rerolls",
-    description: "Rerolls cost |cffffcc0075|r gold instead of |cffffcc0050|r",
+    name: "Scarce Rerolls",
+    description: "No free rerolls from waves",
     color: "fffe680b",
   },
   {
-    name: "Unyielding",
+    name: "Fortified",
     description:
       "The Scourge starts with |cffffcc004|r levels of Hit Points upgrades and |cffffcc004|r of Armor upgrades",
     color: "ffff4709",
@@ -96,9 +96,8 @@ export const BLIGHT_LEVELS: BlightLevel[] = [
     color: "ffff2506",
   },
   {
-    name: "Creeping Blight",
-    description:
-      "Blight spreads across your island after every wave. You take damage for every second you stand on it",
+    name: "Unbound",
+    description: "Bosses gain a second ability",
     color: "ffff0303",
   },
 ];

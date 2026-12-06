@@ -365,6 +365,7 @@ export class Spawner {
       this.payIncome(playerId);
     }
 
+    this.champions.waveStarted(playerId, wave);
     const [firstPortal, secondPortal] = wave.portals;
     this.runningPortals[playerId] = 0;
     this.spawnPortal(playerId, firstPortal, 0, true);
@@ -383,8 +384,8 @@ export class Spawner {
   private payIncome(playerId: number) {
     const player = MapPlayer.fromIndex(playerId);
     const gold = player.getState(PLAYER_STATE_RESOURCE_GOLD);
-    const rate = hasRule(playerId, BlightRule.THIN_INCOME) ? 0.05 : 0.1;
-    const income = Math.floor(rate * gold);
+    if (hasRule(playerId, BlightRule.NO_INCOME)) return;
+    const income = Math.floor(0.1 * gold);
     if (income < 1) return;
 
     const upkeepMult =

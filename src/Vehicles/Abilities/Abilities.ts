@@ -24,6 +24,7 @@ import { SoulReap } from "./SoulReap";
 import { CursedDoll } from "./CursedDoll";
 import { GatheringSorrow } from "./GatheringSorrow";
 import { SweepingStrike } from "./SweepingStrike";
+import { CrazedGhoulGrowth } from "./CrazedGhoulGrowth";
 
 export class Abilities {
   // Each sets up its own triggers
@@ -37,6 +38,7 @@ export class Abilities {
     new AdeptTraining();
     new AntiMagicShell();
     new Rockfall();
+    new CrazedGhoulGrowth();
     new UnholyFrenzy();
     new FaerieFire();
 

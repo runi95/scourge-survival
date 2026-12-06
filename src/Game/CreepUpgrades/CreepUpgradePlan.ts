@@ -39,7 +39,7 @@ export function planCreepUpgrades(blight: number): CreepUpgradePlan {
   };
 
   const start: CreepWaveUpgrade[] = [];
-  if (blight >= BlightRule.UNYIELDING) {
+  if (blight >= BlightRule.FORTIFIED) {
     start.push(raise(upgradeOfType(Health), 4), raise(upgradeOfType(Armor), 4));
   }
   if (blight >= BlightRule.RUTHLESS) {
@@ -50,7 +50,6 @@ export function planCreepUpgrades(blight: number): CreepUpgradePlan {
   }
 
   const festering = blight >= BlightRule.FESTERING;
-  const darkGifts = blight >= BlightRule.DARK_GIFTS;
   const step = blight >= BlightRule.EMPOWERED ? 2 : 1;
   const waves: CreepWaveUpgrade[][] = [];
   const shown: ShownCreepUpgrade[][] = [];
@@ -76,13 +75,10 @@ export function planCreepUpgrades(blight: number): CreepUpgradePlan {
       planned.push(raised);
       column.push(raised);
     });
+    // A boss wave's bonus, at every level
     for (const upgrade of wave.bonusUpgrades ?? []) {
-      if (darkGifts) {
-        planned.push({ upgrade, level: 1 });
-        column.push({ upgrade, level: 1 });
-      } else {
-        column.push({ upgrade, level: 1, missed: BlightRule.DARK_GIFTS });
-      }
+      planned.push({ upgrade, level: 1 });
+      column.push({ upgrade, level: 1 });
     }
     waves.push(planned);
     shown.push(column);

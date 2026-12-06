@@ -27,6 +27,11 @@ import { SmokeBombDamageEvent } from "./DamageEvents/SmokeBombDamageEvent";
 import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
 import { SpiritBarrierDamageEvent } from "./DamageEvents/SpiritBarrierDamageEvent";
 import { UpkeepDamageEvent } from "./DamageEvents/UpkeepDamageEvent";
+import { GiantSkeletonCrippleDamageEvent } from "./DamageEvents/GiantSkeletonCrippleDamageEvent";
+import {
+  DeathlessNecromancerDamageEvent,
+  DeathlessNecromancerHealEvent,
+} from "./DamageEvents/DeathlessNecromancerDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -70,6 +75,8 @@ export class DamageEventController {
       new SpiritBarrierDamageEvent(),
       new SmokeBombDamageEvent(),
       new IncinerateDamageEvent(),
+      // Last: it spreads out the damage the others have settled on
+      new DeathlessNecromancerDamageEvent(),
     ];
     for (const e of onDamage) {
       DamageEngine.register(e, DamageEventType.OnDamageEvent);
@@ -86,6 +93,9 @@ export class DamageEventController {
       new CoupDeGraceDamageEvent(),
       new BoobyTrapDamageEvent(),
       new RetributionDamageEvent(),
+      new GiantSkeletonCrippleDamageEvent(),
+      // Last: the others see the hit as it landed
+      new DeathlessNecromancerHealEvent(),
     ];
     for (const e of afterDamage) {
       DamageEngine.register(e, DamageEventType.AfterDamageEvent);

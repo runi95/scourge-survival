@@ -1,6 +1,11 @@
 import { Effect, Point, Trigger, Unit } from "w3ts";
 import { TimerUtils } from "../../Utility/TimerUtils";
 import { GameMap } from "../../Game/GameMap";
+import { BlightRule, hasRule } from "../../Game/Blight";
+
+// A boulder's damage, below Dark Mastery and from it up
+const DAMAGE = 400;
+const MASTERED_DAMAGE = 600;
 
 export class Rockfall {
   private readonly rockfallAbilityId = FourCC("A01Q");
@@ -87,7 +92,7 @@ export class Rockfall {
 
         caster.damageTarget(
           target.handle,
-          600,
+          hasRule(playerId, BlightRule.DARK_MASTERY) ? MASTERED_DAMAGE : DAMAGE,
           false,
           false,
           ATTACK_TYPE_NORMAL,
