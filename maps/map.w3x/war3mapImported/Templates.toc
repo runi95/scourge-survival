@@ -1,2 +1,4 @@
 ui\framedef\ui\escmenutemplates.fdf
 war3mapimported\BoxedText.fdf
+war3mapImported\DamageTypeStrings.fdf
+
