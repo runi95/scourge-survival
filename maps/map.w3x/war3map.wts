@@ -21818,42 +21818,6 @@ STRING 4107
 The Siege Engine charges its drive for |cffffcc001|r second, then blinks to the target point and slams the ground, dealing |cffffcc00375|r siege damage to ground enemies within |cffffcc00250|r range.
 }
 
-STRING 4108
-// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
-{
-Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc001|r second, unable to attack. Mechanical enemies are immune.
-}
-
-STRING 4109
-// Abilities: A00U (Sheep-o-Matic), Researchubertip (Tooltip - Learn - Extended)
-{
-Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep, unable to attack. Mechanical enemies are immune.|n|n|cffffcc00Level 1|r - 1 second.|n|cffffcc00Level 2|r - 2 seconds.|n|cffffcc00Level 3|r - 3 seconds.|n|cffffcc00Level 4|r - 4 seconds.|n|cffffcc00Level 5|r - 5 seconds.
-}
-
-STRING 4110
-// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
-{
-Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc002|r seconds, unable to attack. Mechanical enemies are immune.
-}
-
-STRING 4111
-// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
-{
-Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc003|r seconds, unable to attack. Mechanical enemies are immune.
-}
-
-STRING 4112
-// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
-{
-Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc004|r seconds, unable to attack. Mechanical enemies are immune.
-}
-
-STRING 4113
-// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
-{
-Enemies that attack the Siege Engine have a |cffffcc0025%|r chance to be turned into a sheep for |cffffcc005|r seconds, unable to attack. Mechanical enemies are immune.
-}
-
 STRING 4114
 // Abilities: A00Y (Charge), Researchubertip (Tooltip - Learn - Extended)
 {
@@ -23901,5 +23865,41 @@ STRING 4562
 // Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
 {
 The Spellbreaker's attacks burn up to |cffffcc0025|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4563
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
+{
+Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep for |cffffcc001|r second, unable to attack. Mechanical enemies are immune.
+}
+
+STRING 4564
+// Abilities: A00U (Sheep-o-Matic), Researchubertip (Tooltip - Learn - Extended)
+{
+Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep, unable to attack. Mechanical enemies are immune.|n|n|cffffcc00Level 1|r - 1 second.|n|cffffcc00Level 2|r - 2 seconds.|n|cffffcc00Level 3|r - 3 seconds.|n|cffffcc00Level 4|r - 4 seconds.|n|cffffcc00Level 5|r - 5 seconds.
+}
+
+STRING 4565
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
+{
+Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep for |cffffcc002|r seconds, unable to attack. Mechanical enemies are immune.
+}
+
+STRING 4566
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
+{
+Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep for |cffffcc003|r seconds, unable to attack. Mechanical enemies are immune.
+}
+
+STRING 4567
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
+{
+Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep for |cffffcc004|r seconds, unable to attack. Mechanical enemies are immune.
+}
+
+STRING 4568
+// Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
+{
+Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep for |cffffcc005|r seconds, unable to attack. Mechanical enemies are immune.
 }
 

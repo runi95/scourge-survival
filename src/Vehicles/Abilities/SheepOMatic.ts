@@ -13,7 +13,7 @@ export class SheepOMatic {
       const siegeEngine = Unit.fromEvent();
       const level = siegeEngine.getAbilityLevel(this.sheepOMaticAbilityId);
       if (level < 1) return;
-      if (RandomNumberGenerator.random(1, 100) > 25) return;
+      if (RandomNumberGenerator.random(1, 100) > 20) return;
 
       const attacker = Unit.fromHandle(GetAttacker());
       const dummy = Unit.create(
