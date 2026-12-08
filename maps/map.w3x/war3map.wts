@@ -22226,7 +22226,7 @@ Learn Whirling Glaive - [|cffffcc00Level %d|r]
 STRING 4204
 // Abilities: A07J (Whirling Glaive), Researchubertip (Tooltip - Learn - Extended)
 {
-The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals damage plus half the Spellbreaker's Agility.|n|n|cffffcc00Level 1|r - 60 + 50% Agility damage per cut.|n|cffffcc00Level 2|r - 100 + 50% Agility damage per cut.|n|cffffcc00Level 3|r - 140 + 50% Agility damage per cut.
+The Spellbreaker hurls a great glaive at the target point. It cuts every ground enemy it passes, spins there for |cffffcc001|r second, cutting ground enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every ground enemy on its way again. Each cut deals damage plus half the Spellbreaker's Agility.|n|n|cffffcc00Level 1|r - 60 + 50% Agility damage per cut.|n|cffffcc00Level 2|r - 100 + 50% Agility damage per cut.|n|cffffcc00Level 3|r - 140 + 50% Agility damage per cut.
 }
 
 STRING 4205
@@ -22238,7 +22238,7 @@ Whirling Glaive - [|cffffcc00Level 1|r]
 STRING 4206
 // Abilities: A07J (Whirling Glaive), Ubertip (Tooltip - Normal - Extended)
 {
-The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals |cffffcc0060|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
+The Spellbreaker hurls a great glaive at the target point. It cuts every ground enemy it passes, spins there for |cffffcc001|r second, cutting ground enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every ground enemy on its way again. Each cut deals |cffffcc0060|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
 }
 
 STRING 4207
@@ -22250,7 +22250,7 @@ Whirling Glaive - [|cffffcc00Level 2|r]
 STRING 4208
 // Abilities: A07J (Whirling Glaive), Ubertip (Tooltip - Normal - Extended)
 {
-The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals |cffffcc00100|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
+The Spellbreaker hurls a great glaive at the target point. It cuts every ground enemy it passes, spins there for |cffffcc001|r second, cutting ground enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every ground enemy on its way again. Each cut deals |cffffcc00100|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
 }
 
 STRING 4209
@@ -22262,7 +22262,7 @@ Whirling Glaive - [|cffffcc00Level 3|r]
 STRING 4210
 // Abilities: A07J (Whirling Glaive), Ubertip (Tooltip - Normal - Extended)
 {
-The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals |cffffcc00140|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
+The Spellbreaker hurls a great glaive at the target point. It cuts every ground enemy it passes, spins there for |cffffcc001|r second, cutting ground enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every ground enemy on its way again. Each cut deals |cffffcc00140|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
 }
 
 STRING 4211
@@ -23165,12 +23165,6 @@ STRING 4435
 Learn Feedback - [|cffffcc00Level %d|r]
 }
 
-STRING 4436
-// Abilities: A07H (Feedback), Researchubertip (Tooltip - Learn - Extended)
-{
-The Spellbreaker's attacks burn mana from their target, dealing as much bonus damage as the mana burned.|n|n|cffffcc00Level 1|r - 10 mana burned per attack.|n|cffffcc00Level 2|r - 20 mana burned per attack.|n|cffffcc00Level 3|r - 30 mana burned per attack.|n|cffffcc00Level 4|r - 40 mana burned per attack.|n|cffffcc00Level 5|r - 50 mana burned per attack.
-}
-
 STRING 4437
 // Abilities: A07H (Feedback), Tip (Tooltip - Normal)
 {
@@ -23201,34 +23195,16 @@ STRING 4441
 Feedback - [|cffffcc00Level 3|r]
 }
 
-STRING 4442
-// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker's attacks burn up to |cffffcc0030|r mana from their target, dealing as much bonus damage as the mana burned.
-}
-
 STRING 4443
 // Abilities: A07H (Feedback), Tip (Tooltip - Normal)
 {
 Feedback - [|cffffcc00Level 4|r]
 }
 
-STRING 4444
-// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker's attacks burn up to |cffffcc0040|r mana from their target, dealing as much bonus damage as the mana burned.
-}
-
 STRING 4445
 // Abilities: A07H (Feedback), Tip (Tooltip - Normal)
 {
 Feedback - [|cffffcc00Level 5|r]
-}
-
-STRING 4446
-// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker's attacks burn up to |cffffcc0050|r mana from their target, dealing as much bonus damage as the mana burned.
 }
 
 STRING 4447
@@ -23901,5 +23877,29 @@ STRING 4558
 // Units: u033 (Tentacle), EditorSuffix (Name - Editor Suffix)
 {
 (Deathless Necromancer)
+}
+
+STRING 4559
+// Abilities: A07H (Feedback), Researchubertip (Tooltip - Learn - Extended)
+{
+The Spellbreaker's attacks burn mana from their target, dealing as much bonus damage as the mana burned.|n|n|cffffcc00Level 1|r - 5 mana burned per attack.|n|cffffcc00Level 2|r - 10 mana burned per attack.|n|cffffcc00Level 3|r - 15 mana burned per attack.|n|cffffcc00Level 4|r - 20 mana burned per attack.|n|cffffcc00Level 5|r - 25 mana burned per attack.
+}
+
+STRING 4560
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc005|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4561
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0015|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4562
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0025|r mana from their target, dealing as much bonus damage as the mana burned.
 }
 

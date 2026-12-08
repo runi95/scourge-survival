@@ -83,7 +83,10 @@ export class WhirlingGlaive {
     damage: number,
     cut: Set<number>,
   ): void {
-    for (const u of enemiesInRange(owner, x, y, 120, { unseen: true })) {
+    for (const u of enemiesInRange(owner, x, y, 120, {
+      ground: true,
+      unseen: true,
+    })) {
       if (cut.has(u.id)) continue;
 
       cut.add(u.id);
@@ -98,7 +101,10 @@ export class WhirlingGlaive {
     y: number,
     damage: number,
   ): void {
-    for (const u of enemiesInRange(owner, x, y, 250, { unseen: true })) {
+    for (const u of enemiesInRange(owner, x, y, 250, {
+      ground: true,
+      unseen: true,
+    })) {
       this.cut(spellbreaker, u, damage);
     }
   }
