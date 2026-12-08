@@ -22079,24 +22079,6 @@ STRING 4159
 F
 }
 
-STRING 4160
-// Abilities: A07F (Spell Shield), Tip (Tooltip - Normal)
-{
-Spell Shield
-}
-
-STRING 4161
-// Abilities: A07F (Spell Shield), Ubertip (Tooltip - Normal - Extended)
-{
-Raises a shield around the Spellbreaker for |cffffcc008|r seconds. Spells and magic attacks deal it no damage, and the shield strips every negative effect on it as it goes up and while it lasts.
-}
-
-STRING 4162
-// Abilities: A07F (Spell Shield), Name (Name)
-{
-Spell Shield
-}
-
 STRING 4189
 // Abilities: A07I (Devotion Aura), Name (Name)
 {
@@ -22985,12 +22967,6 @@ STRING 4402
 (Sweeping Strike)
 }
 
-STRING 4403
-// Abilities: A07F (Spell Shield), Hotkey (Hotkey - Normal)
-{
-F
-}
-
 STRING 4407
 // Abilities: A07I (Devotion Aura), Researchhotkey (Hotkey - Learn)
 {
@@ -23411,76 +23387,16 @@ STRING 4486
 Phase
 }
 
-STRING 4487
-// Abilities: A07G (Phase), Researchtip (Tooltip - Learn)
-{
-Learn Phase - [|cffffcc00Level %d|r]
-}
-
-STRING 4488
-// Abilities: A07G (Phase), Researchubertip (Tooltip - Learn - Extended)
-{
-The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving faster and passing through units. Casting another spell ends it.|n|n|cffffcc00Level 1|r - 20% movement speed.|n|cffffcc00Level 2|r - 30% movement speed.|n|cffffcc00Level 3|r - 40% movement speed.|n|cffffcc00Level 4|r - 50% movement speed.|n|cffffcc00Level 5|r - 60% movement speed.
-}
-
 STRING 4489
-// Abilities: A07G (Phase), Tip (Tooltip - Normal)
+// Abilities: A07G (phase), Tip (Tooltip - Normal)
 {
-Phase - [|cffffcc00Level 1|r]
+Phase
 }
 
 STRING 4490
-// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0020%|r faster and passing through units. Casting another spell ends it.
-}
-
-STRING 4491
-// Abilities: A07G (Phase), Tip (Tooltip - Normal)
-{
-Phase - [|cffffcc00Level 2|r]
-}
-
-STRING 4492
-// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0030%|r faster and passing through units. Casting another spell ends it.
-}
-
-STRING 4493
-// Abilities: A07G (Phase), Tip (Tooltip - Normal)
-{
-Phase - [|cffffcc00Level 3|r]
-}
-
-STRING 4494
-// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A07G (phase), Ubertip (Tooltip - Normal - Extended)
 {
 The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0040%|r faster and passing through units. Casting another spell ends it.
-}
-
-STRING 4495
-// Abilities: A07G (Phase), Tip (Tooltip - Normal)
-{
-Phase - [|cffffcc00Level 4|r]
-}
-
-STRING 4496
-// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0050%|r faster and passing through units. Casting another spell ends it.
-}
-
-STRING 4497
-// Abilities: A07G (Phase), Tip (Tooltip - Normal)
-{
-Phase - [|cffffcc00Level 5|r]
-}
-
-STRING 4498
-// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
-{
-The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0060%|r faster and passing through units. Casting another spell ends it.
 }
 
 STRING 4499
@@ -23777,12 +23693,6 @@ STRING 4547
 Q
 }
 
-STRING 4548
-// Abilities: A07G (Phase), Researchhotkey (Hotkey - Learn)
-{
-Q
-}
-
 STRING 4549
 // Abilities: A07L (Earthbound), Hotkey (Hotkey - Normal)
 {
@@ -23901,5 +23811,83 @@ STRING 4568
 // Abilities: A00U (Sheep-o-Matic), Ubertip (Tooltip - Normal - Extended)
 {
 Enemies that attack the Siege Engine have a |cffffcc0020%|r chance to be turned into a sheep for |cffffcc005|r seconds, unable to attack. Mechanical enemies are immune.
+}
+
+STRING 4569
+// Abilities: A085 (Arcane Purge), Name (Name)
+{
+Arcane Purge
+}
+
+STRING 4570
+// Abilities: A085 (Arcane Purge), Tip (Tooltip - Learn)
+{
+Learn Arcane Purge - [|cffffcc00Level %d|r]
+}
+
+STRING 4571
+// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Learn - Extended)
+{
+The Spellbreaker unleashes a burst of arcane energy at the target point, dealing magic damage to all enemies within 250. Every buff and debuff on an enemy makes it take 10% more. Scales with Agility.|n|n|cffffcc00Level 1|r - 60 + Agility damage.|n|cffffcc00Level 2|r - 100 + Agility damage.|n|cffffcc00Level 3|r - 140 + Agility damage.|n|cffffcc00Level 4|r - 180 + Agility damage.|n|cffffcc00Level 5|r - 220 + Agility damage.
+}
+
+STRING 4572
+// Abilities: A085 (Arcane Purge), Tip (Tooltip - Normal)
+{
+Arcane Purge - [|cffffcc00Level 1|r]
+}
+
+STRING 4573
+// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker unleashes a burst of arcane energy at the target point, dealing 60 + Agility magic damage to all enemies within 250, 10% more for every buff and debuff on the enemy.|n|n|cffffcc00Cooldown:|r 8 seconds.
+}
+
+STRING 4574
+// Abilities: A085 (Arcane Purge), Tip (Tooltip - Normal)
+{
+Arcane Purge - [|cffffcc00Level 2|r]
+}
+
+STRING 4575
+// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker unleashes a burst of arcane energy at the target point, dealing 100 + Agility magic damage to all enemies within 250, 10% more for every buff and debuff on the enemy.|n|n|cffffcc00Cooldown:|r 8 seconds.
+}
+
+STRING 4576
+// Abilities: A085 (Arcane Purge), Tip (Tooltip - Normal)
+{
+Arcane Purge - [|cffffcc00Level 3|r]
+}
+
+STRING 4577
+// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker unleashes a burst of arcane energy at the target point, dealing 140 + Agility magic damage to all enemies within 250, 10% more for every buff and debuff on the enemy.|n|n|cffffcc00Cooldown:|r 8 seconds.
+}
+
+STRING 4578
+// Abilities: A085 (Arcane Purge), Tip (Tooltip - Normal)
+{
+Arcane Purge - [|cffffcc00Level 4|r]
+}
+
+STRING 4579
+// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker unleashes a burst of arcane energy at the target point, dealing 180 + Agility magic damage to all enemies within 250, 10% more for every buff and debuff on the enemy.|n|n|cffffcc00Cooldown:|r 8 seconds.
+}
+
+STRING 4580
+// Abilities: A085 (Arcane Purge), Tip (Tooltip - Normal)
+{
+Arcane Purge - [|cffffcc00Level 5|r]
+}
+
+STRING 4581
+// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker unleashes a burst of arcane energy at the target point, dealing 220 + Agility magic damage to all enemies within 250, 10% more for every buff and debuff on the enemy.|n|n|cffffcc00Cooldown:|r 8 seconds.
 }
 

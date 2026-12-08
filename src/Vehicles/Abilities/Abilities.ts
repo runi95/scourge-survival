@@ -26,7 +26,7 @@ import { CursedDoll } from "./CursedDoll";
 import { GatheringSorrow } from "./GatheringSorrow";
 import { SweepingStrike } from "./SweepingStrike";
 import { CrazedGhoulGrowth } from "./CrazedGhoulGrowth";
-import { SpellShield } from "./SpellShield";
+import { ArcanePurge } from "./ArcanePurge";
 import { WhirlingGlaive } from "./WhirlingGlaive";
 import { Earthbound } from "./Earthbound";
 import { StormEarthAndFire } from "./StormEarthAndFire";
@@ -70,7 +70,7 @@ export class Abilities {
     new CursedDoll();
     new GatheringSorrow();
 
-    new SpellShield();
+    new ArcanePurge();
     new WhirlingGlaive();
     new Earthbound();
     new StormEarthAndFire();

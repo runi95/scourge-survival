@@ -28,7 +28,6 @@ import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
 import { SpiritBarrierDamageEvent } from "./DamageEvents/SpiritBarrierDamageEvent";
 import { UpkeepDamageEvent } from "./DamageEvents/UpkeepDamageEvent";
 import { GiantSkeletonCrippleDamageEvent } from "./DamageEvents/GiantSkeletonCrippleDamageEvent";
-import { SpellShieldDamageEvent } from "./DamageEvents/SpellShieldDamageEvent";
 import { HibernateDamageEvent } from "./DamageEvents/HibernateDamageEvent";
 import {
   DeathlessNecromancerDamageEvent,
@@ -72,7 +71,6 @@ export class DamageEventController {
       new OverdriveDamageEvent(),
       new MarksmanDamageEvent(),
       new ElunesVeilDamageEvent(),
-      new SpellShieldDamageEvent(),
       new IronhideDamageEvent(),
       new BansheeShellDamageEvent(),
       new SpiritBarrierDamageEvent(),

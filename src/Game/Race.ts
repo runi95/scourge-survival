@@ -44,7 +44,7 @@ export const RACE_SETUPS: Record<Race, RaceSetup> = {
         icon: "ReplaceableTextures/CommandButtons/BTNSpellBreaker.blp",
         heroUnitTypeId: FourCC("H002"),
         abilities: [
-          FourCC("A07G"),
+          FourCC("A085"),
           FourCC("A07H"),
           FourCC("A07I"),
           FourCC("A07J"),
