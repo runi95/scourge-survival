@@ -25,6 +25,16 @@ import { CursedDoll } from "./CursedDoll";
 import { GatheringSorrow } from "./GatheringSorrow";
 import { SweepingStrike } from "./SweepingStrike";
 import { CrazedGhoulGrowth } from "./CrazedGhoulGrowth";
+import { SpellShield } from "./SpellShield";
+import { WhirlingGlaive } from "./WhirlingGlaive";
+import { Earthbound } from "./Earthbound";
+import { StormEarthAndFire } from "./StormEarthAndFire";
+import { Burrow } from "./Burrow";
+import { ShedSkin } from "./ShedSkin";
+import { Web } from "./Web";
+import { BearForm } from "./BearForm";
+import { OwlFlight } from "./OwlFlight";
+import { Maul } from "./Maul";
 
 export class Abilities {
   // Each sets up its own triggers
@@ -57,5 +67,16 @@ export class Abilities {
     new SoulReap();
     new CursedDoll();
     new GatheringSorrow();
+
+    new SpellShield();
+    new WhirlingGlaive();
+    new Earthbound();
+    new StormEarthAndFire();
+    new Burrow();
+    new ShedSkin();
+    new Web();
+    new BearForm();
+    new OwlFlight();
+    new Maul();
   }
 }

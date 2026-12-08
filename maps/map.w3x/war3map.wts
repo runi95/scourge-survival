@@ -22115,3 +22115,1689 @@ STRING 4159
 F
 }
 
+STRING 4160
+// Abilities: A07F (Spell Shield), Tip (Tooltip - Normal)
+{
+Spell Shield
+}
+
+STRING 4161
+// Abilities: A07F (Spell Shield), Ubertip (Tooltip - Normal - Extended)
+{
+Raises a shield around the Spellbreaker for |cffffcc008|r seconds. Spells and magic attacks deal it no damage, and the shield strips every negative effect on it as it goes up and while it lasts.
+}
+
+STRING 4162
+// Abilities: A07F (Spell Shield), Name (Name)
+{
+Spell Shield
+}
+
+STRING 4189
+// Abilities: A07I (Devotion Aura), Name (Name)
+{
+Devotion Aura
+}
+
+STRING 4190
+// Abilities: A07I (Devotion Aura), Researchtip (Tooltip - Learn)
+{
+Learn Devotion Aura - [|cffffcc00Level %d|r]
+}
+
+STRING 4191
+// Abilities: A07I (Devotion Aura), Researchubertip (Tooltip - Learn - Extended)
+{
+Gives the Spellbreaker and friendly units within |cffffcc00900|r range additional armor.|n|n|cffffcc00Level 1|r - 1.5 armor.|n|cffffcc00Level 2|r - 3 armor.|n|cffffcc00Level 3|r - 4.5 armor.|n|cffffcc00Level 4|r - 6 armor.|n|cffffcc00Level 5|r - 7.5 armor.
+}
+
+STRING 4192
+// Abilities: A07I (Devotion Aura), Tip (Tooltip - Normal)
+{
+Devotion Aura - [|cffffcc00Level 1|r]
+}
+
+STRING 4193
+// Abilities: A07I (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
+{
+Gives the Spellbreaker and friendly units within |cffffcc00900|r range |cffffcc001.5|r additional armor.
+}
+
+STRING 4194
+// Abilities: A07I (Devotion Aura), Tip (Tooltip - Normal)
+{
+Devotion Aura - [|cffffcc00Level 2|r]
+}
+
+STRING 4195
+// Abilities: A07I (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
+{
+Gives the Spellbreaker and friendly units within |cffffcc00900|r range |cffffcc003|r additional armor.
+}
+
+STRING 4196
+// Abilities: A07I (Devotion Aura), Tip (Tooltip - Normal)
+{
+Devotion Aura - [|cffffcc00Level 3|r]
+}
+
+STRING 4197
+// Abilities: A07I (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
+{
+Gives the Spellbreaker and friendly units within |cffffcc00900|r range |cffffcc004.5|r additional armor.
+}
+
+STRING 4198
+// Abilities: A07I (Devotion Aura), Tip (Tooltip - Normal)
+{
+Devotion Aura - [|cffffcc00Level 4|r]
+}
+
+STRING 4199
+// Abilities: A07I (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
+{
+Gives the Spellbreaker and friendly units within |cffffcc00900|r range |cffffcc006|r additional armor.
+}
+
+STRING 4200
+// Abilities: A07I (Devotion Aura), Tip (Tooltip - Normal)
+{
+Devotion Aura - [|cffffcc00Level 5|r]
+}
+
+STRING 4201
+// Abilities: A07I (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
+{
+Gives the Spellbreaker and friendly units within |cffffcc00900|r range |cffffcc007.5|r additional armor.
+}
+
+STRING 4202
+// Abilities: A07J (Whirling Glaive), Name (Name)
+{
+Whirling Glaive
+}
+
+STRING 4203
+// Abilities: A07J (Whirling Glaive), Researchtip (Tooltip - Learn)
+{
+Learn Whirling Glaive - [|cffffcc00Level %d|r]
+}
+
+STRING 4204
+// Abilities: A07J (Whirling Glaive), Researchubertip (Tooltip - Learn - Extended)
+{
+The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals damage plus half the Spellbreaker's Agility.|n|n|cffffcc00Level 1|r - 60 + 50% Agility damage per cut.|n|cffffcc00Level 2|r - 100 + 50% Agility damage per cut.|n|cffffcc00Level 3|r - 140 + 50% Agility damage per cut.
+}
+
+STRING 4205
+// Abilities: A07J (Whirling Glaive), Tip (Tooltip - Normal)
+{
+Whirling Glaive - [|cffffcc00Level 1|r]
+}
+
+STRING 4206
+// Abilities: A07J (Whirling Glaive), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals |cffffcc0060|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
+}
+
+STRING 4207
+// Abilities: A07J (Whirling Glaive), Tip (Tooltip - Normal)
+{
+Whirling Glaive - [|cffffcc00Level 2|r]
+}
+
+STRING 4208
+// Abilities: A07J (Whirling Glaive), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals |cffffcc00100|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
+}
+
+STRING 4209
+// Abilities: A07J (Whirling Glaive), Tip (Tooltip - Normal)
+{
+Whirling Glaive - [|cffffcc00Level 3|r]
+}
+
+STRING 4210
+// Abilities: A07J (Whirling Glaive), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker hurls a great glaive at the target point. It cuts every enemy it passes, spins there for |cffffcc001|r second, cutting enemies within |cffffcc00250|r range every |cffffcc000.25|r seconds, and then flies back to the Spellbreaker, cutting every enemy on its way again. Each cut deals |cffffcc00140|r + |cffffcc0050%|r of the Spellbreaker's Agility as damage.
+}
+
+STRING 4211
+// Abilities: A07K (Wind Walk), Name (Name)
+{
+Wind Walk
+}
+
+STRING 4212
+// Abilities: A07K (Wind Walk), Researchtip (Tooltip - Learn)
+{
+Learn Wind Walk - [|cffffcc00Level %d|r]
+}
+
+STRING 4213
+// Abilities: A07K (Wind Walk), Researchubertip (Tooltip - Learn - Extended)
+{
+The Shaman fades into the wind for a few seconds: invisible, faster and passing through units. Attacking or casting a spell ends it, and the attack that ends it deals bonus damage.|n|n|cffffcc00Level 1|r - 4 seconds, 20% movement speed, 40 bonus damage.|n|cffffcc00Level 2|r - 5 seconds, 30% movement speed, 80 bonus damage.|n|cffffcc00Level 3|r - 6 seconds, 40% movement speed, 120 bonus damage.|n|cffffcc00Level 4|r - 7 seconds, 50% movement speed, 160 bonus damage.|n|cffffcc00Level 5|r - 8 seconds, 60% movement speed, 200 bonus damage.
+}
+
+STRING 4214
+// Abilities: A07K (Wind Walk), Tip (Tooltip - Normal)
+{
+Wind Walk - [|cffffcc00Level 1|r]
+}
+
+STRING 4215
+// Abilities: A07K (Wind Walk), Ubertip (Tooltip - Normal - Extended)
+{
+The Shaman fades into the wind for |cffffcc004|r seconds: invisible, |cffffcc0020%|r faster and passing through units. Attacking or casting a spell ends it, and the attack that ends it deals |cffffcc0040|r bonus damage.
+}
+
+STRING 4216
+// Abilities: A07K (Wind Walk), Tip (Tooltip - Normal)
+{
+Wind Walk - [|cffffcc00Level 2|r]
+}
+
+STRING 4217
+// Abilities: A07K (Wind Walk), Ubertip (Tooltip - Normal - Extended)
+{
+The Shaman fades into the wind for |cffffcc005|r seconds: invisible, |cffffcc0030%|r faster and passing through units. Attacking or casting a spell ends it, and the attack that ends it deals |cffffcc0080|r bonus damage.
+}
+
+STRING 4218
+// Abilities: A07K (Wind Walk), Tip (Tooltip - Normal)
+{
+Wind Walk - [|cffffcc00Level 3|r]
+}
+
+STRING 4219
+// Abilities: A07K (Wind Walk), Ubertip (Tooltip - Normal - Extended)
+{
+The Shaman fades into the wind for |cffffcc006|r seconds: invisible, |cffffcc0040%|r faster and passing through units. Attacking or casting a spell ends it, and the attack that ends it deals |cffffcc00120|r bonus damage.
+}
+
+STRING 4220
+// Abilities: A07K (Wind Walk), Tip (Tooltip - Normal)
+{
+Wind Walk - [|cffffcc00Level 4|r]
+}
+
+STRING 4221
+// Abilities: A07K (Wind Walk), Ubertip (Tooltip - Normal - Extended)
+{
+The Shaman fades into the wind for |cffffcc007|r seconds: invisible, |cffffcc0050%|r faster and passing through units. Attacking or casting a spell ends it, and the attack that ends it deals |cffffcc00160|r bonus damage.
+}
+
+STRING 4222
+// Abilities: A07K (Wind Walk), Tip (Tooltip - Normal)
+{
+Wind Walk - [|cffffcc00Level 5|r]
+}
+
+STRING 4223
+// Abilities: A07K (Wind Walk), Ubertip (Tooltip - Normal - Extended)
+{
+The Shaman fades into the wind for |cffffcc008|r seconds: invisible, |cffffcc0060%|r faster and passing through units. Attacking or casting a spell ends it, and the attack that ends it deals |cffffcc00200|r bonus damage.
+}
+
+STRING 4260
+// Abilities: A07N (Storm, Earth, and Fire), Name (Name)
+{
+Storm, Earth, and Fire
+}
+
+STRING 4261
+// Abilities: A07N (storm), Tip (Tooltip - Learn)
+{
+Learn Storm, Earth, and Fire - [|cffffcc00Level %d|r]
+}
+
+STRING 4262
+// Abilities: A07N (storm), Ubertip (Tooltip - Learn - Extended)
+{
+Calls a bolt of lightning down on the target point, dealing heavy damage to enemies within |cffffcc00200|r range of it. Then a ring of rocks rises |cffffcc00400|r away from it for |cffffcc006|r seconds, which nothing on the ground can pass, and fire burns every enemy within the ring.|n|n|cffffcc00Level 1|r - 400 lightning damage, 25 fire damage per second.|n|cffffcc00Level 2|r - 600 lightning damage, 40 fire damage per second.|n|cffffcc00Level 3|r - 800 lightning damage, 55 fire damage per second.
+}
+
+STRING 4263
+// Abilities: A07N (storm), Tip (Tooltip - Normal)
+{
+Storm, Earth, and Fire - [|cffffcc00Level 1|r]
+}
+
+STRING 4264
+// Abilities: A07N (storm), Ubertip (Tooltip - Normal - Extended)
+{
+Calls a bolt of lightning down on the target point, dealing |cffffcc00400|r damage to enemies within |cffffcc00200|r range of it. Then a ring of rocks rises |cffffcc00400|r away from it for |cffffcc006|r seconds, which nothing on the ground can pass, and fire burns every enemy within the ring for |cffffcc0025|r damage per second.
+}
+
+STRING 4265
+// Abilities: A07N (storm), Tip (Tooltip - Normal)
+{
+Storm, Earth, and Fire - [|cffffcc00Level 2|r]
+}
+
+STRING 4266
+// Abilities: A07N (storm), Ubertip (Tooltip - Normal - Extended)
+{
+Calls a bolt of lightning down on the target point, dealing |cffffcc00600|r damage to enemies within |cffffcc00200|r range of it. Then a ring of rocks rises |cffffcc00400|r away from it for |cffffcc006|r seconds, which nothing on the ground can pass, and fire burns every enemy within the ring for |cffffcc0040|r damage per second.
+}
+
+STRING 4267
+// Abilities: A07N (storm), Tip (Tooltip - Normal)
+{
+Storm, Earth, and Fire - [|cffffcc00Level 3|r]
+}
+
+STRING 4268
+// Abilities: A07N (storm), Ubertip (Tooltip - Normal - Extended)
+{
+Calls a bolt of lightning down on the target point, dealing |cffffcc00800|r damage to enemies within |cffffcc00200|r range of it. Then a ring of rocks rises |cffffcc00400|r away from it for |cffffcc006|r seconds, which nothing on the ground can pass, and fire burns every enemy within the ring for |cffffcc0055|r damage per second.
+}
+
+STRING 4269
+// Units: n028 (Spiderling), Name (Name)
+{
+Spiderling
+}
+
+STRING 4270
+// Abilities: A07O (Brood), Tip (Tooltip - Normal)
+{
+Brood
+}
+
+STRING 4271
+// Abilities: A07O (Brood), Ubertip (Tooltip - Normal - Extended)
+{
+Infests an enemy with spider eggs that deal |cffffcc0010|r damage per second for |cffffcc0010|r seconds. If it dies while infested, |cffffcc002|r Spiderlings hatch from it and fight for the Crypt Fiend for |cffffcc0020|r seconds.|n|nRight-click to cast it automatically.
+}
+
+STRING 4272
+// Abilities: A07O (Brood), Name (Name)
+{
+Brood
+}
+
+STRING 4273
+// Abilities: A07P (Burrow), Name (Name)
+{
+Burrow
+}
+
+STRING 4274
+// Abilities: A07P (Burrow), Researchtip (Tooltip - Learn)
+{
+Learn Burrow - [|cffffcc00Level %d|r]
+}
+
+STRING 4275
+// Abilities: A07P (Burrow), Researchubertip (Tooltip - Learn - Extended)
+{
+The Crypt Fiend burrows and tunnels to the target point, unseen and untouchable on the way, then bursts out of the ground, damaging enemies within |cffffcc00200|r range and stunning them for |cffffcc001|r second.|n|n|cffffcc00Level 1|r - 40 damage.|n|cffffcc00Level 2|r - 80 damage.|n|cffffcc00Level 3|r - 120 damage.|n|cffffcc00Level 4|r - 160 damage.|n|cffffcc00Level 5|r - 200 damage.
+}
+
+STRING 4276
+// Abilities: A07P (Burrow), Tip (Tooltip - Normal)
+{
+Burrow - [|cffffcc00Level 1|r]
+}
+
+STRING 4277
+// Abilities: A07P (Burrow), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend burrows and tunnels to the target point, unseen and untouchable on the way, then bursts out of the ground, dealing |cffffcc0040|r damage to enemies within |cffffcc00200|r range and stunning them for |cffffcc001|r second.
+}
+
+STRING 4278
+// Abilities: A07P (Burrow), Tip (Tooltip - Normal)
+{
+Burrow - [|cffffcc00Level 2|r]
+}
+
+STRING 4279
+// Abilities: A07P (Burrow), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend burrows and tunnels to the target point, unseen and untouchable on the way, then bursts out of the ground, dealing |cffffcc0080|r damage to enemies within |cffffcc00200|r range and stunning them for |cffffcc001|r second.
+}
+
+STRING 4280
+// Abilities: A07P (Burrow), Tip (Tooltip - Normal)
+{
+Burrow - [|cffffcc00Level 3|r]
+}
+
+STRING 4281
+// Abilities: A07P (Burrow), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend burrows and tunnels to the target point, unseen and untouchable on the way, then bursts out of the ground, dealing |cffffcc00120|r damage to enemies within |cffffcc00200|r range and stunning them for |cffffcc001|r second.
+}
+
+STRING 4282
+// Abilities: A07P (Burrow), Tip (Tooltip - Normal)
+{
+Burrow - [|cffffcc00Level 4|r]
+}
+
+STRING 4283
+// Abilities: A07P (Burrow), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend burrows and tunnels to the target point, unseen and untouchable on the way, then bursts out of the ground, dealing |cffffcc00160|r damage to enemies within |cffffcc00200|r range and stunning them for |cffffcc001|r second.
+}
+
+STRING 4284
+// Abilities: A07P (Burrow), Tip (Tooltip - Normal)
+{
+Burrow - [|cffffcc00Level 5|r]
+}
+
+STRING 4285
+// Abilities: A07P (Burrow), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend burrows and tunnels to the target point, unseen and untouchable on the way, then bursts out of the ground, dealing |cffffcc00200|r damage to enemies within |cffffcc00200|r range and stunning them for |cffffcc001|r second.
+}
+
+STRING 4286
+// Abilities: A07Q (Venom), Name (Name)
+{
+Venom
+}
+
+STRING 4287
+// Abilities: A07Q (Venom), Researchtip (Tooltip - Learn)
+{
+Learn Venom - [|cffffcc00Level %d|r]
+}
+
+STRING 4288
+// Abilities: A07Q (Venom), Researchubertip (Tooltip - Learn - Extended)
+{
+The Crypt Fiend's attacks poison their target for |cffffcc004|r seconds, dealing damage every second and slowing its movement.|n|n|cffffcc00Level 1|r - 8 damage per second, 15% slower.|n|cffffcc00Level 2|r - 14 damage per second, 20% slower.|n|cffffcc00Level 3|r - 20 damage per second, 25% slower.|n|cffffcc00Level 4|r - 26 damage per second, 30% slower.|n|cffffcc00Level 5|r - 32 damage per second, 35% slower.
+}
+
+STRING 4289
+// Abilities: A07Q (Venom), Tip (Tooltip - Normal)
+{
+Venom - [|cffffcc00Level 1|r]
+}
+
+STRING 4290
+// Abilities: A07Q (Venom), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend's attacks poison their target for |cffffcc004|r seconds, dealing |cffffcc008|r damage every second and slowing its movement by |cffffcc0015%|r.
+}
+
+STRING 4291
+// Abilities: A07Q (Venom), Tip (Tooltip - Normal)
+{
+Venom - [|cffffcc00Level 2|r]
+}
+
+STRING 4292
+// Abilities: A07Q (Venom), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend's attacks poison their target for |cffffcc004|r seconds, dealing |cffffcc0014|r damage every second and slowing its movement by |cffffcc0020%|r.
+}
+
+STRING 4293
+// Abilities: A07Q (Venom), Tip (Tooltip - Normal)
+{
+Venom - [|cffffcc00Level 3|r]
+}
+
+STRING 4294
+// Abilities: A07Q (Venom), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend's attacks poison their target for |cffffcc004|r seconds, dealing |cffffcc0020|r damage every second and slowing its movement by |cffffcc0025%|r.
+}
+
+STRING 4295
+// Abilities: A07Q (Venom), Tip (Tooltip - Normal)
+{
+Venom - [|cffffcc00Level 4|r]
+}
+
+STRING 4296
+// Abilities: A07Q (Venom), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend's attacks poison their target for |cffffcc004|r seconds, dealing |cffffcc0026|r damage every second and slowing its movement by |cffffcc0030%|r.
+}
+
+STRING 4297
+// Abilities: A07Q (Venom), Tip (Tooltip - Normal)
+{
+Venom - [|cffffcc00Level 5|r]
+}
+
+STRING 4298
+// Abilities: A07Q (Venom), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend's attacks poison their target for |cffffcc004|r seconds, dealing |cffffcc0032|r damage every second and slowing its movement by |cffffcc0035%|r.
+}
+
+STRING 4299
+// Abilities: A07R (Shed Skin), Name (Name)
+{
+Shed Skin
+}
+
+STRING 4300
+// Abilities: A07R (Shed Skin), Researchtip (Tooltip - Learn)
+{
+Learn Shed Skin - [|cffffcc00Level %d|r]
+}
+
+STRING 4301
+// Abilities: A07R (shedSkin), Ubertip (Tooltip - Learn - Extended)
+{
+The Crypt Fiend sheds its skin, healing itself and leaving images of itself that draw the Scourge's attacks. The images deal |cffffcc0025%|r of its damage, take double damage and last |cffffcc0010|r seconds.|n|n|cffffcc00Level 1|r - 75 life, 1 image.|n|cffffcc00Level 2|r - 110 life, 1 image.|n|cffffcc00Level 3|r - 145 life, 2 images.|n|cffffcc00Level 4|r - 180 life, 2 images.|n|cffffcc00Level 5|r - 215 life, 3 images.
+}
+
+STRING 4302
+// Abilities: A07R (Shed Skin), Tip (Tooltip - Normal)
+{
+Shed Skin - [|cffffcc00Level 1|r]
+}
+
+STRING 4303
+// Abilities: A07R (shedSkin), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend sheds its skin, healing |cffffcc0075|r life and leaving |cffffcc001|r image of itself that draws the Scourge's attacks. The images deal |cffffcc0025%|r of its damage, take double damage and last |cffffcc0010|r seconds.
+}
+
+STRING 4304
+// Abilities: A07R (Shed Skin), Tip (Tooltip - Normal)
+{
+Shed Skin - [|cffffcc00Level 2|r]
+}
+
+STRING 4305
+// Abilities: A07R (shedSkin), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend sheds its skin, healing |cffffcc00110|r life and leaving |cffffcc001|r image of itself that draws the Scourge's attacks. The images deal |cffffcc0025%|r of its damage, take double damage and last |cffffcc0010|r seconds.
+}
+
+STRING 4306
+// Abilities: A07R (Shed Skin), Tip (Tooltip - Normal)
+{
+Shed Skin - [|cffffcc00Level 3|r]
+}
+
+STRING 4307
+// Abilities: A07R (shedSkin), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend sheds its skin, healing |cffffcc00145|r life and leaving |cffffcc002|r images of itself that draw the Scourge's attacks. The images deal |cffffcc0025%|r of its damage, take double damage and last |cffffcc0010|r seconds.
+}
+
+STRING 4308
+// Abilities: A07R (Shed Skin), Tip (Tooltip - Normal)
+{
+Shed Skin - [|cffffcc00Level 4|r]
+}
+
+STRING 4309
+// Abilities: A07R (shedSkin), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend sheds its skin, healing |cffffcc00180|r life and leaving |cffffcc002|r images of itself that draw the Scourge's attacks. The images deal |cffffcc0025%|r of its damage, take double damage and last |cffffcc0010|r seconds.
+}
+
+STRING 4310
+// Abilities: A07R (Shed Skin), Tip (Tooltip - Normal)
+{
+Shed Skin - [|cffffcc00Level 5|r]
+}
+
+STRING 4311
+// Abilities: A07R (shedSkin), Ubertip (Tooltip - Normal - Extended)
+{
+The Crypt Fiend sheds its skin, healing |cffffcc00215|r life and leaving |cffffcc003|r images of itself that draw the Scourge's attacks. The images deal |cffffcc0025%|r of its damage, take double damage and last |cffffcc0010|r seconds.
+}
+
+STRING 4312
+// Abilities: A07S (Web), Name (Name)
+{
+Web
+}
+
+STRING 4313
+// Abilities: A07S (Web), Researchtip (Tooltip - Learn)
+{
+Learn Web - [|cffffcc00Level %d|r]
+}
+
+STRING 4314
+// Abilities: A07S (Web), Researchubertip (Tooltip - Learn - Extended)
+{
+Casts a great web over the target area for a while. Every enemy in it, or that walks into it, is webbed: held in place and, if it flies, pulled to the ground. An enemy is webbed once per cast.|n|n|cffffcc00Level 1|r - Lasts 10 seconds, webs enemies for 3 seconds.|n|cffffcc00Level 2|r - Lasts 12 seconds, webs enemies for 4 seconds.|n|cffffcc00Level 3|r - Lasts 14 seconds, webs enemies for 5 seconds.
+}
+
+STRING 4315
+// Abilities: A07S (Web), Tip (Tooltip - Normal)
+{
+Web - [|cffffcc00Level 1|r]
+}
+
+STRING 4316
+// Abilities: A07S (Web), Ubertip (Tooltip - Normal - Extended)
+{
+Casts a great web over an area of |cffffcc00400|r range for |cffffcc0010|r seconds. Every enemy in it, or that walks into it, is webbed for |cffffcc003|r seconds: held in place and, if it flies, pulled to the ground. An enemy is webbed once per cast.
+}
+
+STRING 4317
+// Abilities: A07S (Web), Tip (Tooltip - Normal)
+{
+Web - [|cffffcc00Level 2|r]
+}
+
+STRING 4318
+// Abilities: A07S (Web), Ubertip (Tooltip - Normal - Extended)
+{
+Casts a great web over an area of |cffffcc00400|r range for |cffffcc0012|r seconds. Every enemy in it, or that walks into it, is webbed for |cffffcc004|r seconds: held in place and, if it flies, pulled to the ground. An enemy is webbed once per cast.
+}
+
+STRING 4319
+// Abilities: A07S (Web), Tip (Tooltip - Normal)
+{
+Web - [|cffffcc00Level 3|r]
+}
+
+STRING 4320
+// Abilities: A07S (Web), Ubertip (Tooltip - Normal - Extended)
+{
+Casts a great web over an area of |cffffcc00400|r range for |cffffcc0014|r seconds. Every enemy in it, or that walks into it, is webbed for |cffffcc005|r seconds: held in place and, if it flies, pulled to the ground. An enemy is webbed once per cast.
+}
+
+STRING 4321
+// Abilities: A07T (Web (Crypt Fiend)), Name (Name)
+{
+Web (Crypt Fiend)
+}
+
+STRING 4330
+// Abilities: A07Y (Land), Tip (Tooltip - Normal)
+{
+Land
+}
+
+STRING 4331
+// Abilities: A07Y (Land), Ubertip (Tooltip - Normal - Extended)
+{
+The owl comes down at once, and the Druid lands.
+}
+
+STRING 4332
+// Abilities: A07Y (Land), Name (Name)
+{
+Land
+}
+
+STRING 4333
+// Units: n029 (Owl), Name (Name)
+{
+Owl
+}
+
+STRING 4334
+// Abilities: A07Z (Owl Flight), Name (Name)
+{
+Owl Flight
+}
+
+STRING 4335
+// Abilities: A07Z (Owl Flight), Researchtip (Tooltip - Learn)
+{
+Learn Owl Flight - [|cffffcc00Level %d|r]
+}
+
+STRING 4336
+// Abilities: A07Z (Owl Flight), Researchubertip (Tooltip - Learn - Extended)
+{
+The Druid takes flight as an owl, which flies on the way he faced and can be steered. When the flight ends, or he presses Land, the Druid lands under the owl, or where it last passed over ground he can stand on.|n|n|cffffcc00Level 1|r - 3 seconds of flight.|n|cffffcc00Level 2|r - 4 seconds of flight.|n|cffffcc00Level 3|r - 5 seconds of flight.|n|cffffcc00Level 4|r - 6 seconds of flight.|n|cffffcc00Level 5|r - 7 seconds of flight.
+}
+
+STRING 4337
+// Abilities: A07Z (Owl Flight), Tip (Tooltip - Normal)
+{
+Owl Flight - [|cffffcc00Level 1|r]
+}
+
+STRING 4338
+// Abilities: A07Z (Owl Flight), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid takes flight as an owl for up to |cffffcc003|r seconds. It flies on the way he faced and can be steered. When the flight ends, or he presses Land, the Druid lands under the owl, or where it last passed over ground he can stand on.
+}
+
+STRING 4339
+// Abilities: A07Z (Owl Flight), Tip (Tooltip - Normal)
+{
+Owl Flight - [|cffffcc00Level 2|r]
+}
+
+STRING 4340
+// Abilities: A07Z (Owl Flight), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid takes flight as an owl for up to |cffffcc004|r seconds. It flies on the way he faced and can be steered. When the flight ends, or he presses Land, the Druid lands under the owl, or where it last passed over ground he can stand on.
+}
+
+STRING 4341
+// Abilities: A07Z (Owl Flight), Tip (Tooltip - Normal)
+{
+Owl Flight - [|cffffcc00Level 3|r]
+}
+
+STRING 4342
+// Abilities: A07Z (Owl Flight), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid takes flight as an owl for up to |cffffcc005|r seconds. It flies on the way he faced and can be steered. When the flight ends, or he presses Land, the Druid lands under the owl, or where it last passed over ground he can stand on.
+}
+
+STRING 4343
+// Abilities: A07Z (Owl Flight), Tip (Tooltip - Normal)
+{
+Owl Flight - [|cffffcc00Level 4|r]
+}
+
+STRING 4344
+// Abilities: A07Z (Owl Flight), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid takes flight as an owl for up to |cffffcc006|r seconds. It flies on the way he faced and can be steered. When the flight ends, or he presses Land, the Druid lands under the owl, or where it last passed over ground he can stand on.
+}
+
+STRING 4345
+// Abilities: A07Z (Owl Flight), Tip (Tooltip - Normal)
+{
+Owl Flight - [|cffffcc00Level 5|r]
+}
+
+STRING 4346
+// Abilities: A07Z (Owl Flight), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid takes flight as an owl for up to |cffffcc007|r seconds. It flies on the way he faced and can be steered. When the flight ends, or he presses Land, the Druid lands under the owl, or where it last passed over ground he can stand on.
+}
+
+STRING 4347
+// Abilities: A080 (Maul), Name (Name)
+{
+Maul
+}
+
+STRING 4348
+// Abilities: A080 (maul), Tip (Tooltip - Learn)
+{
+Learn Maul - [|cffffcc00Level %d|r]
+}
+
+STRING 4349
+// Abilities: A080 (maul), Ubertip (Tooltip - Learn - Extended)
+{
+The Druid channels, raking the enemies in a half circle of |cffffcc00300|r range in front of him up to three times in quick succession. Each rake deals a third of the damage. Any order stops him. Scales with Strength.|n|n|cffffcc00Level 1|r - 50 + Strength damage over three rakes.|n|cffffcc00Level 2|r - 90 + Strength damage over three rakes.|n|cffffcc00Level 3|r - 130 + Strength damage over three rakes.|n|cffffcc00Level 4|r - 170 + Strength damage over three rakes.|n|cffffcc00Level 5|r - 210 + Strength damage over three rakes.
+}
+
+STRING 4350
+// Abilities: A080 (maul), Tip (Tooltip - Normal)
+{
+Maul - [|cffffcc00Level 1|r]
+}
+
+STRING 4351
+// Abilities: A080 (maul), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid channels, raking the enemies in a half circle of |cffffcc00300|r range in front of him up to three times in quick succession, for |cffffcc0050|r + Strength damage over three rakes. Any order stops him.
+}
+
+STRING 4352
+// Abilities: A080 (maul), Tip (Tooltip - Normal)
+{
+Maul - [|cffffcc00Level 2|r]
+}
+
+STRING 4353
+// Abilities: A080 (maul), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid channels, raking the enemies in a half circle of |cffffcc00300|r range in front of him up to three times in quick succession, for |cffffcc0090|r + Strength damage over three rakes. Any order stops him.
+}
+
+STRING 4354
+// Abilities: A080 (maul), Tip (Tooltip - Normal)
+{
+Maul - [|cffffcc00Level 3|r]
+}
+
+STRING 4355
+// Abilities: A080 (maul), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid channels, raking the enemies in a half circle of |cffffcc00300|r range in front of him up to three times in quick succession, for |cffffcc00130|r + Strength damage over three rakes. Any order stops him.
+}
+
+STRING 4356
+// Abilities: A080 (maul), Tip (Tooltip - Normal)
+{
+Maul - [|cffffcc00Level 4|r]
+}
+
+STRING 4357
+// Abilities: A080 (maul), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid channels, raking the enemies in a half circle of |cffffcc00300|r range in front of him up to three times in quick succession, for |cffffcc00170|r + Strength damage over three rakes. Any order stops him.
+}
+
+STRING 4358
+// Abilities: A080 (maul), Tip (Tooltip - Normal)
+{
+Maul - [|cffffcc00Level 5|r]
+}
+
+STRING 4359
+// Abilities: A080 (maul), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid channels, raking the enemies in a half circle of |cffffcc00300|r range in front of him up to three times in quick succession, for |cffffcc00210|r + Strength damage over three rakes. Any order stops him.
+}
+
+STRING 4382
+// Units: H002 (Spellbreaker), Name (Name)
+{
+Spellbreaker
+}
+
+STRING 4383
+// Units: H002 (Spellbreaker), Propernames (Proper Names)
+{
+Vaelith,Aerendis,Sylanor,Elarion,Thalendis,Myralen
+}
+
+STRING 4384
+// Units: H002 (Spellbreaker), Awakentip (Tooltip - Awaken)
+{
+Revive Spellbreaker
+}
+
+STRING 4385
+// Units: H002 (Spellbreaker), Tip (Tooltip - Basic)
+{
+Summon Spellbreaker
+}
+
+STRING 4386
+// Units: H002 (Spellbreaker), Revivetip (Tooltip - Revive)
+{
+Revive Spellbreaker
+}
+
+STRING 4387
+// Units: O001 (Shaman), Name (Name)
+{
+Shaman
+}
+
+STRING 4388
+// Units: O001 (Shaman), Propernames (Proper Names)
+{
+Zul'gar,Mok'tha,Gorrash,Thokra,Raka'zi,Durnak
+}
+
+STRING 4389
+// Units: O001 (Shaman), Awakentip (Tooltip - Awaken)
+{
+Revive Shaman
+}
+
+STRING 4390
+// Units: O001 (Shaman), Tip (Tooltip - Basic)
+{
+Summon Shaman
+}
+
+STRING 4391
+// Units: O001 (Shaman), Revivetip (Tooltip - Revive)
+{
+Revive Shaman
+}
+
+STRING 4392
+// Units: U001 (Crypt Fiend), Name (Name)
+{
+Crypt Fiend
+}
+
+STRING 4393
+// Units: U001 (Crypt Fiend), Propernames (Proper Names)
+{
+Skittix,Vex'zara,Krath'nil,Zzarak,Ixithil,Kre'tash
+}
+
+STRING 4394
+// Units: U001 (Crypt Fiend), Awakentip (Tooltip - Awaken)
+{
+Revive Crypt Fiend
+}
+
+STRING 4395
+// Units: U001 (Crypt Fiend), Tip (Tooltip - Basic)
+{
+Summon Crypt Fiend
+}
+
+STRING 4396
+// Units: U001 (Crypt Fiend), Revivetip (Tooltip - Revive)
+{
+Revive Crypt Fiend
+}
+
+STRING 4397
+// Units: E001 (Druid of the Claw), Name (Name)
+{
+Druid of the Claw
+}
+
+STRING 4398
+// Units: E001 (Druid of the Claw), Propernames (Proper Names)
+{
+Thalanor,Faeldrin,Arandor,Kelorn,Elendor,Daelorin
+}
+
+STRING 4399
+// Units: E001 (Druid of the Claw), Awakentip (Tooltip - Awaken)
+{
+Revive Druid of the Claw
+}
+
+STRING 4400
+// Units: E001 (Druid of the Claw), Tip (Tooltip - Basic)
+{
+Summon Druid of the Claw
+}
+
+STRING 4401
+// Units: E001 (Druid of the Claw), Revivetip (Tooltip - Revive)
+{
+Revive Druid of the Claw
+}
+
+STRING 4402
+// Abilities: A01K (Exhume Corpses), EditorSuffix (Editor Suffix)
+{
+(Sweeping Strike)
+}
+
+STRING 4403
+// Abilities: A07F (Spell Shield), Hotkey (Hotkey - Normal)
+{
+F
+}
+
+STRING 4407
+// Abilities: A07I (Devotion Aura), Researchhotkey (Hotkey - Learn)
+{
+E
+}
+
+STRING 4408
+// Abilities: A07J (Whirling Glaive), Researchhotkey (Hotkey - Learn)
+{
+R
+}
+
+STRING 4409
+// Abilities: A07J (Whirling Glaive), Hotkey (Hotkey - Normal)
+{
+R
+}
+
+STRING 4410
+// Abilities: A07K (Wind Walk), Researchhotkey (Hotkey - Learn)
+{
+Q
+}
+
+STRING 4411
+// Abilities: A07K (Wind Walk), Hotkey (Hotkey - Normal)
+{
+Q
+}
+
+STRING 4416
+// Abilities: A07N (Storm, Earth, and Fire), Researchhotkey (Hotkey - Learn)
+{
+R
+}
+
+STRING 4417
+// Abilities: A07N (Storm, Earth, and Fire), Hotkey (Hotkey - Normal)
+{
+R
+}
+
+STRING 4418
+// Abilities: A07O (Brood), Hotkey (Hotkey - Normal)
+{
+F
+}
+
+STRING 4419
+// Abilities: A07O (Brood), Unhotkey (Hotkey - Turn Off)
+{
+F
+}
+
+STRING 4420
+// Abilities: A07P (Burrow), Researchhotkey (Hotkey - Learn)
+{
+Q
+}
+
+STRING 4421
+// Abilities: A07P (Burrow), Hotkey (Hotkey - Normal)
+{
+Q
+}
+
+STRING 4422
+// Abilities: A07Q (Venom), Researchhotkey (Hotkey - Learn)
+{
+W
+}
+
+STRING 4423
+// Abilities: A07R (Shed Skin), Researchhotkey (Hotkey - Learn)
+{
+E
+}
+
+STRING 4424
+// Abilities: A07R (Shed Skin), Hotkey (Hotkey - Normal)
+{
+E
+}
+
+STRING 4425
+// Abilities: A07S (Web), Researchhotkey (Hotkey - Learn)
+{
+R
+}
+
+STRING 4426
+// Abilities: A07S (Web), Hotkey (Hotkey - Normal)
+{
+R
+}
+
+STRING 4429
+// Abilities: A07Y (Land), Hotkey (Hotkey - Normal)
+{
+Q
+}
+
+STRING 4430
+// Abilities: A07Z (Owl Flight), Researchhotkey (Hotkey - Learn)
+{
+Q
+}
+
+STRING 4431
+// Abilities: A07Z (Owl Flight), Hotkey (Hotkey - Normal)
+{
+Q
+}
+
+STRING 4432
+// Abilities: A080 (Maul), Researchhotkey (Hotkey - Learn)
+{
+W
+}
+
+STRING 4433
+// Abilities: A080 (Maul), Hotkey (Hotkey - Normal)
+{
+W
+}
+
+STRING 4434
+// Abilities: A07H (Feedback), Name (Name)
+{
+Feedback
+}
+
+STRING 4435
+// Abilities: A07H (Feedback), Tip (Tooltip - Learn)
+{
+Learn Feedback - [|cffffcc00Level %d|r]
+}
+
+STRING 4436
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Learn - Extended)
+{
+The Spellbreaker's attacks burn mana from their target, dealing as much bonus damage as the mana burned.|n|n|cffffcc00Level 1|r - 10 mana burned per attack.|n|cffffcc00Level 2|r - 20 mana burned per attack.|n|cffffcc00Level 3|r - 30 mana burned per attack.|n|cffffcc00Level 4|r - 40 mana burned per attack.|n|cffffcc00Level 5|r - 50 mana burned per attack.
+}
+
+STRING 4437
+// Abilities: A07H (Feedback), Tip (Tooltip - Normal)
+{
+Feedback - [|cffffcc00Level 1|r]
+}
+
+STRING 4438
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0010|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4439
+// Abilities: A07H (Feedback), Tip (Tooltip - Normal)
+{
+Feedback - [|cffffcc00Level 2|r]
+}
+
+STRING 4440
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0020|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4441
+// Abilities: A07H (Feedback), Tip (Tooltip - Normal)
+{
+Feedback - [|cffffcc00Level 3|r]
+}
+
+STRING 4442
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0030|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4443
+// Abilities: A07H (Feedback), Tip (Tooltip - Normal)
+{
+Feedback - [|cffffcc00Level 4|r]
+}
+
+STRING 4444
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0040|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4445
+// Abilities: A07H (Feedback), Tip (Tooltip - Normal)
+{
+Feedback - [|cffffcc00Level 5|r]
+}
+
+STRING 4446
+// Abilities: A07H (Feedback), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker's attacks burn up to |cffffcc0050|r mana from their target, dealing as much bonus damage as the mana burned.
+}
+
+STRING 4447
+// Abilities: A07M (Forked Flame), Name (Name)
+{
+Forked Flame
+}
+
+STRING 4448
+// Abilities: A07M (forkedFlame), Tip (Tooltip - Learn)
+{
+Learn Forked Flame - [|cffffcc00Level %d|r]
+}
+
+STRING 4449
+// Abilities: A07M (forkedFlame), Ubertip (Tooltip - Learn - Extended)
+{
+Each attack of the Shaman also throws small flames at the nearest other enemies within |cffffcc00500|r range of it, each dealing the attack's damage.|n|n|cffffcc00Level 1|r - 1 flame.|n|cffffcc00Level 2|r - 2 flames.|n|cffffcc00Level 3|r - 3 flames.|n|cffffcc00Level 4|r - 4 flames.|n|cffffcc00Level 5|r - 5 flames.
+}
+
+STRING 4450
+// Abilities: A07M (Forked Flame), Tip (Tooltip - Normal)
+{
+Forked Flame - [|cffffcc00Level 1|r]
+}
+
+STRING 4451
+// Abilities: A07M (forkedFlame), Ubertip (Tooltip - Normal - Extended)
+{
+Each attack of the Shaman also throws a small flame at the nearest other enemy within |cffffcc00500|r range of it, dealing the attack's damage.
+}
+
+STRING 4452
+// Abilities: A07M (Forked Flame), Tip (Tooltip - Normal)
+{
+Forked Flame - [|cffffcc00Level 2|r]
+}
+
+STRING 4453
+// Abilities: A07M (forkedFlame), Ubertip (Tooltip - Normal - Extended)
+{
+Each attack of the Shaman also throws |cffffcc002|r small flames at the nearest other enemies within |cffffcc00500|r range of it, each dealing the attack's damage.
+}
+
+STRING 4454
+// Abilities: A07M (Forked Flame), Tip (Tooltip - Normal)
+{
+Forked Flame - [|cffffcc00Level 3|r]
+}
+
+STRING 4455
+// Abilities: A07M (forkedFlame), Ubertip (Tooltip - Normal - Extended)
+{
+Each attack of the Shaman also throws |cffffcc003|r small flames at the nearest other enemies within |cffffcc00500|r range of it, each dealing the attack's damage.
+}
+
+STRING 4456
+// Abilities: A07M (Forked Flame), Tip (Tooltip - Normal)
+{
+Forked Flame - [|cffffcc00Level 4|r]
+}
+
+STRING 4457
+// Abilities: A07M (forkedFlame), Ubertip (Tooltip - Normal - Extended)
+{
+Each attack of the Shaman also throws |cffffcc004|r small flames at the nearest other enemies within |cffffcc00500|r range of it, each dealing the attack's damage.
+}
+
+STRING 4458
+// Abilities: A07M (Forked Flame), Tip (Tooltip - Normal)
+{
+Forked Flame - [|cffffcc00Level 5|r]
+}
+
+STRING 4459
+// Abilities: A07M (forkedFlame), Ubertip (Tooltip - Normal - Extended)
+{
+Each attack of the Shaman also throws |cffffcc005|r small flames at the nearest other enemies within |cffffcc00500|r range of it, each dealing the attack's damage.
+}
+
+STRING 4460
+// Abilities: A081 (Hibernate), Name (Name)
+{
+Hibernate
+}
+
+STRING 4461
+// Abilities: A081 (Hibernate), Tip (Tooltip - Learn)
+{
+Learn Hibernate - [|cffffcc00Level %d|r]
+}
+
+STRING 4462
+// Abilities: A081 (hibernate), Ubertip (Tooltip - Learn - Extended)
+{
+When the Druid's life falls below |cffffcc0030%|r, he falls asleep for up to |cffffcc003|r seconds; the hit that sends him to sleep cannot kill him. While asleep he cannot act and regains |cffffcc0010%|r of his maximum life every second. A hit wakes him once he has slept for |cffffcc000.5|r seconds.|n|n|cffffcc00Level 1|r - Recharges after 90 seconds.|n|cffffcc00Level 2|r - Recharges after 80 seconds.|n|cffffcc00Level 3|r - Recharges after 70 seconds.|n|cffffcc00Level 4|r - Recharges after 60 seconds.|n|cffffcc00Level 5|r - Recharges after 50 seconds.
+}
+
+STRING 4463
+// Abilities: A081 (Hibernate), Tip (Tooltip - Normal)
+{
+Hibernate - [|cffffcc00Level 1|r]
+}
+
+STRING 4464
+// Abilities: A081 (hibernate), Ubertip (Tooltip - Normal - Extended)
+{
+When the Druid's life falls below |cffffcc0030%|r, he falls asleep for up to |cffffcc003|r seconds; the hit that sends him to sleep cannot kill him. While asleep he cannot act and regains |cffffcc0010%|r of his maximum life every second. A hit wakes him once he has slept for |cffffcc000.5|r seconds. Recharges after |cffffcc0090|r seconds.
+}
+
+STRING 4465
+// Abilities: A081 (Hibernate), Tip (Tooltip - Normal)
+{
+Hibernate - [|cffffcc00Level 2|r]
+}
+
+STRING 4466
+// Abilities: A081 (hibernate), Ubertip (Tooltip - Normal - Extended)
+{
+When the Druid's life falls below |cffffcc0030%|r, he falls asleep for up to |cffffcc003|r seconds; the hit that sends him to sleep cannot kill him. While asleep he cannot act and regains |cffffcc0010%|r of his maximum life every second. A hit wakes him once he has slept for |cffffcc000.5|r seconds. Recharges after |cffffcc0080|r seconds.
+}
+
+STRING 4467
+// Abilities: A081 (Hibernate), Tip (Tooltip - Normal)
+{
+Hibernate - [|cffffcc00Level 3|r]
+}
+
+STRING 4468
+// Abilities: A081 (hibernate), Ubertip (Tooltip - Normal - Extended)
+{
+When the Druid's life falls below |cffffcc0030%|r, he falls asleep for up to |cffffcc003|r seconds; the hit that sends him to sleep cannot kill him. While asleep he cannot act and regains |cffffcc0010%|r of his maximum life every second. A hit wakes him once he has slept for |cffffcc000.5|r seconds. Recharges after |cffffcc0070|r seconds.
+}
+
+STRING 4469
+// Abilities: A081 (Hibernate), Tip (Tooltip - Normal)
+{
+Hibernate - [|cffffcc00Level 4|r]
+}
+
+STRING 4470
+// Abilities: A081 (hibernate), Ubertip (Tooltip - Normal - Extended)
+{
+When the Druid's life falls below |cffffcc0030%|r, he falls asleep for up to |cffffcc003|r seconds; the hit that sends him to sleep cannot kill him. While asleep he cannot act and regains |cffffcc0010%|r of his maximum life every second. A hit wakes him once he has slept for |cffffcc000.5|r seconds. Recharges after |cffffcc0060|r seconds.
+}
+
+STRING 4471
+// Abilities: A081 (Hibernate), Tip (Tooltip - Normal)
+{
+Hibernate - [|cffffcc00Level 5|r]
+}
+
+STRING 4472
+// Abilities: A081 (hibernate), Ubertip (Tooltip - Normal - Extended)
+{
+When the Druid's life falls below |cffffcc0030%|r, he falls asleep for up to |cffffcc003|r seconds; the hit that sends him to sleep cannot kill him. While asleep he cannot act and regains |cffffcc0010%|r of his maximum life every second. A hit wakes him once he has slept for |cffffcc000.5|r seconds. Recharges after |cffffcc0050|r seconds.
+}
+
+STRING 4473
+// Abilities: A083 (Hibernate (Sleep)), Name (Name)
+{
+Hibernate (Sleep)
+}
+
+STRING 4474
+// Abilities: A082 (Rejuvenation), Name (Name)
+{
+Rejuvenation
+}
+
+STRING 4475
+// Abilities: A082 (Rejuvenation), Tip (Tooltip - Learn)
+{
+Learn Rejuvenation - [|cffffcc00Level %d|r]
+}
+
+STRING 4476
+// Abilities: A082 (rejuv), Ubertip (Tooltip - Learn - Extended)
+{
+Heals a friendly unit over |cffffcc0012|r seconds. In Bear Form, Roar takes its place: the bear and allies within |cffffcc00500|r range get more attack damage and armor for |cffffcc0015|r seconds. The two share one cooldown.|n|n|cffffcc00Level 1|r - 600 life, 25% damage, 4 armor.|n|cffffcc00Level 2|r - 900 life, 40% damage, 7 armor.|n|cffffcc00Level 3|r - 1200 life, 55% damage, 10 armor.
+}
+
+STRING 4477
+// Abilities: A082 (Rejuvenation), Tip (Tooltip - Normal)
+{
+Rejuvenation - [|cffffcc00Level 1|r]
+}
+
+STRING 4478
+// Abilities: A082 (rejuv), Ubertip (Tooltip - Normal - Extended)
+{
+Heals a friendly unit for |cffffcc00600|r life over |cffffcc0012|r seconds. In Bear Form, Roar takes its place, sharing its cooldown.
+}
+
+STRING 4479
+// Abilities: A082 (Rejuvenation), Tip (Tooltip - Normal)
+{
+Rejuvenation - [|cffffcc00Level 2|r]
+}
+
+STRING 4480
+// Abilities: A082 (rejuv), Ubertip (Tooltip - Normal - Extended)
+{
+Heals a friendly unit for |cffffcc00900|r life over |cffffcc0012|r seconds. In Bear Form, Roar takes its place, sharing its cooldown.
+}
+
+STRING 4481
+// Abilities: A082 (Rejuvenation), Tip (Tooltip - Normal)
+{
+Rejuvenation - [|cffffcc00Level 3|r]
+}
+
+STRING 4482
+// Abilities: A082 (rejuv), Ubertip (Tooltip - Normal - Extended)
+{
+Heals a friendly unit for |cffffcc001200|r life over |cffffcc0012|r seconds. In Bear Form, Roar takes its place, sharing its cooldown.
+}
+
+STRING 4483
+// Buffs: B00Z (phaseBuff), Name (Name)
+{
+Phase
+}
+
+STRING 4484
+// Buffs: B00Z (phaseBuff), Tip (Tooltip)
+{
+Phase
+}
+
+STRING 4485
+// Buffs: B00Z (phaseBuff), Ubertip (Tooltip - Extended)
+{
+This unit is phasing; it moves faster and passes through units.
+}
+
+STRING 4486
+// Abilities: A07G (Phase), Name (Name)
+{
+Phase
+}
+
+STRING 4487
+// Abilities: A07G (Phase), Tip (Tooltip - Learn)
+{
+Learn Phase - [|cffffcc00Level %d|r]
+}
+
+STRING 4488
+// Abilities: A07G (Phase), Ubertip (Tooltip - Learn - Extended)
+{
+The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving faster and passing through units. Casting another spell ends it.|n|n|cffffcc00Level 1|r - 20% movement speed.|n|cffffcc00Level 2|r - 30% movement speed.|n|cffffcc00Level 3|r - 40% movement speed.|n|cffffcc00Level 4|r - 50% movement speed.|n|cffffcc00Level 5|r - 60% movement speed.
+}
+
+STRING 4489
+// Abilities: A07G (Phase), Tip (Tooltip - Normal)
+{
+Phase - [|cffffcc00Level 1|r]
+}
+
+STRING 4490
+// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0020%|r faster and passing through units. Casting another spell ends it.
+}
+
+STRING 4491
+// Abilities: A07G (Phase), Tip (Tooltip - Normal)
+{
+Phase - [|cffffcc00Level 2|r]
+}
+
+STRING 4492
+// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0030%|r faster and passing through units. Casting another spell ends it.
+}
+
+STRING 4493
+// Abilities: A07G (Phase), Tip (Tooltip - Normal)
+{
+Phase - [|cffffcc00Level 3|r]
+}
+
+STRING 4494
+// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0040%|r faster and passing through units. Casting another spell ends it.
+}
+
+STRING 4495
+// Abilities: A07G (Phase), Tip (Tooltip - Normal)
+{
+Phase - [|cffffcc00Level 4|r]
+}
+
+STRING 4496
+// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0050%|r faster and passing through units. Casting another spell ends it.
+}
+
+STRING 4497
+// Abilities: A07G (Phase), Tip (Tooltip - Normal)
+{
+Phase - [|cffffcc00Level 5|r]
+}
+
+STRING 4498
+// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
+{
+The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0060%|r faster and passing through units. Casting another spell ends it.
+}
+
+STRING 4499
+// Buffs: B010 (earthboundBuff), Name (Name)
+{
+Earthbound
+}
+
+STRING 4500
+// Buffs: B010 (earthboundBuff), Tip (Tooltip)
+{
+Earthbound
+}
+
+STRING 4501
+// Buffs: B010 (earthboundBuff), Ubertip (Tooltip - Extended)
+{
+This unit is bound to the earth; it cannot move, but regenerates life quickly.
+}
+
+STRING 4502
+// Abilities: A07L (Earthbound), Name (Name)
+{
+Earthbound
+}
+
+STRING 4503
+// Abilities: A07L (Earthbound), Tip (Tooltip - Learn)
+{
+Learn Earthbound - [|cffffcc00Level %d|r]
+}
+
+STRING 4504
+// Abilities: A07L (earthbound), Ubertip (Tooltip - Learn - Extended)
+{
+Activate to stomp and bind the Shaman to the earth, dealing damage to ground enemies within |cffffcc00250|r range. While bound it cannot move, but it regenerates part of its maximum life every second and can still attack and cast spells. Drains |cffffcc008|r mana per second, and ends when the Shaman runs out.|n|n|cffffcc00Level 1|r - 25 damage, 2% of maximum life per second.|n|cffffcc00Level 2|r - 40 damage, 2.5% of maximum life per second.|n|cffffcc00Level 3|r - 55 damage, 3% of maximum life per second.|n|cffffcc00Level 4|r - 70 damage, 3.5% of maximum life per second.|n|cffffcc00Level 5|r - 85 damage, 4% of maximum life per second.
+}
+
+STRING 4505
+// Abilities: A07L (Earthbound), Tip (Tooltip - Normal)
+{
+Earthbound - [|cffffcc00Level 1|r]
+}
+
+STRING 4506
+// Abilities: A07L (earthbound), Ubertip (Tooltip - Normal - Extended)
+{
+Activate to stomp and bind the Shaman to the earth, dealing |cffffcc0025|r damage to ground enemies within |cffffcc00250|r range. While bound it cannot move, but it regenerates |cffffcc002%|r of its maximum life every second and can still attack and cast spells. Drains |cffffcc008|r mana per second, and ends when the Shaman runs out.
+}
+
+STRING 4507
+// Abilities: A07L (Earthbound), Tip (Tooltip - Turn Off)
+{
+Uproot
+}
+
+STRING 4508
+// Abilities: A07L (Earthbound), Ubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to let the Shaman move again.
+}
+
+STRING 4509
+// Abilities: A07L (Earthbound), Tip (Tooltip - Normal)
+{
+Earthbound - [|cffffcc00Level 2|r]
+}
+
+STRING 4510
+// Abilities: A07L (earthbound), Ubertip (Tooltip - Normal - Extended)
+{
+Activate to stomp and bind the Shaman to the earth, dealing |cffffcc0040|r damage to ground enemies within |cffffcc00250|r range. While bound it cannot move, but it regenerates |cffffcc002.5%|r of its maximum life every second and can still attack and cast spells. Drains |cffffcc008|r mana per second, and ends when the Shaman runs out.
+}
+
+STRING 4511
+// Abilities: A07L (Earthbound), Tip (Tooltip - Turn Off)
+{
+Uproot
+}
+
+STRING 4512
+// Abilities: A07L (Earthbound), Ubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to let the Shaman move again.
+}
+
+STRING 4513
+// Abilities: A07L (Earthbound), Tip (Tooltip - Normal)
+{
+Earthbound - [|cffffcc00Level 3|r]
+}
+
+STRING 4514
+// Abilities: A07L (earthbound), Ubertip (Tooltip - Normal - Extended)
+{
+Activate to stomp and bind the Shaman to the earth, dealing |cffffcc0055|r damage to ground enemies within |cffffcc00250|r range. While bound it cannot move, but it regenerates |cffffcc003%|r of its maximum life every second and can still attack and cast spells. Drains |cffffcc008|r mana per second, and ends when the Shaman runs out.
+}
+
+STRING 4515
+// Abilities: A07L (Earthbound), Tip (Tooltip - Turn Off)
+{
+Uproot
+}
+
+STRING 4516
+// Abilities: A07L (Earthbound), Ubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to let the Shaman move again.
+}
+
+STRING 4517
+// Abilities: A07L (Earthbound), Tip (Tooltip - Normal)
+{
+Earthbound - [|cffffcc00Level 4|r]
+}
+
+STRING 4518
+// Abilities: A07L (earthbound), Ubertip (Tooltip - Normal - Extended)
+{
+Activate to stomp and bind the Shaman to the earth, dealing |cffffcc0070|r damage to ground enemies within |cffffcc00250|r range. While bound it cannot move, but it regenerates |cffffcc003.5%|r of its maximum life every second and can still attack and cast spells. Drains |cffffcc008|r mana per second, and ends when the Shaman runs out.
+}
+
+STRING 4519
+// Abilities: A07L (Earthbound), Tip (Tooltip - Turn Off)
+{
+Uproot
+}
+
+STRING 4520
+// Abilities: A07L (Earthbound), Ubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to let the Shaman move again.
+}
+
+STRING 4521
+// Abilities: A07L (Earthbound), Tip (Tooltip - Normal)
+{
+Earthbound - [|cffffcc00Level 5|r]
+}
+
+STRING 4522
+// Abilities: A07L (earthbound), Ubertip (Tooltip - Normal - Extended)
+{
+Activate to stomp and bind the Shaman to the earth, dealing |cffffcc0085|r damage to ground enemies within |cffffcc00250|r range. While bound it cannot move, but it regenerates |cffffcc004%|r of its maximum life every second and can still attack and cast spells. Drains |cffffcc008|r mana per second, and ends when the Shaman runs out.
+}
+
+STRING 4523
+// Abilities: A07L (Earthbound), Tip (Tooltip - Turn Off)
+{
+Uproot
+}
+
+STRING 4524
+// Abilities: A07L (Earthbound), Ubertip (Tooltip - Turn Off - Extended)
+{
+Deactivate to let the Shaman move again.
+}
+
+STRING 4525
+// Units: E002 (bear), Name (Name)
+{
+Druid of the Claw
+}
+
+STRING 4526
+// Units: E002 (bear), Propernames (Proper Names)
+{
+Thalanor,Faeldrin,Arandor,Kelorn,Elendor,Daelorin
+}
+
+STRING 4527
+// Units: E002 (bear), Awakentip (Tooltip - Awaken)
+{
+Revive Druid of the Claw
+}
+
+STRING 4528
+// Units: E002 (bear), Tip (Tooltip - Basic)
+{
+Summon Druid of the Claw
+}
+
+STRING 4529
+// Units: E002 (bear), Tip (Tooltip - Revive)
+{
+Revive Druid of the Claw
+}
+
+STRING 4530
+// Abilities: A07U (Bear Form), Tip (Tooltip - Normal)
+{
+Bear Form
+}
+
+STRING 4531
+// Abilities: A07U (bearForm), Ubertip (Tooltip - Normal - Extended)
+{
+The Druid takes the form of a great bear, with |cffffcc00300|r more maximum life, |cffffcc005|r more armor and |cffffcc0020|r more attack damage. In Bear Form, Roar takes Rejuvenation's place.
+}
+
+STRING 4532
+// Abilities: A07U (Bear Form), Tip (Tooltip - Turn Off)
+{
+Night Elf Form
+}
+
+STRING 4533
+// Abilities: A07U (bearForm), Ubertip (Tooltip - Turn Off - Extended)
+{
+The Druid returns to his Night Elf form, giving up the bear's life, armor and attack damage, and Rejuvenation takes Roar's place again.
+}
+
+STRING 4534
+// Abilities: A07U (Bear Form), Name (Name)
+{
+Bear Form
+}
+
+STRING 4535
+// Abilities: A084 (Roar), Tip (Tooltip - Normal)
+{
+Roar - [|cffffcc00Level 1|r]
+}
+
+STRING 4536
+// Abilities: A084 (Roar), Ubertip (Tooltip - Normal - Extended)
+{
+The bear lets out a roar that gives himself and allies within |cffffcc00500|r range |cffffcc0025%|r more attack damage and |cffffcc004|r more armor for |cffffcc0015|r seconds. Shares its cooldown with Rejuvenation.
+}
+
+STRING 4537
+// Abilities: A084 (Roar), Tip (Tooltip - Normal)
+{
+Roar - [|cffffcc00Level 2|r]
+}
+
+STRING 4538
+// Abilities: A084 (Roar), Ubertip (Tooltip - Normal - Extended)
+{
+The bear lets out a roar that gives himself and allies within |cffffcc00500|r range |cffffcc0040%|r more attack damage and |cffffcc007|r more armor for |cffffcc0015|r seconds. Shares its cooldown with Rejuvenation.
+}
+
+STRING 4539
+// Abilities: A084 (Roar), Tip (Tooltip - Normal)
+{
+Roar - [|cffffcc00Level 3|r]
+}
+
+STRING 4540
+// Abilities: A084 (Roar), Ubertip (Tooltip - Normal - Extended)
+{
+The bear lets out a roar that gives himself and allies within |cffffcc00500|r range |cffffcc0055%|r more attack damage and |cffffcc0010|r more armor for |cffffcc0015|r seconds. Shares its cooldown with Rejuvenation.
+}
+
+STRING 4541
+// Abilities: A084 (Roar), Name (Name)
+{
+Roar
+}
+

@@ -19,6 +19,7 @@ export class Commands {
   private readonly player: MapPlayer;
   private readonly spawner: Spawner;
   private readonly changeRace: (this: void, race: Race) => void;
+  private readonly changeHero: (this: void, heroIndex: number) => void;
   private readonly chooseBlight: (this: void, level: number) => void;
   private readonly resetProgress: (this: void) => void;
 
@@ -27,6 +28,7 @@ export class Commands {
     player: MapPlayer,
     spawner: Spawner,
     changeRace: (this: void, race: Race) => void,
+    changeHero: (this: void, heroIndex: number) => void,
     chooseBlight: (this: void, level: number) => void,
     resetProgress: (this: void) => void,
   ) {
@@ -34,6 +36,7 @@ export class Commands {
     this.player = player;
     this.spawner = spawner;
     this.changeRace = changeRace;
+    this.changeHero = changeHero;
     this.chooseBlight = chooseBlight;
     this.resetProgress = resetProgress;
 
@@ -81,6 +84,15 @@ export class Commands {
           return;
         }
         this.changeRace(race);
+        break;
+      }
+      case "hero": {
+        const heroNumber = args.length === 1 ? parseInt(args[0]) : NaN;
+        if (!(heroNumber >= 1)) {
+          print("Usage: -hero <number of the race's hero>");
+          return;
+        }
+        this.changeHero(heroNumber - 1);
         break;
       }
       case "blight": {

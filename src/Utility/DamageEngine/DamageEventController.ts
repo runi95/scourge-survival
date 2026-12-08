@@ -28,6 +28,8 @@ import { RetributionDamageEvent } from "./DamageEvents/RetributionDamageEvent";
 import { SpiritBarrierDamageEvent } from "./DamageEvents/SpiritBarrierDamageEvent";
 import { UpkeepDamageEvent } from "./DamageEvents/UpkeepDamageEvent";
 import { GiantSkeletonCrippleDamageEvent } from "./DamageEvents/GiantSkeletonCrippleDamageEvent";
+import { SpellShieldDamageEvent } from "./DamageEvents/SpellShieldDamageEvent";
+import { HibernateDamageEvent } from "./DamageEvents/HibernateDamageEvent";
 import {
   DeathlessNecromancerDamageEvent,
   DeathlessNecromancerHealEvent,
@@ -70,10 +72,13 @@ export class DamageEventController {
       new OverdriveDamageEvent(),
       new MarksmanDamageEvent(),
       new ElunesVeilDamageEvent(),
+      new SpellShieldDamageEvent(),
       new IronhideDamageEvent(),
       new BansheeShellDamageEvent(),
       new SpiritBarrierDamageEvent(),
       new SmokeBombDamageEvent(),
+      // After the others that lower the damage the hero takes
+      new HibernateDamageEvent(),
       new IncinerateDamageEvent(),
       // Last: it spreads out the damage the others have settled on
       new DeathlessNecromancerDamageEvent(),

@@ -32,6 +32,7 @@ import { BansheeShellDamageEvent } from "../Utility/DamageEngine/DamageEvents/Ba
 import { GameSetupSystem } from "./GameSetupSystem";
 import { AchievementSystem } from "./AchievementSystem";
 import { DroppedCooldowns } from "../Utility/DroppedCooldowns";
+import { HibernateDamageEvent } from "../Utility/DamageEngine/DamageEvents/HibernateDamageEvent";
 
 // Set by `npm start` when config.json has "devSkipIntro"
 declare const DEV_SKIP_INTRO: boolean | undefined;
@@ -123,6 +124,8 @@ export class Game {
       GameMap.IS_PLAYER_DEFEATED[playerId] = true;
       const vehicle = GameMap.PLAYER_VEHICLES[playerId];
       if (vehicle.unit?.isAlive()) {
+        // Hibernate is a Reincarnation: ready, it would raise him
+        vehicle.unit.removeAbility(HibernateDamageEvent.ABILITY_ID);
         vehicle.unit.kill();
       }
 
@@ -167,6 +170,7 @@ export class Game {
         player,
         this.spawner,
         (race) => this.changeRace(player.id, race),
+        (heroIndex) => this.changeHero(player.id, heroIndex),
         (level) => this.gameSetupSystem.choose(player.id, level, true),
         () => this.gameSetupSystem.resetProgress(player.id),
       );
@@ -382,6 +386,18 @@ export class Game {
     const hero = this.replaceHero(playerId, RACE_SETUPS[race].heroes[0]);
     SelectUnitForPlayerSingle(hero.handle, hero.owner.handle);
     print(`${GetPlayerName(hero.owner.handle)} is now playing ${race}.`);
+  }
+
+  public changeHero(playerId: number, heroIndex: number): void {
+    const oldHero = GameMap.PLAYER_VEHICLES[playerId].unit;
+    if (oldHero == null || !oldHero.isAlive()) return;
+
+    const setup = RACE_SETUPS[GameMap.PLAYER_RACES[playerId]].heroes[heroIndex];
+    if (setup == null) return;
+
+    const hero = this.replaceHero(playerId, setup);
+    SelectUnitForPlayerSingle(hero.handle, hero.owner.handle);
+    print(`${GetPlayerName(hero.owner.handle)} is now the ${setup.name}.`);
   }
 
   private replaceHero(playerId: number, setup: HeroSetup): Unit {

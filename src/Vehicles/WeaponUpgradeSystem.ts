@@ -89,6 +89,8 @@ export class WeaponUpgradeSystem {
       const { typeId } = item;
       const upgrade = this.weaponUpgradesMap.get(typeId);
       if (upgrade == null) return;
+      // Mirror images carry copies of the hero's items
+      if (trig.isIllusion()) return;
 
       const { owner } = trig;
       const { id: ownerId } = owner;
@@ -163,6 +165,8 @@ export class WeaponUpgradeSystem {
       const { typeId } = item;
       const upgrade = this.weaponUpgradesMap.get(typeId);
       if (upgrade == null) return;
+      // Mirror images carry copies of the hero's items
+      if (trig.isIllusion()) return;
 
       const { owner } = trig;
       const { id: ownerId } = owner;
