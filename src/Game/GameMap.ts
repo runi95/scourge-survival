@@ -78,5 +78,6 @@ export enum CREEP_TYPE {
   COLOSSAL_GARGOYLE = FourCC("u034"),
   // The ground form it lands as when first killed
   COLOSSAL_GARGOYLE_LANDED = FourCC("u036"),
+  ELDER_FROST_WYRM = FourCC("u037"),
   FROST_WYRM = FourCC("u006"),
 }

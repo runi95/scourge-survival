@@ -23915,3 +23915,15 @@ STRING 4587
 Colossal Gargoyle Landing
 }
 
+STRING 4588
+// Abilities: A089 (Hailstorm), Name (Name)
+{
+Hailstorm
+}
+
+STRING 4589
+// Units: u037 (Elder Frost Wyrm), Name (Name)
+{
+Elder Frost Wyrm
+}
+

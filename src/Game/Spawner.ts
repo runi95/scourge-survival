@@ -31,6 +31,7 @@ const CLAIM_ANIMATIONS = new Map<number, string>([
   [CREEP_TYPE.NECROMANCER, "stand victory"],
   [CREEP_TYPE.DEATHLESS_NECROMANCER, "stand victory"],
   [CREEP_TYPE.FROST_WYRM, "spell slam"],
+  [CREEP_TYPE.ELDER_FROST_WYRM, "spell slam"],
 ]);
 
 export class Spawner {
