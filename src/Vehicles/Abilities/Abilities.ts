@@ -7,6 +7,7 @@ import { ManaLeech } from "./ManaLeech";
 import { Runes } from "./Runes";
 import { Rockfall } from "./Rockfall";
 import { UnholyFrenzy } from "./UnholyFrenzy";
+import { Tentacles } from "./Tentacles";
 import { Overdrive } from "./Overdrive";
 import { BansheeShell } from "./BansheeShell";
 import { MoonGlaive } from "./MoonGlaive";
@@ -50,6 +51,7 @@ export class Abilities {
     new Rockfall();
     new CrazedGhoulGrowth();
     new UnholyFrenzy();
+    new Tentacles();
     new FaerieFire();
 
     new Overdrive();

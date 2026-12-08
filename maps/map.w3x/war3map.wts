@@ -23891,3 +23891,15 @@ STRING 4556
 rmnr
 }
 
+STRING 4557
+// Units: u033 (Tentacle), Name (Name)
+{
+Tentacle
+}
+
+STRING 4558
+// Units: u033 (Tentacle), EditorSuffix (Name - Editor Suffix)
+{
+(Deathless Necromancer)
+}
+
