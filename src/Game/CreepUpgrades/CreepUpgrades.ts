@@ -4,6 +4,7 @@ import { CreepUpgrade } from "./CreepUpgrade";
 import { Damage } from "./Damage";
 import { Health } from "./Health";
 import { HitPointRegeneration } from "./HitPointRegeneration";
+import { ManaRegeneration } from "./ManaRegeneration";
 import { MovementSpeed } from "./MovementSpeed";
 
 export const creepUpgradeTypes: CreepUpgrade[] = [
@@ -13,4 +14,5 @@ export const creepUpgradeTypes: CreepUpgrade[] = [
   new AttackSpeed(),
   new HitPointRegeneration(),
   new MovementSpeed(),
+  new ManaRegeneration(),
 ];
