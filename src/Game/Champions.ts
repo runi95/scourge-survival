@@ -8,6 +8,7 @@ const BOSSES = new Set<number>([
   CREEP_TYPE.ANCIENT_SKELETAL_MAGE,
   CREEP_TYPE.CRAZED_GHOUL,
   CREEP_TYPE.DEATHLESS_NECROMANCER,
+  CREEP_TYPE.COLOSSAL_GARGOYLE,
 ]);
 
 // Each wave makes one in every 10 of its creeps a champion, and at least

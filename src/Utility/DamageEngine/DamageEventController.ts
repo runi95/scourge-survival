@@ -33,6 +33,7 @@ import {
   DeathlessNecromancerDamageEvent,
   DeathlessNecromancerHealEvent,
 } from "./DamageEvents/DeathlessNecromancerDamageEvent";
+import { ColossalGargoyleLandingDamageEvent } from "./DamageEvents/ColossalGargoyleLandingDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -78,6 +79,8 @@ export class DamageEventController {
       // After the others that lower the damage the hero takes
       new HibernateDamageEvent(),
       new IncinerateDamageEvent(),
+      // After the others: the hit it lands from is the one they settled on
+      new ColossalGargoyleLandingDamageEvent(),
       // Last: it spreads out the damage the others have settled on
       new DeathlessNecromancerDamageEvent(),
     ];

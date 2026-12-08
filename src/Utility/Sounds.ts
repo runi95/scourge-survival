@@ -4,6 +4,7 @@ export enum Sounds {
   TOMB_OF_RELICS = "Buildings/Undead/TombOfRelics/TombOfRelicsWhat1.flac",
   NO_GUTS_NO_GLORY = "Units/Undead/Ghoul/GhoulPissed4.flac",
   THEYLL_ALL_BE_MINE_IN_THE_END = "Units/Undead/Necromancer/NecromancerWarcry1.flac",
+  GARGOYLE_READY = "Units/Undead/Gargoyle/GargoyleReady1.flac",
 
   COMMON_PURCHASE = "war3mapImported/CommonPurchase.wav",
   UNCOMMON_PURCHASE = "war3mapImported/UncommonPurchase.wav",

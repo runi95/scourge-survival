@@ -36,6 +36,7 @@ import { Web } from "./Web";
 import { BearForm } from "./BearForm";
 import { OwlFlight } from "./OwlFlight";
 import { Maul } from "./Maul";
+import { StoneBarrage } from "./StoneBarrage";
 
 export class Abilities {
   // Each sets up its own triggers
@@ -52,6 +53,7 @@ export class Abilities {
     new CrazedGhoulGrowth();
     new UnholyFrenzy();
     new Tentacles();
+    new StoneBarrage();
     new FaerieFire();
 
     new Overdrive();

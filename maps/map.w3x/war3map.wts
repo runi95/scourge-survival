@@ -23891,3 +23891,27 @@ STRING 4581
 The Spellbreaker unleashes a burst of arcane energy at the target point, dealing 220 + Agility magic damage to all enemies within 250, 10% more for every buff and debuff on the enemy.|n|n|cffffcc00Cooldown:|r 8 seconds.
 }
 
+STRING 4582
+// Abilities: A086 (Stone Barrage), Name (Name)
+{
+Stone Barrage
+}
+
+STRING 4584
+// Units: u034 (Colossal Gargoyle), Name (Name)
+{
+Colossal Gargoyle
+}
+
+STRING 4586
+// Units: u036 (Colossal Gargoyle), Name (Name)
+{
+Colossal Gargoyle
+}
+
+STRING 4587
+// Abilities: A088 (Colossal Gargoyle Landing), Name (Name)
+{
+Colossal Gargoyle Landing
+}
+

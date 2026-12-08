@@ -1,6 +1,7 @@
 import { Effect, TextTag, Trigger, Unit } from "w3ts";
 import { BlightRule, hasRule } from "../../Game/Blight";
 import { enemiesInRange } from "../../Utility/Enemies";
+import { StunUtils } from "../../Utility/StunUtils";
 import { TimerUtils } from "../../Utility/TimerUtils";
 
 // The radius, timings and direction are SweepingStrike.mdx's
@@ -24,15 +25,6 @@ const IMPACT = "Abilities/Spells/Other/Stampede/StampedeMissileDeath.mdl";
 // its first 0.233 s and sweeps to its left by 0.567 (SD)
 const SWING_ANIMATION = 5;
 const COILED = 0.233;
-
-// Anything that stops it acting: StunUtils' marker, stuns, hexes
-const DISABLED = [
-  FourCC("A02A"),
-  FourCC("BSTN"),
-  FourCC("BPSE"),
-  FourCC("Bply"),
-  FourCC("BOhx"),
-];
 
 // The blade's share of the arc after x of SWEEP: the model's sweep_curve
 function sweepCurve(x: number): number {
@@ -165,11 +157,7 @@ export class SweepingStrike {
   }
 
   private canAct(skeleton: Unit): boolean {
-    if (!skeleton.isAlive()) return false;
-    for (const id of DISABLED) {
-      if (skeleton.getAbilityLevel(id) > 0) return false;
-    }
-    return true;
+    return skeleton.isAlive() && !StunUtils.isDisabled(skeleton.handle);
   }
 
   private showDamage(u: Unit, damage: number) {

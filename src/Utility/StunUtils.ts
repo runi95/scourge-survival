@@ -3,11 +3,27 @@ import { TimerUtils } from "./TimerUtils";
 // Marker that only shows the stun stars
 const stunAbilityId: number = FourCC("A02A");
 
+// Anything that stops a unit acting: the marker, stuns, hexes
+const DISABLED = [
+  stunAbilityId,
+  FourCC("BSTN"),
+  FourCC("BPSE"),
+  FourCC("Bply"),
+  FourCC("BOhx"),
+];
+
 export class StunUtils {
   // Seconds of stun left, by unit handle id
   private static readonly STUNNED_UNITS_MAP = new Map<number, number>();
 
   protected constructor() {}
+
+  public static isDisabled(u: unit): boolean {
+    for (const id of DISABLED) {
+      if (GetUnitAbilityLevel(u, id) > 0) return true;
+    }
+    return false;
+  }
 
   public static stunUnit(u: unit, duration: number): void {
     const handleId: number = GetHandleId(u);
