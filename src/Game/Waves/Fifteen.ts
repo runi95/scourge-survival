@@ -1,4 +1,5 @@
 import { Sounds } from "../../Utility/Sounds";
+import { TasteForBlood } from "../CreepUpgrades/TasteForBlood";
 import { CREEP_TYPE } from "../GameMap";
 import { Wave } from "./Wave";
 
@@ -24,6 +25,7 @@ export const FIFTEEN: Wave = {
       },
     ],
   ],
+  bonusUpgrades: [new TasteForBlood()],
   freeRerolls: 3,
   sound: Sounds.GARGOYLE_READY,
 };

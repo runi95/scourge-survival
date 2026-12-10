@@ -34,6 +34,7 @@ import {
   DeathlessNecromancerHealEvent,
 } from "./DamageEvents/DeathlessNecromancerDamageEvent";
 import { ColossalGargoyleLandingDamageEvent } from "./DamageEvents/ColossalGargoyleLandingDamageEvent";
+import { TasteForBloodDamageEvent } from "./DamageEvents/TasteForBloodDamageEvent";
 
 export interface ExtendedDamageInstance extends DamageInstance {
   sourceOwningPlayer: player;
@@ -100,6 +101,7 @@ export class DamageEventController {
       new BoobyTrapDamageEvent(),
       new RetributionDamageEvent(),
       new GiantSkeletonCrippleDamageEvent(),
+      new TasteForBloodDamageEvent(),
       // Last: the others see the hit as it landed
       new DeathlessNecromancerHealEvent(),
     ];

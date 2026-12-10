@@ -23927,3 +23927,21 @@ STRING 4589
 Elder Frost Wyrm
 }
 
+STRING 4590
+// Upgrades: R00H (research), Name (Name)
+{
+Taste For Blood
+}
+
+STRING 4591
+// Upgrades: R00H (research), Tip (Tooltip)
+{
+Research Taste For Blood
+}
+
+STRING 4592
+// Upgrades: R00H (research), Ubertip (Tooltip - Extended)
+{
+Enables Taste For Blood for all creeps.
+}
+
