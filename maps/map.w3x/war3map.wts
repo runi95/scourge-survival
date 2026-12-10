@@ -23993,3 +23993,9 @@ STRING 4600
 Enables Undying for all creeps but Gargoyles and bosses.
 }
 
+STRING 4601
+// Abilities: A08B (Taste For Blood), Name (Name)
+{
+Taste For Blood
+}
+

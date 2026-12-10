@@ -9,7 +9,7 @@ export class TasteForBlood extends CreepUpgrade {
   public readonly icon: string =
     "ReplaceableTextures/CommandButtons/BTNCannibalize.blp";
   public readonly description = () =>
-    "Gives all units the |cffffcc00Taste For Blood|r ability:|n- Every attack that damages the hero permanently increases the attacker's base damage by 5.";
+    "Gives all units the |cffffcc00Taste For Blood|r ability:|n- Every attack that damages the hero permanently increases the attacker's damage by 5, up to 100.";
 
   public apply(scourgePlayer: MapPlayer, level: number): void {
     TasteForBloodDamageEvent.IS_ENABLED[scourgePlayer.id] = true;
