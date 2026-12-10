@@ -1,6 +1,5 @@
 import { AdeptTraining } from "./AdeptTraining";
 import { AntiMagicShell } from "./AntiMagicShell";
-import { Blizzard } from "./Blizzard";
 import { GlyphAbility } from "./GlyphAbility";
 import { MagicSentry } from "./MagicSentry";
 import { ManaLeech } from "./ManaLeech";
@@ -47,7 +46,6 @@ export class Abilities {
     new MagicSentry();
     new SweepingStrike();
     new GlyphAbility();
-    new Blizzard();
     new AdeptTraining();
     new AntiMagicShell();
     new Rockfall();
