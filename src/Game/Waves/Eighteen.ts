@@ -1,4 +1,5 @@
 import { Sounds } from "../../Utility/Sounds";
+import { Undying } from "../CreepUpgrades/Undying";
 import { CREEP_TYPE } from "../GameMap";
 import { Wave } from "./Wave";
 
@@ -24,6 +25,7 @@ export const EIGHTEEN: Wave = {
       },
     ],
   ],
+  bonusUpgrades: [new Undying()],
   freeRerolls: 3,
   sound: Sounds.FROST_WYRM_WAR_CRY,
 };

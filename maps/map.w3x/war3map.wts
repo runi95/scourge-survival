@@ -23945,3 +23945,51 @@ STRING 4592
 Enables Taste For Blood for all creeps.
 }
 
+STRING 4593
+// Abilities: A08A (Undying), Tip (Tooltip - Normal)
+{
+Undying
+}
+
+STRING 4594
+// Abilities: A08A (Undying), Tip (Tooltip - Normal)
+{
+Undying
+}
+
+STRING 4595
+// Abilities: A08A (Undying), Ubertip (Tooltip - Normal - Extended)
+{
+When killed, comes back to life after 5 seconds. Can only happen once every 240 seconds.
+}
+
+STRING 4596
+// Abilities: A08A (Undying), Ubertip (Tooltip - Normal - Extended)
+{
+When killed, comes back to life after 5 seconds. Can only happen once every 240 seconds.
+}
+
+STRING 4597
+// Abilities: A08A (Undying), Name (Name)
+{
+Undying
+}
+
+STRING 4598
+// Upgrades: R00I (research), Name (Name)
+{
+Undying
+}
+
+STRING 4599
+// Upgrades: R00I (research), Tip (Tooltip)
+{
+Research Undying
+}
+
+STRING 4600
+// Upgrades: R00I (research), Ubertip (Tooltip - Extended)
+{
+Enables Undying for all creeps but Gargoyles and bosses.
+}
+
