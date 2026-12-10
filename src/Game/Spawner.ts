@@ -208,6 +208,7 @@ export class Spawner {
           playerId + 9
         ]) {
           if (creep.tauntTarget != null) continue;
+          if (!creep.unit.isAlive()) continue;
           if (creep.attackOrderPosition == null) {
             if (creep.attackMoveIndex <= 0) {
               creep.attackMoveIndex = 0;
@@ -221,14 +222,23 @@ export class Spawner {
               Math.pow(creep.attackOrderPosition[0] - vehicle.lastKnownX, 2) +
                 Math.pow(creep.attackOrderPosition[1] - vehicle.lastKnownY, 2),
             );
-            if (dist < 500) continue;
+            if (dist < 500) {
+              if (creep.unit.currentOrder !== 0) {
+                creep.idleTicks = 0;
+                continue;
+              }
+              if (++creep.idleTicks < 10) continue;
+            }
           }
+          creep.idleTicks = 0;
 
           const attackX = vehicle.lastKnownX;
           const attackY = vehicle.lastKnownY;
           creep.attackOrderPosition[0] = attackX;
           creep.attackOrderPosition[1] = attackY;
-          creep.unit.issueOrderAt(OrderId.Attack, attackX, attackY);
+          if (!creep.unit.issueOrderAt(OrderId.Attack, attackX, attackY)) {
+            continue;
+          }
           if (++counter > 11) break;
         }
       }
@@ -436,6 +446,7 @@ export class Spawner {
         y,
         isFirstPortal ? 315.0 : 135.0,
       );
+      RemoveGuardPosition(scourgeUnit.handle);
       this.champions.spawned(playerId, scourgeUnit);
 
       const creep = new Creep(scourgeUnit, x, y, count);
