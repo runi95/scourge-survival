@@ -5,3 +5,4 @@
 # to native line endings on checkout.
 *.fdf eol=crlf
 *.toc eol=crlf
+*.wts eol=crlf
