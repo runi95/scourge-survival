@@ -11,7 +11,7 @@ const IMPACTS = 9;
 const SPACING = 150;
 const RADIUS = 100;
 // From the marks to the first missile, and between one missile and the next
-const WARNING = 1;
+const WARNING = 0.2;
 const VOLLEY = 0.1;
 // Ground a missile covers a second, its shortest flight, and its arc's height
 // per distance flown
