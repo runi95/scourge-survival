@@ -4,18 +4,30 @@
   --boss: #8e2a2a;
   --boss-bg: #f8ecec;
   --bar: #c9b48a;
+  --gold: #9a6a00;
+  --gold-soft: #e7d3a0;
+  --gold-bg: #fbf6ea;
+  --gold-line: #ecdfbf;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --boss: #ff9a8f;
     --boss-bg: #34201d;
     --bar: #7a6a48;
+    --gold: #e6b84a;
+    --gold-soft: #6b5626;
+    --gold-bg: #24201a;
+    --gold-line: #3d3424;
   }
 }
 :root[data-theme="dark"] {
   --boss: #ff9a8f;
   --boss-bg: #34201d;
   --bar: #7a6a48;
+  --gold: #e6b84a;
+  --gold-soft: #6b5626;
+  --gold-bg: #24201a;
+  --gold-line: #3d3424;
 }
 
 /* Only the shown tab's parts */
@@ -91,13 +103,78 @@ code.file {
 }
 .wave {
   display: grid;
-  grid-template-columns: 56px 1fr 200px;
+  grid-template-columns: 56px 1fr 210px;
   gap: 12px;
   align-items: start;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
+}
+/* The gold strip along a wave's bottom edge, on the wave's own columns */
+.wave {
+  overflow: hidden;
+}
+.wave-gold {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 56px 1fr 210px;
+  gap: 12px;
+  align-items: center;
+  margin: 0 -12px -10px;
+  padding: 6px 12px;
+  background: var(--gold-bg);
+  border-top: 1px solid var(--gold-line);
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The game's coin comes on the dark ring of its resource bar: only the coin */
+.wave-gold .coin {
+  width: 24px;
+  height: 24px;
+  justify-self: center;
+  clip-path: circle(40%);
+}
+.gold-gain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gold-gain > span {
+  white-space: nowrap;
+}
+.gold-gain b {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.gold-bar {
+  flex: 1;
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.gold-bar .before {
+  background: var(--gold-soft);
+}
+.gold-bar .gained {
+  background: var(--gold);
+}
+.gold-total {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+}
+.gold-total b {
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* The totals' numbers and the gold by the end line up */
+.wave-totals b,
+.gold-total b {
+  min-width: 52px;
 }
 .wave.boss-wave {
   border-color: var(--boss);

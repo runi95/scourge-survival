@@ -10,6 +10,8 @@
 //     creeps in general (the spawner, the waves), not one of them
 //   - the Scourge's upgrades (src/Game/CreepUpgrades) and the Blight levels
 //     (src/Game/Blight.ts)
+//   - gold: the player's starting gold (Game.ts, and GameSetupSystem.ts for
+//     Empty Coffers) with the bounty of every wave so far
 // Every number is a creep's own, before the Scourge's upgrades.
 
 import fs from "node:fs";
@@ -411,6 +413,60 @@ function abilityInfo(id, creep, warnings) {
   return ability;
 }
 
+const averageBounty = (b) => b.base + (b.dice * (b.sides + 1)) / 2;
+
+// What a creep turns into when it dies (the Gargoyle's Phoenix copy turns it
+// to stone): that unit pays its own bounty when broken, or hatches again
+function rebirthInfo(abilities, warnings) {
+  const objects = loadMapObjects();
+  for (const a of abilities) {
+    if ((objects.ability.get(a.id)?.base ?? a.id) !== "Aphx") continue;
+    const egg = field(
+      () => abilityField(a.id, "Emeu"),
+      warnings,
+      `${a.id} Emeu`,
+    );
+    if (!egg) continue;
+    const f = (fieldId) =>
+      field(() => unitField(egg, fieldId), warnings, `${egg} ${fieldId}`);
+    return {
+      id: egg,
+      name: f("unam") ?? egg,
+      life: num(f("uhpm")),
+      bounty: averageBounty({
+        base: num(f("ubba")),
+        dice: num(f("ubdi")),
+        sides: num(f("ubsi")),
+      }),
+      seconds: num(
+        field(() => abilityField(a.id, "ahdu"), warnings, `${a.id} ahdu`),
+      ),
+    };
+  }
+  return null;
+}
+
+// The gold the player starts with, and with Empty Coffers
+function parseGold(warnings) {
+  const find = (file, re, what) => {
+    const v = Number(re.exec(read(path.join(GAME, file)))?.[1]);
+    if (!Number.isFinite(v)) warnings.push(`${file}: ${what} not found`);
+    return v;
+  };
+  return {
+    start: find(
+      "Game.ts",
+      /setState\(\s*PLAYER_STATE_RESOURCE_GOLD,\s*(\d+)\s*\)/,
+      "the starting gold",
+    ),
+    emptyStart: find(
+      "GameSetupSystem.ts",
+      /EMPTY_COFFERS\)\)\s*\{[\s\S]*?PLAYER_STATE_RESOURCE_GOLD,\s*(\d+)/,
+      "Empty Coffers' starting gold",
+    ),
+  };
+}
+
 function creepInfo({ key, id, comment }, bosses, warnings) {
   const f = (fieldId) =>
     field(() => unitField(id, fieldId), warnings, `${key} (${id}) ${fieldId}`);
@@ -467,7 +523,7 @@ function creepInfo({ key, id, comment }, bosses, warnings) {
       ...bounty,
       min: bounty.base + bounty.dice,
       max: bounty.base + bounty.dice * bounty.sides,
-      avg: bounty.base + (bounty.dice * (bounty.sides + 1)) / 2,
+      avg: averageBounty(bounty),
     },
     weapons,
     dps: weapons.reduce((best, w) => Math.max(best, w.dps), 0),
@@ -477,6 +533,7 @@ function creepInfo({ key, id, comment }, bosses, warnings) {
     .map((s) => s.trim())
     .filter(Boolean)
     .map((a) => abilityInfo(a, creep, warnings));
+  creep.rebirth = rebirthInfo(creep.abilities, warnings);
   return creep;
 }
 
@@ -572,8 +629,6 @@ export function buildCreepData() {
       return { groups: out, end: Math.max(0, ...spawned) };
     });
     const all = portals.flatMap((p) => p.groups);
-    const sum = (f) =>
-      round(all.reduce((s, g) => s + g.spawns * f(byKey.get(g.creep)), 0));
     const bonus = (wave.bonusUpgrades ?? []).map((u) => u?.new).filter(Boolean);
     for (const cls of bonus) {
       if (upgrades.has(cls)) upgrades.get(cls).bonusWaves.push(number);
@@ -585,9 +640,6 @@ export function buildCreepData() {
       file,
       portals,
       creeps: all.reduce((s, g) => s + g.spawns, 0),
-      life: sum((c) => c.life),
-      dps: sum((c) => c.dps),
-      bounty: sum((c) => c.bounty.avg),
       bosses: [
         ...new Set(
           all
@@ -627,9 +679,41 @@ export function buildCreepData() {
       : [];
   }
 
+  // What it takes to be rid of a creep, and what that pays: a boss with a form
+  // dies as its last form (the Colossal Gargoyle lands instead of dying), and a
+  // creep that turns to stone is gone once the stone is broken (it pays too)
+  for (const c of creeps) {
+    const forms = c.forms.map((k) => byKey.get(k));
+    const last = forms.at(-1) ?? c;
+    c.rid = {
+      life:
+        c.life + forms.reduce((s, f) => s + f.life, 0) + (c.rebirth?.life ?? 0),
+      bounty: round(last.bounty.avg + (c.rebirth?.bounty ?? 0)),
+    };
+  }
+  for (const w of waves) {
+    const all = w.portals.flatMap((p) => p.groups);
+    const sum = (f) =>
+      round(all.reduce((s, g) => s + g.spawns * f(byKey.get(g.creep)), 0));
+    w.life = sum((c) => c.rid.life);
+    w.dps = sum((c) => c.dps);
+    w.bounty = sum((c) => c.rid.bounty);
+  }
+
+  // The player's gold before and after each wave: what they start with and
+  // every bounty so far
+  const gold = parseGold(warnings);
+  let total = Number.isFinite(gold.start) ? gold.start : 0;
+  for (const w of waves) {
+    w.goldBefore = Math.round(total);
+    total += w.bounty;
+    w.goldAfter = Math.round(total);
+  }
+
   return {
     creeps,
     waves,
+    gold,
     scripts: Object.fromEntries(
       [...scripts].map(([file, s]) => [rel(file), { ...s, ids: undefined }]),
     ),

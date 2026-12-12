@@ -95,10 +95,15 @@ function statItems(c) {
         ")",
     );
   items.push(
-    `Bounty <b>${fmt(c.bounty.avg)}</b> gold` +
-      (c.bounty.min !== c.bounty.max
-        ? ` (${fmt(c.bounty.min)}–${fmt(c.bounty.max)})`
-        : ""),
+    c.forms?.length
+      ? `Bounty <b>${fmt(c.rid.bounty)}</b> gold, when its last form dies`
+      : `Bounty <b>${fmt(c.bounty.avg)}</b> gold` +
+          (c.bounty.min !== c.bounty.max
+            ? ` (${fmt(c.bounty.min)}–${fmt(c.bounty.max)})`
+            : "") +
+          (c.rebirth
+            ? `, + ${fmt(c.rebirth.bounty)} for breaking its ${esc(c.rebirth.name)} (else it hatches again after ${fmt(c.rebirth.seconds)} s)`
+            : ""),
   );
   return items;
 }
@@ -204,6 +209,30 @@ extraTips.b = (level) => {
 
 // ---------------------------------------------------------------- waves
 
+const GOLD_ICON = "UI\\Feedback\\Resources\\ResourceGold.blp";
+
+// Under a wave: the gold its creeps pay in bounty, and the player's gold by its
+// end (the start and every bounty so far), on a bar as long as the gold after
+// the last wave: what they had before it, then what it adds
+function goldFooter(w) {
+  const G = CREEPS.gold;
+  const max = Math.max(1, ...CREEPS.waves.map((x) => x.goldAfter));
+  const pct = (v) => `${(100 * v) / max}%`;
+  const start =
+    `the ${fmt(G.start)} gold the player starts with` +
+    (Number.isFinite(G.emptyStart)
+      ? ` (${fmt(G.emptyStart)} from Blight ${CREEPS.rules.EMPTY_COFFERS}, ${ruleName("EMPTY_COFFERS")})`
+      : "");
+  return `<div class="wave-gold">
+    <img class="coin" src="/icon?p=${encodeURIComponent(GOLD_ICON)}" alt="" onerror="this.remove()">
+    <div class="gold-gain">
+      <span><b>+${fmt(w.bounty)}</b> gold in bounty</span>
+      <div class="gold-bar" title="${esc(`${fmt(w.goldBefore)} before the wave, +${fmt(w.bounty)} from it, of ${fmt(max)} by the last wave`)}"><span class="before" style="width:${pct(w.goldBefore)}"></span><span class="gained" style="width:${pct(w.bounty)}"></span></div>
+    </div>
+    <div class="gold-total" title="${esc(`${start[0].toUpperCase()}${start.slice(1)} and every bounty so far`)}"><b>${fmt(w.goldAfter)}</b><span>gold by its end</span></div>
+  </div>`;
+}
+
 function renderWaves() {
   const maxLife = Math.max(1, ...CREEPS.waves.map((w) => w.life));
   const champions = CREEPS.rules.CHAMPIONS;
@@ -255,10 +284,10 @@ function renderWaves() {
           <b>${fmt(w.creeps)}</b><span>creeps</span>
           <b>${fmt(w.life)}</b><span>life</span>
           <b>${fmt(w.dps)}</b><span>damage per second</span>
-          <b>${fmt(w.bounty)}</b><span>gold in bounty</span>
           <b>${fmt(w.champions)}</b><span title="From ${esc(`Blight ${champions} (${ruleName("CHAMPIONS")})`)}">${w.champions === 1 ? "champion" : "champions"} (Blight ${champions}+)</span>
           <div class="life-bar" title="Life, against the wave with the most"><span style="width:${(100 * w.life) / maxLife}%"></span></div>
         </div>
+        ${goldFooter(w)}
       </div>`;
     })
     .join("");
@@ -271,7 +300,7 @@ function renderWaves() {
     `<span class="name-cell" data-tip="u:${esc(u.cls)}">${icon(u, true)}${esc(u.name)}</span>`;
 
   $("wavesMain").innerHTML = `
-    <h2>Waves <span class="hint">Each wave's creeps by portal, in the order they spawn. The totals are the creeps' own numbers, before the Scourge's upgrades and its champions: their life, the damage per second of their attacks and their average gold bounty.</span></h2>
+    <h2>Waves <span class="hint">Each wave's creeps by portal, in the order they spawn. The totals are the creeps' own numbers, before the Scourge's upgrades and its champions: the life it takes to be rid of them (a Gargoyle's with its stone form, a boss's with its other forms) and the damage per second of their attacks. Under each wave, the gold its creeps pay in bounty on average and the player's gold by its end: what they start with and every bounty so far.</span></h2>
     <div class="waves">${waves}</div>
     <h2>Scourge upgrades <span class="hint">Every wave raises upgrades from this pool, in an order rolled once a game; the Blight level decides how many and by how much (${esc(ruleName("FESTERING"))}, ${esc(ruleName("EMPOWERED"))}, ${esc(ruleName("FORTIFIED"))}, ${esc(ruleName("RUTHLESS"))}).</span></h2>
     <table class="plain">
