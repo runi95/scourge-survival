@@ -8,7 +8,8 @@
     "build:defs": "ts-node scripts/dev",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "compendium": "node compendium/server.mjs"
   },
   "author": "runi95",
   "license": "MIT",

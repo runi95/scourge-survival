@@ -1,0 +1,2461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scourge Survival Compendium</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/icon?p=ReplaceableTextures%5CCommandButtons%5CBTNHammer.blp"
+    />
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --panel: #ffffff;
+        --ink: #1d1b17;
+        --muted: #6b665c;
+        --line: #dcd7cc;
+        --accent: #8a5a00;
+        --missing: #b3261e;
+        --missing-bg: #fbeceb;
+        --idea: #8a5a00;
+        --idea-bg: #fbf1dc;
+        --common: #6b665c;
+        --uncommon: #2e7d32;
+        --rare: #1565c0;
+        --legendary: #b26a00;
+        --human: #1e5bb8;
+        --orc: #b3261e;
+        --undead: #6a3fa0;
+        --nightelf: #117a65;
+        --shared: #6b665c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #15140f;
+          --panel: #1f1d17;
+          --ink: #ece7dc;
+          --muted: #a39d90;
+          --line: #3a372e;
+          --accent: #e0a73a;
+          --missing: #ff8a80;
+          --missing-bg: #3a1f1c;
+          --idea: #e0a73a;
+          --idea-bg: #33281a;
+          --common: #b8b2a5;
+          --uncommon: #7bc67e;
+          --rare: #64a8f0;
+          --legendary: #f0b050;
+          --human: #7aa7ff;
+          --orc: #ff8a80;
+          --undead: #c29bf0;
+          --nightelf: #5fd3b3;
+          --shared: #a39d90;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #15140f;
+        --panel: #1f1d17;
+        --ink: #ece7dc;
+        --muted: #a39d90;
+        --line: #3a372e;
+        --accent: #e0a73a;
+        --missing: #ff8a80;
+        --missing-bg: #3a1f1c;
+        --idea: #e0a73a;
+        --idea-bg: #33281a;
+        --common: #b8b2a5;
+        --uncommon: #7bc67e;
+        --rare: #64a8f0;
+        --legendary: #f0b050;
+        --human: #7aa7ff;
+        --orc: #ff8a80;
+        --undead: #c29bf0;
+        --nightelf: #5fd3b3;
+        --shared: #a39d90;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 16px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0;
+        line-height: 1.25;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .brand .logo {
+        width: 38px;
+        height: 38px;
+        flex: none;
+        border-radius: 5px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      }
+      .brand .kicker {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 24px 0 8px;
+      }
+      main {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 16px 48px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .seg button {
+        border: 0;
+        background: var(--panel);
+        color: var(--ink);
+        padding: 6px 12px;
+        font: inherit;
+        cursor: pointer;
+        border-right: 1px solid var(--line);
+      }
+      .seg button:last-child {
+        border-right: 0;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      label.toggle {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      input[type="search"] {
+        font: inherit;
+        padding: 5px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--panel);
+        color: var(--ink);
+        min-width: 160px;
+      }
+      .stats {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+        color: var(--muted);
+      }
+      .stats b {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .stats .miss b {
+        color: var(--missing);
+      }
+      .icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        flex: none;
+        background: var(--line);
+        display: inline-grid;
+        place-items: center;
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .icon.sm {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+      }
+      /* A rarity's border laid over the icon, as the game's upgrade UI draws it */
+      .icon.framed {
+        position: relative;
+        border-radius: 0;
+      }
+      .icon.framed > .pic {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+      }
+      .icon.framed > .frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .tree {
+        display: grid;
+        gap: 10px;
+      }
+      details.node {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      details.node > summary {
+        list-style: none;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+        cursor: pointer;
+      }
+      details.node > summary::-webkit-details-marker {
+        display: none;
+      }
+      details.node > summary::before {
+        content: "▸";
+        color: var(--muted);
+        width: 10px;
+      }
+      details.node[open] > summary::before {
+        content: "▾";
+      }
+      .name {
+        font-weight: 600;
+      }
+      .meta {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .pill {
+        font-size: 11px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        border: 1px solid currentColor;
+        white-space: nowrap;
+      }
+      .r-Common {
+        color: var(--common);
+      }
+      .r-Uncommon {
+        color: var(--uncommon);
+      }
+      .r-Rare {
+        color: var(--rare);
+      }
+      .r-Legendary {
+        color: var(--legendary);
+      }
+      .race-Human {
+        color: var(--human);
+      }
+      .race-Orc {
+        color: var(--orc);
+      }
+      .race-Undead {
+        color: var(--undead);
+      }
+      .race-Night-Elf {
+        color: var(--nightelf);
+      }
+      .race-Shared {
+        color: var(--shared);
+      }
+      .count {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .count .m {
+        color: var(--missing);
+      }
+      ul.children {
+        list-style: none;
+        margin: 0;
+        padding: 0 12px 10px 34px;
+        position: relative;
+      }
+      ul.children li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 0 4px 18px;
+        flex-wrap: wrap;
+      }
+      ul.children li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-left: 1px solid var(--line);
+      }
+      ul.children li:last-child::before {
+        bottom: 50%;
+      }
+      ul.children li::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .plus,
+      .arrow {
+        color: var(--muted);
+      }
+      .result {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 600;
+      }
+      .missing .result {
+        color: var(--missing);
+        font-weight: 500;
+        font-style: italic;
+      }
+      .missing .result .icon {
+        background: var(--missing-bg);
+        border: 1px dashed var(--missing);
+        color: var(--missing);
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #warnings {
+        max-width: 1160px;
+        margin: 12px auto 0;
+        padding: 0 16px;
+        display: grid;
+        gap: 4px;
+      }
+      .warn {
+        color: var(--missing);
+        background: var(--missing-bg);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      h1 .hint {
+        font-weight: 400;
+        margin-left: 8px;
+      }
+      ul.flat {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+      ul.flat li {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        background: var(--panel);
+        border: 1px dashed var(--missing);
+        border-radius: 8px;
+        padding: 6px 8px;
+        flex-wrap: wrap;
+      }
+      #tip {
+        position: fixed;
+        z-index: 20;
+        width: max-content;
+        overflow: hidden;
+        pointer-events: none;
+        display: none;
+        background: #111;
+        color: #eee;
+        border: 1px solid #555;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+        white-space: pre-wrap;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      #tip b {
+        font-size: 13px;
+      }
+      [data-tip] {
+        cursor: help;
+      }
+      .pill.bad {
+        color: var(--missing);
+        background: var(--missing-bg);
+      }
+      .empty {
+        color: var(--muted);
+        padding: 12px;
+      }
+      .idea .result,
+      .idea-chip {
+        color: var(--idea);
+      }
+      .idea-chip {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        padding: 1px 8px 1px 2px;
+        border-radius: 6px;
+        border: 1px dashed var(--idea);
+        background: var(--idea-bg);
+        cursor: pointer;
+        font-style: italic;
+      }
+      .idea-chip:hover {
+        border-style: solid;
+      }
+      /* An idea whose recipe exists under the same name */
+      .idea-chip.made {
+        text-decoration: line-through;
+        opacity: 0.65;
+      }
+      .idea-chip.made::before {
+        content: "made";
+        text-decoration: none;
+        font-size: 10px;
+        text-transform: uppercase;
+        padding: 0 4px;
+        border-radius: 4px;
+        background: var(--idea-bg);
+        order: 2;
+      }
+      .idea-chip .icon {
+        background: transparent;
+      }
+      .idea-chip.noted::after {
+        content: "✎";
+        font-style: normal;
+        font-size: 11px;
+        opacity: 0.8;
+      }
+      dialog textarea#edNotes {
+        font-family: inherit;
+        font-size: 13px;
+      }
+      button.add {
+        font: inherit;
+        font-size: 12px;
+        color: var(--muted);
+        background: none;
+        border: 1px dashed var(--line);
+        border-radius: 6px;
+        padding: 1px 8px;
+        cursor: pointer;
+      }
+      button.add:hover {
+        color: var(--idea);
+        border-color: var(--idea);
+      }
+      .count .i {
+        color: var(--idea);
+      }
+      .stats .idea b {
+        color: var(--idea);
+      }
+      ul.flat li.idea {
+        border-color: var(--idea);
+      }
+      /* Cross-tier: recipes and ideas from before recipes had to combine two weapons of the same rarity */
+      .pill.cross {
+        color: var(--missing);
+        border-style: dashed;
+      }
+      ul.flat li.cross:not(.idea) {
+        border-color: var(--line);
+      }
+      /* A recipe left with one ingredient: the empty slot where its second one goes */
+      .lone {
+        color: var(--missing);
+        font-style: italic;
+      }
+      .lone .icon {
+        background: var(--missing-bg);
+        border: 1px dashed var(--missing);
+        color: var(--missing);
+      }
+      #crossList ul.flat {
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      }
+      .tiers {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        color: var(--ink);
+        width: min(560px, calc(100vw - 32px));
+        padding: 16px;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.45);
+      }
+      dialog h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+      dialog form {
+        display: grid;
+        gap: 10px;
+      }
+      dialog label {
+        display: grid;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      dialog input,
+      dialog select,
+      dialog textarea {
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 8px;
+        width: 100%;
+      }
+      dialog textarea {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        resize: vertical;
+      }
+      dialog .pair {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px;
+        align-items: end;
+      }
+      dialog .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      dialog .preview {
+        background: #111;
+        color: #eee;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+        white-space: pre-wrap;
+        min-height: 2em;
+      }
+      dialog .buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+      dialog .buttons button {
+        font: inherit;
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      dialog .buttons button.primary {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      dialog .buttons button.danger {
+        color: var(--missing);
+        border-color: var(--missing);
+        margin-right: auto;
+      }
+      dialog .err {
+        color: var(--missing);
+        font-size: 12px;
+      }
+      dialog .races {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      dialog .races label {
+        display: inline-flex;
+        flex-direction: row;
+        gap: 4px;
+        align-items: center;
+        color: var(--ink);
+        font-size: 13px;
+      }
+      dialog .races input {
+        width: auto;
+      }
+      .weapon-idea {
+        color: var(--idea);
+        font-style: italic;
+        cursor: pointer;
+      }
+      .weapon-idea .icon,
+      details.node.weapon-idea > summary > .icon {
+        outline: 1px dashed var(--idea);
+        outline-offset: 1px;
+      }
+      details.node.weapon-idea {
+        border-style: dashed;
+        border-color: var(--idea);
+      }
+      details.node.weapon-idea > summary .name {
+        color: var(--idea);
+        font-style: italic;
+        cursor: pointer;
+      }
+      .pill.idea-pill {
+        color: var(--idea);
+        border-style: dashed;
+      }
+      .pill.dps {
+        color: var(--ink);
+      }
+      .pill.cost {
+        color: var(--accent);
+      }
+      .dps-mini {
+        color: var(--muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stale {
+        opacity: 0.55;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      table.dps {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      table.dps th,
+      table.dps td {
+        padding: 4px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+      /* Headers and the race list wrap so the table fits without scrolling sideways */
+      table.dps th,
+      table.dps td.wrap {
+        white-space: normal;
+      }
+      table.dps th {
+        color: var(--muted);
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+      }
+      table.dps th.sorted::after {
+        content: " ▾" attr(data-rank);
+      }
+      table.dps th.group {
+        text-align: center;
+        color: var(--ink);
+        cursor: default;
+        border-bottom: 2px solid var(--line);
+      }
+      table.dps th.group.calc,
+      table.dps td.calc {
+        background: color-mix(in srgb, var(--accent) 6%, transparent);
+      }
+      table.dps th.sorted.asc::after {
+        content: " ▴" attr(data-rank);
+      }
+      table.dps td.num,
+      table.dps th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      table.dps td .result {
+        font-weight: 500;
+      }
+      /* A recipe that has only one ingredient so far */
+      table.dps td .result.one-ingredient {
+        color: var(--muted);
+        opacity: 0.7;
+      }
+      table.dps td.overridden {
+        color: var(--accent);
+      }
+      .rework-flag {
+        color: var(--missing);
+        margin-left: 4px;
+        font-size: 12px;
+      }
+      table.dps td.flag {
+        cursor: pointer;
+        text-align: center;
+        color: var(--line);
+      }
+      table.dps td.flag:hover,
+      table.dps td.flag.marked {
+        color: var(--missing);
+      }
+      .done-flag {
+        color: var(--line);
+        font-size: 13px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .done-flag:hover,
+      .done-flag.marked {
+        color: var(--uncommon);
+      }
+      .done-flag.marked {
+        font-weight: 700;
+      }
+      table.dps td.flag.done:hover,
+      table.dps td.flag.done.marked {
+        color: var(--uncommon);
+      }
+      .count .d,
+      .stats .done b {
+        color: var(--uncommon);
+      }
+      table.dps td.editable {
+        cursor: pointer;
+      }
+      table.dps td.editable:hover {
+        outline: 1px dashed var(--accent);
+        outline-offset: -2px;
+      }
+      dialog .typical-part {
+        display: grid;
+        grid-template-columns: 1fr 110px;
+        gap: 4px 10px;
+        align-items: center;
+      }
+      dialog .typical-part .hint {
+        grid-column: 1 / -1;
+      }
+      dialog .typical-total {
+        font-weight: 500;
+      }
+      table.dps .bar {
+        display: inline-block;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--accent);
+      }
+      /* Damage grows right and healing left from one axis */
+      table.dps .bibar {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+      table.dps .heal-side {
+        display: inline-flex;
+        justify-content: flex-end;
+      }
+      table.dps .dmg-side {
+        display: inline-flex;
+        width: 50px;
+      }
+      table.dps .bibar.axis .dmg-side {
+        border-left: 1px solid var(--muted);
+        padding: 3px 0;
+      }
+      table.dps .bar.heal {
+        background: var(--uncommon);
+      }
+      .ratio-low {
+        color: var(--missing);
+      }
+      .ratio-high {
+        color: var(--uncommon);
+      }
+      button.add-weapon {
+        font: inherit;
+        color: var(--idea);
+        background: var(--panel);
+        border: 1px dashed var(--idea);
+        border-radius: 6px;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img
+          class="logo"
+          src="/icon?p=ReplaceableTextures%5CCommandButtons%5CBTNHammer.blp"
+          alt=""
+          onerror="this.remove()"
+        />
+        <div>
+          <div class="kicker">Scourge Survival Compendium</div>
+          <h1>Weapon Recipe Tree <span class="hint" id="updated"></span></h1>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" id="races" role="group" aria-label="Race"></div>
+        <label class="toggle"
+          ><input type="checkbox" id="showMissing" checked /> Show missing
+          combinations</label
+        >
+        <label class="toggle"
+          ><input type="checkbox" id="hideShared" /> Hide shared weapons</label
+        >
+        <label class="toggle"
+          ><input type="checkbox" id="showBars" checked /> Show bars</label
+        >
+        <label
+          class="toggle"
+          title="Only weapons and recipes marked for a rework in the damage table"
+          ><input type="checkbox" id="onlyRework" /> Only rework</label
+        >
+        <label
+          class="toggle"
+          title="Hide the weapons and recipes marked as done"
+          ><input type="checkbox" id="hideDone" /> Hide done</label
+        >
+        <input type="search" id="q" placeholder="Filter weapons…" />
+        <button class="add-weapon" id="addWeapon">+ weapon idea</button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+    <div id="warnings"></div>
+    <main>
+      <h2 id="noIngredientsHead">
+        Missing ingredients <span class="hint" id="noIngredientsHint"></span>
+      </h2>
+      <div id="noIngredientsList"></div>
+      <h2>
+        Tree
+        <span class="hint"
+          >base weapon → partner → result. Recipes combine two weapons of the
+          same rarity; every such combination appears under both of its
+          ingredients, and recipes across rarities (cross-tier) come last.
+          Dashed amber results are example ideas; click one to edit it, or “+
+          idea” to add one. Dashed amber weapons are base weapon ideas; click
+          their name to edit them. Click the ✓ next to a weapon or recipe to
+          mark it as done.</span
+        >
+      </h2>
+      <div class="tree" id="tree"></div>
+      <h2>Damage per second <span class="hint" id="dpsHint"></span></h2>
+      <div class="table-wrap" id="dpsTable"></div>
+      <h2>Missing combinations <span class="hint" id="missingHint"></span></h2>
+      <div id="missingList"></div>
+      <h2>Cross-tier <span class="hint" id="crossHint"></span></h2>
+      <div id="crossList"></div>
+      <h2 id="madeHead">
+        Base weapon ideas already made
+        <span class="hint"
+          >a real weapon has the same name, so these are not in the tree; click
+          one to edit or delete it</span
+        >
+      </h2>
+      <div id="madeList"></div>
+    </main>
+    <div id="tip"></div>
+    <dialog id="ed">
+      <form id="edForm">
+        <h3 id="edTitle">New example recipe</h3>
+        <div class="pair">
+          <label>Ingredient<select id="edA"></select></label
+          ><span class="plus">+</span>
+          <label>Ingredient<select id="edB"></select></label>
+        </div>
+        <div class="hint" id="edPairHint"></div>
+        <label
+          >Name<input id="edName" required placeholder="e.g. Tidal Cannon"
+        /></label>
+        <label
+          >Icon path (optional, from the map or the game)
+          <span class="row"
+            ><span id="edIcon"></span
+            ><input
+              id="edIconPath"
+              placeholder="ReplaceableTextures\CommandButtons\BTNCannonTower.blp" /></span
+        ></label>
+        <label
+          >Description (WC3 colour codes and |n work)<textarea
+            id="edDesc"
+            rows="6"
+          ></textarea>
+        </label>
+        <div class="preview" id="edPreview"></div>
+        <label
+          >Internal notes (implementation ideas, balance, open questions; not
+          part of the tooltip)<textarea id="edNotes" rows="4"></textarea>
+        </label>
+        <div class="err" id="edErr"></div>
+        <div class="buttons">
+          <button type="button" class="danger" id="edDelete">Delete</button>
+          <button type="button" id="edCancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="wed">
+      <form id="wedForm">
+        <h3 id="wedTitle">New base weapon idea</h3>
+        <label
+          >Name<input id="wedName" required placeholder="e.g. Frost Nova"
+        /></label>
+        <div class="pair">
+          <label>Rarity<select id="wedRarity"></select></label><span></span>
+          <label
+            >Races (none = shared)<span class="races" id="wedRaces"></span
+          ></label>
+        </div>
+        <label
+          >Icon path (optional, from the map or the game)
+          <span class="row"
+            ><span id="wedIcon"></span
+            ><input
+              id="wedIconPath"
+              placeholder="ReplaceableTextures\CommandButtons\BTNGlacier.blp" /></span
+        ></label>
+        <label
+          >Description (WC3 colour codes and |n work)<textarea
+            id="wedDesc"
+            rows="6"
+          ></textarea>
+        </label>
+        <div class="preview" id="wedPreview"></div>
+        <label
+          >Internal notes (implementation ideas, balance, open questions; not
+          part of the tooltip)<textarea id="wedNotes" rows="4"></textarea>
+        </label>
+        <div class="hint" id="wedHint"></div>
+        <div class="err" id="wedErr"></div>
+        <div class="buttons">
+          <button type="button" class="danger" id="wedDelete">Delete</button>
+          <button type="button" id="wedCancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="ted">
+      <form id="tedForm">
+        <h3 id="tedTitle">Typical hits</h3>
+        <div class="hint">
+          How many enemies each part typically damages per shot, misses included
+          (0.5 = half the shots hit one enemy). Empty uses the part's one-enemy
+          count. A number or an expression over U()/A().
+        </div>
+        <div id="tedParts"></div>
+        <div class="typical-part">
+          <label for="tedMult" style="color: var(--ink)"
+            >Damage multiplier
+            <span class="hint">(temporary, cleared on refresh)</span></label
+          >
+          <input id="tedMult" placeholder="1" />
+        </div>
+        <div class="typical-total" id="tedTotal"></div>
+        <div class="err" id="tedErr"></div>
+        <div class="buttons">
+          <button type="button" id="tedCancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="rwd">
+      <form id="rwdForm">
+        <h3 id="rwdTitle">Needs rework</h3>
+        <div class="hint">
+          Marks the weapon or recipe as needing a rework
+          (compendium/local/rework.json).
+        </div>
+        <label
+          >Note
+          <textarea
+            id="rwdNote"
+            rows="4"
+            placeholder="What needs changing (optional)"
+          ></textarea>
+        </label>
+        <div class="err" id="rwdErr"></div>
+        <div class="buttons">
+          <button type="button" class="danger" id="rwdRemove">
+            Remove mark
+          </button>
+          <button type="button" id="rwdCancel">Cancel</button>
+          <button type="submit" class="primary" id="rwdSave">Mark</button>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      let DATA = null,
+        byId = {},
+        recipeByPair = {},
+        ideasByPair = {},
+        ideaById = {};
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const rarityOrder = (w) => DATA.rarities.indexOf(w.rarity);
+      const pairKey = (a, b) => [a, b].sort().join("+");
+
+      let loadRetry = null;
+      async function load(attempt = 0) {
+        clearTimeout(loadRetry);
+        try {
+          const res = await fetch("/data.json", { cache: "no-store" });
+          if (!res.ok) throw new Error(await res.text());
+          DATA = await res.json();
+        } catch (e) {
+          $("warnings").innerHTML =
+            `<div class="warn">Could not load data: ${esc(e.message)}</div>`;
+          // A save in progress can leave the map half written; try again shortly
+          if (attempt < 5)
+            loadRetry = setTimeout(() => load(attempt + 1), 1000);
+          return;
+        }
+        byId = Object.fromEntries(DATA.weapons.map((w) => [w.id, w]));
+        recipeByPair = {};
+        for (const r of DATA.recipes)
+          if (!lone(r)) (recipeByPair[pairKey(...r.recipe)] ??= []).push(r);
+        ideasByPair = {};
+        ideaById = Object.fromEntries(DATA.examples.map((e) => [e.id, e]));
+        for (const e of DATA.examples)
+          (ideasByPair[pairKey(...e.recipe)] ??= []).push(e);
+        if (!$("races").children.length)
+          $("races").innerHTML = ["All", ...DATA.races]
+            .map((r) => `<button data-race="${esc(r)}">${esc(r)}</button>`)
+            .join("");
+        if (!["All", ...DATA.races].includes(state.race)) state.race = "All";
+        $("warnings").innerHTML = DATA.warnings
+          .map((w) => `<div class="warn">⚠ ${esc(w)}</div>`)
+          .join("");
+        $("updated").textContent = "Updated " + new Date().toLocaleTimeString();
+        render();
+      }
+
+      const state = {
+        race: "All",
+        showMissing: true,
+        hideShared: false,
+        showBars: true,
+        onlyRework: false,
+        hideDone: false,
+        q: "",
+        sorts: [{ key: "calc", asc: false }],
+      };
+      try {
+        Object.assign(
+          state,
+          JSON.parse(localStorage.getItem("weapon-tree") || "{}"),
+        );
+      } catch {}
+      // Saved before multi-column sorting: one column in sort/asc
+      if (state.sort) {
+        state.sorts = [{ key: state.sort, asc: !!state.asc }];
+        delete state.sort;
+        delete state.asc;
+      }
+      const save = () => {
+        try {
+          localStorage.setItem("weapon-tree", JSON.stringify(state));
+        } catch {}
+      };
+
+      // Races that can own a weapon / a set of weapons (empty races = shared)
+      const weaponRaces = (w) => (w.races.length ? w.races : DATA.races);
+      const commonRaces = (ids) =>
+        DATA.races.filter((race) =>
+          ids.every((id) => byId[id] && weaponRaces(byId[id]).includes(race)),
+        );
+      // Shared = every race can own it; "Hide shared weapons" drops them and everything made from them
+      const isShared = (w) => weaponRaces(w).length === DATA.races.length;
+      const hidden = (ids) =>
+        state.hideShared && ids.some((id) => byId[id] && isShared(byId[id]));
+      const available = (ids) =>
+        !hidden(ids) &&
+        (state.race === "All"
+          ? commonRaces(ids).length > 0
+          : commonRaces(ids).includes(state.race));
+      const recipeRaces = (r) => commonRaces(r.recipe);
+      // Recipes whose ingredients no single race can own still show in "All", flagged
+      const recipeVisible = (r) =>
+        !hidden(r.recipe) && (state.race === "All" || available(r.recipe));
+      // Recipes combine two weapons of the same rarity, so only those pairs are expected. Recipes
+      // and ideas across rarities (cross-tier) are from before that rule: still shown, flagged
+      const sameTier = (ids) =>
+        new Set(ids.map((id) => byId[id]?.rarity)).size <= 1;
+      const expected = (ids) => available(ids) && sameTier(ids);
+      const tierText = (ids) =>
+        ids.map((id) => byId[id]?.rarity ?? "?").join(" + ");
+      const tierHtml = (ids) =>
+        `<span class="tiers">${ids.map((id) => `<span class="r-${esc(byId[id]?.rarity)}">${esc(byId[id]?.rarity ?? "?")}</span>`).join(" + ")}</span>`;
+      const crossPill = (ids) =>
+        `<span class="pill cross" title="${esc(tierText(ids))}: recipes combine two weapons of the same rarity">Cross-tier</span>`;
+      // A recipe left with one ingredient (being reworked) shows under that weapon only; one with
+      // none yet (an empty recipe array) is listed at the top, under Missing ingredients
+      const lone = (r) => r.recipe.length < 2;
+      const noIngredients = (r) => r.recipe.length === 0;
+      const crossTip = (ids) =>
+        sameTier(ids)
+          ? ""
+          : `\n<span style="color:#ff8a80">Cross-tier: ${esc(tierText(ids))}</span>`;
+
+      function iconFailed(img) {
+        const span = document.createElement("span");
+        span.className = img.className;
+        span.textContent = img.alt;
+        img.replaceWith(span);
+      }
+
+      function wc3text(s) {
+        // WC3 colour codes -> spans, |n -> newline
+        let out = "",
+          open = 0;
+        const re = /\|c[0-9a-fA-F]{2}([0-9a-fA-F]{6})|\|r|\|n/g;
+        let last = 0,
+          m;
+        while ((m = re.exec(s))) {
+          out += esc(s.slice(last, m.index));
+          last = re.lastIndex;
+          if (m[0] === "|r") {
+            if (open) {
+              out += "</span>";
+              open--;
+            }
+          } else if (m[0] === "|n") out += "\n";
+          else {
+            out += `<span style="color:#${m[1]}">`;
+            open++;
+          }
+        }
+        return out + esc(s.slice(last)) + "</span>".repeat(open);
+      }
+
+      // Anything with a rarity (base weapons and their ideas) wears that rarity's
+      // border from the game's upgrade UI; recipes have none, in game or here
+      function icon(obj, sm) {
+        const cls = "icon" + (sm ? " sm" : "");
+        const initials = (obj?.name || "?")
+          .split(/\s+/)
+          .map((p) => p[0])
+          .join("")
+          .slice(0, 2);
+        const pic = (c) =>
+          obj && obj.icon
+            ? `<img class="${c}" src="/icon?p=${encodeURIComponent(obj.icon)}" alt="${esc(initials)}" onerror="iconFailed(this)">`
+            : `<span class="${c}">${esc(initials)}</span>`;
+        const border = obj?.rarity && DATA?.borders?.[obj.rarity];
+        if (!border) return pic(cls);
+        return `<span class="${cls} framed">${pic("pic")}<img class="frame" src="/icon?p=${encodeURIComponent(border)}" alt="" onerror="this.remove()"></span>`;
+      }
+      const raceClass = (r) => "race-" + r.replace(/\s+/g, "-");
+      function racePills(races, isRecipe) {
+        if (isRecipe && races.length === 0)
+          return `<span class="pill bad">Unobtainable</span>`;
+        if (races.length === 0 || races.length === DATA.races.length)
+          return `<span class="pill race-Shared">Shared</span>`;
+        return races
+          .map((r) => `<span class="pill ${raceClass(r)}">${esc(r)}</span>`)
+          .join("");
+      }
+      const tipAttr = (kind, id) => `data-tip="${kind}:${id}"`;
+      // Rework marks: undefined when not marked, else the note (maybe empty)
+      const reworkOf = (id) => DATA.rework?.[id];
+      const reworkFlag = (id) =>
+        reworkOf(id) == null
+          ? ""
+          : `<span class="rework-flag" title="${esc("Needs rework" + (reworkOf(id) ? ": " + reworkOf(id) : ""))}">⚑</span>`;
+      // Done marks: a ✓ that toggles the mark; `always` also shows it, faintly, on an unmarked item
+      const isDone = (id) => !!DATA.done?.[id];
+      const doneFlag = (id, always) =>
+        isDone(id) || always
+          ? `<span class="done-flag${isDone(id) ? " marked" : ""}" data-done="${esc(id)}" title="${isDone(id) ? "Done (click to unmark)" : "Click to mark as done"}">✓</span>`
+          : "";
+      const weaponLabel = (w, sm = true) =>
+        w.idea
+          ? `<span class="result weapon-idea" data-edit-weapon="${esc(w.id)}" ${tipAttr("w", w.id)}>${icon(w, sm)}${esc(w.name)}</span>`
+          : `<span class="result" ${tipAttr("w", w.id)}>${icon(w, sm)}${esc(w.name)}</span>${reworkFlag(w.id)}${doneFlag(w.id)}`;
+
+      const ideaChip = (e) =>
+        `<span class="idea-chip${e.notes ? " noted" : ""}${e.made ? " made" : ""}" data-edit="${esc(e.id)}" ${tipAttr("e", esc(e.id))}>${icon(e, true)}${esc(e.name)}</span>`;
+
+      const fmtDps = (v) => (v >= 100 ? Math.round(v) : v.toFixed(1));
+      // Calculated damage: dps = typical hits (the main number), best = every hit lands on an enemy,
+      // single = what one enemy takes
+      // Temporary damage multipliers from the typical hits dialog, by weapon id: kept in memory
+      // only, so a page refresh drops them
+      const damageMultipliers = {};
+      const calcOf = (id) => {
+        const c = DATA.calculated[id];
+        if (!c || c.error) return null;
+        const m = damageMultipliers[id] ?? 1;
+        // Healing (hps) is negative damage: 1 healed counts as 1 dealt, so `total` is what an item
+        // is worth (sorting, per 100g, the baseline and ingredient ratios). The multiplier is damage only
+        const hps = c.typicalHps ?? 0,
+          bestHps = c.maxHps ?? 0;
+        return {
+          ...c,
+          dps: c.typicalDps * m,
+          best: c.maxDps * m,
+          single: c.dps * m,
+          airDps: c.airTypicalDps * m,
+          hps,
+          bestHps,
+          total: c.typicalDps * m + hps,
+          bestTotal: c.maxDps * m + bestHps,
+          // The damage bar's length: with the damage dealt instead of the rest (`instead` parts), which no number counts
+          barDps: (c.typicalDps + (c.insteadDps ?? 0)) * m,
+        };
+      };
+      // Shown as one number, "dps": damage and healing together (only the bars and the tooltip tell them apart)
+      // A weapon with an air-only attack (a Gargoyle's claws) does more against air than against
+      // ground: both numbers then, as a range. Everything else has the one number
+      const dpsText = (c) =>
+        c.airDps > c.dps + 0.05
+          ? `${fmtDps(c.total)} – ${fmtDps(c.airDps + c.hps)} dps`
+          : `${fmtDps(c.total)} dps`;
+      const dpsTitle = (c) =>
+        (c.airDps > c.dps + 0.05
+          ? "calculated from the game data: against ground – against air (one attack at a time)"
+          : "calculated from the game data") +
+        (c.hps > 0.05
+          ? `; ${fmtDps(c.hps)} of it is healing of the player's units`
+          : "");
+      function dpsPills(id, cost) {
+        const c = calcOf(id);
+        const calc = c
+          ? `<span class="pill dps${c.stale ? " stale" : ""}" title="${dpsTitle(c)}">${dpsText(c)}</span>`
+          : "";
+        return calc + (cost ? `<span class="pill cost">${cost}g</span>` : "");
+      }
+      // A recipe's damage relative to its two ingredients'
+      function ingredientRatio(r, of = calcOf) {
+        const m = of(r.id);
+        if (lone(r)) return null;
+        const parts = r.recipe.map((i) => of(i));
+        if (!m || parts.some((p) => !p)) return null;
+        const sum = parts.reduce((s, p) => s + p.total, 0);
+        return sum > 0 ? m.total / sum : null;
+      }
+      function calcTipLines(id, cost, recipe) {
+        const c = DATA.calculated[id];
+        if (!c)
+          return `\n\n<span style="color:#888">No formula (compendium/formulas.json)</span>`;
+        if (c.error)
+          return `\n\n<span style="color:#ff8a80">Formula error: ${esc(c.error)}</span>`;
+        const hps = c.typicalHps ?? 0,
+          maxHps = c.maxHps ?? 0;
+        let h =
+          `\n\n<b>Calculated: ${c.airTypicalDps > c.typicalDps + 0.05 ? `${fmtDps(c.typicalDps + hps)} – ${fmtDps(c.airTypicalDps + hps)}` : fmtDps(c.typicalDps + hps)} dps</b> <span style="color:#aaa">typically, before armor` +
+          (hps > 0.05
+            ? `; ${fmtDps(hps)} of it healing (${fmtDps(maxHps)} with someone always hurt), ${fmtDps(c.typicalDps)} damage`
+            : "") +
+          (Math.abs(c.maxDps - c.typicalDps) > 0.05
+            ? `; ${fmtDps(c.maxDps)} when every hit lands`
+            : "") +
+          (Math.abs(c.dps - c.typicalDps) > 0.05
+            ? `; ${fmtDps(c.dps)} on a single enemy`
+            : "") +
+          `; ${fmtDps(c.airTypicalDps)} against air</span>`;
+        for (const part of c.parts)
+          h += part.heal
+            ? `\n• <span style="color:#8fd18f">Heals</span> ${esc(part.label)}: ${esc(part.text)} = ${fmtDps(part.typicalDps)}/s` +
+              (Math.abs(part.maxDps - part.typicalDps) > 0.05
+                ? ` (best ${fmtDps(part.maxDps)}/s)`
+                : "") +
+              (part.area
+                ? ` <span style="color:#aaa">· ${esc(part.area)}</span>`
+                : "")
+            : `\n• ${part.instead ? `<span style="color:#aaa">Instead (not counted)</span> ` : ""}${esc(part.label)}: ${esc(part.text)} = ${fmtDps(part.typicalDps)}/s` +
+              (Math.abs(part.maxDps - part.typicalDps) > 0.05 ||
+              Math.abs(part.dps - part.typicalDps) > 0.05
+                ? ` (best ${fmtDps(part.maxDps)}/s, one enemy ${fmtDps(part.dps)}/s)`
+                : "") +
+              (part.heal
+                ? ""
+                : `${part.air ? (part.ground === false ? " (air only)" : "") : " (ground only)"}${part.area ? ` <span style="color:#aaa">· ${esc(part.area)}</span>` : ""}`);
+        const inputs = Object.entries(c.inputs);
+        if (inputs.length)
+          h += `\n<span style="color:#aaa">Game data: ${inputs.map(([k, v]) => `${esc(k)} = ${Math.round(v * 100) / 100}`).join(", ")}</span>`;
+        if (c.assumes)
+          h += `\n<span style="color:#aaa">Assumes ${esc(c.assumes)}</span>`;
+        if (cost)
+          h += `\n<span style="color:#aaa">${cost}g · ${(((c.typicalDps + hps) / cost) * 100).toFixed(1)} dps per 100g</span>`;
+        if (recipe) {
+          const ratio = ingredientRatio(recipe);
+          if (ratio != null)
+            h += `\n<span style="color:#aaa">${ratio.toFixed(2)}× its two ingredients</span>`;
+        }
+        if (c.stale)
+          h += `\n<span style="color:#e0c080">Its code changed since the formula was written; check it</span>`;
+        return h;
+      }
+      function visibleWeapons() {
+        return DATA.weapons
+          .filter((w) => available([w.id]))
+          .sort(
+            (a, b) =>
+              rarityOrder(a) - rarityOrder(b) || a.name.localeCompare(b.name),
+          );
+      }
+
+      function combos(w, weapons) {
+        // Every partner of the same rarity this race could pair with w, plus existing recipes
+        // (cross-tier ones too)
+        const rows = [];
+        for (const p of weapons) {
+          const found = recipeByPair[pairKey(w.id, p.id)];
+          const ideas = ideasByPair[pairKey(w.id, p.id)] ?? [];
+          if (found) {
+            for (const r of found)
+              if (recipeVisible(r)) rows.push({ partner: p, recipe: r });
+            // Ideas for a pair that already has a recipe show in a row of their own, after it
+            if (ideas.length && sameTier([w.id, p.id]))
+              rows.push({ partner: p, recipe: null, ideas, extra: true });
+          } else if (expected([w.id, p.id]))
+            rows.push({ partner: p, recipe: null, ideas });
+        }
+        // Recipes whose partner is filtered out (shouldn't happen, but keep them visible)
+        for (const r of DATA.recipes) {
+          if (!r.recipe.includes(w.id) || !recipeVisible(r)) continue;
+          if (lone(r)) {
+            rows.push({ partner: null, recipe: r });
+            continue;
+          }
+          const other = r.recipe[0] === w.id ? r.recipe[1] : r.recipe[0];
+          if (!rows.some((x) => x.recipe === r))
+            rows.push({
+              partner: byId[other] || { id: other, name: other },
+              recipe: r,
+            });
+        }
+        // Recipes (each followed by the ideas for its pair), then ones with one ingredient, ideas,
+        // missing pairs and cross-tier recipes
+        const rank = (x) =>
+          x.extra
+            ? 0
+            : x.recipe
+              ? lone(x.recipe)
+                ? 1
+                : sameTier(x.recipe.recipe)
+                  ? 0
+                  : 4
+              : x.ideas.length
+                ? 2
+                : 3;
+        return rows.sort(
+          (a, b) =>
+            rank(a) - rank(b) ||
+            (a.partner === b.partner ? !!a.extra - !!b.extra : 0) ||
+            (a.partner && b.partner
+              ? rarityOrder(a.partner) - rarityOrder(b.partner) ||
+                a.partner.name.localeCompare(b.partner.name)
+              : a.recipe.name.localeCompare(b.recipe.name)),
+        );
+      }
+
+      function missingPairs(weapons) {
+        const out = [];
+        for (let i = 0; i < weapons.length; i++)
+          for (let j = i; j < weapons.length; j++) {
+            const a = weapons[i],
+              b = weapons[j];
+            if (expected([a.id, b.id]) && !recipeByPair[pairKey(a.id, b.id)])
+              out.push([a, b]);
+          }
+        return out;
+      }
+
+      function render() {
+        document
+          .querySelectorAll("#races button")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", b.dataset.race === state.race),
+          );
+        $("showMissing").checked = state.showMissing;
+        $("hideShared").checked = state.hideShared;
+        $("showBars").checked = state.showBars;
+        $("onlyRework").checked = state.onlyRework;
+        $("hideDone").checked = state.hideDone;
+        $("q").value = state.q;
+
+        const weapons = visibleWeapons();
+        const recipes = DATA.recipes.filter((r) => available(r.recipe));
+        const unobtainable = DATA.recipes.filter(
+          (r) => recipeRaces(r).length === 0 && !hidden(r.recipe),
+        );
+        const missing = missingPairs(weapons);
+        const crossRecipes = recipes.filter((r) => !sameTier(r.recipe));
+        const loneRecipes = recipes.filter((r) => r.recipe.length === 1);
+        const emptyRecipes = recipes.filter(noIngredients);
+        const pairRecipes =
+          recipes.length -
+          crossRecipes.length -
+          loneRecipes.length -
+          emptyRecipes.length;
+        const crossIdeas = DATA.examples.filter(
+          (e) => available(e.recipe) && !sameTier(e.recipe),
+        );
+        const withIdeas = missing.filter(
+          ([a, b]) => ideasByPair[pairKey(a.id, b.id)],
+        );
+        const ideaCount = withIdeas.reduce(
+          (n, [a, b]) => n + ideasByPair[pairKey(a.id, b.id)].length,
+          0,
+        );
+        const madeWeapons = DATA.madeWeaponIdeas ?? [];
+        const madeIdeas = DATA.examples.filter(
+          (e) => e.made && available(e.recipe),
+        ).length;
+        const ideasMatch = (ideas) => ideas.some((e) => match(e.name));
+        const q = state.q.trim().toLowerCase();
+        const match = (s) => !q || s.toLowerCase().includes(q);
+
+        const weaponIdeas = weapons.filter((w) => w.idea).length;
+        $("stats").innerHTML =
+          `<span><b>${weapons.length - weaponIdeas}</b> base weapons</span>` +
+          (weaponIdeas
+            ? `<span class="idea"><b>${weaponIdeas}</b> base weapon idea${weaponIdeas === 1 ? "" : "s"}</span>`
+            : "") +
+          `<span><b>${recipes.length}</b> recipes</span>` +
+          (crossRecipes.length
+            ? `<span class="miss" title="Their ingredients have different rarities"><b>${crossRecipes.length}</b> of them cross-tier</span>`
+            : "") +
+          (loneRecipes.length
+            ? `<span class="miss" title="${esc(loneRecipes.map((r) => r.name).join(", "))}: shown under their one ingredient"><b>${loneRecipes.length}</b> with one ingredient</span>`
+            : "") +
+          (emptyRecipes.length
+            ? `<span class="miss" title="Listed at the top, under Missing ingredients"><b>${emptyRecipes.length}</b> with no ingredients</span>`
+            : "") +
+          `<span class="miss"><b>${missing.length}</b> missing combinations</span>` +
+          `<span class="idea"><b>${ideaCount}</b> idea${ideaCount === 1 ? "" : "s"} for <b>${withIdeas.length}</b> of them</span>` +
+          (crossIdeas.length
+            ? `<span class="idea" title="Ideas for pairs of different rarities, listed under Cross-tier"><b>${crossIdeas.length}</b> cross-tier idea${crossIdeas.length === 1 ? "" : "s"}</span>`
+            : "") +
+          (madeIdeas
+            ? `<span class="idea"><b>${madeIdeas}</b> idea${madeIdeas === 1 ? "" : "s"} already made (struck through)</span>`
+            : "") +
+          (madeWeapons.length
+            ? `<span class="idea"><b>${madeWeapons.length}</b> base weapon idea${madeWeapons.length === 1 ? "" : "s"} already made (listed at the bottom)</span>`
+            : "") +
+          (state.race === "All" && unobtainable.length
+            ? `<span class="miss"><b>${unobtainable.length}</b> unobtainable recipes (cross-race)</span>`
+            : "") +
+          `<span><b>${Math.round((100 * pairRecipes) / Math.max(1, pairRecipes + missing.length))}%</b> of same-rarity pairs covered</span>` +
+          (() => {
+            const items = [...weapons.filter((w) => !w.idea), ...recipes];
+            const marked = items.filter((x) => reworkOf(x.id) != null).length;
+            return (
+              (marked
+                ? `<span class="miss"><b>${marked}</b> marked for rework ⚑</span>`
+                : "") +
+              `<span class="done"><b>${items.filter((x) => isDone(x.id)).length}</b> of ${items.length} done ✓</span>`
+            );
+          })();
+
+        // Recipes with no ingredients yet: at the top, since they are in no weapon's branch
+        const emptyShown = emptyRecipes
+          .filter((r) => match(r.name) && !(state.hideDone && isDone(r.id)))
+          .sort((a, b) => a.name.localeCompare(b.name));
+        const slot = `<span class="lone" title="No ingredient yet">${icon({ name: "?" }, true)}</span>`;
+        $("noIngredientsHead").style.display = $(
+          "noIngredientsList",
+        ).style.display = emptyRecipes.length ? "" : "none";
+        $("noIngredientsHint").textContent =
+          `${emptyRecipes.length} recipe${emptyRecipes.length === 1 ? " has" : "s have"} an empty recipe array; each needs two weapons of the same rarity`;
+        $("noIngredientsList").innerHTML = emptyShown.length
+          ? `<ul class="flat">${emptyShown
+              .map((r) => {
+                const c = calcOf(r.id);
+                return (
+                  `<li>${slot}<span class="plus">+</span>${slot}<span class="arrow">→</span>` +
+                  `<span class="result" ${tipAttr("r", r.id)}>${icon(r, true)}${esc(r.name)}</span>${reworkFlag(r.id)}${doneFlag(r.id, true)}` +
+                  (c
+                    ? `<span class="dps-mini${c.stale ? " stale" : ""}">${dpsText(c)}</span>`
+                    : "") +
+                  `</li>`
+                );
+              })
+              .join("")}</ul>`
+          : `<div class="empty">None match${state.hideDone ? " (done ones are hidden)" : ""}.</div>`;
+
+        // Tree, keeping the weapons collapsed by hand collapsed
+        const closed = new Set(
+          [...document.querySelectorAll("details.node:not([open])")].map(
+            (d) => d.dataset.weapon,
+          ),
+        );
+        const tree = weapons
+          .map((w) => {
+            // Missing pairs with ideas stay visible even when missing combinations are hidden
+            const rows = combos(w, weapons).filter(
+              (x) => x.recipe || x.ideas.length || state.showMissing,
+            );
+            const shown = rows.filter(
+              (x) =>
+                !(state.hideDone && x.recipe && isDone(x.recipe.id)) &&
+                (match(w.name) ||
+                  (x.partner && match(x.partner.name)) ||
+                  (x.recipe ? match(x.recipe.name) : ideasMatch(x.ideas))),
+            );
+            if (q && !shown.length && !match(w.name)) return "";
+            // A done weapon stays while it has recipes left to look at
+            if (state.hideDone && isDone(w.id) && !shown.length) return "";
+            const made = rows.filter(
+                (x) => x.recipe && !lone(x.recipe) && sameTier(x.recipe.recipe),
+              ).length,
+              ideas = rows.filter(
+                (x) => !x.recipe && x.ideas.length && !x.extra,
+              ).length;
+            const extra = rows.filter((x) => x.extra).length;
+            const cross = rows.filter(
+              (x) => x.recipe && !sameTier(x.recipe.recipe),
+            ).length;
+            const single = rows.filter(
+              (x) => x.recipe && lone(x.recipe),
+            ).length;
+            const miss = rows.length - made - cross - single - ideas - extra,
+              done = rows.filter((x) => x.recipe && isDone(x.recipe.id)).length;
+            const items = shown
+              .map((x) => {
+                const pair = x.partner && pairKey(w.id, x.partner.id);
+                const res = x.recipe
+                  ? `<span class="result" ${tipAttr("r", x.recipe.id)}>${icon(x.recipe, true)}${esc(x.recipe.name)}</span>${reworkFlag(x.recipe.id)}${doneFlag(x.recipe.id, true)}${racePills(recipeRaces(x.recipe), true)}${sameTier(x.recipe.recipe) ? "" : crossPill(x.recipe.recipe)}` +
+                    (calcOf(x.recipe.id)
+                      ? `<span class="dps-mini${calcOf(x.recipe.id).stale ? " stale" : ""}">${dpsText(calcOf(x.recipe.id))}</span>`
+                      : "")
+                  : (x.ideas.length
+                      ? x.ideas.map(ideaChip).join("")
+                      : `<span class="result">${icon({ name: "?" }, true)}missing</span>`) +
+                    `<button class="add" data-add="${pair}">+ idea</button>`;
+                return `<li class="${x.recipe ? "" : x.ideas.length ? "idea" : "missing"}"><span class="plus">+</span>${
+                  x.partner
+                    ? weaponLabel(x.partner)
+                    : `<span class="result lone" title="This recipe has only one ingredient">${icon({ name: "?" }, true)}no second ingredient</span>`
+                }<span class="arrow">→</span>${res}</li>`;
+              })
+              .join("");
+            return `<details class="node${w.idea ? " weapon-idea" : ""}" data-weapon="${esc(w.id)}"${closed.has(w.id) ? "" : " open"}>
+      <summary>${icon(w)}<span class="name" ${w.idea ? `data-edit-weapon="${esc(w.id)}" ` : ""}${tipAttr("w", w.id)}>${esc(w.name)}</span>${w.idea ? "" : reworkFlag(w.id) + doneFlag(w.id, true)}
+        <span class="meta">${w.idea ? `<span class="pill idea-pill">Idea</span>` : ""}<span class="pill r-${w.rarity}">${w.rarity}</span>${racePills(w.races)}${w.idea ? "" : dpsPills(w.id, w.cost)}</span>
+        <span class="count">${made} recipe${made === 1 ? "" : "s"}${single ? ` · <span class="m">${single} with one ingredient</span>` : ""}${cross ? ` · <span class="m">${cross} cross-tier</span>` : ""}${done ? ` · <span class="d">${done} done</span>` : ""}${ideas ? ` · <span class="i">${ideas} with ideas</span>` : ""}${extra ? ` · <span class="i">${extra} more idea${extra === 1 ? "" : "s"} on recipes</span>` : ""}${state.showMissing ? ` · <span class="m">${miss} missing</span>` : ""}</span>
+      </summary>
+      ${items ? `<ul class="children">${items}</ul>` : `<div class="empty">${rows.length ? "All its recipes are done." : "No combinations."}</div>`}
+    </details>`;
+          })
+          .join("");
+        $("tree").innerHTML =
+          tree || `<div class="empty">No weapons for this race.</div>`;
+
+        renderDps(weapons, match);
+
+        // Flat missing list
+        const list = missing.filter(
+          ([a, b]) =>
+            match(a.name) ||
+            match(b.name) ||
+            ideasMatch(ideasByPair[pairKey(a.id, b.id)] ?? []),
+        );
+        $("missingHint").textContent =
+          state.race === "All"
+            ? "pairs of the same rarity at least one race could own"
+            : `pairs of the same rarity a ${state.race} player could own`;
+        $("missingList").innerHTML = list.length
+          ? `<ul class="flat">${list
+              .map(([a, b]) => {
+                const pair = pairKey(a.id, b.id),
+                  ideas = ideasByPair[pair] ?? [];
+                return (
+                  `<li class="${ideas.length ? "idea" : ""}">${weaponLabel(a)}<span class="plus">+</span>${weaponLabel(b)}${state.race === "All" ? racePills(commonRaces([a.id, b.id])) : ""}` +
+                  `${ideas.length ? `<span class="arrow">→</span>${ideas.map(ideaChip).join("")}` : ""}<button class="add" data-add="${pair}">+ idea</button></li>`
+                );
+              })
+              .join("")}</ul>`
+          : `<div class="empty">Every combination has a recipe.</div>`;
+
+        // Cross-tier recipes and ideas, by pair, lower rarity first
+        const crossPairs = new Map();
+        const crossPair = (ids) => {
+          const [a, b] = ids
+            .map((id) => byId[id] || { id, name: id, rarity: "?", races: [] })
+            .sort(
+              (x, y) =>
+                rarityOrder(x) - rarityOrder(y) || x.name.localeCompare(y.name),
+            );
+          const key = pairKey(a.id, b.id);
+          if (!crossPairs.has(key))
+            crossPairs.set(key, { a, b, recipes: [], ideas: [] });
+          return crossPairs.get(key);
+        };
+        for (const r of DATA.recipes)
+          if (
+            !sameTier(r.recipe) &&
+            recipeVisible(r) &&
+            !(state.hideDone && isDone(r.id)) &&
+            (match(r.name) || r.recipe.some((i) => match(byId[i]?.name || "")))
+          )
+            crossPair(r.recipe).recipes.push(r);
+        for (const e of crossIdeas)
+          if (match(e.name) || e.recipe.some((i) => match(byId[i]?.name || "")))
+            crossPair(e.recipe).ideas.push(e);
+        const crossRows = [...crossPairs.values()].sort(
+          (x, y) =>
+            rarityOrder(x.a) - rarityOrder(y.a) ||
+            rarityOrder(x.b) - rarityOrder(y.b) ||
+            x.a.name.localeCompare(y.a.name) ||
+            x.b.name.localeCompare(y.b.name),
+        );
+        $("crossHint").textContent =
+          "recipes and ideas whose ingredients have different rarities, from before recipes had to combine two weapons of the same rarity";
+        $("crossList").innerHTML = crossRows.length
+          ? `<ul class="flat">${crossRows
+              .map(
+                ({ a, b, recipes: rs, ideas }) =>
+                  `<li class="cross${rs.length ? "" : " idea"}">${weaponLabel(a)}<span class="plus">+</span>${weaponLabel(b)}${tierHtml([a.id, b.id])}<span class="arrow">→</span>` +
+                  rs
+                    .map(
+                      (r) =>
+                        `<span class="result" ${tipAttr("r", r.id)}>${icon(r, true)}${esc(r.name)}</span>${reworkFlag(r.id)}${doneFlag(r.id, true)}${state.race === "All" ? racePills(recipeRaces(r), true) : ""}`,
+                    )
+                    .join("") +
+                  ideas.map(ideaChip).join("") +
+                  `</li>`,
+              )
+              .join("")}</ul>`
+          : `<div class="empty">No recipes or ideas across rarities.</div>`;
+
+        // Base weapon ideas a real weapon has the name of
+        const madeShown = madeWeapons
+          .map((w, i) => [w, i])
+          .filter(([w]) => match(w.name));
+        $("madeHead").style.display = $("madeList").style.display =
+          madeWeapons.length ? "" : "none";
+        $("madeList").innerHTML = madeShown.length
+          ? `<ul class="flat">${madeShown.map(([w, i]) => `<li class="idea"><span class="idea-chip made" data-edit-made="${i}">${icon(w, true)}${esc(w.name)}</span><span class="pill r-${w.rarity}">${w.rarity}</span>${racePills(w.races)}${w.usedBy.length ? `<span class="hint">used by ${w.usedBy.length} recipe idea${w.usedBy.length === 1 ? "" : "s"}</span>` : ""}</li>`).join("")}</ul>`
+          : `<div class="empty">None match the search.</div>`;
+      }
+
+      // Expected DPS for a weapon's cost: BASELINE_SCALE × cost^BASELINE_EXPONENT. Above 1 the
+      // exponent makes a recipe expected to beat its ingredients (2^0.15 ≈ 11 % per merge of two
+      // equal-cost weapons); the scale is set by the best weapons, which reach about 1.0
+      // (the median base weapon is at 0.54, October 2026)
+      const BASELINE_EXPONENT = 1.15;
+      const BASELINE_SCALE = 0.1253;
+      const baselineDps = (cost) =>
+        BASELINE_SCALE * Math.pow(cost, BASELINE_EXPONENT);
+
+      const DPS_COLUMNS = [
+        { key: "rework", label: "⚑" },
+        { key: "done", label: "✓" },
+        { key: "name", label: "Weapon" },
+        { key: "kind", label: "Kind" },
+        { key: "race", label: "Race" },
+        { key: "rarity", label: "Rarity" },
+        { key: "cost", label: "Cost", num: true },
+        { key: "calc", label: "DPS", num: true, group: "calc" },
+        { key: "calcBest", label: "Best case", num: true, group: "calc" },
+        { key: "calcSingle", label: "One enemy", num: true, group: "calc" },
+        { key: "calcAir", label: "Air", num: true, group: "calc" },
+        { key: "calcPer100", label: "Per 100g", num: true, group: "calc" },
+        { key: "calcRatio", label: "vs ingredients", num: true, group: "calc" },
+        { key: "baseline", label: "Baseline", num: true, group: "calc" },
+        { key: "vsBaseline", label: "vs baseline", num: true, group: "calc" },
+      ];
+      function renderDps(weapons, match) {
+        const rows = [];
+        for (const w of weapons) {
+          if (w.idea || !match(w.name)) continue;
+          if (state.onlyRework && reworkOf(w.id) == null) continue;
+          if (state.hideDone && isDone(w.id)) continue;
+          rows.push({
+            item: w,
+            tip: tipAttr("w", w.id),
+            kind: "Base",
+            races: w.races,
+            rarity: w.rarity,
+            cost: w.cost,
+          });
+        }
+        for (const r of DATA.recipes) {
+          if (
+            !available(r.recipe) ||
+            !(match(r.name) || r.recipe.some((i) => match(byId[i]?.name || "")))
+          )
+            continue;
+          if (state.onlyRework && reworkOf(r.id) == null) continue;
+          if (state.hideDone && isDone(r.id)) continue;
+          // A recipe with no ingredients has no races yet: "–", not Shared
+          rows.push({
+            item: r,
+            tip: tipAttr("r", r.id),
+            kind: "Recipe",
+            races: noIngredients(r) ? [] : recipeRaces(r),
+            rarity: "",
+            cost: r.cost,
+            calcRatio: ingredientRatio(r),
+          });
+        }
+        for (const x of rows) {
+          const c = calcOf(x.item.id);
+          Object.assign(x, {
+            name: x.item.name,
+            c,
+            // Damage and healing count the same: DPS is their sum
+            calc: c?.total ?? -1,
+            calcBest: c?.bestTotal ?? -1,
+            calcSingle: c?.single ?? -1,
+            calcAir: c?.airDps ?? -1,
+            calcPer100: c && x.cost ? (c.total / x.cost) * 100 : -1,
+            race:
+              x.races.length === DATA.races.length
+                ? "Shared"
+                : x.races.join(", "),
+            baseline: x.cost ? baselineDps(x.cost) : -1,
+            mult: damageMultipliers[x.item.id] ?? 1,
+            rework: reworkOf(x.item.id) == null ? 0 : 1,
+            done: isDone(x.item.id) ? 1 : 0,
+          });
+          x.vsBaseline = c && x.cost ? c.total / x.baseline : -1;
+          x.note = !c ? "no formula" : c.stale ? "formula needs a check" : "";
+          x.calcRatio ??= -1;
+        }
+        // The first sorted column decides, later ones break its ties
+        const sorts = state.sorts.filter((s) =>
+          DPS_COLUMNS.some((c) => c.key === s.key),
+        );
+        rows.sort((a, b) => {
+          for (const { key, asc } of sorts) {
+            const va = a[key],
+              vb = b[key];
+            const c =
+              typeof va === "number"
+                ? va - vb
+                : String(va).localeCompare(String(vb));
+            if (c !== 0) return asc ? c : -c;
+          }
+          return 0;
+        });
+        // Bars grow right for damage and left for healing, from one axis, on one scale
+        const maxCalc = Math.max(
+          1,
+          ...rows.map((x) => Math.max(x.c?.barDps ?? 0, x.c?.hps ?? 0)),
+        );
+        const maxHeal = Math.max(0, ...rows.map((x) => x.c?.hps ?? 0));
+        const per100 = (x, v) => (x.c && x.cost ? (v / x.cost) * 100 : 0);
+        const maxPer100 = Math.max(
+          1,
+          ...rows.map((x) =>
+            Math.max(per100(x, x.c?.barDps ?? 0), per100(x, x.c?.hps ?? 0)),
+          ),
+        );
+        const maxHealPer100 = Math.max(
+          0,
+          ...rows.map((x) => per100(x, x.c?.hps ?? 0)),
+        );
+        const calculated = rows.filter((x) => x.c).length;
+        $("dpsHint").textContent =
+          `${calculated} of ${rows.length} calculated from the game data with a formula per weapon: typical hits (plus every hit landing, and one enemy), before armor. Healing of the player's units (HPS, green, percent heals on a ${DATA.heroLife ?? 2000}-life hero) counts as damage, 1 for 1, and is part of every DPS number here except One enemy and Air; the bars tell them apart, growing right for damage and left (green) for healing. Click a DPS value to edit its typical hits. Greyed names are recipes with one or no ingredients so far. Recipe cost is its ingredients'. Baseline is the DPS expected for the cost (${BASELINE_SCALE} × cost^${BASELINE_EXPONENT}); vs baseline below 0.8× is red, above 1.25× green.`;
+        const num = (v) =>
+          v < 0 ? "–" : v >= 100 ? Math.round(v) : v.toFixed(1);
+        const vsBaseline = (v) =>
+          `<td class="num ${v < 0 ? "" : v < 0.8 ? "ratio-low" : v > 1.25 ? "ratio-high" : ""}">${v < 0 ? "–" : v.toFixed(2) + "×"}</td>`;
+        const ratio = (v) =>
+          `<td class="num ${v < 0 ? "" : v < 0.8 ? "ratio-low" : v > 2 ? "ratio-high" : ""}">${v < 0 ? "–" : v.toFixed(2) + "×"}</td>`;
+        const len = (v, max) => (v > 0.05 ? Math.max(2, (50 * v) / max) : 0);
+        // The healing side is only as wide as the most healing shown, and gone when nothing heals
+        const bar = (heal, dmg, max, maxHeal) =>
+          state.showBars
+            ? `<span class="bibar${maxHeal > 0.05 ? " axis" : ""}">` +
+              `<span class="heal-side" style="width:${len(maxHeal, max)}px"><span class="bar heal" style="width:${len(heal, max)}px"></span></span>` +
+              `<span class="dmg-side"><span class="bar" style="width:${len(dmg, max)}px"></span></span></span>`
+            : "";
+        const head = (c) => {
+          const i = sorts.findIndex((s) => s.key === c.key);
+          const sorted = i < 0 ? "" : " sorted" + (sorts[i].asc ? " asc" : "");
+          const rank =
+            i >= 0 && sorts.length > 1
+              ? ` data-rank="${i + 1}"`
+              : ` data-rank=""`;
+          // A column with bars: its header sits over the numbers, not over the bars to their right
+          const bars = { calc: maxHeal, calcPer100: maxHealPer100 }[c.key],
+            barMax = { calc: maxCalc, calcPer100: maxPer100 }[c.key];
+          const pad =
+            state.showBars && bars != null
+              ? ` style="padding-right:${6 + 6 + len(bars, barMax) + 50 + (bars > 0.05 ? 1 : 0)}px${c.label.includes(" ") ? "" : ";white-space:nowrap"}"`
+              : "";
+          return `<th data-sort="${c.key}" class="${c.num ? "num" : ""}${c.group ? " " + c.group : ""}${sorted}"${rank}${pad} title="Click to sort, Ctrl-click to add to the sort">${c.label}</th>`;
+        };
+        $("dpsTable").innerHTML =
+          `<table class="dps"><tr><th colspan="7"></th><th colspan="8" class="group calc">Calculated</th></tr>` +
+          `<tr>${DPS_COLUMNS.map(head).join("")}</tr>` +
+          rows
+            .map(
+              (x) => `<tr>
+      <td class="flag${x.rework ? " marked" : ""}" data-rework="${esc(x.item.id)}" title="${esc(x.rework ? "Needs rework" + (reworkOf(x.item.id) ? ": " + reworkOf(x.item.id) : "") + " (click to edit)" : "Click to mark for a rework")}">${x.rework ? "⚑" : "⚐"}</td>
+      <td class="flag done${x.done ? " marked" : ""}" data-done="${esc(x.item.id)}" title="${x.done ? "Done (click to unmark)" : "Click to mark as done"}">✓</td>
+      <td><span class="result${x.kind === "Recipe" && lone(x.item) ? " one-ingredient" : ""}" ${x.tip}>${icon(x.item, true)}${esc(x.name)}</span>${reworkFlag(x.item.id)}</td>
+      <td>${x.kind}</td><td class="wrap">${esc(x.race || "–")}</td><td>${x.rarity ? `<span class="r-${x.rarity}">${x.rarity}</span>` : ""}</td>
+      <td class="num">${x.cost || "–"}</td>
+      <td class="num calc${x.c?.stale ? " stale" : ""}${x.c ? " editable" : ""}${x.mult !== 1 ? " overridden" : ""}"${x.c ? ` data-typical="${esc(x.item.id)}"` : ""} title="${esc([x.note, x.c ? "Click to edit the typical hits or the damage multiplier" : ""].filter(Boolean).join(". "))}">${num(x.calc)}${bar(x.c?.hps ?? 0, x.c?.barDps ?? 0, maxCalc, maxHeal)}</td>
+      <td class="num calc">${Math.abs(x.calcBest - x.calc) > 0.05 ? num(x.calcBest) : ""}</td>
+      <td class="num calc">${x.c && Math.abs(x.c.dps - x.calcSingle) > 0.05 ? num(x.calcSingle) : ""}</td>
+      <td class="num calc">${num(x.calcAir)}</td><td class="num calc">${num(x.calcPer100)}${bar(per100(x, x.c?.hps ?? 0), per100(x, x.c?.barDps ?? 0), maxPer100, maxHealPer100)}</td>${ratio(x.calcRatio)}
+      <td class="num calc">${num(x.baseline)}</td>${vsBaseline(x.vsBaseline)}</tr>`,
+            )
+            .join("") +
+          "</table>";
+      }
+      $("dpsTable").addEventListener("click", (e) => {
+        const flag = e.target.closest("td[data-rework]");
+        if (flag) return openReworkEditor(flag.dataset.rework);
+        const cell = e.target.closest("td[data-typical]");
+        if (cell) return openTypicalEditor(cell.dataset.typical);
+        const th = e.target.closest("th[data-sort]");
+        if (!th) return;
+        const key = th.dataset.sort;
+        const firstAsc = ["name", "kind", "race", "rarity"].includes(key);
+        const existing = state.sorts.find((s) => s.key === key);
+        if (e.ctrlKey || e.metaKey) {
+          // Ctrl-click adds the column; again flips it, a third time removes it
+          if (!existing) state.sorts.push({ key, asc: firstAsc });
+          else if (existing.asc === firstAsc) existing.asc = !firstAsc;
+          else if (state.sorts.length > 1)
+            state.sorts = state.sorts.filter((s) => s !== existing);
+          else existing.asc = firstAsc;
+        } else if (existing && state.sorts.length === 1)
+          existing.asc = !existing.asc;
+        else state.sorts = [{ key, asc: firstAsc }];
+        save();
+        render();
+      });
+
+      // Tooltips
+      const reworkTip = (id) =>
+        reworkOf(id) == null
+          ? ""
+          : `\n\n<span style="color:#ff8a80">⚑ Needs rework</span>` +
+            (reworkOf(id)
+              ? `\n<span style="color:#ccc">${esc(reworkOf(id))}</span>`
+              : "");
+      const doneTip = (id) =>
+        isDone(id) ? `\n\n<span style="color:#7bc67e">✓ Done</span>` : "";
+      const tip = $("tip");
+      // A weapon's or recipe's damage calculation and source file only show while Shift is held
+      let shiftHeld = false,
+        mouseX = 0,
+        mouseY = 0;
+      const calcTip = (...args) => (shiftHeld ? calcTipLines(...args) : "");
+      const fileTip = (file) =>
+        `\n\n<span style="color:#888">${shiftHeld ? esc(file) : "Hold Shift for damage details and source file"}</span>`;
+      function tipHtml(kind, id) {
+        if (kind === "w") {
+          const w = byId[id];
+          return w.idea
+            ? `<b>${esc(w.name)}</b>  <span style="color:#aaa">base weapon idea · ${w.rarity} · ${esc(w.races.join(", ") || "Shared")}</span>\n\n${wc3text(w.description) || '<span style="color:#888">No description.</span>'}` +
+                (w.notes
+                  ? `\n\n<span style="color:#e0c080">✎ Notes</span>\n<span style="color:#ccc">${esc(w.notes)}</span>`
+                  : "") +
+                `\n\n<span style="color:#888">click to edit</span>`
+            : `<b>${esc(w.name)}</b>  <span style="color:#aaa">${w.id} · ${w.rarity}${w.cost ? " · " + esc(w.cost) + " gold" : ""}</span>\n\n${wc3text(w.description)}` +
+                calcTip(w.id, w.cost) +
+                reworkTip(w.id) +
+                doneTip(w.id) +
+                fileTip(w.file);
+        }
+        if (kind === "r") {
+          const r = DATA.recipes.find((x) => x.id === id);
+          return (
+            `<b>${esc(r.name)}</b>  <span style="color:#aaa">${r.id} · ${noIngredients(r) ? "no ingredients" : r.recipe.map((i) => esc(byId[i]?.name || i)).join(" + ")}</span>${crossTip(r.recipe)}` +
+            (lone(r)
+              ? `\n<span style="color:#ff8a80">${noIngredients(r) ? "No ingredients yet: needs two weapons of the same rarity" : "Only one ingredient: needs a second one"}</span>`
+              : "") +
+            `\n\n${wc3text(r.description)}` +
+            calcTip(r.id, r.cost, r) +
+            reworkTip(r.id) +
+            doneTip(r.id) +
+            fileTip(r.file)
+          );
+        }
+        if (kind === "e") {
+          const x = ideaById[id];
+          return (
+            `<b>${esc(x.name)}</b>  <span style="color:#aaa">idea · ${x.recipe.map((i) => esc(byId[i]?.name || i)).join(" + ")}</span>${crossTip(x.recipe)}\n\n${wc3text(x.description) || '<span style="color:#888">No description.</span>'}` +
+            (x.notes
+              ? `\n\n<span style="color:#e0c080">✎ Notes</span>\n<span style="color:#ccc">${esc(x.notes)}</span>`
+              : "") +
+            `\n\n<span style="color:#888">click to edit</span>`
+          );
+        }
+        const [a, b] = id.split("+").map((i) => byId[i]);
+        const ideas = ideasByPair[pairKey(a.id, b.id)] ?? [];
+        return (
+          `<b>Missing:</b> ${esc(a.name)} + ${esc(b.name)}\nOwnable by: ${commonRaces([a.id, b.id]).join(", ")}` +
+          (ideas.length
+            ? `\n\nIdeas:\n${ideas.map((e) => "• " + esc(e.name)).join("\n")}`
+            : "") +
+          `\n\n<span style="color:#888">click to add an idea</span>`
+        );
+      }
+      // A tooltip too tall for the window gets wider until its text fits
+      function fitTip() {
+        const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+        tip.style.maxHeight = vh - 16 + "px";
+        let w = Math.min(340, vw - 16);
+        tip.style.maxWidth = w + "px";
+        while (tip.scrollHeight > tip.clientHeight && w < vw - 16) {
+          w = Math.min(w + 100, vw - 16);
+          tip.style.maxWidth = w + "px";
+        }
+      }
+      // Right of and below the cursor, the other side where it doesn't fit, and always inside the window
+      function placeTip() {
+        const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+        const { width: w, height: h } = tip.getBoundingClientRect();
+        const x = mouseX + 14 + w + 8 > vw ? mouseX - w - 14 : mouseX + 14;
+        const y = mouseY + 14 + h + 8 > vh ? mouseY - h - 10 : mouseY + 14;
+        tip.style.left = Math.max(8, Math.min(x, vw - w - 8)) + "px";
+        tip.style.top = Math.max(8, Math.min(y, vh - h - 8)) + "px";
+      }
+      function showTip(target) {
+        const el = target?.closest("[data-tip]");
+        if (!el) {
+          tip.style.display = "none";
+          return;
+        }
+        const [kind, id] = el.dataset.tip.split(":");
+        tip.innerHTML = tipHtml(kind, id);
+        tip.style.display = "block";
+        fitTip();
+        placeTip();
+      }
+      function setShiftHeld(held) {
+        if (held === shiftHeld) return;
+        shiftHeld = held;
+        if (DATA) showTip(document.elementFromPoint(mouseX, mouseY));
+      }
+      document.addEventListener("mouseover", (e) => {
+        if (!DATA) return;
+        shiftHeld = e.shiftKey;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        showTip(e.target);
+      });
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        // Also catches a Shift pressed or released while another window had the focus
+        setShiftHeld(e.shiftKey);
+        if (tip.style.display === "block") placeTip();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Shift") setShiftHeld(true);
+      });
+      document.addEventListener("keyup", (e) => {
+        if (e.key === "Shift") setShiftHeld(false);
+      });
+
+      $("races").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) {
+          state.race = b.dataset.race;
+          save();
+          render();
+        }
+      });
+      $("showMissing").addEventListener("change", (e) => {
+        state.showMissing = e.target.checked;
+        save();
+        render();
+      });
+      $("hideShared").addEventListener("change", (e) => {
+        state.hideShared = e.target.checked;
+        save();
+        render();
+      });
+      $("showBars").addEventListener("change", (e) => {
+        state.showBars = e.target.checked;
+        save();
+        render();
+      });
+      $("onlyRework").addEventListener("change", (e) => {
+        state.onlyRework = e.target.checked;
+        save();
+        render();
+      });
+      $("hideDone").addEventListener("change", (e) => {
+        state.hideDone = e.target.checked;
+        save();
+        render();
+      });
+      $("q").addEventListener("input", (e) => {
+        state.q = e.target.value;
+        save();
+        render();
+      });
+      // Example recipe editor
+      let editing = null;
+      function openEditor(pair, idea) {
+        editing = idea ?? null;
+        const [a, b] = idea ? idea.recipe : pair.split("+");
+        // Grouped by rarity, since a recipe combines two weapons of the same one
+        const option = (w) =>
+          `<option value="${esc(w.id)}">${esc(w.name)}${w.races.length ? " (" + esc(w.races.join(", ")) + ")" : ""}${w.idea ? " · idea" : ""}</option>`;
+        const opts = [
+          ...new Set([...DATA.rarities, ...DATA.weapons.map((w) => w.rarity)]),
+        ]
+          .map((rarity) => {
+            const ws = DATA.weapons
+              .filter((w) => w.rarity === rarity)
+              .sort((x, y) => x.name.localeCompare(y.name));
+            return ws.length
+              ? `<optgroup label="${esc(rarity)}">${ws.map(option).join("")}</optgroup>`
+              : "";
+          })
+          .join("");
+        $("edA").innerHTML = $("edB").innerHTML = opts;
+        $("edA").value = a;
+        $("edB").value = b;
+        $("edTitle").textContent = idea
+          ? "Edit example recipe"
+          : "New example recipe";
+        $("edName").value = idea?.name ?? "";
+        $("edIconPath").value = idea?.icon ?? "";
+        $("edDesc").value = idea?.description ?? "";
+        $("edNotes").value = idea?.notes ?? "";
+        $("edDelete").style.display = idea ? "" : "none";
+        $("edErr").textContent = "";
+        tip.style.display = "none";
+        updateEditor();
+        $("ed").showModal();
+        $("edName").focus();
+      }
+      function updateEditor() {
+        const a = $("edA").value,
+          b = $("edB").value,
+          pair = pairKey(a, b);
+        const races = commonRaces([a, b]);
+        const real = recipeByPair[pair];
+        const others = (ideasByPair[pair] ?? []).filter((e) => e !== editing);
+        $("edPairHint").innerHTML = real
+          ? `This pair already has a real recipe (${esc(real[0].name)}); the idea shows next to it.` +
+            (others.length
+              ? ` · other ideas: ${others.map((e) => esc(e.name)).join(", ")}`
+              : "")
+          : (sameTier([a, b])
+              ? ""
+              : `<span class="err">${esc(tierText([a, b]))}: recipes combine two weapons of the same rarity.</span> `) +
+            (races.length
+              ? `Ownable by ${esc(races.join(", "))}`
+              : `<span class="err">No single race can own both.</span>`) +
+            (others.length
+              ? ` · other ideas: ${others.map((e) => esc(e.name)).join(", ")}`
+              : "");
+        $("edIcon").innerHTML = icon({
+          name: $("edName").value || "?",
+          icon: $("edIconPath").value.trim() || null,
+        });
+        $("edPreview").innerHTML =
+          `<b>${esc($("edName").value)}</b>\n\n` + wc3text($("edDesc").value);
+      }
+      ["edA", "edB", "edName", "edIconPath", "edDesc"].forEach((id) =>
+        $(id).addEventListener("input", updateEditor),
+      );
+      async function sendIdea(method, body, target = editing, dialog = "ed") {
+        const url = target
+          ? "/examples/" + encodeURIComponent(target.id)
+          : "/examples";
+        const res = await fetch(url, {
+          method,
+          headers: { "content-type": "application/json" },
+          body: body && JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        $(dialog).close();
+        load();
+      }
+      $("edForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await sendIdea(editing ? "PUT" : "POST", {
+            recipe: [$("edA").value, $("edB").value],
+            name: $("edName").value,
+            icon: $("edIconPath").value,
+            description: $("edDesc").value,
+            notes: $("edNotes").value,
+          });
+        } catch (err) {
+          $("edErr").textContent = err.message;
+        }
+      });
+      $("edDelete").addEventListener("click", async () => {
+        if (!confirm(`Delete "${editing.name}"?`)) return;
+        try {
+          await sendIdea("DELETE");
+        } catch (err) {
+          $("edErr").textContent = err.message;
+        }
+      });
+      $("edCancel").addEventListener("click", () => $("ed").close());
+      // Base weapon idea editor
+      let editingWeapon = null;
+      function openWeaponEditor(weapon) {
+        editingWeapon = weapon ?? null;
+        $("wedRarity").innerHTML = DATA.rarities
+          .map((r) => `<option>${esc(r)}</option>`)
+          .join("");
+        $("wedRaces").innerHTML = DATA.races
+          .map(
+            (r) =>
+              `<label><input type="checkbox" value="${esc(r)}"${weapon?.races.includes(r) ? " checked" : ""}>${esc(r)}</label>`,
+          )
+          .join("");
+        $("wedTitle").textContent = weapon
+          ? "Edit base weapon idea"
+          : "New base weapon idea";
+        $("wedName").value = weapon?.name ?? "";
+        $("wedRarity").value = weapon?.rarity ?? "Common";
+        $("wedIconPath").value = weapon?.icon ?? "";
+        $("wedDesc").value = weapon?.description ?? "";
+        $("wedNotes").value = weapon?.notes ?? "";
+        $("wedDelete").style.display = weapon ? "" : "none";
+        $("wedErr").textContent = "";
+        const used = weapon
+          ? DATA.examples.filter((x) => x.recipe.includes(weapon.id))
+          : [];
+        if (weapon?.made)
+          $("wedHint").textContent =
+            `A real weapon is named ${weapon.name}, so this idea is not in the tree.` +
+            (weapon.usedBy.length
+              ? ` ${weapon.usedBy.length} recipe idea${weapon.usedBy.length === 1 ? " names" : "s name"} it by its idea id and would lose that ingredient if it is deleted: ${weapon.usedBy.join(", ")}`
+              : " No recipe idea depends on it.");
+        else
+          $("wedHint").textContent = used.length
+            ? `Used by ${used.length} recipe idea${used.length === 1 ? "" : "s"}: ${used.map((x) => x.name).join(", ")}`
+            : "";
+        tip.style.display = "none";
+        updateWeaponEditor();
+        $("wed").showModal();
+        $("wedName").focus();
+      }
+      function updateWeaponEditor() {
+        $("wedIcon").innerHTML = icon({
+          name: $("wedName").value || "?",
+          icon: $("wedIconPath").value.trim() || null,
+          rarity: $("wedRarity").value,
+        });
+        $("wedPreview").innerHTML =
+          `<b>${esc($("wedName").value)}</b>\n\n` + wc3text($("wedDesc").value);
+      }
+      ["wedName", "wedIconPath", "wedDesc", "wedRarity"].forEach((id) =>
+        $(id).addEventListener("input", updateWeaponEditor),
+      );
+      $("wedForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await sendIdea(
+            editingWeapon ? "PUT" : "POST",
+            {
+              type: "weapon",
+              name: $("wedName").value,
+              rarity: $("wedRarity").value,
+              races: [...$("wedRaces").querySelectorAll("input:checked")].map(
+                (i) => i.value,
+              ),
+              icon: $("wedIconPath").value,
+              description: $("wedDesc").value,
+              notes: $("wedNotes").value,
+            },
+            editingWeapon,
+            "wed",
+          );
+        } catch (err) {
+          $("wedErr").textContent = err.message;
+        }
+      });
+      $("wedDelete").addEventListener("click", async () => {
+        const used = DATA.examples.filter((x) =>
+          x.recipe.includes(editingWeapon.id),
+        ).length;
+        if (
+          !confirm(
+            `Delete "${editingWeapon.name}"?` +
+              (used
+                ? ` ${used} recipe idea${used === 1 ? " uses" : "s use"} it and will show as warnings.`
+                : ""),
+          )
+        )
+          return;
+        try {
+          await sendIdea("DELETE", undefined, editingWeapon, "wed");
+        } catch (err) {
+          $("wedErr").textContent = err.message;
+        }
+      });
+      $("wedCancel").addEventListener("click", () => $("wed").close());
+      $("addWeapon").addEventListener("click", () => openWeaponEditor());
+
+      // An item is either done or marked for a rework: the server clears the other mark
+      async function toggleDone(id) {
+        const item = byId[id] ?? DATA.recipes.find((r) => r.id === id);
+        if (
+          !isDone(id) &&
+          reworkOf(id) &&
+          !confirm(
+            `Marking "${item.name}" as done removes its rework note:\n\n${reworkOf(id)}`,
+          )
+        )
+          return;
+        try {
+          const res = await fetch("/done/" + encodeURIComponent(id), {
+            method: isDone(id) ? "DELETE" : "PUT",
+          });
+          if (!res.ok) throw new Error(await res.text());
+          load();
+        } catch (err) {
+          alert(`Could not save the done mark: ${err.message}`);
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const done = e.target.closest("[data-done]");
+        if (done) {
+          e.preventDefault();
+          return toggleDone(done.dataset.done);
+        }
+        const editMade = e.target.closest("[data-edit-made]");
+        if (editMade) {
+          e.preventDefault();
+          return openWeaponEditor(
+            DATA.madeWeaponIdeas[Number(editMade.dataset.editMade)],
+          );
+        }
+        const editWeapon = e.target.closest("[data-edit-weapon]");
+        if (editWeapon) {
+          e.preventDefault();
+          return openWeaponEditor(byId[editWeapon.dataset.editWeapon]);
+        }
+        const edit = e.target.closest("[data-edit]");
+        if (edit) {
+          e.preventDefault();
+          return openEditor(null, ideaById[edit.dataset.edit]);
+        }
+        const add = e.target.closest("[data-add]");
+        if (add) {
+          e.preventDefault();
+          openEditor(add.dataset.add);
+        }
+      });
+
+      // Typical hits editor
+      let typicalId = null;
+      function openTypicalEditor(id) {
+        const c = DATA.calculated[id];
+        if (!c || c.error) return;
+        typicalId = id;
+        const item = byId[id] ?? DATA.recipes.find((r) => r.id === id);
+        $("tedTitle").textContent = `Typical hits: ${item?.name ?? id}`;
+        $("tedParts").innerHTML = c.parts
+          .map(
+            (p, i) => `<div class="typical-part">
+      <label for="ted${i}" style="color:var(--ink)">${esc(p.label)} <span class="hint">(${esc(p.unit)})</span></label>
+      <input id="ted${i}" data-i="${i}" value="${p.typical == null ? "" : esc(String(p.typical))}" placeholder="${Math.round(p.defaultHits * 100) / 100}">
+      ${
+        p.distance == null
+          ? ""
+          : `<label for="tedD${i}" style="color:var(--ink)">Expected distance <span class="hint">(to its target)</span></label>
+      <input id="tedD${i}" value="${esc(String(p.distance))}">`
+      }
+      <div class="hint">${esc(p.text)}${p.area ? ` · ${esc(p.area)}` : ""}</div></div>`,
+          )
+          .join("");
+        $("tedMult").value = damageMultipliers[id] ?? "";
+        $("tedErr").textContent = "";
+        updateTypicalTotal();
+        $("ted").showModal();
+        $("ted0")?.select();
+      }
+      // The multiplier typed into the dialog: 1 when empty, null when not a valid one
+      function typedMultiplier() {
+        const raw = $("tedMult").value.trim();
+        const m = raw === "" ? 1 : Number(raw);
+        return Number.isFinite(m) && m >= 0 ? m : null;
+      }
+      function updateTypicalTotal() {
+        const c = DATA.calculated[typicalId];
+        const m = typedMultiplier() ?? 1;
+        let total = 0,
+          heal = 0,
+          exact = true;
+        c.parts.forEach((p, i) => {
+          const raw = $("ted" + i).value.trim();
+          const n = raw === "" ? p.defaultHits : Number(raw);
+          // A chain's further targets take less (falloff): n targets are worth (1 - (1 - f)^n) / f
+          const worth =
+            p.falloff > 0 ? (1 - Math.pow(1 - p.falloff, n)) / p.falloff : n;
+          if (!Number.isFinite(n)) exact = false;
+          else if (p.instead) return;
+          else if (p.heal) heal += p.perHit * worth;
+          else total += p.perHit * worth * m;
+          // The damage at another distance comes from the server
+          if (
+            p.distance != null &&
+            $("tedD" + i).value.trim() !== String(p.distance)
+          )
+            exact = false;
+        });
+        $("tedTotal").textContent = exact
+          ? `Typical: ${fmtDps(total)} dps (was ${fmtDps(c.typicalDps)}; best case ${fmtDps(c.maxDps)}, one enemy ${fmtDps(c.dps)})` +
+            (c.parts.some((p) => p.heal)
+              ? ` + ${fmtDps(heal)} healing (was ${fmtDps(c.typicalHps)}; best case ${fmtDps(c.maxHps)}) = ${fmtDps(total + heal)}`
+              : "")
+          : "Typical: calculated on save (an expression or a new distance)";
+      }
+      $("tedParts").addEventListener("input", updateTypicalTotal);
+      $("tedMult").addEventListener("input", updateTypicalTotal);
+      $("tedCancel").addEventListener("click", () => $("ted").close());
+      $("tedForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const m = typedMultiplier();
+        if (m == null) {
+          $("tedErr").textContent =
+            "The damage multiplier must be a number of 0 or more";
+          return;
+        }
+        if (m === 1) delete damageMultipliers[typicalId];
+        else damageMultipliers[typicalId] = m;
+        render();
+        const parts = DATA.calculated[typicalId].parts;
+        const typical = parts.map((_, i) => $("ted" + i).value.trim() || null);
+        const distance = parts.map((p, i) =>
+          p.distance == null ? null : $("tedD" + i).value.trim() || null,
+        );
+        // Only the multiplier changed: nothing to save in the formulas
+        if (
+          typical.every(
+            (t, i) =>
+              (t ?? "") ===
+              (parts[i].typical == null ? "" : String(parts[i].typical)),
+          ) &&
+          distance.every((d, i) => d == null || d === String(parts[i].distance))
+        ) {
+          $("ted").close();
+          return;
+        }
+        try {
+          const res = await fetch(
+            "/formulas/" + encodeURIComponent(typicalId),
+            {
+              method: "PUT",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ typical, distance }),
+            },
+          );
+          if (!res.ok) throw new Error(await res.text());
+          $("ted").close();
+          load();
+        } catch (err) {
+          $("tedErr").textContent = err.message;
+        }
+      });
+
+      // Rework marks: the ⚑ column, or Alt-click any weapon or recipe
+      let reworkId = null;
+      function openReworkEditor(id) {
+        const item = byId[id] ?? DATA.recipes.find((r) => r.id === id);
+        if (!item || item.idea) return;
+        reworkId = id;
+        const note = reworkOf(id);
+        $("rwdTitle").textContent = `Needs rework: ${item.name}`;
+        $("rwdNote").value = note ?? "";
+        $("rwdRemove").style.display = note != null ? "" : "none";
+        $("rwdSave").textContent = note != null ? "Save" : "Mark";
+        $("rwdErr").textContent = "";
+        $("rwd").showModal();
+        $("rwdNote").focus();
+      }
+      async function sendRework(method, body) {
+        try {
+          const res = await fetch("/rework/" + encodeURIComponent(reworkId), {
+            method,
+            headers: { "content-type": "application/json" },
+            body: body ? JSON.stringify(body) : undefined,
+          });
+          if (!res.ok) throw new Error(await res.text());
+          $("rwd").close();
+          load();
+        } catch (err) {
+          $("rwdErr").textContent = err.message;
+        }
+      }
+      $("rwdForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendRework("PUT", { note: $("rwdNote").value });
+      });
+      $("rwdRemove").addEventListener("click", () => sendRework("DELETE"));
+      $("rwdCancel").addEventListener("click", () => $("rwd").close());
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (!e.altKey || !DATA) return;
+          const el = e.target.closest("[data-tip]");
+          const [kind, id] = el ? el.dataset.tip.split(":") : [];
+          if (kind !== "w" && kind !== "r") return;
+          e.preventDefault();
+          e.stopPropagation();
+          openReworkEditor(id);
+        },
+        true,
+      );
+
+      load();
+      // The server pushes a message whenever src/ or the map changes
+      new EventSource("/events").onmessage = () => load();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4746 @@
+{
+  "I006": {
+    "parts": [
+      {
+        "label": "3 Flying Machines (their 2nd weapon)",
+        "damage": "U('h000',2).damage",
+        "every": "U('h000',2).cooldown",
+        "hits": 3,
+        "uptime": "46/60",
+        "air": true
+      }
+    ],
+    "assumes": "the machines are out 46s of every 60s",
+    "hash": "5835d84fef6e"
+  },
+  "I000": {
+    "parts": [
+      {
+        "label": "rocket",
+        "damage": "U('u00L').damage",
+        "every": 1,
+        "air": true
+      }
+    ],
+    "hash": "18d537f4da53"
+  },
+  "I00O": {
+    "parts": [
+      {
+        "label": "Clockwerk Goblins' bites",
+        "damage": "(A('A01C','adur') / A('A01C','Nsy1')) * A('A01C','Nsy3') * U('n007').dps",
+        "every": "C",
+        "air": false
+      },
+      {
+        "label": "their explosions, full damage",
+        "damage": "(A('A01C','adur') / A('A01C','Nsy1')) * A('A01G','Dda2')",
+        "every": "C",
+        "air": false,
+        "area": "within the full damage radius (Dda1) of the goblin",
+        "hits": 0,
+        "typical": 2
+      },
+      {
+        "label": "their explosions, partial damage",
+        "damage": "(A('A01C','adur') / A('A01C','Nsy1')) * A('A01G','Dda4')",
+        "every": "C",
+        "air": false,
+        "area": "past the full damage radius, out to the partial damage radius (Dda3)",
+        "hits": 1,
+        "typical": 4
+      }
+    ],
+    "assumes": "a factory every 60s with its goblins (one every Nsy1 for its adur), each fighting its whole Nsy3 and exploding; a goblin bites from 90 away, so the explosion's full damage ring (100) misses even its own target and all it hits takes the partial damage: 3 enemies in a crowd, 1.1 with 3 creeps (measured in the arena)",
+    "hash": "4d0b3dd50384"
+  },
+  "I002": {
+    "parts": [
+      {
+        "label": "shockwave",
+        "damage": "A('A00B','Osh1')",
+        "every": 2.5,
+        "spread": 2,
+        "air": true,
+        "area": "2 lines in opposite random directions",
+        "typical": 2
+      }
+    ],
+    "assumes": "the target is in one of the lines",
+    "hash": "96c6a79e2f4f"
+  },
+  "I02K": {
+    "parts": [
+      {
+        "label": "spirit missile",
+        "damage": "U('u00V').damage",
+        "every": 0.25,
+        "air": true
+      }
+    ],
+    "hash": "a5a95d53063c"
+  },
+  "I02M": {
+    "parts": [
+      {
+        "label": "javelin",
+        "damage": "U('u00X').damage",
+        "every": 2,
+        "air": true
+      }
+    ],
+    "hash": "7f0cf1f46d37"
+  },
+  "I00Q": {
+    "parts": [
+      {
+        "label": "chain lightning",
+        "damage": "A('A000','Ocl1')",
+        "every": 2.5,
+        "spread": "A('A000','Ocl2')",
+        "air": true,
+        "area": "jumps to more enemies, losing damage each jump",
+        "typical": 4,
+        "falloff": "A('A000','Ocl3')",
+        "unit": "targets"
+      }
+    ],
+    "hash": "81ec577e62da"
+  },
+  "I00X": {
+    "parts": [
+      {
+        "label": "tornado small ring",
+        "damage": "0",
+        "every": 1,
+        "uptime": "10/16",
+        "air": true,
+        "area": "within the small damage radius (Tdg4), inside the medium ring",
+        "hits": 0,
+        "typical": 0
+      },
+      {
+        "label": "tornado medium ring",
+        "damage": "90",
+        "every": 1,
+        "uptime": "10/16",
+        "air": true,
+        "area": "within the medium damage radius (Tdg2) of the tornado",
+        "hits": 1,
+        "typical": 1
+      },
+      {
+        "label": "tornado damage area",
+        "damage": "30",
+        "every": 1,
+        "uptime": "10/16",
+        "air": true,
+        "area": "past the medium damage radius, out to the area of effect",
+        "hits": 0,
+        "typical": 5
+      }
+    ],
+    "assumes": "the target stays within the tornado's medium damage radius; a tornado lives 10 s of every 16",
+    "hash": "ca0d156afee0"
+  },
+  "I001": {
+    "parts": [
+      {
+        "label": "impale",
+        "damage": "A('A00A','Uim3')",
+        "every": 1.5,
+        "air": false,
+        "area": "a line in a random direction",
+        "typical": 0.75
+      }
+    ],
+    "assumes": "the target is in the line",
+    "hash": "9cf7abd8c969"
+  },
+  "I00V": {
+    "parts": [
+      {
+        "label": "fireball",
+        "damage": "U('u00N').damage",
+        "every": 2.5,
+        "air": false,
+        "area": "splash",
+        "typical": 3
+      }
+    ],
+    "hash": "a7e7cbeee0de",
+    "assumes": "the splash typically catches 1.5 enemies"
+  },
+  "I00Y": {
+    "parts": [
+      {
+        "label": "rifle shot",
+        "damage": "300 + 450 * Math.min(1, D / 1500)",
+        "every": 5,
+        "air": true,
+        "typical": 1,
+        "distance": 500
+      }
+    ],
+    "assumes": "300 + 450 × distance / 1500, up to 750 at 1500 or farther; the target is about 500 away (350 a shot)",
+    "hash": "22b0fbd991a3"
+  },
+  "I00N": {
+    "parts": [
+      {
+        "label": "cluster rockets",
+        "damage": "Math.min(A('A01B','Ncs4'), A('A01B','Ncs1') * Math.floor(A('A01B','Ncs6') / A('A01B','Ncs2')))",
+        "every": 5,
+        "air": true,
+        "area": "300 area at a random spot",
+        "typical": 2
+      }
+    ],
+    "assumes": "the volley lands on a random spot: about half miss, the rest hit a group of about 4 (typically 2 per volley)",
+    "hash": "900b23d4c628"
+  },
+  "I003": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A02W','Dda2')",
+        "every": 4,
+        "air": false,
+        "area": "full damage radius",
+        "typical": 1.5
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A02W','Dda4')",
+        "every": 4,
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring, past the full damage radius",
+        "typical": 2.5
+      }
+    ],
+    "assumes": "every mine is set off",
+    "hash": "debf47c0e6af"
+  },
+  "I005": {
+    "parts": [
+      {
+        "label": "immolation",
+        "damage": 20,
+        "every": 0.75,
+        "air": true,
+        "area": "220 around the hero",
+        "typical": 3
+      }
+    ],
+    "hash": "4be551cc809f"
+  },
+  "I00M": {
+    "parts": [
+      {
+        "label": "Water Elemental",
+        "damage": "U('h002').damage",
+        "every": "U('h002').cooldown",
+        "uptime": "12/16",
+        "air": true
+      }
+    ],
+    "assumes": "out 12s of every 16s",
+    "hash": "48d5090e2566"
+  },
+  "I02L": {
+    "parts": [
+      {
+        "label": "spear",
+        "damage": "U('u00W').damage",
+        "every": 0.25,
+        "air": true
+      }
+    ],
+    "assumes": "standing still: fully ramped to a spear every 0.25s (1s while moving)",
+    "hash": "43499f8359af"
+  },
+  "I041": {
+    "parts": [
+      {
+        "label": "frost nova (target)",
+        "damage": "A('A03B','Ufn2')",
+        "every": 4,
+        "air": true
+      },
+      {
+        "label": "frost nova (area)",
+        "damage": "A('A03B','Ufn1')",
+        "every": 4,
+        "air": true,
+        "area": "nova damage around the target",
+        "typical": 4
+      }
+    ],
+    "hash": "ededcf3a6c14"
+  },
+  "I00R": {
+    "parts": [
+      {
+        "label": "rocket",
+        "damage": "U('u00M').damage",
+        "every": 1,
+        "hits": 2,
+        "air": true
+      }
+    ],
+    "hash": "57ff9180be3e"
+  },
+  "I00U": {
+    "parts": [
+      {
+        "label": "storm hammer",
+        "damage": "U('u009').damage",
+        "every": 1,
+        "air": true,
+        "area": "line through the target",
+        "typical": 1.5
+      }
+    ],
+    "hash": "0f6573c96c4b"
+  },
+  "I004": {
+    "parts": [
+      {
+        "label": "lightning bolt, 6 a batch",
+        "damage": 425,
+        "every": 2,
+        "hits": 2,
+        "uptime": "60 / C",
+        "air": true,
+        "area": "6 random enemies anywhere in your area, a batch every 5 s while the monsoon lasts; a lone enemy takes all 6"
+      }
+    ],
+    "assumes": "a monsoon at pickup and every C s for 60 s: 12 batches of 6 bolts (0 to 55 s), each on a random enemy in your area; its winds (A07E: friendly units within 4500 of the island's middle move 20% and attack 25% faster) are a buff and not counted",
+    "hash": "eca063fa6d1c"
+  },
+  "I010": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A004','Dda2')",
+        "every": 4,
+        "air": false,
+        "area": "full damage radius",
+        "typical": 1.5
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A004','Dda4')",
+        "every": 4,
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring, past the full damage radius",
+        "typical": 2.5
+      }
+    ],
+    "assumes": "every mine is set off",
+    "hash": "f5289b2cd3e1"
+  },
+  "I014": {
+    "parts": [
+      {
+        "label": "shockwave",
+        "damage": "A('A008','Osh1')",
+        "every": 4,
+        "spread": 2,
+        "air": true,
+        "area": "2 lines aimed at 2 enemies",
+        "typical": 3.5
+      }
+    ],
+    "hash": "862fecf07e96"
+  },
+  "I015": {
+    "parts": [
+      {
+        "label": "shockwave",
+        "damage": "A('A01T','Osh1')",
+        "every": 0.4,
+        "air": true,
+        "area": "lines in random directions",
+        "typical": 0.8
+      }
+    ],
+    "assumes": "every shockwave passes through the target",
+    "hash": "702adb47b73c"
+  },
+  "I018": {
+    "parts": [
+      {
+        "label": "impale",
+        "damage": "A(\"A00A\",\"Uim3\")",
+        "every": 2,
+        "hits": 1,
+        "spread": 2,
+        "air": false,
+        "area": "2 lines (Uim1 400 long), each aimed at a different enemy within 400",
+        "typical": 2
+      }
+    ],
+    "assumes": "2 impales every 2s at 2 different enemies, one enemy per line; a line can hit more",
+    "hash": "c99c77fb833d"
+  },
+  "I01A": {
+    "parts": [
+      {
+        "label": "shockwave",
+        "damage": "A('A008','Osh1')",
+        "every": 1,
+        "spread": 16,
+        "air": true,
+        "area": "2 lines every 0.25s, turning 45° each time",
+        "typical": 4
+      }
+    ],
+    "assumes": "a target in one direction is hit twice per full turn (2s)",
+    "hash": "402bbf75b4f6"
+  },
+  "I00P": {
+    "parts": [
+      {
+        "label": "liquid fire",
+        "dps": "40",
+        "air": false,
+        "area": "a trail of patches, 125 each",
+        "typical": 4
+      }
+    ],
+    "assumes": "the hero keeps moving; the target stands in one patch",
+    "hash": "b53d515845df"
+  },
+  "I01E": {
+    "parts": [
+      {
+        "label": "Phoenix attack",
+        "damage": "U('h005').damage",
+        "every": "U('h005').cooldown",
+        "uptime": "30/60",
+        "air": true
+      },
+      {
+        "label": "Phoenix attack splash, half damage",
+        "damage": "U('h005').damage * U('h005').splashMediumFactor",
+        "every": "U('h005').cooldown",
+        "uptime": "30/60",
+        "hits": 0,
+        "typical": 2,
+        "air": true,
+        "area": "enemies within the medium splash area (ua1h, 66) of its target, collision counted"
+      },
+      {
+        "label": "Phoenix attack splash, quarter damage",
+        "damage": "U('h005').damage * U('h005').splashSmallFactor",
+        "every": "U('h005').cooldown",
+        "uptime": "30/60",
+        "hits": 0,
+        "typical": 4,
+        "air": true,
+        "area": "enemies past that, within the small splash area (ua1q, 125)"
+      },
+      {
+        "label": "Phoenix Fire",
+        "damage": "A('A01U','pxf1')",
+        "every": "A('A01U','acdn')",
+        "uptime": "30/60",
+        "air": true
+      },
+      {
+        "label": "Phoenix Fire burn",
+        "dps": "A('A01U','pxf2')",
+        "uptime": "30/60",
+        "air": true
+      }
+    ],
+    "assumes": "out 46s of every 60s (arena, 120 s: 154 a second in a crowd, 109 with 3, 126 against air and ground); its attack's splash, measured in the arena (2026-11-26): 0.86 enemies at half damage and 0.83 at a quarter an attack in a crowd, 0.59 and 0.21 with 3, almost none against air and ground",
+    "hash": "034570c017df"
+  },
+  "I01H": {
+    "parts": [
+      {
+        "label": "shell, 30 of them then 10s restocking",
+        "damage": 35,
+        "every": 0.5,
+        "uptime": "15/25",
+        "air": true,
+        "hits": 1,
+        "typical": 1.5,
+        "area": "150 around the target"
+      }
+    ],
+    "assumes": "an enemy is always in range, so the 30 shells last 15s",
+    "hash": "48a0d5a39269"
+  },
+  "I01I": {
+    "parts": [
+      {
+        "label": "boulder",
+        "damage": "A('A028','Ctb1')",
+        "every": 2,
+        "spread": 4,
+        "air": true,
+        "area": "up to 4 enemies",
+        "typical": 4
+      }
+    ],
+    "hash": "e0cb011ec46e"
+  },
+  "I01K": {
+    "parts": [
+      {
+        "label": "rocket (u00Q), +10 for every rocket before, about +35 over a kill",
+        "damage": "U(\"u00Q\").damage + 35",
+        "every": 0.5,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "explosion of an incinerated enemy, 25 for every rocket that hit it",
+        "damage": "8 * 25",
+        "every": 4,
+        "air": true,
+        "hits": 1,
+        "typical": 2,
+        "area": "200 around the dead enemy"
+      }
+    ],
+    "assumes": "an enemy takes about 8 rockets (4 s) to die, and its explosion catches 2 more; chained explosions left out",
+    "hash": "a012598319d4"
+  },
+  "I01M": {
+    "parts": [
+      {
+        "label": "Mortar Team",
+        "damage": "U('h006').damage",
+        "every": "U('h006').cooldown",
+        "air": false,
+        "area": "artillery splash",
+        "typical": 2
+      }
+    ],
+    "assumes": "out for as long as the item is held; with 360 life it falls now and then and is back 15s later, and it loses time walking back to the hero (the arena: 119 a second standing, 139 kiting)",
+    "hash": "0c75bac18df8"
+  },
+  "I01O": {
+    "parts": [
+      {
+        "label": "whirlpool burn",
+        "damage": 30,
+        "every": 1,
+        "uptime": "20 / C",
+        "air": true,
+        "hits": 1,
+        "typical": 7,
+        "area": "every enemy within 400 of the whirlpool (an AreaBurn)"
+      },
+      {
+        "label": "geyser",
+        "damage": 100,
+        "every": 3,
+        "uptime": "20 / C",
+        "air": true,
+        "area": "a random enemy within 400 of the whirlpool"
+      },
+      {
+        "label": "healing",
+        "dps": 50,
+        "uptime": "20 / C",
+        "typical": 4,
+        "spread": 4,
+        "heal": true,
+        "area": "every hurt friendly unit within 400 of the whirlpool"
+      }
+    ],
+    "assumes": "a whirlpool at pickup and every C s where the hero stands, for 20 s; the target stays in it (and is the geyser's target), typically 5 enemies and 2 of the player's units (the hero and a summon) in it; its slow aura (Aasl, 600) isn't counted",
+    "hash": "d580d034c6e3"
+  },
+  "I01Q": {
+    "parts": [
+      {
+        "label": "Tesla Coil chain lightning",
+        "damage": "A('A029','Ocl1')",
+        "every": 3,
+        "spread": "A('A029','Ocl2')",
+        "air": true,
+        "area": "jumps to more enemies",
+        "typical": 2.2,
+        "falloff": "A('A029','Ocl3')",
+        "unit": "targets"
+      }
+    ],
+    "hash": "e01ccf7b845d"
+  },
+  "I01S": {
+    "parts": [
+      {
+        "label": "the vortex",
+        "dps": "20 + 200 * 0.75",
+        "uptime": "10 / C",
+        "typical": 6,
+        "spread": 8,
+        "air": false,
+        "area": "400 around where the hero stood: 20 a second at the edge, 160 in the middle"
+      }
+    ],
+    "assumes": "a vortex at pickup and every C s for 10 s where the hero stands; enemies chasing the hero spend it about a quarter of the way in from the middle (125 a second), typically 4 of them",
+    "hash": "8fd21b7bc9c7"
+  },
+  "I01U": {
+    "parts": [
+      {
+        "label": "wave",
+        "damage": 150,
+        "every": "C",
+        "hits": 1,
+        "typical": 10,
+        "air": true,
+        "area": "a 1600 wide wave washing 2100 across, each enemy once"
+      },
+      {
+        "label": "Tidal Elementals (h00R)",
+        "damage": "U(\"h00R\").damage",
+        "every": "U(\"h00R\").cooldown",
+        "hits": "7 * 20 / C",
+        "uptime": 0.75,
+        "air": true,
+        "area": "one target each, static, range 500"
+      }
+    ],
+    "assumes": "a wave every 30 s hitting 5 enemies on average; its 7 elementals (20 s each, so 7 * 20 / C up at once) have an enemy in range 3/4 of the time",
+    "hash": "1843fe1dee0a"
+  },
+  "I01W": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A02E','Dda2')",
+        "every": 14,
+        "air": false,
+        "area": "full damage radius (Dda1)",
+        "hits": 6,
+        "typical": 8
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A02E','Dda4')",
+        "every": 14,
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring (Dda3), past the full damage radius",
+        "typical": 5
+      }
+    ],
+    "assumes": "one enemy sets off and is caught by all 6 mines (they land 200–500 from the hero in 6 directions)",
+    "hash": "9665e42de48b"
+  },
+  "I01Y": {
+    "parts": [
+      {
+        "label": "locusts",
+        "damage": "U('u00R').damage",
+        "every": 3.95,
+        "hits": 5.9,
+        "typical": "A('A02G','Uls1')",
+        "spread": "A('A02G','Uls1')",
+        "uptime": "A('A02G','adur') / 40",
+        "air": false,
+        "area": "800 around the hero"
+      },
+      {
+        "label": "half of the locusts' damage, to the hero",
+        "damage": "U('u00R').damage / 2",
+        "every": 3.95,
+        "hits": 5.9,
+        "typical": "A('A02G','Uls1') / 2",
+        "spread": "A('A02G','Uls1')",
+        "uptime": "A('A02G','adur') / 40",
+        "unit": "locusts whose bite heals, counting the time the hero is whole",
+        "heal": true
+      }
+    ],
+    "assumes": "a swarm on purchase and every 40 s, out for adur; a locust bites every 3.95 s, its flights between bites counted; 5.9 locusts' worth on a lone enemy (arena, 160 s: 131 a second in a crowd, 92 with 3, 122 against air and ground, 39 against one; LocustSwarmDamageEvent heals the hero for half of it). Each copy has its own dummy and swarm: 2 copies 227 in a crowd, 141 with 3",
+    "hash": "17436462ab02"
+  },
+  "I020": {
+    "parts": [
+      {
+        "label": "rocket",
+        "damage": 135,
+        "every": 4,
+        "spread": 8,
+        "air": true,
+        "area": "a ring 500 around the hero",
+        "typical": 4
+      }
+    ],
+    "assumes": "the target is on the ring",
+    "hash": "cd0bd1e645cd"
+  },
+  "I022": {
+    "parts": [
+      {
+        "label": "cyclone snatch (200 every 0.25 s for 1.5 s)",
+        "damage": "6 * 200",
+        "every": 6,
+        "uptime": "42/60",
+        "air": true
+      },
+      {
+        "label": "cyclone burn, inner ring",
+        "damage": "90",
+        "every": 1,
+        "uptime": "45/60",
+        "air": true,
+        "area": "within 125 of the cyclone",
+        "hits": 1,
+        "typical": 1
+      },
+      {
+        "label": "cyclone burn, outer ring",
+        "damage": "30",
+        "every": 1,
+        "uptime": "45/60",
+        "air": true,
+        "area": "past 125, out to 500 from the cyclone",
+        "hits": 0,
+        "typical": 5
+      }
+    ],
+    "assumes": "a cyclone (n00H, 45 s) every 60 s, at the hero, with the Tornado's burn (an AreaBurn: 90 within 125, 30 out to 500, every second while it lives; since 2026-11-28) and flinging one enemy within 300 of it every 6 s from 6 s on: 7 flings a cyclone, each 200 every 0.25 s for 1.5 s (1200), flyers too; a 500-life creep dies a third of the way in, cutting the fling short. Arena (120 s, a weaponless Night Elf hero): 258 a second in a crowd, 103 with 3, 212 against air and ground (Tornado + Illidan together: 260, 90, 225); wave 5 (150 s): 21. Before, flings every 3 s and no burn: 117, 67, 101; wave 5: 10",
+    "hash": "e732638dd84e"
+  },
+  "I024": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A02H','Dda2')",
+        "every": 2.5,
+        "air": false,
+        "area": "full damage radius (Dda1)",
+        "typical": 2
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A02H','Dda4')",
+        "every": 2.5,
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring (Dda3), past the full damage radius",
+        "typical": 0
+      },
+      {
+        "label": "shockwaves",
+        "damage": "A('A00B','Osh1')",
+        "every": 2.5,
+        "air": false,
+        "typical": 2,
+        "area": "4 shockwaves in a cross after the explosion"
+      }
+    ],
+    "assumes": "every mine is set off and one shockwave passes the target",
+    "hash": "ec0c3d46a1b9"
+  },
+  "I026": {
+    "parts": [
+      {
+        "label": "Super Clockwerk Goblins' bites",
+        "damage": "(A('A00J','adur') / A('A00J','Nsy1')) * A('A00J','Nsy3') * U('n00B').dps",
+        "every": "C",
+        "air": false
+      },
+      {
+        "label": "their explosions, full damage",
+        "damage": "(A('A00J','adur') / A('A00J','Nsy1')) * A('A00K','Dda2')",
+        "every": "C",
+        "air": false,
+        "area": "within the full damage radius (Dda1) of the goblin",
+        "hits": 0,
+        "typical": 2
+      },
+      {
+        "label": "their explosions, partial damage",
+        "damage": "(A('A00J','adur') / A('A00J','Nsy1')) * A('A00K','Dda4')",
+        "every": "C",
+        "air": false,
+        "area": "past the full damage radius, out to the partial damage radius (Dda3)",
+        "hits": 1,
+        "typical": 4
+      }
+    ],
+    "assumes": "a laboratory every C with its goblins (one every Nsy1 for its adur), each fighting its whole Nsy3 and exploding; enemies in the explosion's rings counted as for the Pocket Factory",
+    "hash": "211a670803d7"
+  },
+  "I029": {
+    "parts": [
+      {
+        "label": "rocket",
+        "damage": "U('u00T').damage",
+        "every": 2,
+        "air": true
+      }
+    ],
+    "assumes": "sustained: one charge every 2s (bursts of a rocket every 0.5s while charges last)",
+    "hash": "663b262b58f9"
+  },
+  "I02B": {
+    "parts": [
+      {
+        "label": "cluster rockets",
+        "damage": "Math.min(A('A00L','Ncs4'), A('A00L','Ncs1') * Math.floor(A('A00L','Ncs6') / A('A00L','Ncs2')))",
+        "every": 5,
+        "spread": 2,
+        "air": true,
+        "area": "2 areas of 300 in opposite directions",
+        "typical": 4
+      }
+    ],
+    "assumes": "the target is in one of the areas",
+    "hash": "9d18eb9d1998"
+  },
+  "I02D": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A00D','Dda2')",
+        "every": 10,
+        "air": false,
+        "area": "full damage radius",
+        "typical": 1.5
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A00D','Dda4')",
+        "every": 10,
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring, past the full damage radius",
+        "typical": 3
+      },
+      {
+        "label": "2 goblins",
+        "damage": "2 * (12 * U('n007').dps + A('A01G','Dda2'))",
+        "every": 10,
+        "air": false,
+        "area": "2 goblins after the explosion",
+        "typical": 1.5
+      }
+    ],
+    "assumes": "every mine is set off; the goblins fight their whole life and explode",
+    "hash": "71d9667e3c30"
+  },
+  "I02F": {
+    "parts": [
+      {
+        "label": "rifle shot",
+        "damage": "U('u00U').damage",
+        "every": 10,
+        "air": true
+      }
+    ],
+    "hash": "2325f4ab7df8"
+  },
+  "I02H": {
+    "parts": [
+      {
+        "label": "rifle shot",
+        "damage": "300 + 450 * Math.min(1, D / 1500)",
+        "every": 8,
+        "hits": 3,
+        "air": true,
+        "distance": 500
+      }
+    ],
+    "assumes": "each rifle's shot is 300 + 450 × distance / 1500, up to 750 at 1500 or farther; the targets are about 500 away (450 a shot)",
+    "hash": "9746569e5c77"
+  },
+  "I02J": {
+    "parts": [
+      {
+        "label": "Ice Elemental",
+        "damage": "U('h009').damage",
+        "every": "U('h009').cooldown",
+        "uptime": "14/15",
+        "air": true
+      },
+      {
+        "label": "Fire Elemental",
+        "damage": "U('h008').damage",
+        "every": "U('h008').cooldown",
+        "uptime": "14/15",
+        "air": true,
+        "area": "splash",
+        "typical": 1.5
+      }
+    ],
+    "assumes": "out 14s of every 15s",
+    "hash": "dd6d82c9e315"
+  },
+  "I02O": {
+    "parts": [
+      {
+        "label": "Machine Gunner",
+        "damage": "U('h00A').damage",
+        "every": "U('h00A').cooldown",
+        "uptime": "14/15",
+        "air": true
+      }
+    ],
+    "assumes": "out 14s of every 15s",
+    "hash": "d82635b9a4f3"
+  },
+  "I02P": {
+    "parts": [
+      {
+        "label": "a small Gryphon Rider (ground weapon)",
+        "damage": "U('h00K').damage",
+        "every": "U('h00K').cooldown",
+        "hits": 1,
+        "air": false
+      }
+    ],
+    "assumes": "the gryphon is always out (a fallen one is back after 10 s); the crates' research for human summons (+10% damage, +2 armor, +10% health or +10% attack speed a level) is not counted",
+    "hash": "70ee452d341a"
+  },
+  "I02R": {
+    "parts": [
+      {
+        "label": "3 Flying Machines (their 2nd weapon)",
+        "damage": "U('h000',2).damage",
+        "every": "U('h000',2).cooldown",
+        "hits": 3,
+        "air": true
+      },
+      {
+        "label": "crash",
+        "damage": 250,
+        "every": "C",
+        "air": true,
+        "area": "250 around the crash",
+        "typical": 1.5
+      }
+    ],
+    "hash": "e998afd04a3b"
+  },
+  "I02V": {
+    "parts": [
+      {
+        "label": "flare burn",
+        "dps": 68,
+        "air": true,
+        "area": "200 around the flare",
+        "typical": 1.5
+      }
+    ],
+    "assumes": "also +25% damage taken by marked enemies (not counted)",
+    "hash": "c2cab8783b7f"
+  },
+  "I02X": {
+    "parts": [
+      {
+        "label": "bomb, full damage",
+        "damage": "A('A02S','Dda2')",
+        "every": 14,
+        "hits": 2,
+        "spread": 30,
+        "air": false,
+        "area": "Dda1 (75) around each bomb; 3 rows of about 10 bombs (the machines fly 522, a bomb every 2 ticks of 0.1 s, so about 104 apart, from 400 behind the hero to 850 ahead), rows 175 apart",
+        "typical": 18
+      },
+      {
+        "label": "bombs, partial damage",
+        "damage": "A('A02S','Dda4')",
+        "every": 14,
+        "hits": 8,
+        "air": false,
+        "area": "Dda3 (250) around each bomb",
+        "typical": 72
+      }
+    ],
+    "assumes": "about 3 enemies under the run. Bombs fall about 104 apart, so an enemy on a bomber's line is inside the full radius (75) of 1 or 2 of them, and inside the partial radius (250) of about 8 more across the rows. Measured in the arena (140 s, 11 runs of about 30 bombs): with 3 ghouls 5.5 full and 24 partial hits a run (54.5 DPS); in a crowd of 12, 16 full and 77 partial (169 DPS). Best case: every bomb's full damage on an enemy",
+    "hash": "df84a83f8f84"
+  },
+  "I02Z": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A02T','Dda2')",
+        "every": "C",
+        "air": false,
+        "area": "full damage radius (Dda1)",
+        "typical": 1.5
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A02T','Dda4')",
+        "every": "C",
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring (Dda3), past the full damage radius",
+        "typical": 0
+      }
+    ],
+    "hash": "a80092dcfe51"
+  },
+  "I031": {
+    "parts": [
+      {
+        "label": "lava, 30 every 0.5 s to everything standing in it",
+        "dps": 60,
+        "air": false,
+        "uptime": "17/26",
+        "typical": 6,
+        "area": "a pool around the crucible growing 30 a second up to 400, for 17 s"
+      },
+      {
+        "label": "fire, 20 every 0.5 s to everything standing in it",
+        "dps": 40,
+        "air": false,
+        "uptime": "17/26",
+        "typical": 4,
+        "area": "follows the lava 3 s behind and burns 3 s after it cools"
+      }
+    ],
+    "assumes": "a crucible every 26 s next to the hero (the first 26 s after pickup, left out); about 3.3 enemies stand in the lava and 2.2 in the smaller fire on average (the arena: 187 a second in a crowd, 83 with 3, over 7 crucibles; only the total is measured, the split between lava and fire is an estimate)",
+    "hash": "0f77995682ff"
+  },
+  "I035": {
+    "parts": [
+      {
+        "label": "flame strike (9 pulses of 55, then one of 30)",
+        "damage": "9 * 45 + 20",
+        "every": 14,
+        "air": false,
+        "area": "A('A02V','Area1')",
+        "typical": 5
+      }
+    ],
+    "assumes": "a strike on purchase and every 10 s, the target in the flames for the whole strike, 5 enemies in it; Hfs6 caps a pulse at 200 shared by all in it (arena, 120 s: 183 a second in a crowd, 112 with 3, 158 against air and ground; Blizzard 96, 70 and 88 there)",
+    "hash": "80f544c708fc"
+  },
+  "I03B": {
+    "parts": [
+      {
+        "label": "scattergun shot",
+        "damage": "400 - 334 * Math.min(1, 250 / 500)",
+        "every": 2,
+        "air": true,
+        "area": "splash",
+        "typical": 1.5
+      }
+    ],
+    "assumes": "the target is 250 away (90 up close, 15 at 500)",
+    "hash": "80198f00de8e"
+  },
+  "I03F": {
+    "parts": [
+      {
+        "label": "shockwave",
+        "damage": "A('A00P','Osh1')",
+        "every": 0.5,
+        "air": true,
+        "area": "lines in random directions"
+      }
+    ],
+    "assumes": "standing still: fully ramped; every shockwave passes the target",
+    "hash": "d831f66b5d6d"
+  },
+  "I03H": {
+    "parts": [
+      {
+        "label": "javelin",
+        "damage": "U('u012').damage",
+        "every": 1.5,
+        "air": true
+      },
+      {
+        "label": "poison",
+        "dps": "A('A031','Poi1')",
+        "air": true
+      }
+    ],
+    "assumes": "the poison is refreshed before it runs out",
+    "hash": "00b08064e7cd"
+  },
+  "I03L": {
+    "parts": [
+      {
+        "label": "javelin",
+        "damage": "U('u013').damage",
+        "every": 2,
+        "air": true
+      }
+    ],
+    "hash": "e4c56f6ba737"
+  },
+  "I03P": {
+    "parts": [
+      {
+        "label": "javelin passing through enemies",
+        "damage": 24,
+        "every": 0.05,
+        "air": true,
+        "hits": 1,
+        "typical": 0.4,
+        "spread": 0.8,
+        "uptime": "6 / C",
+        "area": "a line 140 wide and 840 long, turning 180 degrees a second"
+      }
+    ],
+    "assumes": "a Whirligig every cooldown (12 s; 10 s until 2026-11-29) throws for 6 s (3 rounds of 2 s); a javelin crosses 0.4 enemies on average (the arena with the 10 s cooldown: 253 a second in a crowd of 12, 90 with 3)",
+    "hash": "1f3e0e2cf107"
+  },
+  "I03R": {
+    "parts": [
+      {
+        "label": "net trap",
+        "damage": "A('A034','Dda2')",
+        "every": 4,
+        "air": false,
+        "area": "explosion, then nets",
+        "typical": 1.5
+      }
+    ],
+    "assumes": "every trap is set off",
+    "hash": "8e04e86f8d52"
+  },
+  "I03V": {
+    "parts": [
+      {
+        "label": "Serpent Ward",
+        "damage": "U('o002').damage",
+        "every": "U('o002').cooldown",
+        "hits": "A('A037','adur') / 12",
+        "air": true
+      }
+    ],
+    "assumes": "a ward every 8s, each lasting its full duration",
+    "hash": "c7e853293bd2"
+  },
+  "I03X": {
+    "parts": [
+      {
+        "label": "forked lightning",
+        "damage": "A('A05T','Ocl1')",
+        "every": 6,
+        "air": true,
+        "hits": 1,
+        "typical": 5,
+        "spread": "A('A05T','Ocl2')",
+        "area": "a cone 900 long, 250 to 600 wide, aimed where it holds the most enemies"
+      }
+    ],
+    "assumes": "the cone catches 3.5 enemies on average (the arena: 4 in a crowd of 12, 1.4 with 3 spread around the hero)",
+    "hash": "ccdc46911e4c"
+  },
+  "I042": {
+    "parts": [
+      {
+        "label": "Ghouls",
+        "damage": "11 * 20 * U('u016').dps",
+        "every": 60,
+        "air": false
+      }
+    ],
+    "assumes": "11 ghouls per crypt, each fighting its 20s",
+    "hash": "5c66509f21f0"
+  },
+  "I044": {
+    "parts": [
+      {
+        "label": "Carrion Beetles",
+        "damage": "2 * 30 * U('u017').dps",
+        "every": 6,
+        "air": false
+      }
+    ],
+    "assumes": "an enemy dies within 900 of the hero at least every 6s; 2 beetles each time, every beetle fighting its whole 30s",
+    "hash": "9ccf587de0bb"
+  },
+  "I046": {
+    "parts": [
+      {
+        "label": "totem attack",
+        "damage": "U('u018').damage",
+        "every": 5,
+        "air": true
+      },
+      {
+        "label": "the totem's Death Coil on the hero",
+        "damage": "A('A03D','Udc1')",
+        "every": 5,
+        "hits": 1,
+        "typical": 1,
+        "heal": true
+      }
+    ],
+    "assumes": "one attack per totem; its Death Coil on the hero heals for A03D's Udc1 (not counted)",
+    "hash": "4cc04ed1a130"
+  },
+  "I04A": {
+    "parts": [
+      {
+        "label": "frost nova (target)",
+        "damage": "A('A03F','Ufn2')",
+        "every": 3,
+        "spread": 3,
+        "air": true,
+        "typical": 3
+      },
+      {
+        "label": "frost nova (area)",
+        "damage": "A('A03F','Ufn1')",
+        "every": 3,
+        "spread": 3,
+        "air": true,
+        "area": "novas around 3 enemies",
+        "typical": 3.5
+      }
+    ],
+    "hash": "ba01d8791a6c"
+  },
+  "I04K": {
+    "parts": [
+      {
+        "label": "starfall",
+        "damage": "A('A03K','Esf1') * A('A03K','adur') / A('A03K','Esf2')",
+        "every": 12,
+        "air": false,
+        "area": "700 around where the hero was",
+        "typical": 3
+      }
+    ],
+    "hash": "293ca2d7fb99"
+  },
+  "I04P": {
+    "parts": [
+      {
+        "label": "searing arrow",
+        "damage": "U('u01K').damage",
+        "every": 3,
+        "air": true
+      }
+    ],
+    "assumes": "the hero has 8 mana for every shot (plain arrows deal half)",
+    "hash": "48772a492bde"
+  },
+  "I04O": {
+    "parts": [
+      {
+        "label": "cripple",
+        "damage": "30 * 6",
+        "every": 2.25,
+        "air": true
+      }
+    ],
+    "hash": "2fce82012136"
+  },
+  "I04Q": {
+    "parts": [
+      {
+        "label": "impale",
+        "damage": "A('A00A','Uim3')",
+        "every": 4.5,
+        "hits": 1,
+        "spread": 4,
+        "air": false,
+        "area": "4 lines in a cross",
+        "typical": 4.5
+      }
+    ],
+    "assumes": "the target is in one of the 4 lines; a line can hit more",
+    "hash": "654c9988850d"
+  },
+  "I04S": {
+    "parts": [
+      {
+        "label": "frost nova (target)",
+        "damage": "A('A03B','Ufn2')",
+        "every": 2.5,
+        "air": true
+      },
+      {
+        "label": "frost nova (area)",
+        "damage": "A('A03B','Ufn1')",
+        "every": 2.5,
+        "air": true,
+        "area": "nova damage around the target",
+        "typical": 2.5
+      },
+      {
+        "label": "shatter nova (target)",
+        "damage": "A('A03B','Ufn2')",
+        "every": 5,
+        "air": true
+      },
+      {
+        "label": "shatter nova (area)",
+        "damage": "A('A03B','Ufn1')",
+        "every": 5,
+        "air": true,
+        "area": "a nova from a slowed enemy that dies",
+        "typical": 2.5
+      }
+    ],
+    "assumes": "a slowed enemy dies every other nova",
+    "hash": "9fc623481495"
+  },
+  "I04Y": {
+    "parts": [
+      {
+        "label": "spikes on the way",
+        "damage": 70,
+        "every": 4,
+        "hits": 1,
+        "typical": 3,
+        "spread": 6,
+        "area": "110 around the burrowing spikes"
+      },
+      {
+        "label": "eruption under the prey",
+        "damage": 105,
+        "every": 4,
+        "hits": 1,
+        "typical": 2,
+        "spread": 4,
+        "area": "an impale 200 long through the prey"
+      },
+      {
+        "label": "prey",
+        "damage": 175,
+        "every": 4,
+        "hits": 1
+      }
+    ],
+    "assumes": "a hunt takes about 4 s with the 2 s wait: the spikes run about 1800 at 900 a second, pass 3 enemies and catch the prey",
+    "hash": "fb44c0b3f009"
+  },
+  "I052": {
+    "parts": [
+      {
+        "label": "frost missile",
+        "damage": "U('u01N').damage",
+        "every": 0.3,
+        "air": true
+      }
+    ],
+    "hash": "69764176fb69"
+  },
+  "I054": {
+    "parts": [
+      {
+        "label": "Blue Dragon Whelps",
+        "damage": "7 * 20 * U('n00Z').dps",
+        "every": 60,
+        "air": true
+      }
+    ],
+    "assumes": "7 whelps per forge, each fighting its whole 20s",
+    "hash": "54127a2b4d19"
+  },
+  "I056": {
+    "parts": [
+      {
+        "label": "red flame",
+        "damage": 22,
+        "every": 1,
+        "uptime": "5/25",
+        "air": true,
+        "hits": 1,
+        "typical": 5,
+        "area": "250 around the bonfire"
+      },
+      {
+        "label": "orange flame",
+        "damage": 37,
+        "every": 1,
+        "uptime": "5/25",
+        "air": true,
+        "hits": 1,
+        "typical": 5,
+        "area": "275 around the bonfire"
+      },
+      {
+        "label": "blue flame",
+        "damage": 52,
+        "every": 1,
+        "uptime": "10/25",
+        "air": true,
+        "hits": 1,
+        "typical": 5,
+        "area": "300 around the bonfire"
+      }
+    ],
+    "assumes": "your hero stays close enough to make every stage, so each 25 s bonfire is unlit for 5 s, red for 5 s, orange for 5 s and blue for 10 s, and 5 enemies are in the fire at all times",
+    "hash": "970ba8d55e70"
+  },
+  "I058": {
+    "parts": [
+      {
+        "label": "fireball (u02P), sets everything it hits on fire for 5 s",
+        "damage": "U(\"u02P\").damage",
+        "every": 1.5,
+        "air": true,
+        "area": "splash",
+        "hits": 1,
+        "typical": 2
+      },
+      {
+        "label": "heat-seeking rocket (u02Q) at every burning enemy",
+        "damage": "U(\"u02Q\").damage",
+        "every": 0.5,
+        "air": true,
+        "hits": 1,
+        "typical": 2
+      }
+    ],
+    "assumes": "about 2 enemies are burning at any time (they die fast once they burn)",
+    "hash": "cf0bff22d0c7"
+  },
+  "I05A": {
+    "parts": [
+      {
+        "label": "cluster rockets",
+        "damage": "Math.min(A('A01B','Ncs4'), A('A01B','Ncs1') * Math.floor(A('A01B','Ncs6') / A('A01B','Ncs2')))",
+        "every": 2,
+        "air": true,
+        "area": "300 area at a random spot",
+        "typical": 2
+      },
+      {
+        "label": "scalding steam",
+        "damage": "3 * 25",
+        "every": 2,
+        "air": true,
+        "area": "300 around the same spot for 3s",
+        "typical": 2
+      }
+    ],
+    "assumes": "the volley lands on a random spot: about half miss, the rest hit a group of about 4 (typically 2 per volley), who stay in the steam",
+    "hash": "eaeee4afb809"
+  },
+  "I05C": {
+    "parts": [
+      {
+        "label": "thunder clap",
+        "damage": "A('A03Z','Htc1')",
+        "every": 7,
+        "air": false,
+        "area": "300 around the hero",
+        "typical": 4
+      }
+    ],
+    "hash": "0bcf5cfbf3c6"
+  },
+  "I05D": {
+    "parts": [
+      {
+        "label": "storm bolt",
+        "damage": "A('A040','Htb1')",
+        "every": 3.25,
+        "air": true
+      }
+    ],
+    "hash": "141786a89562"
+  },
+  "I05E": {
+    "parts": [
+      {
+        "label": "blizzard",
+        "damage": "4 * 150",
+        "every": 13,
+        "air": true,
+        "area": "200 around a random enemy",
+        "typical": 3
+      }
+    ],
+    "hash": "db491d5886a3"
+  },
+  "I05F": {
+    "parts": [
+      {
+        "label": "boulder",
+        "damage": "U('u01P').damage",
+        "every": 3,
+        "air": false,
+        "area": "splash",
+        "typical": 2
+      }
+    ],
+    "hash": "858eacaa1b15"
+  },
+  "I05G": {
+    "parts": [
+      {
+        "label": "net",
+        "damage": 400,
+        "every": 10,
+        "air": true
+      }
+    ],
+    "hash": "f4910f2e6910"
+  },
+  "I05H": {
+    "parts": [
+      {
+        "label": "war stomp",
+        "damage": "A('A043','Wrs1')",
+        "every": 4,
+        "air": false,
+        "area": "300 around the hero",
+        "typical": 3
+      }
+    ],
+    "hash": "a56bad09b89e"
+  },
+  "I05I": {
+    "parts": [
+      {
+        "label": "2 Spirit Wolves",
+        "damage": "1.2 * U('o004').damage",
+        "every": "U('o004').cooldown",
+        "hits": 2,
+        "uptime": "20/30",
+        "air": false,
+        "typical": 2
+      }
+    ],
+    "assumes": "both wolves fight for their whole 25s",
+    "hash": "421b09d6b14b"
+  },
+  "I05J": {
+    "parts": [
+      {
+        "label": "shadow bolt",
+        "damage": "U('u01Q').damage",
+        "every": 1.5,
+        "air": true,
+        "typical": 1
+      },
+      {
+        "label": "shadow mark",
+        "damage": "0.1 * U('u01Q').damage",
+        "every": 1.5,
+        "air": true,
+        "unit": "stacks × bolts",
+        "hits": 10,
+        "spread": 10,
+        "typical": 2
+      }
+    ],
+    "hash": "6ddce82c74e9"
+  },
+  "I05K": {
+    "parts": [
+      {
+        "label": "Skeleton Warriors",
+        "damage": "U('u01A').damage",
+        "every": "U('u01A').cooldown",
+        "hits": 2,
+        "air": false
+      }
+    ],
+    "assumes": "2 skeletons up at a time (20s each, one every 10s), both fighting",
+    "hash": "ce10567a92a6"
+  },
+  "I05L": {
+    "parts": [
+      {
+        "label": "carrion swarm",
+        "damage": "A('A044','Ucs1')",
+        "every": 3,
+        "air": true,
+        "area": "a line 800 long, 100 to 300 wide",
+        "typical": 4
+      }
+    ],
+    "hash": "b4b12c70b4c5"
+  },
+  "I05M": {
+    "parts": [
+      {
+        "label": "Frost Wyrm",
+        "damage": "U('u01R').damage",
+        "every": "U('u01R').cooldown",
+        "uptime": "45/60",
+        "air": false,
+        "area": "splash",
+        "typical": 1.5
+      }
+    ],
+    "assumes": "out 45s of every 60s",
+    "hash": "a14e758e494c"
+  },
+  "I05N": {
+    "parts": [
+      {
+        "label": "2 Treants",
+        "damage": "U('e003').damage",
+        "every": "U('e003').cooldown",
+        "hits": 2,
+        "uptime": "15/22",
+        "air": false
+      }
+    ],
+    "assumes": "both treants fight for their whole 15s",
+    "hash": "e4559d3344e2"
+  },
+  "I05O": {
+    "parts": [
+      {
+        "label": "spear",
+        "damage": "U('u01S').damage",
+        "every": 1.4,
+        "air": true
+      },
+      {
+        "label": "poison",
+        "damage": "A('A045','Spo1')",
+        "every": 1.4,
+        "air": true,
+        "unit": "poison seconds",
+        "hits": "Math.min(1.4, A('A045','adur'))",
+        "spread": "1 * A('A045','adur')",
+        "typical": "1 * A('A045','adur')"
+      }
+    ],
+    "hash": "257207ffe3c5"
+  },
+  "I05P": {
+    "parts": [
+      {
+        "label": "roots",
+        "damage": "A('A046','Eer1') * A('A046','adur')",
+        "every": 6,
+        "air": false
+      }
+    ],
+    "hash": "02502a6f989d"
+  },
+  "I05Q": {
+    "parts": [
+      {
+        "label": "shadow strike",
+        "damage": "A('A047','Esh5')",
+        "every": 3,
+        "air": true
+      },
+      {
+        "label": "shadow strike poison",
+        "damage": "A('A047','Esh1')",
+        "every": 3,
+        "air": true,
+        "unit": "poison ticks",
+        "hits": 1,
+        "spread": 3,
+        "typical": 3
+      }
+    ],
+    "assumes": "the target lives through the whole poison",
+    "hash": "f47de81493e2"
+  },
+  "I05R": {
+    "parts": [
+      {
+        "label": "fan of knives",
+        "damage": "A('A048','Efk1')",
+        "every": 3,
+        "air": true,
+        "area": "400 around the hero",
+        "typical": 3
+      }
+    ],
+    "hash": "ea0de114ad2c"
+  },
+  "I05U": {
+    "parts": [
+      {
+        "label": "thunder bomb",
+        "damage": "A('A03Z','Htc1')",
+        "every": 3,
+        "hits": 2,
+        "air": false,
+        "area": "300 around 2 enemies",
+        "typical": 3
+      }
+    ],
+    "hash": "3884d0fe3dbf"
+  },
+  "I05W": {
+    "parts": [
+      {
+        "label": "storm hammer, each of the 3 back 4s after it strikes",
+        "damage": 150,
+        "every": 6,
+        "hits": 3,
+        "air": true
+      },
+      {
+        "label": "thunderclap around each hammer",
+        "damage": 100,
+        "every": 6,
+        "hits": 0,
+        "typical": 3,
+        "spread": 9,
+        "air": true,
+        "area": "250 around the hammer"
+      }
+    ],
+    "assumes": "enemies keep walking in through the circle 450 out, so a hammer strikes about 2s after it is back; an enemy that already stands inside the circle is never hit",
+    "hash": "673c36002e96"
+  },
+  "I05Y": {
+    "parts": [
+      {
+        "label": "frost cannonball",
+        "damage": "U('u01T').damage",
+        "every": 1,
+        "air": true
+      }
+    ],
+    "hash": "e71e54280699"
+  },
+  "I062": {
+    "parts": [
+      {
+        "label": "first landing, on the nearest enemy",
+        "damage": 65,
+        "every": 1.5,
+        "air": true,
+        "hits": 1,
+        "area": "120",
+        "typical": 1.5
+      },
+      {
+        "label": "3 skips further along the line",
+        "damage": 65,
+        "every": 1.5,
+        "air": true,
+        "hits": 0,
+        "typical": 0.6,
+        "spread": 3,
+        "area": "120 each"
+      }
+    ],
+    "assumes": "the first landing catches 1.5 enemies around the nearest one; the skips behind it go on along its line, where they find someone 1 time in 5",
+    "hash": "28b360ddc0f4"
+  },
+  "I064": {
+    "parts": [
+      {
+        "label": "great Water Elemental, 20s",
+        "damage": "U('h00H').damage",
+        "every": "U('h00H').cooldown",
+        "uptime": "20/30",
+        "air": true
+      },
+      {
+        "label": "2 Water Elementals, 15s",
+        "damage": "U('h00I').damage",
+        "every": "U('h00I').cooldown",
+        "hits": 2,
+        "uptime": "15/30",
+        "air": true
+      },
+      {
+        "label": "4 lesser Water Elementals, 15s",
+        "damage": "U('h00J').damage",
+        "every": "U('h00J').cooldown",
+        "hits": 4,
+        "uptime": "15/30",
+        "air": true
+      }
+    ],
+    "assumes": "every elemental lives out its time and always has a target",
+    "hash": "ac0e059fd514"
+  },
+  "I068": {
+    "parts": [
+      {
+        "label": "2 Knights",
+        "damage": "U('h00B').damage",
+        "every": "U('h00B').cooldown",
+        "hits": 2,
+        "uptime": "20/30",
+        "air": false
+      }
+    ],
+    "hash": "83d8c4fa8413"
+  },
+  "I06E": {
+    "parts": [
+      {
+        "label": "Water Elemental (h002), 14 s of every 15",
+        "damage": "U(\"h002\").damage",
+        "every": "U(\"h002\").cooldown",
+        "air": true,
+        "uptime": "14 / 15"
+      },
+      {
+        "label": "ring of water, 40 when it reaches an enemy and 40 where it breaks",
+        "damage": "40 + 40",
+        "every": 4,
+        "air": false,
+        "hits": 1,
+        "typical": 4,
+        "area": "500 around the elemental",
+        "uptime": "14 / 15"
+      }
+    ],
+    "assumes": "the ring reaches 4 enemy ground units on average",
+    "hash": "7a583d373aac"
+  },
+  "I06G": {
+    "parts": [
+      {
+        "label": "Water Elemental (h002), all the time but while it surges",
+        "damage": "U('h002').damage",
+        "every": "U('h002').cooldown",
+        "air": true,
+        "uptime": 0.8
+      },
+      {
+        "label": "storm hammer",
+        "damage": 150,
+        "every": 5,
+        "air": true
+      },
+      {
+        "label": "the wave crashing down on what it carried",
+        "damage": 100,
+        "every": 5,
+        "hits": 1,
+        "typical": 2,
+        "spread": 6,
+        "air": false,
+        "area": "240 wide, from the elemental to the hammer's target"
+      }
+    ],
+    "assumes": "the elemental spends a fifth of its time surging or rising, and every wave carries 2 enemies",
+    "hash": "db48bd86b265"
+  },
+  "I06S": {
+    "parts": [
+      {
+        "label": "ice hammer",
+        "damage": "A('A04F','Htb1')",
+        "every": 1.5,
+        "air": true
+      },
+      {
+        "label": "frost nova (target)",
+        "damage": "A('A03B','Ufn2')",
+        "every": 1.5,
+        "air": true
+      },
+      {
+        "label": "frost nova (area)",
+        "damage": "A('A03B','Ufn1')",
+        "every": 1.5,
+        "air": true,
+        "area": "200",
+        "typical": 1.5
+      }
+    ],
+    "hash": "5716097d43c3"
+  },
+  "I06W": {
+    "parts": [
+      {
+        "label": "hammer",
+        "damage": 150,
+        "every": "C",
+        "air": true
+      },
+      {
+        "label": "blast around the hammer",
+        "damage": 100,
+        "every": "C",
+        "hits": 0,
+        "typical": 4.5,
+        "spread": 6,
+        "air": true,
+        "area": "200 around the hammer"
+      },
+      {
+        "label": "burning while it lies, 15 twice a second + 5 for every second lain (9 burns over its 5 seconds)",
+        "dps": "(15 + 2 * (20 + 25 + 30 + 35)) / 5",
+        "uptime": "5 / C",
+        "typical": 3,
+        "spread": 6,
+        "air": true,
+        "area": "200 around the hammer"
+      }
+    ],
+    "assumes": "the hammer lies its whole 5s of each cooldown among enemies that stay around it; its flight (under 1s) is left out",
+    "hash": "dee697cc2fe5"
+  },
+  "I070": {
+    "parts": [
+      {
+        "label": "storm-charged bullet at the nearest enemy",
+        "damage": "150 + 300 * Math.min(1, D / 1000)",
+        "every": 1.5,
+        "air": true,
+        "distance": 250
+      }
+    ],
+    "assumes": "150 + 300 × distance / 1000, up to 450 at 1000 or farther; the nearest enemy is about 250 away, since every shot knocks it 300 back (225 a shot)",
+    "hash": "e84c98afad03"
+  },
+  "I076": {
+    "parts": [
+      {
+        "label": "build-up slams (A03Z), 7 in every 35 s",
+        "damage": "A('A03Z','Htc1')",
+        "every": 5,
+        "air": false,
+        "hits": 1,
+        "typical": 3,
+        "area": "250"
+      },
+      {
+        "label": "Avatar slams (A05N), 5 in every 35 s",
+        "damage": "A('A05N','Htc1')",
+        "every": 7,
+        "air": false,
+        "hits": 1,
+        "typical": 4,
+        "area": "500"
+      }
+    ],
+    "assumes": "an Avatar clap twice as wide catches 4 enemies",
+    "hash": "eb216aa9d53d"
+  },
+  "I078": {
+    "parts": [
+      {
+        "label": "his hammer (Bash averaged in)",
+        "damage": "U('h00Q').damage + A('A07B','Hbh1') / 100 * A('A07B','Hbh3')",
+        "every": "U('h00Q').cooldown",
+        "uptime": "13 / 30",
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his Storm Bolts",
+        "damage": "A('A040','Htb1')",
+        "every": "30 / 4",
+        "air": true
+      },
+      {
+        "label": "his Thunder Claps",
+        "damage": "A('A03Z','Htc1')",
+        "every": "30 / 4",
+        "air": false,
+        "area": "250 around the Mountain King",
+        "typical": 4
+      }
+    ],
+    "assumes": "a Mountain King every 30 s when an enemy ground unit is within 900 of the hero (since 2026-11-28): Mass Teleports in beside the hero at 1.4 s, Storm Bolt at once and every 5 s after (4 a show), Thunder Clap every 6 s with an enemy within 250 (4 a show), leaves at 21 s. His casts (~1 s each) leave him ~13 s of swinging (~13 hammer hits a show in the sim). Arena (120 s, a weaponless Human hero): 170 a second in a crowd, 120 with 3, 136 against air and ground (Thunder Clap + Storm Bolt together: 159, 106, 127); kiting 168, 112, 128 (167, 97, 126); wave 5 (150 s): 77 (53). Before, a Storm Bolt and a Thunder Clap where it landed every 3 s",
+    "hash": "339e64d1f0d7"
+  },
+  "I07A": {
+    "parts": [
+      {
+        "label": "falling hammer, 60 for every charge left",
+        "damage": "60 * 5.5",
+        "every": 4,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "half to the enemies around it",
+        "damage": "30 * 5.5",
+        "every": 4,
+        "air": true,
+        "hits": 0,
+        "spread": 4,
+        "typical": 1.5,
+        "area": "100 + 15 for every charge left"
+      }
+    ],
+    "assumes": "enemies always in range: 10 hammers a second apart at 10 down to 1 charges (5.5 on average), then the 30 s cooldown, so 10 hammers every 40 s; 1.5 more enemies stand around its target",
+    "hash": "9da9f79609e1"
+  },
+  "I07E": {
+    "parts": [
+      {
+        "label": "a drum beaten 4 times (10, 20, 30, 40) and bursting (60)",
+        "damage": "10 + 20 + 30 + 40 + 60",
+        "every": 10,
+        "air": false,
+        "hits": 1,
+        "typical": 4,
+        "area": "200 - 300 around the drum"
+      }
+    ],
+    "assumes": "enemies keep stepping near the drums, so every drum is beaten through to its burst; a beat catches 4 enemies",
+    "hash": "1f5788d82e1e"
+  },
+  "I07G": {
+    "parts": [
+      {
+        "label": "thrown enemy and the enemy it lands on",
+        "damage": 100,
+        "every": 1.5,
+        "air": true,
+        "hits": 1,
+        "typical": 1.8,
+        "spread": 2
+      }
+    ],
+    "assumes": "with enemies at the hero the traps throw one every 1.5 s, and 4 throws in 5 land on another enemy; stuns left out",
+    "hash": "2d9922c3509b"
+  },
+  "I07I": {
+    "parts": [
+      {
+        "label": "2 Tauren",
+        "damage": "U('o00B').damage",
+        "every": "U('o00B').cooldown",
+        "hits": 2,
+        "air": false
+      },
+      {
+        "label": "Pulverize, full damage (a War1% chance an attack, War2 within War3 of the Tauren)",
+        "damage": "A('A01X','War2')",
+        "every": "U('o00B').cooldown * 100 / A('A01X','War1')",
+        "hits": 2,
+        "typical": 4.4,
+        "air": false,
+        "area": "War3 (250) around each Tauren"
+      },
+      {
+        "label": "Pulverize, half damage (War2 / 2 out to War4)",
+        "damage": "A('A01X','War2') / 2",
+        "every": "U('o00B').cooldown * 100 / A('A01X','War1')",
+        "hits": 0,
+        "typical": 1.1,
+        "air": false,
+        "area": "War3 - War4 (250 - 350) around each Tauren"
+      }
+    ],
+    "hash": "fea3c6769c4b",
+    "assumes": "2 Tauren (o00B) always out while the item is held, as Twin Spirits' wolves; a fallen one is back 15 s later (the time it is gone not counted). Each Tauren attack has a 25% chance to Pulverize (A01X, the vanilla level 2: 60 within 250 of the Tauren, 30 out to 350), so a Tauren pulverizes about every 7.6 s; its target is always in the 60 ring. Typical as with about 3 enemies (3 ghouls in the arena, 120 s): 2.2 enemies take the 60 and 0.6 the 30 a Pulverize, counted for both Tauren; in a crowd of 12 it was 5.1 and 2.5 (93 DPS from Pulverize alone)"
+  },
+  "I07O": {
+    "parts": [
+      {
+        "label": "Iron Wolf bite (o005) at 15 kills (+60), with its 15% x2 crits",
+        "damage": "(U('o005').damage + 60) * 1.15",
+        "every": "U('o005').cooldown",
+        "air": false,
+        "hits": 1
+      }
+    ],
+    "assumes": "the wolf has about 15 kills on average: it keeps growing across waves (up to 30 kills) and keeps half when it is rebuilt; it matched Pocket Factory + Feral Spirit in a 2 minute arena starting from none",
+    "hash": "e577477dfaa3"
+  },
+  "I07Q": {
+    "parts": [
+      {
+        "label": "3 Headhunters",
+        "damage": "U('o008').damage",
+        "every": "U('o008').cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "air": true
+      }
+    ],
+    "hash": "37e795dd6518"
+  },
+  "I07S": {
+    "parts": [
+      {
+        "label": "2 Raiders",
+        "damage": "U('o009').damage",
+        "every": "U('o009').cooldown",
+        "hits": 2,
+        "uptime": "20/30",
+        "air": false
+      }
+    ],
+    "hash": "a72e118aaa62"
+  },
+  "I07U": {
+    "parts": [
+      {
+        "label": "boulder",
+        "damage": "U('u01P').damage",
+        "every": 4,
+        "air": false,
+        "typical": 1.5
+      },
+      {
+        "label": "shockwave",
+        "damage": "A('A00B','Osh1')",
+        "air": true,
+        "typical": 6,
+        "every": 4
+      }
+    ],
+    "hash": "653594bda79b"
+  },
+  "I07Y": {
+    "parts": [
+      {
+        "label": "shockwave (A05P)",
+        "damage": "A('A05P','Osh1')",
+        "every": 2,
+        "air": true,
+        "hits": 1,
+        "typical": 2.5,
+        "spread": 6,
+        "uptime": 0.833,
+        "area": "a 1000 long line through the other wolf"
+      },
+      {
+        "label": "2 wolf bites (o004), with their 15% x2 crits",
+        "damage": "U('o004').damage * 1.15",
+        "every": "U('o004').cooldown",
+        "air": false,
+        "hits": 2,
+        "uptime": 0.833
+      }
+    ],
+    "assumes": "the wolves are out 25 of every 30 s and live that long; a wave catches 2.5 enemies since the wolves fight among them",
+    "hash": "880fbcfc6b77"
+  },
+  "I082": {
+    "parts": [
+      {
+        "label": "siege javelin down the line with the most enemies (A05J)",
+        "damage": "A('A05J','Osh1')",
+        "every": 6,
+        "air": true,
+        "area": "a 1100 long line, 100 wide",
+        "hits": 1,
+        "spread": 8,
+        "typical": 4.5
+      }
+    ],
+    "assumes": "the best line from the hero holds about 4.5 enemies in a crowd (the arena), 2 to 3 with only a few around",
+    "hash": "3dfbc4ab36a0"
+  },
+  "I084": {
+    "parts": [
+      {
+        "label": "5 javelins fanned out the way it runs",
+        "damage": 225,
+        "every": 4,
+        "air": true,
+        "hits": 1,
+        "typical": 5,
+        "spread": 10,
+        "area": "a 60 degree fan 800 long"
+      }
+    ],
+    "assumes": "the hero gets about 600 from its last throw between throws, half of a straight run at starting speed (the arena's crowd: 3.5 hits a throw); standing still 2 javelins go the way it faces, and a full volley takes 1600 of ground, out of reach below speed 400",
+    "hash": "8b32cd72c274"
+  },
+  "I08A": {
+    "parts": [
+      {
+        "label": "boulder",
+        "damage": "U('u01P').damage",
+        "every": 2.5,
+        "hits": 2,
+        "air": false,
+        "typical": 4
+      }
+    ],
+    "hash": "109640593256"
+  },
+  "I08E": {
+    "parts": [
+      {
+        "label": "boulder landing where the farthest enemy stood",
+        "damage": "59.5",
+        "every": 2.5,
+        "air": false,
+        "area": "150 splash: full within 50, half within 100, a quarter within 150",
+        "typical": 1.5
+      },
+      {
+        "label": "boulder rolling back past the hero",
+        "damage": 90,
+        "every": 2.5,
+        "air": false,
+        "area": "a 1100 long path, 300 wide, through the hero",
+        "hits": 1,
+        "spread": 8,
+        "typical": 4
+      }
+    ],
+    "assumes": "the rolling boulder runs through about 4 enemies, most of them crowding the hero (the arena)",
+    "hash": "d4c74f759a5b"
+  },
+  "I08I": {
+    "parts": [
+      {
+        "label": "boulder crashing on the largest group (250 in the middle, down to 100 at 400)",
+        "damage": "(250 + 100) / 2",
+        "every": 10,
+        "air": true,
+        "area": "400 around the largest group",
+        "hits": 1,
+        "spread": 12,
+        "typical": 6
+      }
+    ],
+    "assumes": "6 enemies in the blast on average at about 175 each (the arena); a lone enemy is in the middle and takes 250",
+    "hash": "2a6e92563ee4"
+  },
+  "I08K": {
+    "parts": [
+      {
+        "label": "boulder on an enemy in the kill zone",
+        "damage": 32,
+        "every": 0.4,
+        "air": false,
+        "hits": 1,
+        "typical": 2.5,
+        "uptime": 0.667,
+        "area": "150 around an enemy within 450 of the stake"
+      }
+    ],
+    "assumes": "a kill zone lasts 20 of every 30 s and always has enemies in it; a boulder catches 2.5 enemies (the arena: 204 a second in a crowd, 102 with 3); the nets (every enemy 2 s in the zone, once until it leaves) deal no damage and aren't counted",
+    "hash": "01cd283f5d0c"
+  },
+  "I08M": {
+    "parts": [
+      {
+        "label": "boulder on the creeping ring",
+        "damage": 70,
+        "every": 0.3,
+        "hits": 0.1,
+        "typical": 0.5,
+        "spread": 6,
+        "air": false,
+        "area": "175 around each boulder, on a ring 750 to 150 around the hero"
+      }
+    ],
+    "assumes": "the hero stands still (nothing falls while it moves); a boulder catches an enemy every other time on average: the inner laps hit the enemies around the hero, the outer ones those coming in (the arena: 203 a second in a crowd of 12, 68 with 3)",
+    "hash": "ade3a10e4884"
+  },
+  "I08S": {
+    "parts": [
+      {
+        "label": "2 wolf bites (o006), with their 15% x2 crits and the orb's A06S Idam",
+        "damage": "1.15 * (U('o006').damage + A('A06S','Idam'))",
+        "every": "U('o006').cooldown",
+        "air": true,
+        "hits": 2
+      }
+    ],
+    "assumes": "Feral Spirit + Orb of Lightning (since 2026-11-24; the chain lightning on landing replaced by Orb of Lightning's orb on their bites: 70 more damage each; since 2026-11-29 no pounce, and the orb purges on 25% of bites instead of every one): both wolves out from the start (1000 life; a fallen one back 10 s later). The arena can't measure it since the pounce went: without pathfinding a wolf whose enemy is on the far side of the hero stands idle (u003:3: 0; crowd 163, air and ground 69). Last arena with the pounce and every bite purging (120 s, a weaponless Night Elf hero, 2026-11-29): 227 a second in a crowd, 169 with 3, 188 against air and ground; waves 5, 7, 9 and 11 (150 s, 2026-11-24): 42 (all ranged), 109, 64 and 90. Feral Spirit and Orb of Lightning together, 2026-11-24: 177, 169, 148; 67, 112, 65 and 91",
+    "hash": "5e2e9038bbd8"
+  },
+  "I08W": {
+    "parts": [
+      {
+        "label": "seismic stomp",
+        "damage": "A('A04H','Wrs1')",
+        "every": 4,
+        "air": false,
+        "area": "400 around the hero",
+        "typical": 2.5
+      }
+    ],
+    "hash": "548616e8175b"
+  },
+  "I08Y": {
+    "parts": [
+      {
+        "label": "the dance's beats (20 - 100 by level, one at each of its 5 levels)",
+        "damage": "20 + 40 + 60 + 80 + 100",
+        "every": 40,
+        "air": false,
+        "area": "150 - 270 around the totem",
+        "hits": 1,
+        "typical": 3
+      },
+      {
+        "label": "War Totem (a flat 10 - 60 a second by level, as the Healing Ward)",
+        "dps": "(3 * (A('A06V','Oar1',1) + A('A06V','Oar1',2) + A('A06V','Oar1',3) + A('A06V','Oar1',4)) + 18 * A('A06V','Oar1',5)) / 30",
+        "uptime": "30/40",
+        "typical": 4,
+        "area": "700 around the totem",
+        "heal": true
+      }
+    ],
+    "assumes": "Healing Ward + War Stomp. A War Totem (o00H) at the hero for 30 s of every 40, levels 1 - 5 (a level every 3 s, 5 from 12 s). Each level comes with a beat, a War Stomp on the totem dealing 20 a level to the enemy ground units within 120 + 30 a level (300 a dance to one that stays). At each level the player's units within 700 heal A06V's flat 10, 20, 30, 40 and 60 a second (as the Healing Ward does; counted the same way, 4 hurt units by it), and their attacks deal 6% more a level (A06W, War Drums: basic attacks only, not counted: it depends on the attacking units the player has)",
+    "hash": "8c04fd9eb41f"
+  },
+  "I094": {
+    "parts": [
+      {
+        "label": "war stomp (A043)",
+        "damage": "A('A043','Wrs1')",
+        "every": "C",
+        "air": false,
+        "area": "300 around the hero",
+        "typical": 3
+      },
+      {
+        "label": "ring of spears at its full height, impaling every enemy in it or crossing it once",
+        "damage": 100,
+        "every": "C",
+        "air": false,
+        "area": "150 - 420 around the hero",
+        "hits": 1,
+        "spread": 10,
+        "typical": 4
+      }
+    ],
+    "assumes": "the hero stands still, so the ring is at its full height (100); about 4 enemies are in it or cross it in its 4 s; on the move it impales for 50",
+    "hash": "be7b1d0c2011"
+  },
+  "I09E": {
+    "parts": [
+      {
+        "label": "2 Quilbeasts (n025) holding their ground, a quill every 0.25s",
+        "damage": "U('n025').damage",
+        "every": 0.25,
+        "hits": 2,
+        "uptime": 0.6,
+        "air": true
+      }
+    ],
+    "assumes": "the beasts are fully sped up 60% of the time: they slow to a quill a second whenever they move (the arena: 130 - 160 a second)",
+    "hash": "716bedbe6b54"
+  },
+  "I09I": {
+    "parts": [
+      {
+        "label": "rocket bursting up beneath its target",
+        "damage": 120,
+        "every": 1.25,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "the blast around it",
+        "damage": 60,
+        "every": 1.25,
+        "air": true,
+        "area": "175 around the target",
+        "hits": 0,
+        "spread": 8,
+        "typical": 1
+      }
+    ],
+    "assumes": "every rocket reaches its target (it follows it for up to 2 s) and the blast catches one more enemy on average",
+    "hash": "e857f0c269d6"
+  },
+  "I09Q": {
+    "parts": [
+      {
+        "label": "net",
+        "damage": 400,
+        "every": 12,
+        "hits": 1,
+        "spread": 3,
+        "air": true,
+        "typical": 3
+      }
+    ],
+    "hash": "96a8e5e4e442"
+  },
+  "I09S": {
+    "parts": [
+      {
+        "label": "spear",
+        "damage": "U('u027').damage",
+        "every": 1.5,
+        "hits": 1,
+        "spread": 3,
+        "air": true,
+        "typical": 3
+      }
+    ],
+    "hash": "8b6c52bff676"
+  },
+  "I09U": {
+    "parts": [
+      {
+        "label": "bats on the way",
+        "damage": 100,
+        "every": 2.5,
+        "hits": 0,
+        "spread": 4,
+        "typical": 1.5,
+        "air": true,
+        "area": "every enemy along the curving path"
+      },
+      {
+        "label": "shadow on the prey",
+        "damage": 150,
+        "every": 2.5,
+        "air": true
+      }
+    ],
+    "assumes": "the swarm catches its prey",
+    "hash": "81ffa6ad7026"
+  },
+  "I0A0": {
+    "parts": [
+      {
+        "label": "horde",
+        "damage": "A('A044','Ucs1')",
+        "every": 3,
+        "air": true,
+        "area": "a line into the largest group, ending just past its middle",
+        "typical": 3
+      },
+      {
+        "label": "scattering swarms",
+        "damage": "A('A04V','Ucs1')",
+        "every": 3,
+        "hits": 1,
+        "spread": 12,
+        "typical": 7,
+        "air": true,
+        "area": "6 lines 400 long fanning out of the group"
+      }
+    ],
+    "assumes": "the horde reaches a group; its swarms hit 5 enemies between them",
+    "hash": "f8ddcceab6e5"
+  },
+  "I0A2": {
+    "parts": [
+      {
+        "label": "bites",
+        "damage": "5 * 75",
+        "every": 16,
+        "hits": 1,
+        "spread": 12,
+        "typical": 6,
+        "air": true,
+        "area": "a spiral sweeping everything 150 to 550 around your hero"
+      }
+    ],
+    "assumes": "every enemy the spiral passes is bitten 5 times",
+    "hash": "e9cae69ba702"
+  },
+  "I0A4": {
+    "parts": [
+      {
+        "label": "Skeleton Warriors",
+        "dps": "3 * 20 / C * U('u01A').dps",
+        "air": false
+      }
+    ],
+    "assumes": "4 stacks at every raise (the most; each enemy the player's units kill adds one) and every skeleton fighting its whole 20s, so 4 * 20 / C skeletons up. The arena (crowd, 500 life, no other weapon): 131 a second held at 4 stacks, 38 at 1 stack, since the skeletons alone kill nothing in 60s",
+    "hash": "a141df7a9458"
+  },
+  "I0A6": {
+    "parts": [
+      {
+        "label": "ring of impales (A064)",
+        "damage": "A('A064','Uim3')",
+        "every": 4,
+        "hits": 1,
+        "spread": 10,
+        "typical": 4.5,
+        "air": false,
+        "area": "a ring about 125 to 325 around the hero"
+      }
+    ],
+    "assumes": "the enemies crowding the hero stand in the ring: 3 of them on a typical ring",
+    "hash": "6bde94c53661"
+  },
+  "I0A8": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A00D','Dda2')",
+        "every": 3,
+        "air": false,
+        "area": "full damage radius",
+        "typical": 1.5
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A00D','Dda4')",
+        "every": 3,
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring, past the full damage radius",
+        "typical": 1
+      },
+      {
+        "label": "Skeleton Warriors",
+        "damage": "U('u01A').damage",
+        "every": "U('u01A').cooldown",
+        "air": false,
+        "hits": 4
+      }
+    ],
+    "assumes": "every mine is set off; 4 skeletons are up at a time",
+    "hash": "e19b0abd2586"
+  },
+  "I0AE": {
+    "parts": [
+      {
+        "label": "2 Crypt Fiends",
+        "damage": "U('u01Z').damage",
+        "every": "U('u01Z').cooldown",
+        "hits": 2,
+        "uptime": "20/30",
+        "air": false
+      }
+    ],
+    "hash": "69ac04edac5e"
+  },
+  "I0AG": {
+    "parts": [
+      {
+        "label": "black arrow",
+        "damage": "U('u02A').damage",
+        "every": 2.5,
+        "air": true
+      },
+      {
+        "label": "Dark Minions",
+        "dps": "4 * U('u01A').dps",
+        "air": false
+      }
+    ],
+    "assumes": "a marked enemy dies every 6s, so 3.3 minions are up (20s each)",
+    "hash": "1af6a6507f92"
+  },
+  "I0AI": {
+    "parts": [
+      {
+        "label": "rolling over",
+        "damage": 75,
+        "every": 4,
+        "hits": 1,
+        "spread": 10,
+        "typical": 4,
+        "air": false,
+        "area": "a line from 200 beyond the largest group to 300 behind the hero, 100 wide and growing"
+      },
+      {
+        "label": "burst",
+        "damage": "50 + 25 * 4",
+        "every": 4,
+        "hits": 1,
+        "spread": 6,
+        "typical": 2,
+        "air": true,
+        "area": "150 to 300 around the end of the roll"
+      }
+    ],
+    "assumes": "the ball catches 4 enemies and bursts on 2",
+    "hash": "0fd15721cadf"
+  },
+  "I0AK": {
+    "parts": [
+      {
+        "label": "bats out (chilling)",
+        "damage": 55,
+        "every": 4,
+        "hits": 1,
+        "spread": 6,
+        "typical": 4,
+        "air": true,
+        "area": "a line 800 out"
+      },
+      {
+        "label": "bats back (twice as hard on chilled)",
+        "damage": 110,
+        "every": 4,
+        "hits": 1,
+        "spread": 6,
+        "typical": 4,
+        "air": true,
+        "area": "the same line back to your hero"
+      }
+    ],
+    "assumes": "the enemies chilled on the way out are bitten again on the way back",
+    "hash": "b7ca11fb4de1"
+  },
+  "I0AO": {
+    "parts": [
+      {
+        "label": "2 Frost Wyrms",
+        "damage": "U('u01R').damage",
+        "every": "U('u01R').cooldown",
+        "hits": 2,
+        "uptime": "45/60",
+        "air": false,
+        "typical": 3
+      }
+    ],
+    "hash": "84c0bffde790"
+  },
+  "I0AS": {
+    "parts": [
+      {
+        "label": "frost nova (target)",
+        "damage": "A('A04T','Ufn2')",
+        "every": 0.5,
+        "air": true,
+        "uptime": "5/10"
+      },
+      {
+        "label": "frost nova (area)",
+        "damage": "A('A04T','Ufn1')",
+        "every": 0.5,
+        "air": true,
+        "area": "200 around a random enemy in the frozen area (200)",
+        "typical": 2.5,
+        "uptime": "5/10"
+      }
+    ],
+    "hash": "53da10090881",
+    "assumes": "a frozen area 5s of every 10 (a rocket every 10s, then 10 novas 0.5s apart), with an enemy in it for every nova"
+  },
+  "I0AU": {
+    "parts": [
+      {
+        "label": "closing ring of bolts",
+        "damage": 10,
+        "every": 5,
+        "hits": 1,
+        "spread": 12,
+        "typical": 4,
+        "air": true,
+        "area": "12 bolts closing in from 450 around the largest group"
+      },
+      {
+        "label": "burst (3 curses)",
+        "damage": "40 * 1.6",
+        "every": 5,
+        "hits": 1,
+        "spread": 8,
+        "typical": 4,
+        "air": true,
+        "area": "250 around the middle"
+      },
+      {
+        "label": "Frost Nova",
+        "damage": "A(\"A03B\",\"Ufn1\") + A(\"A03B\",\"Ufn2\")",
+        "every": 5,
+        "air": true
+      }
+    ],
+    "assumes": "enemies in the middle carry 3 curses",
+    "hash": "58a081bd7fc4"
+  },
+  "I0AY": {
+    "parts": [
+      {
+        "label": "breath",
+        "damage": "A('A04Y','Ucs1') + A('A04Y','Nbf5') * A('A04Y','adur')",
+        "every": 6,
+        "air": true,
+        "area": "a cone 700 long, 125 to 400 wide, at the largest group",
+        "typical": 4
+      }
+    ],
+    "assumes": "the cone catches 3 to 4 enemies of the largest group",
+    "hash": "2861dd2859b5"
+  },
+  "I0B0": {
+    "parts": [
+      {
+        "label": "Ravenous Wyrm, fully fed",
+        "damage": "U('u02D').damage + U('u02D').base",
+        "every": "(U('u02D').cooldown / 2)",
+        "air": false,
+        "area": "splash",
+        "typical": 1.5
+      },
+      {
+        "label": "its breath against air, fully fed",
+        "damage": "U('u02D', 2).damage + U('u02D', 2).base",
+        "every": "(U('u02D', 2).cooldown / 2)",
+        "ground": false,
+        "area": "splash",
+        "typical": 1.5
+      },
+      {
+        "label": "cripple on its breath",
+        "damage": 100,
+        "every": "(Math.floor(A('A03P','adur') / (U('u02D').cooldown / 2)) + 1) * (U('u02D').cooldown / 2)",
+        "typical": 1.1,
+        "area": "every enemy its breath hits that is not crippled yet: A03P lasts 3 s, still on at the second breath after (cast just after the hit), so one enemy is crippled every third breath"
+      }
+    ],
+    "assumes": "the wyrm always out while the item is held, as Twin Spirits' wolves (a fallen one is back 30 s later, the time it is gone not counted), and fully fed: 10 kills, its base damage doubled (the dice not) and its attack cooldown halved (3 s to 1.5 s), which it keeps while it kills at least once every 20 s. Arena (since 2026-11-28, fed from 70 s to 190 s): a breath every 1.54 s with 3 ghouls, 1.4 hits a breath, 0.37 cripples a breath (the typical 1.1 a cripple's 4.5 s); in a crowd (u003:8,u002:4) a breath every 1.62 s, 2.8 hits, 1.4 cripples. One ghoul that never dies: a cripple every 4.4 s (4.6 s with the old 3 s cooldown). Fed in 30 s with 3 ghouls, 65 s in the crowd",
+    "hash": "8fc98eff34f3"
+  },
+  "I0B2": {
+    "parts": [
+      {
+        "label": "bitter cold",
+        "dps": 30,
+        "hits": 1,
+        "spread": 8,
+        "typical": 5,
+        "air": true,
+        "area": "350 around your hero"
+      }
+    ],
+    "assumes": "5 enemies crowd your hero, bitten 30 a second on average as the cold deepens to 40",
+    "hash": "10e62f0c22bc"
+  },
+  "I0B6": {
+    "parts": [
+      {
+        "label": "cold inside the cage",
+        "damage": 75,
+        "every": 5,
+        "hits": 1,
+        "spread": 8,
+        "typical": 4,
+        "air": false,
+        "area": "250 around the largest group"
+      },
+      {
+        "label": "impaled on the edge or crossing",
+        "damage": 150,
+        "every": 5,
+        "hits": 0,
+        "spread": 8,
+        "typical": 3,
+        "air": false,
+        "area": "the ring 250 round the largest group"
+      }
+    ],
+    "assumes": "3 enemies inside the cage and 1 or 2 on its edge or crossing it",
+    "hash": "90772531505c"
+  },
+  "I0B8": {
+    "parts": [
+      {
+        "label": "15 cracks",
+        "damage": "A(\"A050\",\"Uim3\")",
+        "every": 12,
+        "hits": 1,
+        "spread": 15,
+        "typical": 7,
+        "air": false,
+        "area": "a crack 120 long towards the largest group, forking in two 3 times (15 stretches, 480 deep)"
+      }
+    ],
+    "assumes": "the cracks catch 4 enemies",
+    "hash": "a4656749ad50"
+  },
+  "I0BA": {
+    "parts": [
+      {
+        "label": "3 Gargoyles spitting at ground enemies (their 2nd attack)",
+        "damage": "U('u024', 2).damage",
+        "every": "U('u024', 2).cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "air": false
+      },
+      {
+        "label": "3 Gargoyles clawing air enemies (their 1st attack)",
+        "damage": "U('u024').damage",
+        "every": "U('u024').cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "ground": false
+      }
+    ],
+    "assumes": "a Gargoyle uses one attack at a time: the ranged one on ground enemies, the claws on air",
+    "hash": "73dbd0e5f24b"
+  },
+  "I0BC": {
+    "parts": [
+      {
+        "label": "3 Ghouls",
+        "damage": "U('u023').damage",
+        "every": "U('u023').cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "air": false
+      }
+    ],
+    "hash": "2d90693af540"
+  },
+  "I0BE": {
+    "parts": [
+      {
+        "label": "Skeleton Warriors",
+        "dps": "5 * U('u01A').dps",
+        "air": false
+      },
+      {
+        "label": "sacrifice",
+        "damage": 45,
+        "every": 4,
+        "hits": 1,
+        "spread": 6,
+        "typical": 3,
+        "air": true,
+        "area": "250 around the sacrificed skeleton"
+      }
+    ],
+    "assumes": "5 skeletons up at a time (one every 4s for 20s), each sacrificed at the end of its time with 3 enemies around it",
+    "hash": "a0cdc40a2df8"
+  },
+  "I0BG": {
+    "parts": [
+      {
+        "label": "Skeleton Warriors, a level of its research (3 every cooldown, 20s each)",
+        "damage": "U('u01A').damage + 16",
+        "every": "U('u01A').cooldown",
+        "hits": "2 * 20 / C",
+        "air": false
+      }
+    ],
+    "hash": "8fad3abe24dd",
+    "assumes": "one Haunted Graveyard held (+16 damage); every skeleton fighting its whole 20s, so 3 * 20 / C up at once"
+  },
+  "I0BI": {
+    "parts": [
+      {
+        "label": "3 Necromancers",
+        "damage": "U('u01Y').damage",
+        "every": "U('u01Y').cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "air": true
+      },
+      {
+        "label": "shadow mark",
+        "damage": "0.1 * U('u01Y').damage",
+        "every": "U('u01Y').cooldown",
+        "air": true,
+        "unit": "stacks × bolts",
+        "hits": 30,
+        "spread": 30,
+        "typical": 9,
+        "uptime": "20/30"
+      }
+    ],
+    "hash": "c982513d332b"
+  },
+  "I0BK": {
+    "parts": [
+      {
+        "label": "mine explosion (full damage)",
+        "damage": "A('A00D','Dda2')",
+        "every": "C",
+        "air": false,
+        "area": "full damage radius",
+        "typical": 1.5
+      },
+      {
+        "label": "mine explosion (partial damage)",
+        "damage": "A('A00D','Dda4')",
+        "every": "C",
+        "air": false,
+        "hits": 0,
+        "area": "partial damage ring, past the full damage radius",
+        "typical": 2.5
+      },
+      {
+        "label": "frost nova (target)",
+        "damage": "A('A03B','Ufn2')",
+        "air": true,
+        "every": "C"
+      },
+      {
+        "label": "frost nova (area)",
+        "damage": "A('A03B','Ufn1')",
+        "air": true,
+        "typical": 2.5,
+        "every": "C"
+      }
+    ],
+    "assumes": "every mine is set off",
+    "hash": "299900a5830a"
+  },
+  "I0BQ": {
+    "parts": [
+      {
+        "label": "sweeping ray (2 curses)",
+        "damage": "100 * 1.2",
+        "every": 4,
+        "hits": 1,
+        "spread": 8,
+        "typical": 3,
+        "air": true,
+        "area": "a ray 600 long sweeping 90 degrees across the largest group"
+      }
+    ],
+    "assumes": "the ray crosses 3 enemies carrying 2 curses each",
+    "hash": "18b20285783f"
+  },
+  "I0BS": {
+    "parts": [
+      {
+        "label": "spikes along a seam, 1.5 curses on average",
+        "damage": 105,
+        "every": 6,
+        "air": false,
+        "hits": 1,
+        "typical": 6,
+        "spread": 12,
+        "area": "110 around a seam through 6 cursed enemies"
+      },
+      {
+        "label": "bolt (u02I), 2.5 curses on average",
+        "damage": "U('u02I').damage * 1.25",
+        "every": 2,
+        "air": true,
+        "hits": 1
+      }
+    ],
+    "assumes": "a crowd is cursed within seconds, so a seam runs through 6 enemies; a lone enemy takes only the first spike and every bolt, each hitting harder as its curses grow",
+    "hash": "81c9444b1e08"
+  },
+  "I0BU": {
+    "parts": [
+      {
+        "label": "shadow bolt",
+        "damage": "U('u026').damage",
+        "air": true,
+        "every": 0.75
+      },
+      {
+        "label": "shadow mark",
+        "damage": "0.1 * U('u026').damage",
+        "every": 0.75,
+        "air": true,
+        "unit": "stacks × bolts",
+        "hits": 10,
+        "spread": 10,
+        "typical": 2
+      }
+    ],
+    "hash": "1c3f9cf50f9f"
+  },
+  "I0BW": {
+    "parts": [
+      {
+        "label": "shadow bolt",
+        "damage": "U('u01Q').damage",
+        "air": true,
+        "every": "C",
+        "hits": 1,
+        "spread": 3,
+        "typical": 3
+      },
+      {
+        "label": "shadow mark",
+        "damage": "0.1 * U('u01Q').damage",
+        "every": "C",
+        "air": true,
+        "unit": "stacks × bolts",
+        "hits": 10,
+        "spread": 30,
+        "typical": 6
+      }
+    ],
+    "hash": "eab4797f4980"
+  },
+  "I0C0": {
+    "parts": [
+      {
+        "label": "corpses",
+        "damage": "U('u02G').damage",
+        "every": 6,
+        "hits": 3,
+        "spread": 14,
+        "typical": 8,
+        "air": false,
+        "area": "175 around each corpse (full within 75), lobbed into the largest group"
+      }
+    ],
+    "assumes": "3 corpses a volley, each bursting on about 2.5 enemies at full damage",
+    "hash": "968b292aca32"
+  },
+  "I0C2": {
+    "parts": [
+      {
+        "label": "2 Abominations",
+        "damage": "U('u020').damage",
+        "every": "U('u020').cooldown",
+        "hits": 2,
+        "uptime": "20/30",
+        "air": false
+      }
+    ],
+    "hash": "0ca396ae1b54"
+  },
+  "I0C4": {
+    "parts": [
+      {
+        "label": "swarm of 6 spirits at the enemy that struck last (A044)",
+        "damage": "90 + 8 * 6",
+        "every": 3,
+        "hits": 1,
+        "typical": 3,
+        "spread": 8,
+        "air": true,
+        "area": "a line 800 long, 100 to 300 wide"
+      }
+    ],
+    "assumes": "the hero takes 2 attacks a second (6 spirits a swarm; 10 at most, 170), and the swarm runs through 3 enemies (the arena: 276 a second in a crowd of 12, 73 with 3)",
+    "hash": "9759d3ae31e5"
+  },
+  "I0C6": {
+    "parts": [
+      {
+        "label": "crystal shatter",
+        "damage": "75 + 10 * 25",
+        "every": 3,
+        "air": false,
+        "area": "200 to 350 around the crystal",
+        "typical": 3
+      }
+    ],
+    "assumes": "a crystal grows for 3 seconds before an enemy comes near and catches 3 enemies",
+    "hash": "04b75169e613"
+  },
+  "I0C8": {
+    "parts": [
+      {
+        "label": "Mountain Giant's attack",
+        "damage": "U(\"e004\").damage",
+        "every": "U(\"e004\").cooldown",
+        "hits": 1,
+        "air": false
+      }
+    ],
+    "assumes": "the giant stays up and keeps attacking one enemy at a time",
+    "hash": "0f3e84ceac1c"
+  },
+  "I0CA": {
+    "parts": [
+      {
+        "label": "3 Archers",
+        "damage": "U('e008').damage",
+        "every": "U('e008').cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "air": true
+      }
+    ],
+    "hash": "ae636fed533e"
+  },
+  "I0CE": {
+    "parts": [
+      {
+        "label": "hook",
+        "damage": "250",
+        "every": 3,
+        "air": true
+      },
+      {
+        "label": "dragged through",
+        "damage": "120",
+        "every": 3,
+        "hits": 1,
+        "spread": 6,
+        "typical": 3,
+        "air": true,
+        "area": "every enemy within 150 of the hooked enemy on its way back to the hero"
+      }
+    ],
+    "assumes": "the farthest enemy is out of the crowd, so it is dragged through the enemies around the hero",
+    "hash": "df7bdafa8e48"
+  },
+  "I0CG": {
+    "parts": [
+      {
+        "label": "searing arrow",
+        "damage": "U('u01K').damage",
+        "air": true,
+        "every": 1
+      },
+      {
+        "label": "flames",
+        "damage": 35,
+        "every": 1,
+        "air": true,
+        "typical": 1.5
+      }
+    ],
+    "hash": "63a314cdf31a"
+  },
+  "I0CI": {
+    "parts": [
+      {
+        "label": "scorched by a spoke of fire, one passing every second",
+        "damage": 40,
+        "every": 1,
+        "hits": 1,
+        "typical": 4,
+        "spread": 12,
+        "air": true,
+        "area": "400 around the hero"
+      },
+      {
+        "label": "burning, kept alight by the spokes",
+        "dps": 20,
+        "typical": 4,
+        "spread": 12,
+        "air": true,
+        "area": "400 around the hero"
+      }
+    ],
+    "assumes": "4 enemies within 400 of the hero (the arena: 468 a second in a crowd of 12, 129 with 3)",
+    "hash": "5ea6264b7003"
+  },
+  "I0CQ": {
+    "parts": [
+      {
+        "label": "3 Dryads",
+        "damage": "U('e006').damage",
+        "every": "U('e006').cooldown",
+        "hits": 3,
+        "uptime": "20/30",
+        "air": true
+      }
+    ],
+    "hash": "120d0eb84b90"
+  },
+  "I0CS": {
+    "parts": [
+      {
+        "label": "dryad spear",
+        "damage": "U('u01S').damage",
+        "air": true,
+        "every": "C",
+        "hits": 1,
+        "spread": 3,
+        "typical": 3
+      },
+      {
+        "label": "poison",
+        "damage": "A('A045','Spo1')",
+        "every": "C",
+        "air": true,
+        "unit": "poison seconds",
+        "hits": "Math.min(1.5, A('A045','adur'))",
+        "spread": "3 * A('A045','adur')",
+        "typical": "3 * A('A045','adur')"
+      }
+    ],
+    "hash": "489eba0dafeb"
+  },
+  "I0CU": {
+    "parts": [
+      {
+        "label": "ricochet arrow",
+        "damage": "55",
+        "every": 1.5,
+        "hits": 1,
+        "spread": 8,
+        "typical": 5,
+        "air": true,
+        "area": "pierces every enemy within 60 of its flight, ricocheting on to the nearest unhit enemy ahead within 500, 8 legs"
+      }
+    ],
+    "assumes": "the hero has 2 mana for every leg (plain arrows deal half and stop after one leg)",
+    "hash": "4e9182f4b719"
+  },
+  "I0CW": {
+    "parts": [
+      {
+        "label": "tornado small ring",
+        "damage": "0",
+        "every": 1,
+        "air": true,
+        "area": "within the small damage radius (Tdg4), inside the medium ring",
+        "hits": 0,
+        "typical": 0
+      },
+      {
+        "label": "tornado medium ring",
+        "damage": "60",
+        "every": 1,
+        "air": true,
+        "area": "within the medium damage radius (Tdg2) of the tornado",
+        "hits": 1
+      },
+      {
+        "label": "tornado damage area",
+        "damage": "20",
+        "every": 1,
+        "air": true,
+        "area": "past the medium damage radius, out to the area of effect",
+        "hits": 0,
+        "typical": 2
+      },
+      {
+        "label": "fire",
+        "damage": "12",
+        "every": 1,
+        "air": true,
+        "typical": 2
+      }
+    ],
+    "hash": "4514057d9cc6"
+  },
+  "I0CY": {
+    "parts": [
+      {
+        "label": "rocket arrow at the farthest enemy",
+        "damage": 20,
+        "every": 2,
+        "air": true
+      },
+      {
+        "label": "burning line (24/s with mana, 6s, a new line every 2s)",
+        "damage": 24,
+        "every": 1,
+        "air": true,
+        "area": "300 wide line from the hero to the farthest enemy",
+        "hits": 1,
+        "typical": 4
+      }
+    ],
+    "assumes": "the hero has 8 mana for every shot (12/s without); about 3 lines burn at once and the crowd at the hero plus the enemies walking in along them stand in one (an enemy in several burns once)",
+    "hash": "a4c2c277a051"
+  },
+  "I0D4": {
+    "parts": [
+      {
+        "label": "shadow strike (3 Watchers, 8 s)",
+        "damage": "A('A07C','Esh5')",
+        "every": "8/3",
+        "air": true,
+        "area": "a random enemy you can see anywhere in your area per Watcher"
+      },
+      {
+        "label": "shadow strike poison",
+        "damage": "A('A07C','Esh1')",
+        "every": "8/3",
+        "air": true,
+        "unit": "poison ticks",
+        "hits": 1,
+        "spread": 3,
+        "typical": 3
+      }
+    ],
+    "assumes": "three Watchers that always find someone to stab, each target living through the whole poison",
+    "hash": "ea25dc3764d2"
+  },
+  "I0D6": {
+    "parts": [
+      {
+        "label": "fan of knives",
+        "damage": "A('A048','Efk1')",
+        "every": 3,
+        "air": true,
+        "area": "400 around the hero",
+        "typical": 3
+      },
+      {
+        "label": "caltrops (40 per 100 walked, at 270 move speed)",
+        "damage": 40,
+        "every": "100 / 270",
+        "air": false,
+        "area": "fields within 400 of the last 3 fans",
+        "typical": 0.5
+      }
+    ],
+    "hash": "3be47e2e41e1"
+  },
+  "I0DE": {
+    "parts": [
+      {
+        "label": "roots",
+        "damage": "A('A046','Eer1') * A('A046','adur')",
+        "air": false,
+        "every": "C",
+        "hits": 1,
+        "spread": 3,
+        "typical": 3
+      }
+    ],
+    "hash": "0531d8878fe1"
+  },
+  "I0DI": {
+    "parts": [
+      {
+        "label": "acid on the unit hit (Nab4 a second, instead of Nab5)",
+        "damage": "A('A057','Nab4')",
+        "every": 10,
+        "air": true,
+        "unit": "acid seconds",
+        "hits": "Math.min(5, A('A057','adur'))",
+        "spread": "A('A057','adur')",
+        "typical": "A('A057','adur')"
+      },
+      {
+        "label": "acid splashed on the others around it (Nab5 a second)",
+        "damage": "A('A057','Nab5')",
+        "every": 10,
+        "air": true,
+        "area": "A('A057','aare') around the largest undoused group",
+        "unit": "acid seconds",
+        "hits": 0,
+        "spread": "4 * A('A057','adur')",
+        "typical": "6 * A('A057','adur')"
+      }
+    ],
+    "assumes": "a flask every 5s on a fresh group. No damage on impact: the unit hit burns Nab4 (25) a second for adur (6 s), every other enemy within aare (250) of it Nab5 (15) a second; a lone enemy is the one hit, so it takes only the 25 (measured in wc3-sim, pulses of 25 a second), and with a flask every 5 s it burns without a break. A flask aims at the largest group not burning yet, and the last flask's acid has only 1 s left by then, so typically the unit hit and about 2 more burn the whole 6 s; the -4 armor that boosts every other weapon is not counted",
+    "hash": "85c22aa3fae1"
+  },
+  "I0DK": {
+    "parts": [
+      {
+        "label": "poisoned arrow (A05B)",
+        "damage": "A('A05B','Esh5')",
+        "every": 1.75,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "poison (3 ticks), a new enemy with most arrows",
+        "damage": "A('A05B','Esh1') * 3",
+        "every": 1.75,
+        "air": true,
+        "hits": 0.33,
+        "typical": 0.75
+      },
+      {
+        "label": "50% more on an enemy with nobody near (A05C)",
+        "damage": "A('A05C','Esh5') - A('A05B','Esh5')",
+        "every": 1.75,
+        "air": true,
+        "hits": 1,
+        "typical": 0.2
+      }
+    ],
+    "assumes": "3 arrows in 4 poison an enemy not yet poisoned; about 1 arrow in 7 finds an enemy with nobody near, a lone enemy always is",
+    "hash": "5cf47b4a4a4f"
+  },
+  "I0DM": {
+    "parts": [
+      {
+        "label": "roots",
+        "damage": "A('A046','Eer1') * A('A046','adur')",
+        "air": false,
+        "every": "C",
+        "hits": 3,
+        "typical": 2
+      }
+    ],
+    "assumes": "every mine is set off",
+    "hash": "50e8739fda66"
+  },
+  "I0DS": {
+    "parts": [
+      {
+        "label": "pod bursts, a pod every 3 s",
+        "damage": 80,
+        "every": 4,
+        "air": false,
+        "area": "200 around the pod",
+        "typical": 4
+      },
+      {
+        "label": "Treants from pods nobody steps near",
+        "damage": "U('e003').damage",
+        "every": "U('e003').cooldown",
+        "hits": 1,
+        "air": false
+      }
+    ],
+    "assumes": "enemies step near most pods and a burst catches 4 (the arena: 244 a second in a crowd, 101 with 3); about 1 Treant up on average from the pods they miss",
+    "hash": "3802e2970877"
+  },
+  "I0DW": {
+    "parts": [
+      {
+        "label": "spit (u02S)",
+        "damage": "U('u02S').damage",
+        "every": 1,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "venom poison (A05S), on a new enemy every second",
+        "damage": "A('A05S','Spo1') * A('A05S','adur')",
+        "every": 1,
+        "air": true,
+        "hits": 0.25,
+        "typical": 1
+      },
+      {
+        "label": "fire on enemies with venom",
+        "damage": 100,
+        "every": 3,
+        "air": true,
+        "hits": 1,
+        "typical": 2,
+        "spread": 3,
+        "area": "200 wide, 800 long"
+      },
+      {
+        "label": "fire on enemies without venom",
+        "damage": 35,
+        "every": 3,
+        "air": true,
+        "hits": 0,
+        "typical": 1.5,
+        "spread": 4,
+        "area": "200 wide, 800 long"
+      }
+    ],
+    "assumes": "a crowd is spat on faster than the fire burns it off, and the line catches 2 enemies, most of them with venom; a lone enemy has venom every time and its poison only ticks one spit at a time",
+    "hash": "a198d11d54f9"
+  },
+  "I0DY": {
+    "parts": [
+      {
+        "label": "fever, on average 40 a second (20, then 10 more every second up to 60)",
+        "damage": 40,
+        "every": 1,
+        "air": true,
+        "hits": 1,
+        "typical": 4,
+        "area": "220 around the hero, and 4 s after leaving it"
+      }
+    ],
+    "assumes": "4 enemies at the hero burn about 7 s before they die, so about 40 a second each; a tough enemy that stays in the flames takes 60 a second",
+    "hash": "ab629032123d"
+  },
+  "I0E0": {
+    "parts": [
+      {
+        "label": "phoenix arrow",
+        "damage": 15,
+        "every": 0.4,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "rebirth after a kill",
+        "damage": 15,
+        "every": 0.4,
+        "air": true,
+        "hits": 0,
+        "typical": 0.25,
+        "spread": 3
+      }
+    ],
+    "assumes": "1 arrow in 10 kills and is reborn once on average, since random arrows wear down the whole crowd before they finish anything; a boss only takes the first arrows",
+    "hash": "0027cc9e2aa5"
+  },
+  "I0E4": {
+    "parts": [
+      {
+        "label": "dagger from the smoke (A05A), about 8 in every 15 s",
+        "damage": "A('A05A','Esh5')",
+        "every": 2,
+        "air": true,
+        "hits": 1,
+        "uptime": 1
+      },
+      {
+        "label": "dagger poison (3 ticks)",
+        "damage": "A('A05A','Esh1') * 3",
+        "every": 2,
+        "air": true,
+        "hits": 1,
+        "uptime": 1
+      }
+    ],
+    "assumes": "8 daggers strike in each 8 s cloud (the arena) and the enemies live through the poison; a lone enemy takes 2-3 a cloud. The halved attacks are not counted",
+    "hash": "a00375257dae"
+  },
+  "I0E6": {
+    "parts": [
+      {
+        "label": "dagger from the branches (A05E), one a tree",
+        "damage": "A('A05E','Esh5')",
+        "every": 5,
+        "air": false,
+        "hits": 1
+      },
+      {
+        "label": "dagger poison (3 ticks)",
+        "damage": "A('A05E','Esh1') * 3",
+        "every": 5,
+        "air": false,
+        "hits": 1
+      },
+      {
+        "label": "Treants awake (e003), one every 5 s for 15 s",
+        "damage": "U('e003').damage",
+        "every": "U('e003').cooldown",
+        "air": false,
+        "hits": 3,
+        "typical": 2.5
+      }
+    ],
+    "assumes": "enemies come near every tree soon after it has armed, about 2.5 of the Treants fight at a time",
+    "hash": "a6aa3c09cdf2"
+  },
+  "I0EE": {
+    "parts": [
+      {
+        "label": "splinters as its own Treant dies (A065)",
+        "damage": "A('A065','Efk1')",
+        "every": 20,
+        "hits": 1,
+        "typical": 3,
+        "spread": 10,
+        "air": true,
+        "area": "300 around the dying unit"
+      },
+      {
+        "label": "Treant (e003), 10 s of every 20",
+        "damage": "U('e003').damage",
+        "every": "U('e003').cooldown",
+        "uptime": "10/20",
+        "air": false
+      }
+    ],
+    "assumes": "on its own: a Treant every 20 s, bursting at the end of its 10 s among 3 enemies. Every other summoned unit of the player that dies adds a burst",
+    "hash": "423ce2992200"
+  },
+  "I0EK": {
+    "parts": [
+      {
+        "label": "Corrupted Treants (e002)",
+        "damage": "U(\"e002\").damage + 10",
+        "every": "U(\"e002\").cooldown",
+        "hits": 2,
+        "air": false,
+        "area": "melee, one target each",
+        "uptime": "15 / C"
+      },
+      {
+        "label": "poison (A07D), a stack from each Treant",
+        "dps": "A(\"A07D\",\"Spo1\")",
+        "air": false,
+        "area": "each Treant keeps its target poisoned",
+        "typical": 2,
+        "spread": 2,
+        "uptime": "15 / C"
+      }
+    ],
+    "assumes": "one Felwood held (Felwood research R00F at level 1: +10 attack damage and +50 life on every corrupted Treant, poison level 1; each further Felwood adds +10 damage, +50 life and a poison level, +10 a second, on every corrupted Treant of every weapon); 2 Treants every C seconds, 15 s each, so on average 2 * 15 / C up (uptime 15 / C)",
+    "hash": "5de41aecf6e0"
+  },
+  "I0EM": {
+    "parts": [
+      {
+        "label": "rocket explosion",
+        "damage": 90,
+        "every": 8,
+        "hits": 1,
+        "typical": 4,
+        "spread": 8,
+        "air": true,
+        "area": "250 around where a random enemy stood"
+      },
+      {
+        "label": "2 Treants (e003) left behind, 15s each",
+        "damage": "U('e003').damage",
+        "every": "U('e003').cooldown",
+        "hits": 2,
+        "air": false
+      }
+    ],
+    "assumes": "the enemy is still near where it stood when the rocket lands, with 1.5 more around it; every Treant fights its whole 15s on half its life",
+    "hash": "6829358a4edb"
+  },
+  "I0EO": {
+    "parts": [
+      {
+        "label": "4 Treants",
+        "damage": "U('e007').damage",
+        "every": "U('e007').cooldown",
+        "hits": 4,
+        "uptime": "15/20",
+        "air": false
+      }
+    ],
+    "hash": "1b76ec059eb3"
+  },
+  "I0EQ": {
+    "parts": [
+      {
+        "label": "shadow strike",
+        "damage": "A('A01D','Esh5')",
+        "air": true,
+        "every": 2.5,
+        "hits": 1,
+        "spread": 2,
+        "typical": 2
+      },
+      {
+        "label": "shadow strike poison",
+        "damage": "A('A01D','Esh1')",
+        "every": 3,
+        "air": true,
+        "unit": "poison ticks",
+        "hits": 1,
+        "spread": 6,
+        "typical": 6
+      }
+    ],
+    "hash": "b18b78034f7d"
+  },
+  "I0ES": {
+    "parts": [
+      {
+        "label": "whirlwind spin (every enemy within 250, every 0.5s)",
+        "damage": 40,
+        "every": 0.5,
+        "air": true,
+        "hits": 1,
+        "typical": 2.5,
+        "spread": 6,
+        "area": "250 around the whirlwind, which drifts into the largest group within 900"
+      },
+      {
+        "label": "Dryad spear carried by the wind",
+        "damage": "U('u01S').damage",
+        "every": 1.5,
+        "air": true,
+        "hits": 1,
+        "typical": 2.5,
+        "spread": 6
+      },
+      {
+        "label": "slow poison",
+        "damage": "A('A045','Spo1') * 1.5",
+        "every": 1.5,
+        "air": true,
+        "hits": 1,
+        "typical": 2.5,
+        "spread": 6
+      }
+    ],
+    "assumes": "about 2.5 enemies in the whirlwind at a time",
+    "hash": "4d44e223e816"
+  },
+  "I0EW": {
+    "parts": [
+      {
+        "label": "spear at the nearest unpoisoned enemy (u01S)",
+        "damage": "U('u01S').damage",
+        "every": 0.75,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "spear poison",
+        "damage": "A('A045','Spo1')",
+        "every": 0.75,
+        "air": true,
+        "unit": "poison seconds",
+        "hits": "Math.min(0.75, A('A045','adur'))",
+        "spread": "1 * A('A045','adur')",
+        "typical": "1 * A('A045','adur')"
+      },
+      {
+        "label": "dagger at the poisoned enemy with the least life left (A047)",
+        "damage": "A('A047','Esh5')",
+        "every": 2.5,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "dagger poison",
+        "damage": "A('A047','Esh1')",
+        "every": 3,
+        "air": true,
+        "unit": "poison ticks",
+        "hits": 1,
+        "spread": 3,
+        "typical": 1.2
+      },
+      {
+        "label": "+150 on a poisoned enemy left below 40%",
+        "damage": 150,
+        "every": 6.25,
+        "air": true,
+        "hits": 1
+      }
+    ],
+    "assumes": "about every other dagger finds a poisoned enemy below 40%; the poisoned enemies die before their dagger poison runs out, so with a dagger every 2.5 s about 1.2 of them are poisoned at a time",
+    "hash": "2b2f6b7680f6"
+  },
+  "I0EY": {
+    "parts": [
+      {
+        "label": "poisoned knives (blink every 3s, more on kills)",
+        "damage": 100,
+        "every": 3,
+        "air": true,
+        "area": "300 around the Warden, in the largest group within 800",
+        "typical": 3
+      },
+      {
+        "label": "knife poison",
+        "damage": "A('A056','Esh1')",
+        "every": 3,
+        "air": true,
+        "unit": "poison ticks",
+        "hits": 1,
+        "spread": 3,
+        "typical": 9
+      },
+      {
+        "label": "Warden attack",
+        "damage": "U('e005').damage",
+        "every": "U('e005').cooldown",
+        "air": false
+      }
+    ],
+    "assumes": "3 enemies cut per blink, each poisoned for its whole 9s; chained blinks on kills not counted",
+    "hash": "674981a9f2dc"
+  },
+  "I0F0": {
+    "parts": [
+      {
+        "label": "Ranger's searing arrows",
+        "damage": "U('e00A').damage",
+        "every": "U('e00A').cooldown",
+        "air": true,
+        "hits": 1,
+        "uptime": 0.6
+      }
+    ],
+    "assumes": "the Archer's 0.72s damage point holds its arrows below the 0.5s cooldown, and it loses time finding targets and keeping up with the hero (the arena: 41 a second, standing or kiting); it rarely falls",
+    "hash": "baffc79f043b"
+  },
+  "I0F2": {
+    "parts": [
+      {
+        "label": "spirit missiles",
+        "damage": "U('u02F').damage",
+        "every": 0.35,
+        "hits": 5,
+        "air": true,
+        "typical": 6
+      }
+    ],
+    "assumes": "5 spirits in the ring: the 3 that never leave and 2 risen from enemies that died nearby",
+    "hash": "85193227916d"
+  },
+  "I0EU": {
+    "parts": [
+      {
+        "label": "shadow strikes at up to 6 enemies within 700",
+        "damage": "A('A059','Esh5')",
+        "every": "C",
+        "air": true,
+        "hits": 1,
+        "typical": 6,
+        "area": "up to 6 enemies within 700 of the hero, unpoisoned first"
+      },
+      {
+        "label": "poison, about 1 tick before the next strike renews it",
+        "damage": "A('A059','Esh1')",
+        "every": "C",
+        "air": true,
+        "hits": 1,
+        "typical": 6,
+        "unit": "poison ticks"
+      }
+    ],
+    "assumes": "Shadow Strike + Fan of Knives (since 2026-11-24; was Shadow Strike alone): a strike every 3 s at up to 6 enemies, each renewing a 9 s poison so it ticks about once. Arena (120 s, a weaponless Night Elf hero): 320 a second in a crowd, 115 with 3, 268 against air and ground; waves 5, 7, 9 and 11 (150 s): 75, 96 (52 kills), 88 and 125. Shadow Strike and Fan of Knives together, the same day: 279, 121, 258; 56, 115 (42 kills), 68 and 118",
+    "hash": "6ae91f171391"
+  },
+  "I0EC": {
+    "parts": [
+      {
+        "label": "exploding arrow",
+        "damage": 70,
+        "every": 10,
+        "air": true,
+        "hits": 1,
+        "typical": 2,
+        "area": "150 around a random enemy within 700"
+      },
+      {
+        "label": "briars, 10 every 0.5 s for 6 s to everything standing in them",
+        "dps": 20,
+        "air": false,
+        "uptime": 1,
+        "typical": 3,
+        "area": "200 around where the arrow landed, 2 patches at a time"
+      }
+    ],
+    "assumes": "an arrow catches 2 enemies; 2 patches always down with 1.5 enemies in each (the arena: 156 a second in a crowd, 88 with 3)",
+    "hash": "8364cbcb24cd"
+  },
+  "I04M": {
+    "parts": [
+      {
+        "label": "flames",
+        "damage": 30,
+        "every": 1,
+        "air": true,
+        "area": "220 around the hero",
+        "typical": 4
+      },
+      {
+        "label": "pyres left by enemies that die in the flames",
+        "dps": 20,
+        "air": true,
+        "uptime": 1,
+        "typical": 4,
+        "area": "200 around each pyre, up to 8 for 5 s each"
+      }
+    ],
+    "assumes": "4 enemies in the flames; in a crowd the pyres burn 4 enemies between them at any time (the arena: 363 a second in a crowd, 446 kiting through it, 102 with 3)",
+    "hash": "bbdd7cc95a58"
+  },
+  "I050": {
+    "parts": [
+      {
+        "label": "blast when an enemy strikes the hero",
+        "damage": 110,
+        "every": 2.5,
+        "air": true,
+        "hits": 1,
+        "typical": 4,
+        "area": "300 around the hero"
+      }
+    ],
+    "assumes": "enemies keep striking the hero, so it goes off every time it re-arms, catching 4 (the arena: 259 a second in a crowd, 94 with 3); the cripple is left out",
+    "hash": "c021040532e9"
+  },
+  "I06K": {
+    "parts": [
+      {
+        "label": "rain of fire waves",
+        "damage": "4 * 160",
+        "every": 12,
+        "air": true,
+        "hits": 1,
+        "typical": 4,
+        "area": "250 around the largest group within 800"
+      },
+      {
+        "label": "burning after a hit (0.01 s after each wave, then twice more)",
+        "damage": "6 * 40",
+        "every": 12,
+        "air": true,
+        "hits": 1,
+        "typical": 4
+      }
+    ],
+    "assumes": "4 enemies under every rain (the arena: 434 a second in a crowd, 241 with 3)",
+    "hash": "d27dcb53936a"
+  },
+  "I06U": {
+    "parts": [
+      {
+        "label": "Infernal impact",
+        "damage": "A('A05X','Uin1')",
+        "every": 30,
+        "air": false,
+        "hits": 1,
+        "typical": 3,
+        "area": "250 around the largest ground group within 900 (200 from the hero when there is none)"
+      },
+      {
+        "label": "Infernals, 2 up",
+        "dps": "2 * U('n024').dps",
+        "air": false
+      },
+      {
+        "label": "Infernal flames",
+        "dps": "2 * 15",
+        "air": true,
+        "uptime": 1,
+        "typical": 2,
+        "area": "250 around each Infernal"
+      }
+    ],
+    "assumes": "an Infernal on purchase and every 30 s that lives its 60 s, so 1 fights for the first 30 s and 2 from then on, with 2 enemies in each one's flames (the arena, 150 s: 272 a second in a crowd, 145 with 3, 209 against air; no Infernal was attacked there, so none died)",
+    "hash": "1cf23c8536c6"
+  },
+  "I080": {
+    "parts": [
+      {
+        "label": "net over every enemy within 400",
+        "damage": 60,
+        "every": 12,
+        "hits": 1,
+        "typical": 6,
+        "spread": 12,
+        "air": true,
+        "area": "400 around the hero"
+      },
+      {
+        "label": "12 shockwaves in all directions, about 2 of them through each enemy close by",
+        "damage": "A('A05Z', 'Osh1')",
+        "every": 12,
+        "hits": 2,
+        "typical": 12,
+        "spread": 24,
+        "air": true,
+        "area": "12 lines 800 long from the hero"
+      }
+    ],
+    "assumes": "6 enemies around the hero; each is in the path of 2 of the 12 shockwaves",
+    "hash": "eb18731dff88"
+  },
+  "I096": {
+    "parts": [
+      {
+        "label": "stomp, with the hauled enemies",
+        "damage": 120,
+        "every": 4,
+        "air": true,
+        "hits": 1,
+        "typical": 4.5,
+        "spread": 8,
+        "area": "300 around the hero, and the 3 enemies hauled in"
+      }
+    ],
+    "assumes": "a stomp catches 3 enemies around the hero and 1.5 hauled in (the arena: 326 a second in a crowd, 215 against flyers, 84 with 3 melee enemies already at the hero)",
+    "hash": "1b27ab48403a"
+  },
+  "I09C": {
+    "parts": [
+      {
+        "label": "2 Spirit Wolf bites (o00D), with their 15% x2 crits",
+        "damage": "2 * U('o00D').damage",
+        "every": "U('o00D').cooldown",
+        "air": false,
+        "hits": 2,
+        "uptime": 0.9
+      }
+    ],
+    "assumes": "both wolves are biting 90% of the time: the rest they are walking to the next enemy or ethereal after falling (the arena: 55 a second in a crowd, 52 with 3)",
+    "hash": "48a6ad079190"
+  },
+  "I0D0": {
+    "parts": [
+      {
+        "label": "sap-tipped spear",
+        "damage": 30,
+        "every": 4,
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "burning puddles, 15 every 0.5 s",
+        "dps": 30,
+        "air": false,
+        "uptime": 1,
+        "typical": 3.6,
+        "area": "120 around each puddle the 1.5 dripping enemies leave"
+      }
+    ],
+    "assumes": "1.5 enemies drip sap at a time and 3.6 enemies stand in puddles (the arena: 114 a second in a crowd, 69 with 3)",
+    "hash": "1e33ac16e4b7"
+  },
+  "I0DO": {
+    "parts": [
+      {
+        "label": "the whirling rocket, once a turn",
+        "damage": 50,
+        "every": 5,
+        "air": true,
+        "hits": 1,
+        "typical": 3,
+        "spread": 9,
+        "area": "110 around its circle round the tree, through the largest group"
+      },
+      {
+        "label": "tangled when the vine is wound up",
+        "damage": "80 + A('A046', 'Eer1') * A('A046', 'adur')",
+        "every": 5,
+        "air": false,
+        "hits": 1,
+        "typical": 3,
+        "spread": 6,
+        "area": "every enemy the rocket wrapped"
+      }
+    ],
+    "assumes": "a tree far from the fight: 1 turn that wraps 3 enemies; a tree within 400 gives 3 turns",
+    "hash": "afbc14adb534"
+  },
+  "I0E8": {
+    "parts": [
+      {
+        "label": "nettle stings, 1 for every unit of distance walked in the ring",
+        "damage": 270,
+        "every": 1,
+        "hits": 1,
+        "spread": 4,
+        "typical": 0.4,
+        "air": false,
+        "area": "a ring 250 to 550 around where the hero stood"
+      }
+    ],
+    "assumes": "an enemy walks about 270 a second; on average 0.4 enemies are walking through the ring at a time (every enemy coming at the hero crosses 300 of nettles, and chasing a moving hero crosses more), while enemies standing in it are not stung",
+    "hash": "a1f03aec6af2"
+  },
+  "I0F4": {
+    "parts": [
+      {
+        "label": "cripple on 3 different enemies",
+        "damage": "25 * 6",
+        "every": 2,
+        "air": true,
+        "hits": 1,
+        "spread": 3,
+        "typical": 3,
+        "area": "3 enemies within 600 of the hero"
+      }
+    ],
+    "assumes": "3 or more enemies within 600",
+    "hash": "ab6f192c5ada"
+  },
+  "I0F6": {
+    "parts": [
+      {
+        "label": "ball of lightning",
+        "damage": "U('u02U').damage",
+        "every": 1.5,
+        "air": true
+      }
+    ],
+    "assumes": "the purge (held 1s, slowed 3s) is not counted",
+    "hash": "f2a4059d6179"
+  },
+  "I0F7": {
+    "parts": [
+      {
+        "label": "orb of corruption",
+        "damage": "U('u02V').damage",
+        "every": 1.5,
+        "air": true
+      }
+    ],
+    "assumes": "the -5 armor is not counted: from 0 armor every weapon does 27% more to a corrupted enemy, about 4 of them at a time",
+    "hash": "00ece52aaf68"
+  },
+  "I0F8": {
+    "parts": [
+      {
+        "label": "orb of venom",
+        "damage": "U('u02W').damage",
+        "every": 1.5,
+        "air": true
+      },
+      {
+        "label": "venom",
+        "damage": "A('A06A','Poi1')",
+        "every": 1,
+        "air": true,
+        "unit": "poisoned enemies",
+        "hits": 1,
+        "spread": 4,
+        "typical": 3
+      }
+    ],
+    "assumes": "a poison lasts 6s and the orbs go for unpoisoned enemies first, so up to 4 enemies are poisoned at once (3 typically); the poison never kills (it stops at 1 life) and skips mechanical units",
+    "hash": "06cb3ed4f4c5"
+  },
+  "I0FA": {
+    "parts": [
+      {
+        "label": "his sword",
+        "damage": "U('o00F').damage * (1 + A('A06P','Ocr1') / 100 * (A('A06P','Ocr2') - 1))",
+        "every": "U('o00F').cooldown",
+        "uptime": "20 / 35",
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his backstab (Wind Walk)",
+        "damage": "A('A073','Owk3')",
+        "every": 35,
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his images",
+        "damage": "U('o00F').damage * (1 + A('A06P','Ocr1') / 100 * (A('A06P','Ocr2') - 1)) * A('A072','Omi2')",
+        "every": "U('o00F').cooldown",
+        "uptime": "18 / 35",
+        "hits": "A('A072','Omi1')",
+        "air": false,
+        "area": null
+      }
+    ],
+    "assumes": "a Blademaster every 35 s when an enemy ground unit is within 900 of the hero (since 2026-11-25): he appears 500 past the largest group's centre unit on the far side from the hero, Wind Walks (A073: +70% speed, 100 backstab) up to it and strikes it (first hit ~1.15 s in), at 2 s casts Mirror Image (A072: 3 images dealing 25%, out at 2.8 s), then he and his images fight till 21 s, critical strikes averaged in (the images keep Critical Strike). Earlier the same day he appeared on the group casting Mirror Image, and before that slammed it (300 within 300) every 60 s. Arena (120 s, a weaponless Night Elf hero, his 100 - 110 damage): 120 a second in a crowd, 109 with 3; waves 5, 7, 9 and 11 (150 s): 62, 97, 70 and 85. With 50 - 60 every 60 s: Mirror Image 58 / 52 and 39, 53, 42, 32; the slam 66 / 44 and 43, 65, 38, 38",
+    "hash": "130285027559"
+  },
+  "I0FB": {
+    "parts": [
+      {
+        "label": "quake",
+        "dps": "65",
+        "uptime": "A('A06D','adur') / 20",
+        "typical": 5,
+        "air": false,
+        "area": "300 around the largest ground group within 900"
+      }
+    ],
+    "assumes": "a quake on purchase and every 20 s for adur (on a random walkable spot near the hero when no enemy ground unit is in range), 5 enemies in it, all slowed by Oeq3; the damage is an AreaBurn from the hero, 60 a second within 300 of the spot (collision counted), 8 times (arena, 120 s, 2026-11-26, with the burn then from A074, the same numbers: 139 a second in a crowd, 51 with 3, 67 against air and ground; the old script pulses, enemies with their centre within 300: 120, 36)",
+    "hash": "1017695846bd"
+  },
+  "I0FC": {
+    "parts": [
+      {
+        "label": "the rain on the hero and the player's other units",
+        "dps": "A('A06E','Etq1')",
+        "uptime": "A('A06E','adur') / 40",
+        "typical": 4,
+        "heal": true,
+        "area": "800 around where the hero stood"
+      }
+    ],
+    "assumes": "a rain at pickup and every 40 s for adur; it only heals (Etq1 a second to the hero and the player's other units in it, summons mostly: typically 4 units, as the Healing Ward; Corrupted Tranquility is the one that burns)",
+    "hash": "2bd778c9354a"
+  },
+  "I0FD": {
+    "parts": [
+      {
+        "label": "Illidan's Immolation",
+        "dps": "85",
+        "uptime": "20 / 60",
+        "typical": 4,
+        "air": true,
+        "area": "250 around Illidan"
+      },
+      {
+        "label": "his warglaives",
+        "damage": "U('e00B').damage",
+        "every": "U('e00B').cooldown",
+        "uptime": "20 / 60",
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      }
+    ],
+    "assumes": "an Illidan every 60 s when an enemy ground unit is within 900 of the hero, fighting for 20 s with Immolation on; 3 enemies in the burn. Arena (120 s, a Night Elf hero): 97 a second in a crowd, 34 with 3, 64 against air and ground; waves 5 and 9 (150 s): 46 and 60",
+    "hash": "f11f59ff2b3a"
+  },
+  "I0FE": {
+    "parts": [
+      {
+        "label": "Infernal Wyrms, 2 up",
+        "damage": "2 * U('u02X').damage",
+        "every": "U('u02X').cooldown",
+        "uptime": 0.9,
+        "air": false,
+        "area": "splash",
+        "typical": 1.5
+      },
+      {
+        "label": "their breath against air",
+        "damage": "2 * U('u02X', 2).damage",
+        "every": "U('u02X', 2).cooldown",
+        "uptime": 0.9,
+        "ground": false,
+        "area": "splash",
+        "typical": 1.5
+      },
+      {
+        "label": "burn",
+        "dps": "20 * 1.8",
+        "uptime": 1,
+        "typical": 2.2,
+        "area": "every enemy the breath hit in the last 5 s"
+      }
+    ],
+    "assumes": "a wyrm every 30 s that lives 60 s, so 2 out after the first 30 s (1.8 on average over 150 s); the burn as measured in the crowd arena (u003:8,u002:4, 150 s): 2.2 enemies burning at a time with 1.8 hits each on average, 75 a second (78 against air). Arena totals: 220 a second in a crowd (Frost Wyrm + Inferno: 223), 276 against air (168); the thin arena (u003:3) runs out of creeps at 300 (173); waves 5 and 9: 76 and 89 (85 and 83)",
+    "hash": "478d853d3307"
+  },
+  "I0FG": {
+    "parts": [
+      {
+        "label": "Hellspawn, 3 up",
+        "dps": "3 * U('n026').dps",
+        "air": false
+      },
+      {
+        "label": "their flames",
+        "dps": "3 * 30",
+        "air": true,
+        "uptime": 1,
+        "typical": 2,
+        "area": "200 around each Hellspawn"
+      }
+    ],
+    "assumes": "all 3 always up (a fallen one is back 15 s later), with 2 enemies in each one's flames. Arena (150 s): 311 a second in a crowd (u003:8,u002:4; Locust Swarm + Inferno: 281), 162 with 3 (166), 221 against air (223). Wave runs show 62 (81): the sim's wave creeps hang back ~500 from the hero, past the leash",
+    "hash": "cf295c20011d"
+  },
+  "I0FI": {
+    "parts": [
+      {
+        "label": "Phantom Wyrms, 2",
+        "damage": "2 * U('u02Y').damage",
+        "every": "U('u02Y').cooldown",
+        "air": false,
+        "area": "splash",
+        "typical": 2.5
+      },
+      {
+        "label": "their breath against air",
+        "damage": "2 * U('u02Y', 2).damage",
+        "every": "U('u02Y', 2).cooldown",
+        "ground": false,
+        "area": "splash",
+        "typical": 2.5
+      }
+    ],
+    "assumes": "both always out (with Locust they can't be harmed), attacking about as often as the Frost Wyrm. Arena (150 s): 269 a second in a crowd (u003:8,u002:4; Locust Swarm + Frost Wyrm: 214), 194 with 3 (201), 88 in the air arena (158: the Frost Wyrm itself only manages 39 there; Locust Swarm's share is its locusts on the ground creeps)",
+    "hash": "83e8eac5d291"
+  },
+  "I0FK": {
+    "parts": [
+      {
+        "label": "large locusts",
+        "damage": "U('u02Z').damage",
+        "every": 3.95,
+        "hits": 5.9,
+        "typical": "A('A06H','Uls1')",
+        "spread": "A('A06H','Uls1')",
+        "uptime": "A('A06H','adur') / 40",
+        "air": false,
+        "area": "800 around the hero"
+      },
+      {
+        "label": "half of the locusts' damage, to the hero",
+        "damage": "U('u02Z').damage / 2",
+        "every": 3.95,
+        "hits": 5.9,
+        "typical": "A('A06H','Uls1') / 2",
+        "spread": "A('A06H','Uls1')",
+        "uptime": "A('A06H','adur') / 40",
+        "unit": "locusts whose bite heals, counting the time the hero is whole",
+        "heal": true
+      }
+    ],
+    "assumes": "Locust Swarm's formula with its larger locusts (twice the bite): a swarm on purchase and every 40 s, out for adur; a locust bites every 3.95 s, its flights between bites counted; 5.9 locusts' worth on a lone enemy. Arena (150 s): 255 a second in a crowd (2 Locust Swarms: 242), 160 with 3 (150), 190 against air and ground (191); LocustSwarmDamageEvent heals the hero for half of it",
+    "hash": "5b620fb5e7c6"
+  },
+  "I0FM": {
+    "parts": [
+      {
+        "label": "Greater Infernal",
+        "dps": "U('n027').dps",
+        "air": false
+      },
+      {
+        "label": "its flames",
+        "dps": "45",
+        "air": true,
+        "uptime": 1,
+        "typical": 3,
+        "area": "350 around it"
+      }
+    ],
+    "assumes": "one Greater Infernal up all the time (each lives 60 s, the next rises 60 s after the last; only the first 5.2 s of a fight go without), 3 enemies in its flames. Arena (150 s): 294 a second in a crowd (u003:8,u002:4; 2 Infernos: 237), 137 with 3 (112), 104 in the air arena (173); waves 5 and 9: 79 and 82 (71 and 75). One big summon makes these noisy: burn 40 and attack 105 gave 215 in the crowd",
+    "hash": "2ee34a970acb"
+  },
+  "I0FO": {
+    "parts": [
+      {
+        "label": "rocks",
+        "damage": "A('A06J','Nvc5')",
+        "every": "A('A06J','Nvc3')",
+        "uptime": "A('A06J','Nvc2') * A('A06J','Nvc3') / 60",
+        "typical": 12,
+        "air": false,
+        "area": "650 around the largest ground group within 900"
+      }
+    ],
+    "assumes": "a volcano every 60 s (the item's cooldown), out for its channel of Nvc2 eruptions Nvc3 seconds apart (8 x 5 = 40 s), so 40 s of every 60; an eruption every Nvc3 seconds while it is out; 3.3 rock hits an eruption across the enemies, as measured. Arena (150 s, with the old 40 s cooldown, a volcano out all the time): 199 a second in a crowd (u003:8,u002:4; 2 Earthquakes: 186), 63 with 3 (65), 86 against air and ground (80); waves 5 and 9: 59 and 74 (51 and 74). The game's own Volcano (500 area, 3 rings) with 350 a rock lost wave 5 (28): it stays where it was cast for 40 s",
+    "hash": "516fce32e2d6"
+  },
+  "I0FQ": {
+    "parts": [
+      {
+        "label": "corrupted rain",
+        "dps": "80",
+        "uptime": "A('A06E','adur') / 40",
+        "typical": 8,
+        "air": true,
+        "area": "800 around where the hero stood"
+      },
+      {
+        "label": "the rain on the hero and the player's other units",
+        "dps": "A('A06E','Etq1')",
+        "uptime": "A('A06E','adur') / 40",
+        "typical": 4,
+        "heal": true,
+        "area": "800 around where the hero stood"
+      }
+    ],
+    "assumes": "a rain on purchase and every 40 s for adur, 8 enemies in it; it also heals Etq1 a second to the hero and the player's other units in it, summons mostly: typically 4 units, as the Healing Ward",
+    "hash": "f1825475c9bf"
+  },
+  "I0FS": {
+    "parts": [
+      {
+        "label": "the rain on the hero and the player's other units",
+        "dps": "A('A06M','Etq1')",
+        "uptime": "A('A06M','adur') / 40",
+        "typical": 4,
+        "heal": true,
+        "area": "800 around where the hero stood"
+      }
+    ],
+    "assumes": "Tranquility with twice its healing (since 2026-11-29; it used to burn enemies 100 a second too): a rain at pickup and every 40 s for adur; it only heals (Etq1 (A06M) a second to the hero and the player's other units in it, summons mostly: typically 4 units, as the Healing Ward), and within 400 of its middle the player's units regain Hab1 (A06N) more mana a second",
+    "hash": "fb5ce16038aa"
+  },
+  "I0FU": {
+    "parts": [
+      {
+        "label": "Illidan's Immolation",
+        "dps": "85",
+        "uptime": "10 / 60",
+        "typical": 3,
+        "air": true,
+        "area": "250 around Illidan"
+      },
+      {
+        "label": "his warglaives",
+        "damage": "U('e00B').damage",
+        "every": "U('e00B').cooldown",
+        "uptime": "10 / 60",
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his demon form's Immolation",
+        "dps": "200",
+        "uptime": "A('A079','ahdu') / 60",
+        "typical": 3.5,
+        "air": true,
+        "area": "300 around Illidan"
+      },
+      {
+        "label": "his demon form's chaos",
+        "damage": "U('e00C').damage",
+        "every": "U('e00C').cooldown",
+        "uptime": "A('A079','ahdu') / 60",
+        "hits": 1,
+        "typical": 3.5,
+        "air": true,
+        "area": "splash 50/150/250 round its target"
+      }
+    ],
+    "assumes": "Illidan + Illidan: an Illidan every 60 s, 10 s fighting with Immolation on, then the demon form for ahdu (range 250, so among the enemies); 3 enemies in the burn, 4 in the demon's. Arena (120 s, a Night Elf hero): 175 a second in a crowd, 94 with 3, 155 against air and ground; waves 5, 7, 9, 11 and 13 (150 s): 78, 97, 68, 76 and 120. Two Illidans, the same day: 109, 51, 81; 48, 83, 72, 61 and 8",
+    "hash": "85d74c2d187e"
+  },
+  "I0FW": {
+    "parts": [
+      {
+        "label": "his sword",
+        "damage": "U('o00F').damage * (1 + A('A06P','Ocr1') / 100 * (A('A06P','Ocr2') - 1))",
+        "every": "U('o00F').cooldown",
+        "uptime": "(20 - A('A06C','adur')) / 60",
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his backstab (Wind Walk)",
+        "damage": "A('A073','Owk3')",
+        "every": 60,
+        "hits": 1,
+        "typical": 1,
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his images",
+        "damage": "U('o00F').damage * (1 + A('A06P','Ocr1') / 100 * (A('A06P','Ocr2') - 1)) * A('A072','Omi2')",
+        "every": "U('o00F').cooldown",
+        "uptime": "18 / 60",
+        "hits": "A('A072','Omi1')",
+        "air": false,
+        "area": null
+      },
+      {
+        "label": "his Bladestorm",
+        "dps": "A('A06C','Oww1')",
+        "uptime": "A('A06C','adur') / 60",
+        "typical": 5,
+        "air": false,
+        "area": "300 around the Blademaster, sent each second to the largest group near the hero"
+      }
+    ],
+    "assumes": "Blademaster + Blademaster: the Blademaster's show (I0FA) every 60 s, with Bladestorm: he Wind Walks up from 500 past the largest group (A073: 100 backstab), casts Mirror Image at 2 s (A072: 3 images dealing 25%, out at 2.8 s), and Bladestorm (A06C) at 4 s for adur, sent each second at the largest group near the hero; his attacks deal nothing while he spins, so his sword is counted for the 20 s of fighting less adur; his images fight from 2.8 s to 21 s. Critical strikes averaged in. Typical 5 in the storm as before (4.4 a tick measured in a crowd). Arena (120 s, a weaponless Night Elf hero, since 2026-11-28): 220 a second in a crowd (u003:8,u002:4; two Blademasters: 262), 94 with 3 (204). Before that he appeared on the group, slammed it (300 within 300), spun for adur and fought 12 s: 212 and 73",
+    "hash": "e2abb897a06f"
+  },
+  "I0FY": {
+    "parts": [
+      {
+        "label": "the quake",
+        "dps": "60",
+        "uptime": "8 / C",
+        "typical": 5,
+        "air": false,
+        "area": "300 around the largest group near the hero"
+      },
+      {
+        "label": "the Blademaster's strikes",
+        "damage": 300,
+        "every": 1,
+        "uptime": "8 / C",
+        "typical": 3,
+        "air": false,
+        "area": "150 around a random enemy in the quake"
+      }
+    ],
+    "assumes": "Blademaster + Earthquake: a quake every 20 s for 8 s once an enemy ground unit is within 900 (tried every second, unlike Earthquake), 5 enemies in it, and a strike each second on 3. Arena (120 s, a weaponless Night Elf hero): 256 a second in a crowd, 107 with 3; waves 5, 7, 9 and 11 (150 s): 70, 117, 68 and 54. Blademaster and Earthquake together, the same day: 168, 77; 66, 108, 69 and 52",
+    "hash": "c5546c5026b7"
+  },
+  "I0G0": {
+    "parts": [
+      {
+        "label": "Ice Phoenix attack",
+        "damage": "U('h00M').damage",
+        "every": "U('h00M').cooldown",
+        "uptime": "46/60",
+        "air": true
+      },
+      {
+        "label": "Frost Fire (its rider's splash bolts)",
+        "damage": "U('h00N').damage",
+        "every": "U('h00N').cooldown",
+        "uptime": "46/60",
+        "typical": 2,
+        "air": true,
+        "area": "splash 75/125/175 round its target"
+      }
+    ],
+    "assumes": "Blizzard + Phoenix, Phoenix in ice: out 46 s of every 60 s, an unseen rider under it (h00N) attacking on its own with splash frost bolts and Frost Attack; 2 enemies in a bolt's splash. Arena (120 s, a weaponless Night Elf hero): 266 a second in a crowd, 173 with 3, 182 against air and ground; waves 5, 9, 11 and 13 (150 s): 86, 84, 115 and 110. Two Phoenixes, the same day: 232, 149, 146; 61, 88, 113 and 186 (Phoenix Fire's burn on many wyrms at once carries wave 13)",
+    "hash": "c93c64b063e4"
+  },
+  "I0G2": {
+    "parts": [
+      {
+        "label": "the Blademaster's strikes",
+        "damage": 350,
+        "every": 0.6,
+        "uptime": "6 / 10",
+        "hits": 1,
+        "typical": 1,
+        "air": true,
+        "area": "one enemy a strike, the next within 500 of the last"
+      }
+    ],
+    "assumes": "Blademaster + Chain Lightning: a chain of 10 strikes 0.6 s apart every 8 s once an enemy is within 600 of the hero (tried every second). Arena (120 s, a weaponless Night Elf hero): 253 a second in a crowd, 194 with 3, 239 against air and ground; waves 5, 7, 9 and 11 (150 s): 89, 122, 88 and 111. Blademaster and Chain Lightning together, the same day: 232, 154, 227; 45, 119, 79 and 105",
+    "hash": "1ea0398ccf11"
+  },
+  "I0G4": {
+    "parts": [
+      {
+        "label": "the pillar (150 at full life, up to 450)",
+        "damage": 150,
+        "every": 3,
+        "typical": 4,
+        "air": false,
+        "area": "200 around the largest group within 800"
+      },
+      {
+        "label": "the burning ground",
+        "dps": 30,
+        "uptime": "4 / 3",
+        "typical": 4,
+        "air": false,
+        "area": "200, 4 s after each pillar (they overlap)"
+      }
+    ],
+    "assumes": "Flame Strike + Flame Strike: a pillar every 3 s once an enemy ground unit is within 800 (tried every second), each costing 3% of the hero's current life, nothing given back; the pillar is 150 x (1 + 2 x missing life), here at full life; 4 enemies in it. Arena (120 s, a weaponless Night Elf hero, its life draining from the cost alone): 365 a second in a crowd, 163 with 3; waves 5, 7, 9 and 11 (150 s): 84, 92, 108 and 85. Its life held full: 300, 122; 87, 92, 95, 90. Two Flame Strikes, the same day: 164, 122; 58, 106, 75 and 55",
+    "hash": "4f507ee3e7ef"
+  },
+  "I0G6": {
+    "parts": [
+      {
+        "label": "Phoenix attack",
+        "damage": "U('h005').damage",
+        "every": "U('h005').cooldown",
+        "uptime": "9/14",
+        "air": true
+      },
+      {
+        "label": "Phoenix Fire",
+        "damage": "A('A01U','pxf1')",
+        "every": "A('A01U','acdn')",
+        "uptime": "9/14",
+        "air": true
+      },
+      {
+        "label": "Phoenix Fire burn",
+        "dps": "A('A01U','pxf2')",
+        "uptime": "9/14",
+        "air": true
+      },
+      {
+        "label": "the crash",
+        "damage": 450,
+        "every": 14,
+        "typical": 4,
+        "air": true,
+        "area": "250 where it dives"
+      },
+      {
+        "label": "the Flame Strike under it",
+        "damage": "9 * 55 + 30",
+        "every": 14,
+        "typical": 4,
+        "air": false,
+        "area": "200 where it dives"
+      }
+    ],
+    "assumes": "Flame Strike + Phoenix: Phoenix's h005 every 12 s for 9 s, then a dive into the largest ground group within 800 of it with a Flame Strike (A02V) and a 450 crash; 4 enemies under it. Arena (120 s, a weaponless Night Elf hero): 317 a second in a crowd, 162 with 3, 208 against air and ground; waves 5, 7, 9 and 11 (150 s): 80, 128, 109 and 131. Flame Strike and Phoenix together, the same day: 291, 145, 191; 82, 124, 99 and 108",
+    "hash": "a68ec6a8f60a"
+  },
+  "I0G8": {
+    "parts": [
+      {
+        "label": "2 phoenixes' attacks",
+        "damage": "U('h00O').damage * 2",
+        "every": "U('h00O').cooldown",
+        "air": true
+      },
+      {
+        "label": "2 phoenixes' attack splash, half damage",
+        "damage": "U('h00O').damage * 2 * U('h00O').splashMediumFactor",
+        "every": "U('h00O').cooldown",
+        "hits": 0,
+        "typical": 0.4,
+        "air": true,
+        "area": "enemies within the medium splash area (ua1h, 66) of a phoenix's target, collision counted"
+      },
+      {
+        "label": "2 phoenixes' attack splash, quarter damage",
+        "damage": "U('h00O').damage * 2 * U('h00O').splashSmallFactor",
+        "every": "U('h00O').cooldown",
+        "hits": 0,
+        "typical": 0.2,
+        "air": true,
+        "area": "enemies past that, within the small splash area (ua1q, 125)"
+      },
+      {
+        "label": "2 phoenixes' Phoenix Fire",
+        "damage": "A('A01U','pxf1') * 2",
+        "every": "A('A01U','acdn')",
+        "air": true
+      },
+      {
+        "label": "Phoenix Fire burn",
+        "dps": "A('A01U','pxf2') * 2",
+        "air": true
+      }
+    ],
+    "assumes": "Phoenix + Phoenix: two mortal phoenixes (h00O, 2500 life) for as long as it is held, a fallen one reborn from an egg 16 s later; leash 1000 / 500. Arena (120 s, a weaponless Night Elf hero): 221 a second in a crowd, 221 with 3, 219 against air and ground (none fell); waves 5, 9, 11 and 13 (150 s): 86, 94, 102 (Deathless Necromancers fell them 7 times) and 243. Two Phoenixes, the same day: 232, 149, 146; 61, 88, 113 and 186; their attacks splash, measured in the arena (2026-11-26): 0.43 enemies at half damage and 0.21 at a quarter an attack in a crowd, 0.31 and 0.1 with 3 (on their leash they meet creeps as they walk in, before they bunch up)",
+    "hash": "bbd96eb175d3"
+  },
+  "I0GA": {
+    "parts": [
+      {
+        "label": "Healing Ward (a flat amount a second)",
+        "dps": "A('A06Q','Oar1')",
+        "uptime": "20/30",
+        "typical": 4,
+        "area": "600 around the ward",
+        "heal": true
+      }
+    ],
+    "assumes": "No damage: a Healing Ward (o00G, invulnerable) at the hero for 20 s of every 30, healing the player's units within 600 of it A06Q's Oar1 (30) life a second, a flat amount since 2026-11-25 (Oar2, Percentage, off; was 2% of their most life), so 600 a cycle to each hurt unit that stays by the ward. Measured: a 2000-life hero at 600 healed 21.2 a second for the ward's 20 s (20 the ward's, 1.2 its own regeneration, all it had between wards)",
+    "hash": "cfedcca61afc"
+  },
+  "I0GB": {
+    "parts": [
+      {
+        "label": "Healing Wave",
+        "damage": "A('A06R','Ocl1')",
+        "every": 5,
+        "hits": 1,
+        "spread": "A('A06R','Ocl2')",
+        "falloff": "A('A06R','Ocl3')",
+        "typical": "A('A06R','Ocl2')",
+        "unit": "hurt units in the chain",
+        "area": "900 around the hero, jumps 600",
+        "heal": true
+      }
+    ],
+    "assumes": "No damage: Healing Ward + Healing Ward: a Healing Wave (A06R: Ocl1 300, Ocl3 15% less on each further target, Ocl2 4 targets: the first and 3 jumps, each to the most hurt within 600) every 5 s while the hero or one of the player's units within 900 is hurt, wherever the hero is. Counted at its most: someone always hurt, so a wave every 5 s, and every jump finding a hurt unit that takes all of it (300 + 255 + 217 + 184, about 956 a wave). Measured: a 2000-life hero at 600 healed 300 every 5 s; with the hero whole it went to two hurt Spirit Wolves",
+    "hash": "bb50c7619d79"
+  },
+  "I0GD": {
+    "parts": [
+      {
+        "label": "Heal",
+        "damage": "A('A06U','Hea1')",
+        "every": 2,
+        "hits": 1,
+        "typical": 1,
+        "area": "800 around the hero",
+        "heal": true
+      }
+    ],
+    "assumes": "No damage: Heal (Priest's, A06U Hea1: 75) every 2 s on the player's most hurt unit within 800 of the hero, the hero too. The game refuses another caster's Heal on a unit for 1 s after one, so two Heals take turns (measured: 34 a second for one, about 57 for two, on a hurt hero)",
+    "hash": "c177ee37a4a1"
+  },
+  "I0GE": {
+    "parts": [
+      {
+        "label": "Holy Light on the most hurt unit",
+        "damage": "A('A06T','Hhb1')",
+        "every": 6,
+        "hits": 1,
+        "typical": 1,
+        "area": "800 around the hero",
+        "heal": true
+      },
+      {
+        "label": "Holy Light on the nearest undead enemy, with nobody hurt",
+        "damage": "A('A06T','Hhb1') / 2",
+        "every": 6,
+        "hits": 1,
+        "area": "800 around the hero",
+        "instead": true
+      }
+    ],
+    "assumes": "Heal + Heal: every 6 s Holy Light (A06T) heals the player's most hurt unit within 800 of the hero Hhb1 (900, 150 a second): that is its potential and the number counted, someone always hurt. Only with nobody hurt does it burn the nearest undead enemy within 800 for half that (450, 75 a second) instead, so the damage is shown but never added. With neither, only its light shows on the hero (the game refuses Holy Light on a unit at full life)",
+    "hash": "9367da68619a"
+  },
+  "I0GG": {
+    "parts": [
+      {
+        "label": "Heal",
+        "damage": "A('A06Y','Hea1')",
+        "every": 3,
+        "hits": 1,
+        "typical": 1,
+        "area": "800 around the hero",
+        "heal": true
+      }
+    ],
+    "assumes": "Heal + Orb of Fire: no damage of its own. Every 3 s two dummies cast Inner Fire (A06X: +25% attack damage and +5 armor for 30 s; its Adept Training requirement cleared) and Heal (A06Y: 150) on one of the player's units within 800 of the hero, unfired first. Attack damage only, so it pays with summons and the hero's own attack. Measured (120 s arenas, a weaponless Night Elf hero): Feral Spirit 82 / 44 a second (crowd / 3) and 17 in wave 7, with Inner Fire 107 / 66 and 41; with Heal and Orb of Fire instead 277 / 193 and 116",
+    "hash": "28a7f49b462a"
+  },
+  "I0GI": {
+    "parts": [
+      {
+        "label": "up to 5 Riflemen (h00P)",
+        "damage": "U('h00P').damage",
+        "every": "U('h00P').cooldown",
+        "hits": 5,
+        "air": true
+      }
+    ],
+    "assumes": "Heal + Long Rifle: a Rifleman every 8 s for 40 s, so 5 from 32 s on (here all 5); every summoned unit of the player's (by type) gets +50% life and +5 armor while held, not counted. Measured (120 s arenas, a weaponless Night Elf hero): 66 a second in a crowd, 64 with 3, 73 against air and ground; waves 5, 7 and 9 (150 s): 40, 41 and 49. Heal and Long Rifle together, the same day: 50, 54, 50; 37, 39 and 27",
+    "hash": "d05b2c5a85fb"
+  },
+  "I0GK": {
+    "parts": [
+      {
+        "label": "the spirit wolf (o00I), with its 15% x2 crits",
+        "damage": "1.15 * U('o00I').damage",
+        "every": "U('o00I').cooldown",
+        "hits": 1,
+        "air": false
+      },
+      {
+        "label": "the wolf's healing aura (a flat amount a second, as the Healing Ward)",
+        "dps": "A('A06Z','Oar1')",
+        "typical": 4,
+        "area": "500 around the wolf",
+        "heal": true
+      }
+    ],
+    "assumes": "Healing Ward + Feral Spirit: one mortal wolf (1500 life) always out, back 15 s after it falls; its aura (A06Z) heals the player's units within 500 of it a flat 30 a second (counted like the Healing Ward's, 4 hurt units by it), and every 15 s a dummy at it casts Spirit Link (A070: half the damage shared over up to 4 units for 10 s) on the hero, so it soaks hero damage and falls more. Measured with the hero walking circles (the sim has no pathfinding, so a wolf behind a standing hero never reaches the enemies; 120 s arenas, a weaponless Night Elf hero): 61 a second in a crowd, 60 with 3; waves 7 and 9 (150 s): 21 and 31. Healing Ward and Feral Spirit the same way: 86, 70; 28 and 40",
+    "hash": "d81520f02728"
+  },
+  "I0GM": {
+    "parts": [
+      {
+        "label": "zaps",
+        "damage": 90,
+        "every": 0.25,
+        "air": true,
+        "hits": 1,
+        "typical": 1,
+        "area": "one random enemy within 400"
+      }
+    ],
+    "assumes": "fully ramped: 1.5 s between zaps, 10% shorter after each one, down to 0.25 s about 13 s in; any moment without an enemy within 400 (looked for every 0.05 s) puts it back to 1.5 s. Arena (120 s, a weaponless Undead hero): 210 a second against u003:8,u002:4, 207 against u007:4,u003:4 (2 x Orb of Lightning 204 and 170); waves 3, 5, 7 and 9 kiting (150 s): 33, 41, 95, 76 (2 x Orb of Lightning 38, 54, 90, 63). A standing hero never reaches Skeletal Mages (500), Necromancers (600) or Meat Wagons (1150), and in wc3-sim (no pathing) the Ghouls queue up behind them out of reach too",
+    "hash": "bc9c29d2b92b"
+  },
+  "I0GO": {
+    "parts": [
+      {
+        "label": "lightning arcs (one for every 100 soaked up, at an enemy within 600)",
+        "damage": 75,
+        "every": "15/9",
+        "air": true,
+        "hits": 1
+      },
+      {
+        "label": "burst when it breaks",
+        "damage": 200,
+        "every": 15,
+        "air": true,
+        "area": "400 around the hero",
+        "hits": 1,
+        "typical": 8
+      },
+      {
+        "label": "the barrier taking the blows (999 a break)",
+        "dps": "999 / 15",
+        "heal": true,
+        "typical": 1
+      }
+    ],
+    "assumes": "a crowd hurting the hero about 96 a second: the 999 barrier breaks in about 10-12 s and is whole 12 s later, so it soaks up about 47 a second (an arc of 75 at an enemy within 600 for every 100) and bursts every 24 s at about 8 enemies within 400 (purged; the purge not counted). Under lighter blows it breaks seldom and mends 40 a second after 5 s unhurt, so its damage falls with the damage it takes. Measured in the arena, 120 s: crowd 118 DPS and 5,623 life saved (both ingredients: 142 and 2,556); waves 32 DPS and 11,324 saved (44 and 11,588); 3 ghouls 27 DPS and 2,727 saved (174 and 3,148)",
+    "hash": "e562fbe7bf00"
+  },
+  "I012": {
+    "parts": [
+      {
+        "label": "intense blizzard",
+        "damage": "3 * 300",
+        "every": 8,
+        "air": true,
+        "area": "200 around a random enemy",
+        "typical": 3
+      }
+    ],
+    "assumes": "Blizzard + Blizzard: Blizzard's formula with its stronger ability (A01I: Hbz1 waves of Hbz2 on a random enemy within 800, every 8 s), 3 enemies in it like Blizzard; not measured in the simulator",
+    "hash": "d7a1304d89f4"
+  },
+  "I01D": {
+    "parts": [
+      {
+        "label": "searing arrow",
+        "damage": "U('u031').damage",
+        "every": 3,
+        "air": true
+      }
+    ],
+    "assumes": "the hero has 3 mana for every shot (plain arrows deal half)",
+    "hash": "8eff1f352c30"
+  }
+}
