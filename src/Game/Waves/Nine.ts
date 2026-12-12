@@ -29,5 +29,4 @@ export const NINE: Wave = {
   bonusUpgrades: [new Bash()],
   freeRerolls: 3,
   sound: Sounds.NO_GUTS_NO_GLORY,
-  message: "|Cffff0000KEEP MOVING!|r",
 };
