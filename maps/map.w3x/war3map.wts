@@ -23358,7 +23358,7 @@ Phase
 }
 
 STRING 4484
-// Buffs/Effects: B00Z (Phase), EditorName (Name (Editor Only))
+// Abilities: A07G (Phase), Tip (Tooltip - Normal)
 {
 Phase
 }
@@ -23370,19 +23370,19 @@ This unit is phasing; it moves faster and passes through units.
 }
 
 STRING 4486
-// Buffs/Effects: B00Z (Phase), Bufftip (Tooltip)
+// Buffs/Effects: B00Z (Phase), EditorName (Name (Editor Only))
 {
 Phase
 }
 
 STRING 4489
-// Abilities: A07G (phase), Tip (Tooltip - Normal)
+// Buffs/Effects: B00Z (Phase), Bufftip (Tooltip)
 {
 Phase
 }
 
 STRING 4490
-// Abilities: A07G (phase), Ubertip (Tooltip - Normal - Extended)
+// Abilities: A07G (Phase), Ubertip (Tooltip - Normal - Extended)
 {
 The Spellbreaker phases out of step with the world for |cffffcc004|r seconds, moving |cffffcc0040%|r faster and passing through units. Casting another spell ends it.
 }
@@ -23676,7 +23676,7 @@ R
 }
 
 STRING 4547
-// Abilities: A07G (Phase), Hotkey (Hotkey - Normal)
+// Abilities: A085 (Arcane Purge), Researchhotkey (Hotkey - Learn)
 {
 Q
 }
@@ -23700,13 +23700,13 @@ W
 }
 
 STRING 4552
-// Abilities: A07U (Bear Form), Hotkey (Hotkey - Normal)
+// Abilities: A07G (Phase), Hotkey (Hotkey - Normal)
 {
 F
 }
 
 STRING 4553
-// Abilities: A07U (Bear Form), Unhotkey (Hotkey - Turn Off)
+// Abilities: A07U (Bear Form), Hotkey (Hotkey - Normal)
 {
 F
 }
@@ -23808,13 +23808,13 @@ Arcane Purge
 }
 
 STRING 4570
-// Abilities: A085 (Arcane Purge), Tip (Tooltip - Learn)
+// Abilities: A085 (Arcane Purge), Researchtip (Tooltip - Learn)
 {
 Learn Arcane Purge - [|cffffcc00Level %d|r]
 }
 
 STRING 4571
-// Abilities: A085 (Arcane Purge), Ubertip (Tooltip - Learn - Extended)
+// Abilities: A085 (Arcane Purge), Researchubertip (Tooltip - Learn - Extended)
 {
 The Spellbreaker unleashes a burst of arcane energy at the target point, dealing magic damage to all enemies within 250. Every buff and debuff on an enemy makes it take 10% more. Scales with Agility.|n|n|cffffcc00Level 1|r - 60 + Agility damage.|n|cffffcc00Level 2|r - 100 + Agility damage.|n|cffffcc00Level 3|r - 140 + Agility damage.|n|cffffcc00Level 4|r - 180 + Agility damage.|n|cffffcc00Level 5|r - 220 + Agility damage.
 }
@@ -23916,19 +23916,19 @@ Elder Frost Wyrm
 }
 
 STRING 4590
-// Upgrades: R00H (research), Name (Name)
+// Abilities: A08B (Taste For Blood), Name (Name)
 {
 Taste For Blood
 }
 
 STRING 4591
-// Upgrades: R00H (research), Tip (Tooltip)
+// Upgrades: R00H (Freezing Breath), Tip (Tooltip)
 {
 Research Taste For Blood
 }
 
 STRING 4592
-// Upgrades: R00H (research), Ubertip (Tooltip - Extended)
+// Upgrades: R00H (Freezing Breath), Ubertip (Tooltip - Extended)
 {
 Enables Taste For Blood for all creeps.
 }
@@ -23964,26 +23964,80 @@ Undying
 }
 
 STRING 4598
-// Upgrades: R00I (research), Name (Name)
+// Upgrades: R00I (Freezing Breath), Name (Name)
 {
 Undying
 }
 
 STRING 4599
-// Upgrades: R00I (research), Tip (Tooltip)
+// Upgrades: R00I (Freezing Breath), Tip (Tooltip)
 {
 Research Undying
 }
 
 STRING 4600
-// Upgrades: R00I (research), Ubertip (Tooltip - Extended)
+// Upgrades: R00I (Freezing Breath), Ubertip (Tooltip - Extended)
 {
 Enables Undying for all creeps but Gargoyles and bosses.
 }
 
 STRING 4601
-// Abilities: A08B (Taste For Blood), Name (Name)
+// Upgrades: R00H (Freezing Breath), Name (Name)
 {
 Taste For Blood
+}
+
+STRING 4602
+// Units: u034 (Colossal Gargoyle), EditorSuffix (Name - Editor Suffix)
+{
+(Boss)
+}
+
+STRING 4603
+// Units: u036 (Colossal Gargoyle), EditorSuffix (Name - Editor Suffix)
+{
+(Boss, landed)
+}
+
+STRING 4604
+// Units: u037 (Elder Frost Wyrm), EditorSuffix (Name - Editor Suffix)
+{
+(Boss)
+}
+
+STRING 4605
+// Abilities: A07U (Bear Form), Unhotkey (Hotkey - Turn Off)
+{
+F
+}
+
+STRING 4606
+// Abilities: A085 (Arcane Purge), Hotkey (Hotkey - Normal)
+{
+Q
+}
+
+STRING 4607
+// Abilities: A086 (Stone Barrage), EditorSuffix (Editor Suffix)
+{
+(Stone Barrage)
+}
+
+STRING 4608
+// Abilities: A088 (Colossal Gargoyle Landing), EditorSuffix (Editor Suffix)
+{
+(Colossal Gargoyle)
+}
+
+STRING 4609
+// Abilities: A089 (Hailstorm), EditorSuffix (Editor Suffix)
+{
+(Hailstorm)
+}
+
+STRING 4610
+// Upgrades: R00I (Freezing Breath), effect1 (Effect 1)
+{
+rlev
 }
 
