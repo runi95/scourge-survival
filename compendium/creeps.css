@@ -72,9 +72,12 @@ code.file {
   background: var(--boss-bg);
   font-weight: 600;
 }
-.creep-chip.odd {
-  border-style: dashed;
-  border-color: var(--missing);
+.pause-chip {
+  padding: 2px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 .creep-chip .attack {
   color: var(--boss);

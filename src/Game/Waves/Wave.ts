@@ -4,6 +4,7 @@ import { Sounds } from "../../Utility/Sounds";
 
 export type PortalWave = {
   delay: number;
+  // 0 spawns none: the group only waits its delay
   count: number;
   unitTypeId: CREEP_TYPE;
   attackImmediately?: boolean;

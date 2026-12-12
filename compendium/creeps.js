@@ -172,6 +172,11 @@ extraTips.g = (id) => {
   const [w, p, i] = id.split(".").map(Number);
   const g = CREEPS.waves[w].portals[p].groups[i];
   const c = creepByKey[g.creep];
+  if (!g.spawns)
+    return (
+      `<b>A pause of ${fmt(g.delay)} s</b>  ${muted(`wave ${w + 1}, portal ${p + 1}`)}\n` +
+      `Nothing comes from ${fmt(g.end - g.delay)} s to ${fmt(g.end)} s`
+    );
   return (
     `<b>${fmt(g.spawns)} × ${esc(c.name)}</b>  ${muted(`wave ${w + 1}, portal ${p + 1}`)}\n` +
     `One every ${fmt(g.delay)} s, ` +
@@ -179,9 +184,6 @@ extraTips.g = (id) => {
       ? `from ${fmt(g.start)} s to ${fmt(g.end)} s`
       : `at ${fmt(g.start)} s`) +
     (g.attackImmediately ? "\nAttack the hero at once" : "") +
-    (g.count !== g.spawns
-      ? `\n<span style="color:#ff8a80">count is ${fmt(g.count)}, but the spawner spawns before it counts down: one comes anyway</span>`
-      : "") +
     `\n\n${extraTips.c(c.id)}`
   );
 };
@@ -212,13 +214,15 @@ function renderWaves() {
           if (!p.groups.length) return "";
           const chips = p.groups
             .map((g, gi) =>
-              creepChip(
-                creepByKey[g.creep],
-                g.spawns,
-                g.count !== g.spawns ? " odd" : "",
-                `g:${wi}.${pi}.${gi}`,
-                g.attackImmediately ? ` <span class="attack">⚔</span>` : "",
-              ),
+              g.spawns
+                ? creepChip(
+                    creepByKey[g.creep],
+                    g.spawns,
+                    "",
+                    `g:${wi}.${pi}.${gi}`,
+                    g.attackImmediately ? ` <span class="attack">⚔</span>` : "",
+                  )
+                : `<span class="pause-chip" data-tip="g:${wi}.${pi}.${gi}">⏸ ${fmt(g.delay)} s</span>`,
             )
             .join(`<span class="then">›</span>`);
           return `<div class="portal"><span class="portal-label">Portal ${pi + 1}</span>${chips}<span class="muted">· all out at ${fmt(p.end)} s</span></div>`;

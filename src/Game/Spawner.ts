@@ -432,34 +432,36 @@ export class Spawner {
         return;
       }
 
-      const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
-      const x = isFirstPortal
-        ? GameMap.PLAYER_AREAS[playerId].minX + 640
-        : GameMap.PLAYER_AREAS[playerId].maxX - 640;
-      const y = isFirstPortal
-        ? GameMap.PLAYER_AREAS[playerId].maxY - 640
-        : GameMap.PLAYER_AREAS[playerId].minY + 640;
-      const scourgeUnit = Unit.create(
-        scourgePlayer,
-        unitTypeId,
-        x,
-        y,
-        isFirstPortal ? 315.0 : 135.0,
-      );
-      RemoveGuardPosition(scourgeUnit.handle);
-      this.champions.spawned(playerId, scourgeUnit);
+      if (count > 0) {
+        const scourgePlayer = MapPlayer.fromIndex(playerId + 9);
+        const x = isFirstPortal
+          ? GameMap.PLAYER_AREAS[playerId].minX + 640
+          : GameMap.PLAYER_AREAS[playerId].maxX - 640;
+        const y = isFirstPortal
+          ? GameMap.PLAYER_AREAS[playerId].maxY - 640
+          : GameMap.PLAYER_AREAS[playerId].minY + 640;
+        const scourgeUnit = Unit.create(
+          scourgePlayer,
+          unitTypeId,
+          x,
+          y,
+          isFirstPortal ? 315.0 : 135.0,
+        );
+        RemoveGuardPosition(scourgeUnit.handle);
+        this.champions.spawned(playerId, scourgeUnit);
 
-      const creep = new Creep(scourgeUnit, x, y, count);
-      const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];
-      creeps.set(scourgeUnit.id, creep);
-      this.setCreepCount(playerId, creeps.size);
+        const creep = new Creep(scourgeUnit, x, y, count);
+        const creeps = GameMap.REMAINING_PLAYER_CREEPS[playerId + 9];
+        creeps.set(scourgeUnit.id, creep);
+        this.setCreepCount(playerId, creeps.size);
 
-      if (attackImmediately) {
-        const vehicle = GameMap.PLAYER_VEHICLES[playerId];
-        const attackX = vehicle.lastKnownX;
-        const attackY = vehicle.lastKnownY;
-        creep.attackOrderPosition = [attackX, attackY];
-        creep.unit.issueOrderAt(OrderId.Attack, attackX, attackY);
+        if (attackImmediately) {
+          const vehicle = GameMap.PLAYER_VEHICLES[playerId];
+          const attackX = vehicle.lastKnownX;
+          const attackY = vehicle.lastKnownY;
+          creep.attackOrderPosition = [attackX, attackY];
+          creep.unit.issueOrderAt(OrderId.Attack, attackX, attackY);
+        }
       }
 
       if (--count <= 0) {

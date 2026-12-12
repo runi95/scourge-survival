@@ -552,12 +552,9 @@ export function buildCreepData() {
         }
         const count = Number(g.count) || 0;
         const delay = Number(g.delay) || 0;
-        // The spawner spawns, then counts down: a count under 1 still spawns one
-        const spawns = Math.max(1, count);
-        if (count < 1)
-          warnings.push(
-            `Wave ${number} (${file}): ${count} × ${creep.name} spawns one anyway, after ${delay} s (the spawner counts down after spawning)`,
-          );
+        // A group of no creeps is a pause: it only waits its delay
+        const spawns = Math.max(0, count);
+        const takes = delay * Math.max(1, spawns);
         if (!creep.boss) nonBoss += count;
         out.push({
           creep: key,
@@ -565,12 +562,14 @@ export function buildCreepData() {
           spawns,
           delay,
           start: round(t + delay),
-          end: round(t + delay * spawns),
+          end: round(t + takes),
           attackImmediately: !!g.attackImmediately,
         });
-        t += delay * spawns;
+        t += takes;
       }
-      return { groups: out, end: round(t) };
+      // When its last creep comes: a pause at the end spawns nothing
+      const spawned = out.filter((g) => g.spawns > 0).map((g) => g.end);
+      return { groups: out, end: Math.max(0, ...spawned) };
     });
     const all = portals.flatMap((p) => p.groups);
     const sum = (f) =>
@@ -591,7 +590,9 @@ export function buildCreepData() {
       bounty: sum((c) => c.bounty.avg),
       bosses: [
         ...new Set(
-          all.filter((g) => byKey.get(g.creep).boss).map((g) => g.creep),
+          all
+            .filter((g) => g.spawns > 0 && byKey.get(g.creep).boss)
+            .map((g) => g.creep),
         ),
       ],
       // Champions.ts: one in every 10 of its creeps, at least one, bosses never
@@ -607,7 +608,9 @@ export function buildCreepData() {
   for (const c of creeps)
     c.waves = waves
       .filter((w) =>
-        w.portals.some((p) => p.groups.some((g) => g.creep === c.key)),
+        w.portals.some((p) =>
+          p.groups.some((g) => g.spawns > 0 && g.creep === c.key),
+        ),
       )
       .map((w) => w.number);
   // A creep no wave spawns that shares a script with a boss is one of its forms
