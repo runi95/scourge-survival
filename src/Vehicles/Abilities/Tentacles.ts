@@ -8,7 +8,7 @@ import { TimerUtils } from "../../Utility/TimerUtils";
 // the hero to pass between them
 const RADIUS = 128;
 // From the cast to the tentacles rising, and how long they stay
-const WARNING = 1.5;
+const WARNING = 1;
 const LIFE = 10;
 // Where each tentacle's dust trail starts, from the spot, and how far it
 // snakes to either side on its way in
