@@ -23,6 +23,19 @@ export default tseslint.config(
     },
   },
   {
+    // The page's scripts, run in the browser
+    files: ["compendium/**/*.js"],
+    languageOptions: {
+      sourceType: "script",
+      globals: {
+        clearTimeout: "readonly",
+        document: "readonly",
+        fetch: "readonly",
+        setTimeout: "readonly",
+      },
+    },
+  },
+  {
     rules: {
       "@typescript-eslint/no-unused-vars": [
         "warn",

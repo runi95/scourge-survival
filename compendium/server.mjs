@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// The Scourge Survival Compendium: the game's data as a page. Its first section
-// is the Weapon Recipe Tree, base weapons and recipes filterable by race.
+// The Scourge Survival Compendium: the game's data as a page, in tabs. Weapons
+// is the Weapon Recipe Tree, base weapons and recipes filterable by race (this
+// file, below); Waves and Creeps come from creeps.mjs. The game's data and the
+// map's, which they share, are read in gamedata.mjs.
 //
 //   npm run compendium [-- --port 8080]      then open http://localhost:8080
 //
@@ -12,6 +14,7 @@
 //
 // Every request re-reads the source, so the page always reflects the current
 // code and map; the page also reloads itself when src/ or the map changes.
+// The Weapons tab:
 //   - base weapons: the Weapons/*/index.ts barrels
 //   - recipes: src/Vehicles/WeaponUpgradeRecipes.ts; names, icons and shop
 //     tooltips from the map's item object data + war3map.wts. A recipe with an
@@ -79,41 +82,33 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import zlib from "node:zlib";
 import crypto from "node:crypto";
-import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
-
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, "..");
-const SRC = path.join(ROOT, "src");
-const MAP = path.resolve(
+import {
+  HERE,
   ROOT,
-  process.env.PROJECT_MAPPATH ??
-    JSON.parse(fs.readFileSync(path.join(ROOT, "project-config.json"), "utf8"))
-      .mapPath,
-);
+  SRC,
+  LOCAL,
+  read,
+  rel,
+  customItems,
+  iconPng,
+  loadGameTables,
+  loadMapObjects,
+  unitField,
+  unitStats,
+  abilityValue,
+  num,
+  mapChanged,
+} from "./gamedata.mjs";
+
 const PAGE = path.join(HERE, "index.html");
 const FORMULAS = path.join(HERE, "formulas.json");
-// Not committed: what the page writes, and the decoded icons
-const LOCAL = path.join(HERE, "local");
-const CACHE = path.join(LOCAL, "cache");
 const EXAMPLES = path.join(LOCAL, "ideas.json");
 // Weapons and recipes marked as needing a rework: { "<item id>": "note" }
 export const REWORK = path.join(LOCAL, "rework.json");
 // Weapons and recipes you are happy with: { "<item id>": true }
 export const DONE = path.join(LOCAL, "done.json");
-const WC3_DIR =
-  process.env.WC3_DIR ??
-  {
-    win32: "C:/Program Files (x86)/Warcraft III",
-    darwin: "/Applications/Warcraft III",
-  }[process.platform] ??
-  path.join(
-    process.env.HOME ?? "",
-    "Games/battlenet/pfx/drive_c/Program Files (x86)/Warcraft III",
-  );
-
 const RARITIES = ["Common", "Uncommon", "Rare", "Legendary"];
 const RACES = {
   HUMAN: "Human",
@@ -123,9 +118,6 @@ const RACES = {
 };
 
 // ---------------------------------------------------------------- source
-
-const read = (p) => fs.readFileSync(p, "utf8");
-const rel = (p) => path.relative(ROOT, p);
 
 function field(src, name) {
   const m = new RegExp(
@@ -274,58 +266,6 @@ function parseRarityBorders(warnings) {
       warnings.push(`${rel(file)}: no border texture found for ${rarity}`);
   }
   return borders;
-}
-
-// ---------------------------------------------------------------- map
-
-function loadWts() {
-  const strings = new Map();
-  const re = /STRING (\d+)\r?\n(?:\/\/.*\r?\n)?\{\r?\n([\s\S]*?)\r?\n\}/g;
-  for (const m of read(path.join(MAP, "war3map.wts")).matchAll(re))
-    strings.set(Number(m[1]), m[2].replace(/\r\n/g, "\n"));
-  return strings;
-}
-
-// String fields of custom items (war3map.w3t + war3mapSkin.w3t, v2/v3), TRIGSTRs resolved
-function customItems() {
-  const wts = loadWts();
-  const items = {};
-  for (const name of ["war3map.w3t", "war3mapSkin.w3t"]) {
-    const file = path.join(MAP, name);
-    if (!fs.existsSync(file)) continue;
-    const b = fs.readFileSync(file);
-    let p = 0;
-    const i32 = () => ((p += 4), b.readInt32LE(p - 4));
-    const id = () => ((p += 4), b.toString("latin1", p - 4, p));
-    const version = i32();
-    for (let t = 0; t < 2; t++)
-      for (let o = 0, on = i32(); o < on; o++) {
-        const _old = id(),
-          key = id();
-        const obj = t === 1 ? (items[key] ??= {}) : {};
-        for (let s = 0, sn = version === 3 ? i32() : 1; s < sn; s++) {
-          if (version === 3) i32();
-          for (let m = 0, mn = i32(); m < mn; m++) {
-            const fid = id(),
-              type = i32();
-            let value;
-            if (type === 3) {
-              const e = b.indexOf(0, p);
-              value = b.toString("utf8", p, e);
-              p = e + 1;
-              const ref = /^TRIGSTR_(\d+)$/.exec(value);
-              if (ref) value = wts.get(Number(ref[1])) ?? value;
-            } else {
-              value = type === 0 ? b.readInt32LE(p) : b.readFloatLE(p);
-              p += 4;
-            }
-            id();
-            obj[fid] = value;
-          }
-        }
-      }
-  }
-  return items;
 }
 
 // ---------------------------------------------------------------- ideas
@@ -608,442 +548,6 @@ function editMark(file, otherFile, method, id, value) {
   } else delete marks[id];
   writeMarks(file, marks);
 }
-
-// ---------------------------------------------------------------- icons
-
-let mapFiles = null;
-function mapFile(relPath) {
-  if (!mapFiles) {
-    mapFiles = new Map();
-    const walk = (d) => {
-      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-        const p = path.join(d, e.name);
-        if (e.isDirectory()) walk(p);
-        else
-          mapFiles.set(
-            path.relative(MAP, p).replaceAll("\\", "/").toLowerCase(),
-            p,
-          );
-      }
-    };
-    walk(MAP);
-  }
-  return mapFiles.get(relPath);
-}
-
-// Read-only CASC reader for the game files, loaded on first use
-let casc = null;
-function loadCasc() {
-  if (casc) return casc;
-  const W = path.join(WC3_DIR, "Data");
-  const lines = read(path.join(WC3_DIR, ".build.info")).split(/\r?\n/);
-  const cols = lines[0].split("|").map((c) => c.split("!")[0]);
-  const active = lines
-    .slice(1)
-    .map((l) => Object.fromEntries(l.split("|").map((v, i) => [cols[i], v])))
-    .find((r) => r.Active === "1");
-  if (!active) throw new Error("no active build in .build.info");
-  const cfg = (key) => {
-    const d = {};
-    for (const line of read(
-      path.join(W, "config", key.slice(0, 2), key.slice(2, 4), key),
-    ).split("\n")) {
-      const i = line.indexOf(" = ");
-      if (i > 0)
-        d[line.slice(0, i).trim()] = line
-          .slice(i + 3)
-          .trim()
-          .split(/\s+/);
-    }
-    return d;
-  };
-  const latest = {};
-  for (const f of fs.readdirSync(path.join(W, "data")))
-    if (f.endsWith(".idx")) {
-      const bucket = f.slice(0, 2),
-        v = parseInt(f.slice(2, 10), 16);
-      if (!latest[bucket] || v > latest[bucket][0]) latest[bucket] = [v, f];
-    }
-  const idx = new Map();
-  for (const [, f] of Object.values(latest)) {
-    const b = fs.readFileSync(path.join(W, "data", f));
-    let p = (8 + b.readUInt32LE(0) + 15) & ~15;
-    const size = b.readUInt32LE(p);
-    p += 8;
-    for (let i = 0; i < size / 18; i++) {
-      const e = p + i * 18;
-      const key = b.toString("hex", e, e + 9);
-      if (idx.has(key)) continue;
-      const off = b[e + 9] * 2 ** 32 + b.readUInt32BE(e + 10);
-      idx.set(key, [
-        Math.floor(off / 2 ** 30),
-        off % 2 ** 30,
-        b.readUInt32LE(e + 14),
-      ]);
-    }
-  }
-  const blte = (b) => {
-    if (b.toString("latin1", 0, 4) !== "BLTE") throw new Error("not BLTE");
-    const hs = b.readUInt32BE(4);
-    const chunks = [];
-    let p;
-    if (hs === 0) {
-      chunks.push(b.length - 8);
-      p = 8;
-    } else {
-      const n = b.readUIntBE(9, 3);
-      for (let i = 0; i < n; i++) chunks.push(b.readUInt32BE(12 + i * 24));
-      p = hs;
-    }
-    const out = [];
-    for (const cs of chunks) {
-      const c = b.subarray(p, p + cs);
-      p += cs;
-      if (c[0] === 0x4e) out.push(c.subarray(1));
-      else if (c[0] === 0x5a) out.push(zlib.inflateSync(c.subarray(1)));
-      else throw new Error(`BLTE chunk mode ${String.fromCharCode(c[0])}`);
-    }
-    return Buffer.concat(out);
-  };
-  const readEkey = (ek) => {
-    const [archive, off, size] = idx.get(ek.toString("hex", 0, 9));
-    const fd = fs.openSync(
-      path.join(W, "data", `data.${String(archive).padStart(3, "0")}`),
-      "r",
-    );
-    const d = Buffer.alloc(size);
-    fs.readSync(fd, d, 0, size, off);
-    fs.closeSync(fd);
-    return blte(d.subarray(30));
-  };
-  const bc = cfg(active["Build Key"]);
-  const enc = readEkey(Buffer.from(bc.encoding[1], "hex"));
-  const eks = enc[4],
-    cps = enc.readUInt16BE(5),
-    cpc = enc.readUInt32BE(9),
-    esz = enc.readUInt32BE(18);
-  const ce = new Map();
-  let p = 22 + esz + cpc * 32;
-  for (let page = 0; page < cpc; page++, p += cps * 1024)
-    for (let q = p; q < p + cps * 1024;) {
-      const kc = enc[q];
-      if (kc === 0) break;
-      ce.set(
-        enc.toString("hex", q + 6, q + 22),
-        enc.subarray(q + 22, q + 22 + eks),
-      );
-      q += 22 + eks * kc;
-    }
-  const readCkey = (hex) => readEkey(ce.get(hex));
-  const names = new Map();
-  for (const line of readCkey(bc.root[0]).toString("utf8").split(/\r?\n/)) {
-    const parts = line.split("|");
-    if (parts.length >= 2 && parts[1].length === 32)
-      names.set(parts[0].toLowerCase(), parts[1]);
-  }
-  casc = { names, readCkey };
-  return casc;
-}
-
-const pending = new Map();
-function iconPng(iconPath) {
-  const stem = iconPath
-    .replaceAll("\\", "/")
-    .toLowerCase()
-    .replace(/\.(blp|dds|tga)$/, "");
-  const key = crypto.createHash("sha1").update(stem).digest("hex").slice(0, 16);
-  const out = path.join(CACHE, key + ".png");
-  const local = mapFile(stem + ".dds") ?? mapFile(stem + ".blp");
-  // Map icons get re-decoded when they change; game icons are cached for good
-  if (
-    fs.existsSync(out) &&
-    (!local || fs.statSync(out).mtimeMs >= fs.statSync(local).mtimeMs)
-  )
-    return Promise.resolve(out);
-  if (pending.has(out)) return pending.get(out);
-  const job = new Promise((resolve, reject) => {
-    fs.mkdirSync(CACHE, { recursive: true });
-    let src = local,
-      tmp = null;
-    if (!src) {
-      const c = loadCasc();
-      const ck = c.names.get("war3.w3mod:" + stem + ".dds");
-      if (!ck)
-        return reject(new Error(`${iconPath} not in the map or the game`));
-      tmp = src = path.join(CACHE, key + ".dds");
-      fs.writeFileSync(tmp, c.readCkey(ck));
-    }
-    execFile(
-      "ffmpeg",
-      [
-        "-v",
-        "error",
-        "-y",
-        "-i",
-        src,
-        "-vf",
-        "scale=64:64",
-        "-frames:v",
-        "1",
-        out,
-      ],
-      (err, _o, stderr) => {
-        if (tmp) fs.rmSync(tmp, { force: true });
-        if (err) reject(new Error(stderr.trim() || err.message));
-        else resolve(out);
-      },
-    );
-  }).finally(() => pending.delete(out));
-  pending.set(out, job);
-  return job;
-}
-
-// ---------------------------------------------------------------- game data
-
-// Units and abilities as the game sees them: the game's own tables (CASC,
-// custom game data) with the map's object data on top
-function parseSlk(text) {
-  const cells = new Map();
-  let y = 0;
-  for (const line of text.split(/\r?\n/)) {
-    if (!line.startsWith("C;")) continue;
-    let x = null,
-      value;
-    for (const part of line.slice(2).split(";")) {
-      if (part[0] === "X") x = Number(part.slice(1));
-      else if (part[0] === "Y") y = Number(part.slice(1));
-      else if (part[0] === "K") value = part.slice(1).replace(/^"|"$/g, "");
-    }
-    if (x != null)
-      (cells.get(y) ?? cells.set(y, new Map()).get(y)).set(x, value);
-  }
-  const header = cells.get(1);
-  const rows = new Map();
-  for (const [row, values] of cells) {
-    if (row === 1) continue;
-    const obj = {};
-    for (const [x, v] of values) if (header.has(x)) obj[header.get(x)] = v;
-    const key = values.get(1);
-    if (key != null) rows.set(key, obj);
-  }
-  return rows;
-}
-
-function readObjectData(file, levels) {
-  const objects = new Map();
-  if (!fs.existsSync(file)) return objects;
-  const b = fs.readFileSync(file);
-  let p = 0;
-  const i32 = () => ((p += 4), b.readInt32LE(p - 4));
-  const id = () => ((p += 4), b.toString("latin1", p - 4, p));
-  const version = i32();
-  for (let t = 0; t < 2; t++)
-    for (let o = 0, on = i32(); o < on; o++) {
-      const original = id(),
-        custom = id();
-      const key = t === 1 ? custom : original;
-      const obj = objects.get(key) ?? { base: original, fields: new Map() };
-      objects.set(key, obj);
-      for (let s = 0, sn = version === 3 ? i32() : 1; s < sn; s++) {
-        if (version === 3) i32();
-        for (let m = 0, mn = i32(); m < mn; m++) {
-          const field = id(),
-            type = i32();
-          const level = levels ? i32() : 0;
-          if (levels) i32();
-          let value;
-          if (type === 3) {
-            const e = b.indexOf(0, p);
-            value = b.toString("utf8", p, e);
-            p = e + 1;
-          } else {
-            value = type === 0 ? b.readInt32LE(p) : b.readFloatLE(p);
-            p += 4;
-          }
-          id();
-          obj.fields.set(`${field}@${level}`, value);
-        }
-      }
-    }
-  return objects;
-}
-
-// Whether the map plays with the custom-game balance (_balance/custom_v1 over the base files)
-// rather than the latest melee data (the base files alone), from war3map.w3i as the game
-// decides it (wc3-sim's src/w3i.ts, usesCustomBalance): a game data version of 2 or more is
-// melee; else game data set 1 is custom, 2 melee, and the default custom unless it is a
-// melee map. Its defaults differ (Tranquility lasts 30 s in custom_v1, 12 s in melee), and
-// an object only stores the fields that differ from the defaults its map plays with
-function usesCustomBalance() {
-  let b;
-  try {
-    b = fs.readFileSync(path.join(MAP, "war3map.w3i"));
-  } catch {
-    return true;
-  }
-  let p = 0;
-  const int = () => ((p += 4), b.readInt32LE(p - 4));
-  const str = () => {
-    const end = b.indexOf(0, p);
-    if (end < 0) throw new Error("war3map.w3i: unterminated string");
-    p = end + 1;
-  };
-  const version = int();
-  if (version < 25) return true;
-  p += 8; // saves, editor version
-  if (version >= 28) p += 16; // game version
-  for (let i = 0; i < 4; i++) str(); // name, author, description, players
-  p += 32 + 16 + 8; // camera bounds, margins, playable size
-  const flags = b.readUInt32LE(p);
-  p += 4 + 1; // flags, tileset
-  int(); // loading screen background
-  if (version >= 39) p += 4;
-  for (let i = 0; i < 4; i++) str(); // loading screen model, text, title, subtitle
-  const gameDataSet = int();
-  for (let i = 0; i < 4; i++) str(); // prologue
-  p += 4 + 12 + 4 + 4; // fog, weather
-  if (version >= 39) p += 24;
-  str(); // sound environment
-  p += 1 + 4; // light environment, water tint
-  const gameDataVersion = version >= 31 ? b.readInt32LE(p + 8) : 1;
-  if (gameDataVersion >= 2) return false;
-  if (gameDataSet === 1) return true;
-  if (gameDataSet === 2) return false;
-  return (flags & 0x4) === 0; // not a melee map
-}
-
-let gameTables = null;
-function loadGameTables() {
-  const custom = usesCustomBalance();
-  if (gameTables?.custom === custom) return gameTables;
-  const c = loadCasc();
-  const keys = (name) =>
-    custom
-      ? [
-          `war3.w3mod:_balance/custom_v1.w3mod:units/${name}`,
-          `war3.w3mod:units/${name}`,
-        ]
-      : [`war3.w3mod:units/${name}`];
-  const table = (name) => {
-    for (const key of keys(name)) {
-      const ck = c.names.get(key);
-      if (ck) return parseSlk(c.readCkey(ck).toString("latin1"));
-    }
-    throw new Error(`${name} not found in the game files`);
-  };
-  const meta = (name) => {
-    const byId = new Map();
-    for (const [fieldId, row] of table(name)) byId.set(fieldId, row);
-    return byId;
-  };
-  gameTables = {
-    custom,
-    unit: {
-      UnitWeapons: table("unitweapons.slk"),
-      UnitBalance: table("unitbalance.slk"),
-      UnitData: table("unitdata.slk"),
-      UnitAbilities: table("unitabilities.slk"),
-    },
-    ability: table("abilitydata.slk"),
-    unitMeta: meta("unitmetadata.slk"),
-    abilityMeta: meta("abilitymetadata.slk"),
-  };
-  return gameTables;
-}
-
-let mapObjects = null;
-function loadMapObjects() {
-  if (mapObjects) return mapObjects;
-  const merge = (a, b) => {
-    for (const [k, v] of b) {
-      const obj = a.get(k);
-      if (obj) for (const [f, x] of v.fields) obj.fields.set(f, x);
-      else a.set(k, v);
-    }
-    return a;
-  };
-  mapObjects = {
-    unit: merge(
-      readObjectData(path.join(MAP, "war3map.w3u"), false),
-      readObjectData(path.join(MAP, "war3mapSkin.w3u"), false),
-    ),
-    ability: merge(
-      readObjectData(path.join(MAP, "war3map.w3a"), true),
-      readObjectData(path.join(MAP, "war3mapSkin.w3a"), true),
-    ),
-  };
-  return mapObjects;
-}
-
-const num = (v) =>
-  v == null || v === "" || v === "-" || v === "_" ? 0 : Number(v);
-
-// A unit field (e.g. ua1b) by its object editor id
-function unitField(id, fieldId) {
-  const custom = loadMapObjects().unit.get(id);
-  if (custom?.fields.has(`${fieldId}@0`))
-    return custom.fields.get(`${fieldId}@0`);
-  const t = loadGameTables();
-  const meta = t.unitMeta.get(fieldId);
-  if (!meta) throw new Error(`unknown unit field ${fieldId}`);
-  const row = t.unit[meta.slk]?.get(custom?.base ?? id);
-  if (!row) throw new Error(`unit ${id} not found`);
-  return row[meta.field];
-}
-
-// An ability field (e.g. Ocl1, aran) at a level
-function abilityField(id, fieldId, level = 1) {
-  const custom = loadMapObjects().ability.get(id);
-  for (const key of [`${fieldId}@${level}`, `${fieldId}@0`])
-    if (custom?.fields.has(key)) return custom.fields.get(key);
-  const t = loadGameTables();
-  const meta = t.abilityMeta.get(fieldId);
-  if (!meta) throw new Error(`unknown ability field ${fieldId}`);
-  const row = t.ability.get(custom?.base ?? id);
-  if (!row) throw new Error(`ability ${id} not found`);
-  let column = meta.field;
-  if (column === "Data") column = "Data" + "ABCDEFGHI"[Number(meta.data) - 1];
-  if (Number(meta.repeat) > 0) column += level;
-  return row[column];
-}
-
-// What formulas get to work with: a unit's attack (weapon 1 or 2)
-function unitStats(id, weapon = 1) {
-  const f = (name) => unitField(id, `ua${weapon}${name}`);
-  const base = num(f("b")),
-    dice = num(f("d")),
-    sides = num(f("s"));
-  return {
-    id,
-    weapon,
-    base,
-    damage: base + (dice * (sides + 1)) / 2,
-    min: base + dice,
-    max: base + dice * sides,
-    cooldown: num(f("c")),
-    range: num(f("r")),
-    attackType: f("t"),
-    weaponType: f("w"),
-    targets: f("g"),
-    // Splash (msplash, artillery): full damage within the full area, the
-    // medium factor within the medium area, the small factor within the small
-    // area, each measured to the edge of a unit's collision
-    splashFull: num(f("f")),
-    splashMedium: num(f("h")),
-    splashSmall: num(f("q")),
-    splashMediumFactor: num(unitField(id, `uhd${weapon}`)),
-    splashSmallFactor: num(unitField(id, `uqd${weapon}`)),
-    life: num(unitField(id, "uhpm")),
-    get dps() {
-      return this.cooldown > 0 ? this.damage / this.cooldown : 0;
-    },
-    describe() {
-      return `${id}${weapon > 1 ? ` weapon ${weapon}` : ""}: ${base}${dice ? ` + ${dice}d${sides}` : ""} every ${this.cooldown}s`;
-    },
-  };
-}
-const abilityValue = (id, fieldId, level = 1) =>
-  num(abilityField(id, fieldId, level));
 
 function readFormulas() {
   try {
@@ -1331,41 +835,6 @@ function watch(dir, accept) {
     console.warn(`warning: cannot watch ${rel(dir)}: ${e.message}`);
   }
 }
-// The map is polled instead: the World Editor deletes and recreates the whole
-// map folder on every save, which file watchers lose track of after a while.
-// Every file's path, size and modification time make up its signature.
-let mapSignature = null;
-function mapChanged() {
-  const parts = [];
-  const walk = (d) => {
-    let entries;
-    try {
-      entries = fs.readdirSync(d, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const e of entries) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else {
-        try {
-          const st = fs.statSync(p);
-          parts.push(`${p}:${st.size}:${st.mtimeMs}`);
-        } catch {
-          // Deleted while walking: the next poll sees it gone
-        }
-      }
-    }
-  };
-  walk(MAP);
-  const signature = parts.sort().join("\n");
-  if (signature === mapSignature) return false;
-  const first = mapSignature == null;
-  mapSignature = signature;
-  mapFiles = null;
-  mapObjects = null;
-  return !first;
-}
 async function serve(req, res) {
   const url = new URL(req.url, "http://localhost");
   try {
@@ -1379,6 +848,28 @@ async function serve(req, res) {
       });
       mapChanged();
       res.end(JSON.stringify(buildData()));
+    } else if (url.pathname === "/creeps.json") {
+      mapChanged();
+      // Loaded when first asked for: it brings in the TypeScript parser
+      const { buildCreepData } = await import("./creeps.mjs");
+      const data = JSON.stringify(buildCreepData());
+      res.writeHead(200, {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+      });
+      res.end(data);
+    } else if (
+      /^\/[\w-]+\.(js|css)$/.test(url.pathname) &&
+      fs.existsSync(path.join(HERE, url.pathname))
+    ) {
+      // The page's own scripts and styles
+      res.writeHead(200, {
+        "content-type": url.pathname.endsWith(".css")
+          ? "text/css; charset=utf-8"
+          : "text/javascript; charset=utf-8",
+        "cache-control": "no-cache",
+      });
+      res.end(read(path.join(HERE, url.pathname)));
     } else if (
       url.pathname === "/examples" ||
       url.pathname.startsWith("/examples/")
@@ -1451,12 +942,8 @@ async function serve(req, res) {
 }
 
 function listen(port) {
-  watch(path.join(SRC, "Vehicles"));
-  // The rarity borders
-  watch(
-    path.join(SRC, "Game"),
-    (f) => f === path.join(SRC, "Game", "VehicleUpgradeSystem.ts"),
-  );
+  // Weapons, waves, creeps and the scripts behind them can be anywhere in it
+  watch(SRC);
   watch(
     HERE,
     (f) => f === EXAMPLES || f === FORMULAS || f === REWORK || f === DONE,

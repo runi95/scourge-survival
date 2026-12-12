@@ -825,6 +825,7 @@
         cursor: pointer;
       }
     </style>
+    <link rel="stylesheet" href="/creeps.css" />
   </head>
   <body>
     <header>
@@ -837,10 +838,18 @@
         />
         <div>
           <div class="kicker">Scourge Survival Compendium</div>
-          <h1>Weapon Recipe Tree <span class="hint" id="updated"></span></h1>
+          <h1>
+            <span id="sectionTitle">Weapon Recipe Tree</span>
+            <span class="hint" id="updated"></span>
+          </h1>
         </div>
+        <nav class="seg tabs" id="tabs" aria-label="Section">
+          <button data-tab="weapons">Weapons</button>
+          <button data-tab="waves">Waves</button>
+          <button data-tab="creeps">Creeps</button>
+        </nav>
       </div>
-      <div class="controls">
+      <div class="controls" data-section="weapons">
         <div class="seg" id="races" role="group" aria-label="Race"></div>
         <label class="toggle"
           ><input type="checkbox" id="showMissing" checked /> Show missing
@@ -865,10 +874,12 @@
         <input type="search" id="q" placeholder="Filter weapons…" />
         <button class="add-weapon" id="addWeapon">+ weapon idea</button>
       </div>
-      <div class="stats" id="stats"></div>
+      <div class="stats" id="stats" data-section="weapons"></div>
+      <div class="stats" id="creepStats" data-section="waves creeps"></div>
     </header>
-    <div id="warnings"></div>
-    <main>
+    <div id="warnings" data-section="weapons"></div>
+    <div id="creepWarnings" data-section="waves creeps"></div>
+    <main data-section="weapons">
       <h2 id="noIngredientsHead">
         Missing ingredients <span class="hint" id="noIngredientsHint"></span>
       </h2>
@@ -901,6 +912,8 @@
       </h2>
       <div id="madeList"></div>
     </main>
+    <main id="wavesMain" data-section="waves"></main>
+    <main id="creepsMain" data-section="creeps"></main>
     <div id="tip"></div>
     <dialog id="ed">
       <form id="edForm">
@@ -1894,7 +1907,10 @@
       const calcTip = (...args) => (shiftHeld ? calcTipLines(...args) : "");
       const fileTip = (file) =>
         `\n\n<span style="color:#888">${shiftHeld ? esc(file) : "Hold Shift for damage details and source file"}</span>`;
+      // Tooltips of the other tabs, by kind (creeps.js fills it)
+      const extraTips = {};
       function tipHtml(kind, id) {
+        if (extraTips[kind]) return extraTips[kind](id);
         if (kind === "w") {
           const w = byId[id];
           return w.idea
@@ -1970,7 +1986,13 @@
           return;
         }
         const [kind, id] = el.dataset.tip.split(":");
-        tip.innerHTML = tipHtml(kind, id);
+        try {
+          tip.innerHTML = tipHtml(kind, id);
+        } catch {
+          // Its tab's data is still loading
+          tip.style.display = "none";
+          return;
+        }
         tip.style.display = "block";
         fitTip();
         placeTip();
@@ -1978,10 +2000,9 @@
       function setShiftHeld(held) {
         if (held === shiftHeld) return;
         shiftHeld = held;
-        if (DATA) showTip(document.elementFromPoint(mouseX, mouseY));
+        showTip(document.elementFromPoint(mouseX, mouseY));
       }
       document.addEventListener("mouseover", (e) => {
-        if (!DATA) return;
         shiftHeld = e.shiftKey;
         mouseX = e.clientX;
         mouseY = e.clientY;
@@ -2453,9 +2474,40 @@
         true,
       );
 
+      // The tabs: Weapons, Waves and Creeps, the one shown kept in the address
+      const TAB_TITLES = {
+        weapons: "Weapon Recipe Tree",
+        waves: "Waves",
+        creeps: "Creeps",
+      };
+      function showTab(tab) {
+        if (!TAB_TITLES[tab]) tab = "weapons";
+        document.body.dataset.tab = tab;
+        $("sectionTitle").textContent = TAB_TITLES[tab];
+        for (const b of $("tabs").children)
+          b.setAttribute("aria-pressed", String(b.dataset.tab === tab));
+      }
+      $("tabs").addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-tab]")?.dataset.tab;
+        if (!tab) return;
+        history.replaceState(
+          null,
+          "",
+          tab === "weapons" ? location.pathname : "#" + tab,
+        );
+        showTab(tab);
+        e.target.blur();
+      });
+      window.addEventListener("hashchange", () =>
+        showTab(location.hash.slice(1)),
+      );
+      showTab(location.hash.slice(1));
+
       load();
       // The server pushes a message whenever src/ or the map changes
-      new EventSource("/events").onmessage = () => load();
+      const events = new EventSource("/events");
+      events.addEventListener("message", () => load());
     </script>
+    <script src="/creeps.js"></script>
   </body>
 </html>

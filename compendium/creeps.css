@@ -1,0 +1,349 @@
+/* The Waves and Creeps tabs, and the tabs themselves */
+
+:root {
+  --boss: #8e2a2a;
+  --boss-bg: #f8ecec;
+  --bar: #c9b48a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --boss: #ff9a8f;
+    --boss-bg: #34201d;
+    --bar: #7a6a48;
+  }
+}
+:root[data-theme="dark"] {
+  --boss: #ff9a8f;
+  --boss-bg: #34201d;
+  --bar: #7a6a48;
+}
+
+/* Only the shown tab's parts */
+body[data-tab="weapons"] [data-section]:not([data-section~="weapons"]),
+body[data-tab="waves"] [data-section]:not([data-section~="waves"]),
+body[data-tab="creeps"] [data-section]:not([data-section~="creeps"]) {
+  display: none;
+}
+.tabs {
+  margin-left: 16px;
+  align-self: center;
+}
+
+/* The game's text colours are made for its dark tooltips: deeper on a light page */
+:root:not([data-theme="dark"]) .gametext span[style],
+:root:not([data-theme="dark"]) .game-color {
+  filter: brightness(0.7) saturate(1.5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gametext span[style],
+  :root:not([data-theme="light"]) .game-color {
+    filter: none;
+  }
+}
+
+.num-cell {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted);
+}
+.pill.boss {
+  color: var(--boss);
+}
+code.file {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* A creep with its icon, as a chip */
+.creep-chip,
+.upgrade-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  white-space: nowrap;
+}
+.creep-chip.boss {
+  border-color: var(--boss);
+  background: var(--boss-bg);
+  font-weight: 600;
+}
+.creep-chip.odd {
+  border-style: dashed;
+  border-color: var(--missing);
+}
+.creep-chip .attack {
+  color: var(--boss);
+  font-size: 12px;
+}
+
+/* Waves */
+.waves {
+  display: grid;
+  gap: 8px;
+}
+.wave {
+  display: grid;
+  grid-template-columns: 56px 1fr 200px;
+  gap: 12px;
+  align-items: start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.wave.boss-wave {
+  border-color: var(--boss);
+}
+.wave-no {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.wave-no .num {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.wave-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.portal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.portal-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: 64px;
+}
+.portal .then {
+  color: var(--muted);
+}
+.wave-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.wave-extras > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wave-extras .message {
+  white-space: pre-wrap;
+  font-weight: 600;
+}
+.wave-totals {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wave-totals b {
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.life-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.life-bar span {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+}
+
+/* Upgrades and Blight */
+table.plain {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table.plain th,
+table.plain td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+table.plain tr:last-child td {
+  border-bottom: 0;
+}
+table.plain th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+table.plain td.num-cell,
+table.plain th.num-cell {
+  text-align: right;
+}
+table.plain td.text {
+  white-space: pre-wrap;
+}
+table.plain td .name-cell {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.blight-level {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bosses */
+.bosses {
+  display: grid;
+  gap: 12px;
+}
+.boss-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--boss);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+.boss-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.boss-head .icon {
+  width: 48px;
+  height: 48px;
+}
+.boss-head .name {
+  font-size: 16px;
+}
+.statline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.statline b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ability-row {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.ability-row .what {
+  display: grid;
+  gap: 2px;
+}
+.ability-row .tooltip-text {
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.subhead {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ability-row .script {
+  margin-top: 4px;
+}
+.script {
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+  display: grid;
+  gap: 4px;
+}
+.script-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.script .note {
+  margin: 0;
+}
+.constants {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+.constants .group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.constants .why {
+  color: var(--muted);
+  font-style: italic;
+}
+.constants code {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.constants code b {
+  font-weight: 600;
+}
+.constants code.mastered {
+  color: var(--legendary);
+}
+.form-card {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 6px;
+}
+
+/* Creeps */
+table.plain.creeps td {
+  white-space: nowrap;
+}
+table.plain.creeps td.wraps {
+  white-space: normal;
+  min-width: 110px;
+}
+table.plain.creeps td.abilities > span {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 3px;
+}
